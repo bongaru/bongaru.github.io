@@ -139,3 +139,29 @@ figcaption .roll{width:auto;height:38px;padding:0 14px;border-radius:20px;font-s
 .messages small{display:block;color:#545e79;font-size:14px}
 #toto-catch .preview{aspect-ratio:16/9}
 #toto-catch .preview img{height:100%;min-height:0}
+
+.slide-frame{position:relative}
+.preview{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.preview img{grid-area:1/1}
+.preview .outgoing{pointer-events:none;z-index:1}
+.chevron{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  display:grid;place-items:center;width:48px;height:64px;padding:0;
+  background:transparent;color:var(--ink);touch-action:manipulation
+}
+.chevron.prev{left:0}
+.chevron.next{right:0}
+.chevron::before{
+  content:"";width:15px;height:15px;border-top:3px solid;border-right:3px solid;
+  transform:rotate(45deg);transition:scale .16s ease
+}
+.chevron.prev::before{transform:rotate(-135deg)}
+.chevron:hover::before{scale:1.15}
+.chevron:active::before{scale:.9}
+#toto-catch .chevron{color:white;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #0009)}
+#toto-catch .chevron:focus-visible{outline-offset:-4px;outline-color:white}
+@media(max-width:420px){
+  .chevron.prev{left:-6px}
+  .chevron.next{right:-6px}
+  .chevron::before{width:12px;height:12px}
+}

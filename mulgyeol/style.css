@@ -261,3 +261,6 @@ main:has(dialog[open]) #nolCard{display:none!important}
 
 #nolCard{width:min(252px,78vw)}
 #nolCard .reference{white-space:nowrap;font-size:9.5px;letter-spacing:-.02em}
+
+#nolClose{position:absolute;top:6px;right:8px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#7d8fa0;font-size:17px;line-height:1;cursor:pointer}
+#nolClose:hover{background:#eef4f9;color:#17334e}

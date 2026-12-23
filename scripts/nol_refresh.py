@@ -8,8 +8,15 @@ def upd(x):
         h=urllib.request.urlopen(req,timeout=25).read().decode("utf-8","ignore")
         m=re.search(r'property="og:image" content="([^"]+)"',h)
         if m: x["img"]=m.group(1)
-        p=re.search(r"([0-9][0-9,]*)원",h)
-        if p: x["price"]=p.group(1)+"원"
+        p=re.search(r'"priceRange":"숙박 ([0-9][0-9,]*)원부터"',h)
+        if p: x["price"]=int(p.group(1).replace(",",""))
+        r=re.search(r'"aggregateRating":\{[^}]*"ratingValue":([0-9.]+)[^}]*"reviewCount":([0-9]+)',h)
+        if r and float(r.group(1))>0 and int(r.group(2))>0:
+            x["rating"]=round(float(r.group(1)),2)
+            x["reviews"]=int(r.group(2))
+        else:
+            x.pop("rating",None)
+            x.pop("reviews",None)
     except Exception:
         pass
     return x
@@ -21,4 +28,4 @@ for k,v in d.items():
     random.shuffle(tail)
     d[k]=head+tail
 json.dump(d,open("mulgyeol/nol.json","w"),ensure_ascii=False)
-print("refreshed",len(items))
+print("refreshed",len(items),"with rating",sum(1 for x in items if x.get("rating")))

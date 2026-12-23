@@ -350,7 +350,7 @@ body:has(dialog[open]) #nolCard{transform:translate(-50%,-112%) translateX(min(3
 /* stay card polish */
 #nolCard{padding:12px 14px;row-gap:2px}
 #nolCard h2{font-size:11px;font-weight:700;letter-spacing:.02em;color:#7d8fa0;margin:0 0 6px}
-#nolName{font-size:15px;font-weight:800;line-height:1.3;color:#111}
+#nolName{font-size:14px;font-weight:800;line-height:1.3;color:#111;white-space:normal;word-break:keep-all;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;min-height:2.6em;padding-right:0}
 #nolPrice{font-size:14px;font-weight:800;color:#087af1;margin-top:2px}
 .nolGo{font-size:12.5px;font-weight:700;padding:6px 12px;margin-top:8px}
 #nolCard .reference{font-size:10px;font-weight:500;color:#98a8b5;margin-top:7px}
@@ -358,3 +358,21 @@ body:has(dialog[open]) #nolCard{transform:translate(-50%,-112%) translateX(min(3
 #nolClose{top:7px;right:8px}
 #nolShuffle{top:7px;right:36px}
 #nolClose:hover,#nolShuffle:hover{background:#eef4f9;color:#17334e}
+
+/* stay card: bigger thumbnail, rating line */
+#nolCard{width:min(292px,calc(100vw - 24px));grid-template-columns:96px 1fr;grid-template-rows:auto auto auto auto auto auto;align-items:start}
+#nolCard h2{grid-row:1}
+#nolImg{grid-column:1;grid-row:2/6;width:96px;height:auto;min-height:88px;align-self:stretch;object-fit:cover}
+#nolName{grid-column:2;grid-row:2}
+#nolRating{grid-column:2;grid-row:3;font-size:12px;font-weight:700;color:#17334e;line-height:1.35;margin-top:1px;white-space:nowrap}
+#nolRating[hidden]{display:none}
+#nolRating .nolStar{color:#f5a623}
+#nolRating .nolRev{color:#7d8fa0;font-weight:600}
+#nolPrice{grid-column:2;grid-row:4}
+.nolGo{grid-column:2;grid-row:5;justify-self:start}
+#nolCard .reference{grid-row:6}
+#nolCard:has(#nolLink.noimg) #nolName,#nolCard:has(#nolLink.noimg) #nolRating,#nolCard:has(#nolLink.noimg) #nolPrice,#nolCard:has(#nolLink.noimg) .nolGo{grid-column:1/-1}
+#mgRotate #mgSeason{position:absolute;inset:0;display:block;line-height:30px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s ease,transform .6s ease;opacity:0;transform:translateY(4px);font-size:13.5px;font-weight:700;color:#c2610a;padding:0 4px;pointer-events:none}
+#mgRotate.showSeason #tideGuide{opacity:0;transform:translateY(-4px)}
+#mgRotate.showSeason #mgSeason{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#mgRotate #mgSeason{transition:none}}

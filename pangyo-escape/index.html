@@ -71,7 +71,7 @@
   <div id="segs"></div>
 </div>
 
-<script src="three.min.js?v=20261224b"></script>
+<script src="three.min.js?v=20261224c"></script>
 <script>
 /* ============================================================
    제2판교 탈출 — 테스트 프로토타입
@@ -136,10 +136,10 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 view.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x2c4258);
-scene.fog = new THREE.Fog(0x2c4258, 170, 340);
+scene.fog = new THREE.Fog(0x2c4258, 230, 460);
 
 const camera = new THREE.OrthographicCamera(-1,1,1,-1,0.1,400);
-let camTarget = new THREE.Vector3(2,3,-4), camAz = Math.PI*0.78, camEl = 0.78, camZoom = 0.72;
+let camTarget = new THREE.Vector3(8,3,-22), camAz = Math.PI*0.78, camEl = 0.78, camZoom = 0.58;
 function placeCam(){
   const d=140, a=innerWidth/innerHeight, s=(a<0.8?62:40)/camZoom;
   camera.left=-s*a; camera.right=s*a; camera.top=s; camera.bottom=-s;
@@ -155,7 +155,7 @@ const hemi=new THREE.HemisphereLight(0xbcd3e8,0x33404d,0.95); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffd9a8,1.5);
 sun.position.set(-40,55,25); sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
-sun.shadow.camera.left=-70;sun.shadow.camera.right=70;sun.shadow.camera.top=70;sun.shadow.camera.bottom=-70;
+sun.shadow.camera.left=-120;sun.shadow.camera.right=120;sun.shadow.camera.top=120;sun.shadow.camera.bottom=-120;
 scene.add(sun);
 
 const M = (c,r=0.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
@@ -165,17 +165,17 @@ function box(w,h,d,c,x=0,y=0,z=0,parent=scene){
 }
 
 // 지면·잔디·인도
-box(270,1,210,0x5d7263,0,-0.5,0).castShadow=false;
-box(150,0.12,7,0x9aa3ab,0,0.06,7.5).castShadow=false;      // 금토로 북측 인도
-box(150,0.12,5,0x9aa3ab,0,0.06,24).castShadow=false;       // 남측 인도
+box(360,1,340,0x5d7263,0,-0.5,-30).castShadow=false;
+box(230,0.12,7,0x9aa3ab,10,0.06,7.5).castShadow=false;     // 금토로 북측 인도
+box(230,0.12,5,0x9aa3ab,10,0.06,24).castShadow=false;      // 남측 인도
 
 // ---------- 도로 (금토로: x축, 교차로: z축) ----------
 const roadY=0.08;
 const roadMat=new THREE.MeshStandardMaterial({color:0x333a42,roughness:0.92});
-box(150,0.16,13,roadMat,0,roadY,15).castShadow=false;     // 금토로
-box(13,0.16,110,roadMat,26,roadY,0).castShadow=false;     // 창업로(교차)
-for(let x=-72;x<74;x+=6){ if(Math.abs(x-26)>8) box(2.6,0.05,0.35,0xf5f0d8,x,0.19,15).castShadow=false; }
-for(let z=-50;z<54;z+=6){ if(Math.abs(z-15)>8) box(0.35,0.05,2.6,0xf5f0d8,26,0.19,z).castShadow=false; }
+box(230,0.16,13,roadMat,10,roadY,15).castShadow=false;    // 금토로 (서쪽 경부~동쪽 대왕판교로)
+box(13,0.16,215,roadMat,26,roadY,-42).castShadow=false;   // 창업로 (금토로 교차~파미어스몰·기업지원허브)
+for(let x=-100;x<122;x+=6){ if(Math.abs(x-26)>8) box(2.6,0.05,0.35,0xf5f0d8,x,0.19,15).castShadow=false; }
+for(let z=-146;z<62;z+=6){ if(Math.abs(z-15)>8) box(0.35,0.05,2.6,0xf5f0d8,26,0.19,z).castShadow=false; }
 // 횡단보도 (서측: 금토로 횡단 x=17, 북측: 창업로 횡단 z=6) + 정지선
 for(let i=0;i<8;i++) box(2.4,0.05,0.75,0xe8ecef,17,0.19,10.2+i*1.4).castShadow=false;
 for(let i=0;i<8;i++) box(0.75,0.05,2.4,0xe8ecef,21.2+i*1.4,0.19,6).castShadow=false;
@@ -403,28 +403,28 @@ function signOn(g,name,w,h,d){
   box(5,13,10,0x2c4a55,0,6.5,-1,g); box(30.6,1.6,13.6,0xc9d2d6,0,17.6,0,g);
   box(30,2.6,14,0x33454f,0,1.3,0,g); winGrid(g,29,16,13); signOn(g,'다우디지털스퀘어',30,18.4,13); })();
 // 위든타워: 2개 동 병렬 + 사이 통경축 + 테라스
-(function(){ const g=new THREE.Group(); g.position.set(48,0,-20); scene.add(g);
-  box(9,22,14,0x4a6a7a,-5.5,11,0,g); box(9,19,14,0x5d7d8c,5.5,9.5,0,g);
-  box(3,6,12,0x8aa5ad,0,3,0,g); box(20.6,0.7,14.6,0xd4dade,0,22.3,0,g);
-  winGrid(g,19,21,14); signOn(g,'위든타워',20,22.6,14); })();
+(function(){ const g=new THREE.Group(); g.position.set(44,0,-20); scene.add(g);
+  box(8,22,14,0x4a6a7a,-4.5,11,0,g); box(8,19,14,0x5d7d8c,4.5,9.5,0,g);
+  box(3,6,12,0x8aa5ad,0,3,0,g); box(17.6,0.7,14.6,0xd4dade,0,22.3,0,g);
+  winGrid(g,16,21,14); signOn(g,'위든타워',17,22.6,14); })();
 // 인피니티타워: 모서리 둥근 유리타워 + 수직 핀
-(function(){ const g=new THREE.Group(); g.position.set(52,0,34); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(44,0,38); scene.add(g);
   box(15,20,12,0x3d6274,0,10,0,g);
   const cyl=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,20,14),M(0x527f92,0.35));
   cyl.position.set(7.5,10,6); cyl.castShadow=true; g.add(cyl);
   for(let i=0;i<9;i++) box(0.35,20,0.35,0xd8e2e6,-7+i*1.75,10,6.15,g);
   box(18.6,0.7,12.6,0xc9d2d6,0,20.3,0,g); winGrid(g,14,19,12); signOn(g,'인피니티타워',17,20.6,12); })();
 // GT센트럴판교: 계단식 테라스
-(function(){ const g=new THREE.Group(); g.position.set(30,0,-36); scene.add(g);
-  box(16,8,12,0x71808a,0,4,0,g); box(13,7,11,0x7d8f99,-1,11.5,0,g); box(9,6,10,0x8a9ba4,-2,18,0,g);
+(function(){ const g=new THREE.Group(); g.position.set(44,0,-40); scene.add(g);
+  box(15,8,12,0x71808a,0,4,0,g); box(12,7,11,0x7d8f99,-1,11.5,0,g); box(9,6,10,0x8a9ba4,-2,18,0,g);
   for(const [w,y] of [[16,8.2],[13,15.2],[9,21.2]]) box(w+0.4,0.35,12.4,0x4a7a5e,0,y,0,g);
   winGrid(g,15,20,12); signOn(g,'GT센트럴판교',16,21.4,12); })();
 // 파마리서치 R&D: 낮고 넓은 연구동 + 흰 패널 + 파란 띠
-(function(){ const g=new THREE.Group(); g.position.set(-46,0,-16); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(-52,0,44); scene.add(g);
   box(20,9,13,0xdde3e6,0,4.5,0,g); box(20.4,1.1,13.4,0x2e6da4,0,8.6,0,g);
   box(8,4,9,0xc4ced4,5,11,0,g); winGrid(g,19,8,13,1.9,0.35); signOn(g,'파마리서치 R&D',20,12.6,13); })();
 // 픽셀플러스: 픽셀 패턴 외벽
-(function(){ const g=new THREE.Group(); g.position.set(-44,0,34); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(-52,0,64); scene.add(g);
   box(16,12,12,0x39434e,0,6,0,g);
   const px=[0x7fd4c1,0xf2c14e,0xe86a92,0x5aa9e6,0xf5f5f5];
   for(let i=0;i<46;i++){ const m=box(1.15,1.15,0.18,px[i%px.length],-7+Math.random()*14,1+Math.random()*10.4,6.1,g); m.castShadow=false; }
@@ -440,33 +440,25 @@ function signOn(g,name,w,h,d){
   const l=roadLabel('경부고속도로',0,0); })();
 roadLabel('경부고속도로',-86,-52,Math.PI/2);
 // 대왕판교로 (동쪽 대각 간선)
-(function(){ const g=new THREE.Group(); g.position.set(92,0,-6); g.rotation.y=-0.32; scene.add(g);
-  box(11,0.16,200,roadMat,0,roadY,0,g).castShadow=false;
-  for(let z=-96;z<98;z+=7) box(0.35,0.05,3,0xf5f0d8,0,0.19,z,g).castShadow=false;
-  box(0.5,0.2,200,0xe8b13c,-2.8,0.18,0,g).castShadow=false;
-  box(0.5,0.2,200,0xe8b13c,2.8,0.18,0,g).castShadow=false; })();
-roadLabel('대왕판교로',96,-44,Math.PI/2-0.32);
+(function(){ const g=new THREE.Group(); g.position.set(104,0,-20); g.rotation.y=-0.32; scene.add(g);
+  box(11,0.16,280,roadMat,0,roadY,0,g).castShadow=false;
+  for(let z=-136;z<138;z+=7) box(0.35,0.05,3,0xf5f0d8,0,0.19,z,g).castShadow=false;
+  box(0.5,0.2,280,0xe8b13c,-2.8,0.18,0,g).castShadow=false;
+  box(0.5,0.2,280,0xe8b13c,2.8,0.18,0,g).castShadow=false; })();
+roadLabel('대왕판교로',108,-64,Math.PI/2-0.32);
 // 금토천 (동쪽 하천 + 자전거도로)
-(function(){ const g=new THREE.Group(); g.position.set(76,0,20); g.rotation.y=0.18; scene.add(g);
-  box(5,0.14,150,new THREE.MeshStandardMaterial({color:0x2e6b8a,roughness:0.15}),0,0.05,0,g).castShadow=false;
-  box(2.2,0.12,150,0xb56a4a,4.4,0.06,0,g).castShadow=false;
+(function(){ const g=new THREE.Group(); g.position.set(86,0,-10); g.rotation.y=0.1; scene.add(g);
+  box(5,0.14,240,new THREE.MeshStandardMaterial({color:0x2e6b8a,roughness:0.15}),0,0.05,0,g).castShadow=false;
+  box(2.2,0.12,240,0xb56a4a,4.4,0.06,0,g).castShadow=false;
 })();
-roadLabel('금토천',74,58,Math.PI/2);
+roadLabel('금토천',84,66,Math.PI/2);
 // 창업로 북쪽 연장 + 달래내로 남북 연장 라벨
-roadLabel('창업로',26,-72,Math.PI/2);
-roadLabel('달래내로',58,64,Math.PI/2);
+roadLabel('창업로',26,-84,Math.PI/2);
+roadLabel('달래내로',58,-96,Math.PI/2);
 roadLabel('금토로',-70,15);
-// KT판교빌딩: 흰 외벽 + 빨간 KT 띠 (서쪽, 실제 위치)
-(function(){ const g=new THREE.Group(); g.position.set(-66,0,-2); scene.add(g);
-  box(17,16,13,0xe8ebee,0,8,0,g); box(17.4,2,13.4,0xd9232e,0,15.2,0,g);
-  box(6,10,13.4,0x9fb4c0,6,5,0,g); winGrid(g,16,14,13,1.8,0.4); signOn(g,'KT판교빌딩',17,16.2,13); })();
-// 세미플렉스타워: 세로 줄무늬 유리
-(function(){ const g=new THREE.Group(); g.position.set(-64,0,-30); scene.add(g);
-  box(15,19,12,0x46687c,0,9.5,0,g);
-  for(let i=0;i<10;i++) box(0.5,19,0.3,i%2?0xd8e2e6:0x2c4a5a,-7+i*1.55,9.5,6.1,g);
-  box(15.6,0.7,12.6,0xc9d2d6,0,19.3,0,g); signOn(g,'세미플렉스타워',15,19.6,12); })();
+// (텐엑스타워 서쪽은 경부고속도로·금토로라 건물 없음 — KT/세미플렉스 서쪽 배치 제거)
 // 텔레칩스 사옥: 어두운 유리 + 옥상 헬리패드
-(function(){ const g=new THREE.Group(); g.position.set(-68,0,26); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(44,0,56); scene.add(g);
   box(16,14,13,0x2c3e4c,0,7,0,g); box(16.6,0.6,13.6,0x1c2833,0,14.3,0,g);
   const hp=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,0.25,20),M(0x3c4a55));
   hp.position.set(0,14.7,0); g.add(hp);
@@ -474,65 +466,85 @@ roadLabel('금토로',-70,15);
   ring.rotation.x=Math.PI/2; ring.position.set(0,14.85,0); g.add(ring);
   winGrid(g,15,13,13); signOn(g,'텔레칩스',16,15.6,13); })();
 // 기업성장센터 (북쪽 공공): 낮은 판형 + 초록 테라스
-(function(){ const g=new THREE.Group(); g.position.set(8,0,-62); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(0,0,-64); scene.add(g);
   box(26,10,14,0x9db4ac,0,5,0,g); box(26.6,0.8,14.6,0x4a7a5e,0,10.4,0,g);
   box(10,5,11,0xb9c9c2,-6,12.5,0,g); winGrid(g,25,9,14,1.9,0.45); signOn(g,'기업성장센터',26,14.6,14); })();
 // 공공지식산업센터: 벽돌색 저층
-(function(){ const g=new THREE.Group(); g.position.set(38,0,-60); scene.add(g);
-  box(18,11,13,0xa8765e,0,5.5,0,g); box(18.6,0.7,13.6,0x7a5540,0,11.3,0,g);
-  winGrid(g,17,10,13,1.7,0.4); signOn(g,'공공지식산업센터',18,11.6,13); })();
+(function(){ const g=new THREE.Group(); g.position.set(44,0,-62); scene.add(g);
+  box(16,11,13,0xa8765e,0,5.5,0,g); box(16.6,0.7,13.6,0x7a5540,0,11.3,0,g);
+  winGrid(g,15,10,13,1.7,0.4); signOn(g,'공공지식산업센터',16,11.6,13); })();
 // LH임대주택: 발코니 아파트 2개 동
-(function(){ const g=new THREE.Group(); g.position.set(64,0,-56); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(73,0,-62); scene.add(g);
   for(const dx of[-8,8]){ box(11,20,10,0xe3ddd2,dx,10,0,g);
     for(let f=0;f<9;f++) box(10.4,0.35,1.2,0xb9c4ca,dx,2.4+f*2.05,5.4,g);
     box(11.6,0.7,10.6,0x8a7a68,dx,20.3,0,g); }
   signOn(g,'LH임대주택',22,20.6,10); })();
-// 판교창조경제밸리 + 나인트리호텔 + 롯데시네마 (북동쪽)
-(function(){ const g=new THREE.Group(); g.position.set(78,0,-38); scene.add(g);
-  box(20,15,14,0x5d7d8c,0,7.5,0,g); box(20.6,1.4,14.6,0x2e6da4,0,15.4,0,g);
-  winGrid(g,19,14,14); signOn(g,'판교창조경제밸리',20,15.8,14); })();
-(function(){ const g=new THREE.Group(); g.position.set(80,0,-14); scene.add(g);
-  box(13,21,12,0x8a6d4f,0,10.5,0,g); box(13.6,1.6,12.6,0x3a2e22,0,21.4,0,g);
-  for(let f=0;f<10;f++) for(let i=0;i<6;i++){
-    const wn=new THREE.Mesh(winGeo,winMat); wn.position.set(-5+i*2,2.2+f*1.95,6.05); g.add(wn); }
-  signOn(g,'나인트리호텔',14,22.2,12); })();
-(function(){ const g=new THREE.Group(); g.position.set(66,0,-22); scene.add(g);
-  box(16,7,13,0x3a3f4a,0,3.5,0,g);
-  const sc=shopSign('🎬 롯데시네마',0,0,0,'#ffffff','rgba(200,30,45,0.95)',13);
-  sc.position.set(66,5.4,-15.2); signOn(g,'파이어스몰',16,7.4,13); })();
+// (판교창조경제밸리·나인트리·롯데시네마는 아래 파미어스몰 단지로 통합)
 // 글로벌비즈센터: 곡면 유리
-(function(){ const g=new THREE.Group(); g.position.set(-34,0,-58); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(44,0,-122); scene.add(g);
   const cyl=new THREE.Mesh(new THREE.CylinderGeometry(11,11,15,24,1,false,0,Math.PI),M(0x4a7a8c,0.3));
   cyl.rotation.y=Math.PI/2; cyl.position.y=7.5; cyl.castShadow=true; g.add(cyl);
   box(22,15,4,0x5d8a9c,0,7.5,-4,g); box(22.6,0.7,14,0xc9d2d6,0,15.3,0,g);
   signOn(g,'글로벌비즈센터',20,15.6,12); })();
 // 판교이노베이션랩: 주택+지식산업센터 결합 (상부 주거)
-(function(){ const g=new THREE.Group(); g.position.set(-58,0,-54); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(72,0,64); scene.add(g);
   box(18,8,13,0x6b8a94,0,4,0,g); box(14,9,11,0xe3ddd2,0,12.5,0,g);
   for(let f=0;f<4;f++) box(13.4,0.35,1.1,0xb9c4ca,0,9.6+f*2.1,5.9,g);
   box(14.6,0.7,11.6,0x8a7a68,0,17.3,0,g); winGrid(g,17,7,13); signOn(g,'판교이노베이션랩',18,17.6,13); })();
 // 성남글로벌융합센터: 원형 로툰다
-(function(){ const g=new THREE.Group(); g.position.set(6,0,62); scene.add(g);
+(function(){ const g=new THREE.Group(); g.position.set(0,0,-122); scene.add(g);
   box(24,11,14,0x7d94a4,0,5.5,0,g);
   const rot=new THREE.Mesh(new THREE.CylinderGeometry(5,5,13,18),M(0xa8c8d8,0.25));
   rot.position.set(0,6.5,7); rot.castShadow=true; g.add(rot);
   box(24.6,0.7,14.6,0xc9d2d6,0,11.3,0,g); winGrid(g,23,10,14); signOn(g,'성남글로벌융합센터',24,13.4,14); })();
-// 남쪽 연구·기업 캠퍼스 (삼성중공업 R&D / 솔브레인 / SK C&C) - 대왕판교로 건너 제1판교 방향
-(function(){ const g=new THREE.Group(); g.position.set(44,0,62); scene.add(g);
-  box(22,13,14,0x546e80,0,6.5,0,g); box(22.6,1.2,14.6,0x1f4e79,0,13.4,0,g);
-  winGrid(g,21,12,14); signOn(g,'삼성중공업 R&D',22,14,14); })();
-(function(){ const g=new THREE.Group(); g.position.set(72,0,44); scene.add(g);
+// 솔브레인 본사 (금토로 52) — 제1판교 건물(SK·삼성중공업·파스퇴르)은 범위 밖이라 제거
+(function(){ const g=new THREE.Group(); g.position.set(-34,0,40); scene.add(g);
   box(16,12,13,0xd8dee2,0,6,0,g); box(16.4,1.4,13.4,0x7ab648,0,12.4,0,g);
   winGrid(g,15,11,13,1.8,0.4); signOn(g,'솔브레인',16,13,13); })();
-(function(){ const g=new THREE.Group(); g.position.set(-30,0,64); scene.add(g);
-  box(15,14,13,0x8c2f39,0,7,0,g); box(15,11,13,0xa8434f,16,5.5,0,g);
-  box(31.6,0.7,13.6,0x5e1f27,8,14.3,0,g); winGrid(g,30,13,13); signOn(g,'SK C&C 판교캠퍼스',26,14.6,13); })();
-// 한국파스퇴르연구소: 낮은 연구동 + 돔
-(function(){ const g=new THREE.Group(); g.position.set(88,0,26); scene.add(g);
-  box(18,8,13,0xc9d2c9,0,4,0,g);
-  const dome=new THREE.Mesh(new THREE.SphereGeometry(4.6,18,10,0,Math.PI*2,0,Math.PI/2),M(0x9fc4b8,0.3));
-  dome.position.set(0,8,0); dome.castShadow=true; g.add(dome);
-  winGrid(g,17,7,13,1.9,0.35); signOn(g,'한국파스퇴르연구소',18,12.8,13); })();
+
+
+// ---- 파미어스몰 단지 (창업로 18: PAME1·PAME2 + 나인트리호텔 + 롯데시네마, 육교 연결) ----
+(function(){ const g=new THREE.Group(); g.position.set(44,0,-92); scene.add(g);
+  // PAME1 (북편, 롯데시네마·상가)
+  box(17,13,15,0x8a6d4f,0,6.5,-11,g); box(17.6,1.8,15.6,0x3a2e22,0,13.6,-11,g);
+  box(17.2,3.2,15.2,0x2c3e4c,0,1.6,-11,g); // 상가 유리 포디움
+  winGrid(g,16,12,15);
+  // PAME2 (남편, 오피스)
+  box(17,15,15,0x6b7d8c,0,7.5,11,g); box(17.6,1.4,15.6,0x2e6da4,0,15.4,11,g);
+  box(17.2,3.2,15.2,0x2c3e4c,0,1.6,11,g);
+  // 두 동 연결 육교 (2층)
+  box(10,2.6,7,0xbfe0ea,0,5.2,0,g); box(10.4,0.5,7.4,0x8aa5ad,0,6.7,0,g);
+  // 나인트리 프리미어 호텔 (단지 내 고층)
+  box(11,24,11,0x9a7d5f,0,12,-11,g); box(11.6,1.6,11.6,0x3a2e22,0,24.6,-11,g);
+  for(let f=0;f<11;f++) for(let i=0;i<5;i++){
+    const wn=new THREE.Mesh(winGeo,winMat); wn.position.set(-4+i*2,3+f*1.95,-5.4); g.add(wn); }
+  signOn(g,'파미어스몰',19,25.4,15);
+})();
+// 파미어스몰 간판·롯데시네마 (창업로 쪽 서면)
+shopSign('PAMEUS MALL',34.6,9,-103,'#ffffff','rgba(53,73,255,0.95)',14);
+shopSign('🎬 롯데시네마 판교',34.6,5.4,-103,'#ffffff','rgba(200,30,45,0.95)',13);
+shopSign('🏨 나인트리호텔',34.6,2.6,-81,'#3a2e22');
+// 판교기업지원허브 (창업로 북쪽 끝, 파미어스몰과 내부 연결)
+(function(){ const g=new THREE.Group(); g.position.set(44,0,-140); scene.add(g);
+  box(18,14,14,0x5d7d8c,0,7,0,g); box(18.6,1.4,14.6,0x1f6feb,0,14.4,0,g);
+  winGrid(g,17,13,14); signOn(g,'판교기업지원허브',18,15.4,14); })();
+// 판교창조경제밸리 (달래내로 동쪽)
+(function(){ const g=new THREE.Group(); g.position.set(72,0,-84); scene.add(g);
+  box(17,15,14,0x5d7d8c,0,7.5,0,g); box(17.6,1.4,14.6,0x2e6da4,0,15.4,0,g);
+  winGrid(g,16,14,14); signOn(g,'판교창조경제밸리',17,16.4,14); })();
+// 금토로40번길 (텐엑스타워 서남쪽 지선 도로) + 금토로80번길 (동쪽 지선)
+box(8,0.16,70,roadMat,-38,roadY,52).castShadow=false;
+roadLabel('금토로40번길',-38,78,Math.PI/2);
+box(8,0.16,60,roadMat,58,roadY,52).castShadow=false;
+// 텐엑스타워 → 파미어스몰 경로 표시 (금토로 → 창업로 북행)
+(function(){
+  const mat=new THREE.MeshBasicMaterial({color:0xffd34d,transparent:true,opacity:0.9});
+  const seg=(w,d,x,z)=>{ const m=box(w,0.12,d,mat,x,0.34,z); m.castShadow=false; };
+  seg(34,1.1,9,12.2);        // 금토로 동행
+  seg(1.1,104,29.1,-40);     // 창업로 북행
+  seg(9,1.1,33.5,-92);       // 파미어스몰 진입
+  roadLabel('파미어스몰 가는 길',26,-58,Math.PI/2);
+})();
 
 // 도로 이름 라벨
 function roadLabel(text,x,z,rot=0){
@@ -564,15 +576,15 @@ shopSign('☕ 스타벅스 판교놀유니버스',-25,2.6,5.2,'#00704a');       
 shopSign('🍜 도원반점',48,2.6,-12.6,'#b03a2e');                    // 위든타워 1층
 shopSign('🥐 뚜레쥬르 위든타워점',55,2.6,-12.6,'#6b4a2f');
 shopSign('☕ 스타벅스 판교위든타워',48,5.4,-12.6,'#00704a');
-shopSign('☕ 투썸플레이스',40,2.6,27.6,'#8a2f3b');                 // 금토로80번길 22 트라이타워
-shopSign('🥗 애니포 판교점',47,2.6,27.6,'#2e7d4f');
-shopSign('☕ 메가MGC커피 판교위너스점',-38,2.6,27.6,'#c9a227','rgba(40,32,20,0.95)',11);
-shopSign('🥗 샐러디 판교도시첨단점',-38,5.2,27.6,'#2e7d4f');
-shopSign('🍖 금토한우',58,2.6,34,'#7a2e2e');                       // 달래내로 14
-shopSign('🍚 구내식당 성남금토점',-52,2.6,-7.6,'#33523f','rgba(255,255,255,0.95)',11);
+shopSign('☕ 투썸플레이스',40,2.6,31.6,'#8a2f3b');                 // 금토로80번길 22 트라이타워
+shopSign('🥗 애니포 판교점',47,2.6,31.6,'#2e7d4f');
+shopSign('☕ 메가MGC커피 판교위너스점',-14,2.6,29.2,'#c9a227','rgba(40,32,20,0.95)',11);
+shopSign('🥗 샐러디 판교도시첨단점',-14,5.2,29.2,'#2e7d4f');
+shopSign('🍖 금토한우',65,2.6,34,'#7a2e2e');                       // 달래내로 14
+shopSign('🍚 구내식당 성남금토점',-52,2.6,37.2,'#33523f','rgba(255,255,255,0.95)',11);
 // 달래내로 (동쪽 세로 도로)
-box(9,0.16,110,roadMat,58,roadY,0).castShadow=false;
-for(let z=-50;z<54;z+=6){ if(Math.abs(z-15)>8) box(0.35,0.05,2.6,0xf5f0d8,58,0.19,z).castShadow=false; }
+box(9,0.16,215,roadMat,58,roadY,-35).castShadow=false;
+for(let z=-138;z<70;z+=6){ if(Math.abs(z-15)>8) box(0.35,0.05,2.6,0xf5f0d8,58,0.19,z).castShadow=false; }
 
 // 겨울 나무 (앙상한 가지 + 상록수)
 function tree(x,z){
@@ -604,6 +616,86 @@ for(let x=-60;x<=64;x+=16){
     new THREE.MeshBasicMaterial({color:0xffe2a8}));
   lamp.position.set(x,4.7,8.6); scene.add(lamp);
 }
+
+
+// ---------- 주변 풍경: 공원·광장·벤치·조형물·가로수 ----------
+function bench(x,z,rot=0){
+  const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rot; scene.add(g);
+  for(const dz of[-0.55,0,0.55]) box(2.6,0.12,0.42,0x8a6d4f,0,0.62,dz,g);
+  box(2.6,0.5,0.1,0x7a5f42,0,1.05,-0.72,g);
+  for(const dx of[-1.05,1.05]) box(0.14,0.62,1.3,0x3c454e,dx,0.31,0,g);
+}
+function sculpture(x,z,kind){
+  const g=new THREE.Group(); g.position.set(x,0,z); scene.add(g);
+  box(2.6,0.7,2.6,0x9aa3ab,0,0.35,0,g);
+  if(kind==='ring'){
+    const r=new THREE.Mesh(new THREE.TorusGeometry(1.9,0.32,12,36),
+      new THREE.MeshStandardMaterial({color:0xc8d4da,roughness:0.25,metalness:0.7}));
+    r.position.y=3.1; r.castShadow=true; g.add(r);
+  }else if(kind==='wave'){
+    for(let i=0;i<5;i++){
+      const w=new THREE.Mesh(new THREE.TorusGeometry(1.1+i*0.28,0.16,8,24,Math.PI),
+        M([0x2e6da4,0x3a9ad9,0x7fd4c1,0xf2c14e,0xe86a92][i],0.4));
+      w.position.y=0.8; w.castShadow=true; g.add(w);
+    }
+  }else{ // 추상 기둥
+    for(let i=0;i<3;i++){
+      const c=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.45,4.6-i*0.9,10),
+        M([0xd8dee2,0x8aa5ad,0x5d7d8c][i],0.35));
+      c.position.set(-1+i,2.3-i*0.45,0); c.rotation.z=(i-1)*0.16; c.castShadow=true; g.add(c);
+    }
+  }
+}
+function park(cx,cz,w,d,name){
+  const g=new THREE.Group(); g.position.set(cx,0,cz); scene.add(g);
+  box(w,0.14,d,0x4a7a5e,0,0.07,0,g).castShadow=false;                 // 잔디
+  box(w,0.16,2.2,0xcbbfa8,0,0.08,0,g).castShadow=false;               // 산책로 가로
+  box(2.2,0.16,d,0xcbbfa8,0,0.08,0,g).castShadow=false;               // 산책로 세로
+  const pond=new THREE.Mesh(new THREE.CylinderGeometry(Math.min(w,d)*0.16,Math.min(w,d)*0.16,0.18,22),
+    new THREE.MeshStandardMaterial({color:0x3a7ca8,roughness:0.15}));
+  pond.position.set(w*0.26,0.1,-d*0.24); g.add(pond);
+  for(let i=0;i<Math.floor(w*d/55);i++){
+    const x=(Math.random()-0.5)*(w-3), z=(Math.random()-0.5)*(d-3);
+    if(Math.abs(x)<2||Math.abs(z)<2) continue;
+    tree(cx+x,cz+z);
+  }
+  bench(cx-w*0.3,cz+1.8,0); bench(cx+w*0.3,cz-1.8,Math.PI);
+  bench(cx+1.8,cz+d*0.3,-Math.PI/2); bench(cx-1.8,cz-d*0.3,Math.PI/2);
+  if(name) roadLabel(name,cx,cz+d/2-1.6);
+}
+function plaza(cx,cz,w,d,name){
+  const g=new THREE.Group(); g.position.set(cx,0,cz); scene.add(g);
+  box(w,0.14,d,0xb9b2a4,0,0.07,0,g).castShadow=false;                 // 포장 광장
+  for(let i=-2;i<=2;i++) box(w,0.16,0.35,0x9a9284,0,0.08,i*d/5,g).castShadow=false;
+  const fountain=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.9,0.8,20),M(0x9aa3ab));
+  fountain.position.y=0.4; fountain.castShadow=true; g.add(fountain);
+  const water=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,0.25,20),
+    new THREE.MeshStandardMaterial({color:0x5aa9d6,roughness:0.1,transparent:true,opacity:0.9}));
+  water.position.y=0.85; g.add(water);
+  const jet=new THREE.Mesh(new THREE.ConeGeometry(0.55,2.6,10),
+    new THREE.MeshStandardMaterial({color:0xcfeaf8,transparent:true,opacity:0.75,roughness:0.1}));
+  jet.position.y=2.1; g.add(jet);
+  bench(cx-w/2+2.4,cz,Math.PI/2); bench(cx+w/2-2.4,cz,-Math.PI/2);
+  bench(cx,cz-d/2+2.4,0); bench(cx,cz+d/2-2.4,Math.PI);
+  if(name) roadLabel(name,cx,cz+d/2-1.6);
+}
+// 블록 사이 빈 땅에 공원·광장 (도로와 겹치지 않는 위치만)
+park(-52,-38,26,30,'금토공원');            // 텐엑스타워 서북쪽 녹지
+park(0,-88,30,26,'창조경제밸리 녹지');      // 창업로 서쪽 북부
+park(72,-34,16,24,'달래내 공원');          // 달래내로 동쪽
+plaza(44,-74,17,15,'파미어스몰 광장');      // 파미어스몰 남쪽 광장
+plaza(-8,50,30,16,'텐엑스타워 앞 광장');    // 금토로 남쪽
+park(-70,66,22,18,null);                  // 서남쪽 녹지
+sculpture(18.2,-52,'ring');               // 창업로 인도 조형물
+sculpture(52,-66,'wave');                 // 달래내로 인도
+sculpture(-30,6.8,'pillar');              // 금토로 인도
+sculpture(44,-66,'ring');                 // 파미어스몰 광장 입구
+// 가로수 줄 (창업로·달래내로·금토로 인도)
+for(let z=-120;z<50;z+=9){ if(Math.abs(z-15)>10){ tree(18.4,z); tree(33.6,z+4); } }
+for(let z=-110;z<60;z+=10){ if(Math.abs(z-15)>10) tree(52.2,z); }
+for(let x=-70;x<96;x+=9){ if(Math.abs(x-26)>9&&Math.abs(x-58)>8) tree(x,23.6); }
+// 인도 벤치 (버스정류장·파미어스몰 앞)
+bench(12,7.6,0); bench(-18,7.6,0); bench(34,-84,Math.PI/2); bench(34,-100,Math.PI/2);
 
 // ---------- 버스 정류장 ----------
 const stopG=new THREE.Group(); stopG.position.set(6,0,7.6); scene.add(stopG);
@@ -761,8 +853,18 @@ const paths=[
   [new THREE.Vector3(-8,0,2.5),new THREE.Vector3(-4,0,6.4),new THREE.Vector3(3,0,6.8),new THREE.Vector3(6,0,7.2)],
   [new THREE.Vector3(-10,0,2.5),new THREE.Vector3(-2,0,6.6),new THREE.Vector3(12,0,6.9),new THREE.Vector3(17,0,8.6),new THREE.Vector3(17,0,15),new THREE.Vector3(17,0,22)],
   [new THREE.Vector3(-6,0,2.5),new THREE.Vector3(-14,0,6.6),new THREE.Vector3(-30,0,6.9),new THREE.Vector3(-52,0,7.1)],
+  // 창업로 인도 북행: 텐엑스타워 → 파미어스몰
+  [new THREE.Vector3(12,0,6.8),new THREE.Vector3(18.2,0,4),new THREE.Vector3(18.2,0,-30),new THREE.Vector3(18.2,0,-70),new THREE.Vector3(34,0,-92)],
+  // 파미어스몰 → 텐엑스타워 (역방향)
+  [new THREE.Vector3(34,0,-88),new THREE.Vector3(18.2,0,-60),new THREE.Vector3(18.2,0,-20),new THREE.Vector3(12,0,6.8),new THREE.Vector3(-4,0,6.6)],
+  // 달래내로 인도
+  [new THREE.Vector3(52,0,24),new THREE.Vector3(52,0,-10),new THREE.Vector3(52,0,-50),new THREE.Vector3(52,0,-84)],
+  // 금토로 동쪽 인도 (위든타워·인피니티타워 앞)
+  [new THREE.Vector3(36,0,23.5),new THREE.Vector3(48,0,23.5),new THREE.Vector3(66,0,23.5),new THREE.Vector3(84,0,23.5)],
+  // 출근: 버스정류장 → 타워 입구
+  [new THREE.Vector3(6,0,7.2),new THREE.Vector3(2,0,6.6),new THREE.Vector3(-6,0,3),new THREE.Vector3(-8,0,2.5)],
 ];
-for(let i=0;i<64;i++){
+for(let i=0;i<110;i++){
   const path=paths[i%paths.length];
   people.push({g:makePerson(),path,t:Math.random(),speed:0.016+Math.random()*0.014,
                phase:Math.random()*6.28,lane:(Math.random()-0.5)*1.1});
@@ -770,6 +872,99 @@ for(let i=0;i<64;i++){
 function pathPoint(path,t){
   const total=path.length-1, f=Math.min(t,0.999)*total, i=Math.floor(f), u=f-i;
   return path[i].clone().lerp(path[i+1],u);
+}
+
+
+// ---------- 오토바이 (배달·통근) ----------
+function makeMotorcycle(delivery){
+  const g=new THREE.Group();
+  const c=delivery?0x2f9e5f:[0x2b2f36,0xb03a2e,0x3a5f8a][Math.floor(Math.random()*3)];
+  box(1.9,0.5,0.55,c,0,0.62,0,g);                       // 차체
+  box(0.5,0.35,0.5,0x1c2833,0.55,0.95,0,g);             // 앞 카울
+  const wg=new THREE.CylinderGeometry(0.34,0.34,0.16,12);
+  for(const dx of[-0.8,0.8]){ const w=new THREE.Mesh(wg,M(0x14181c));
+    w.rotation.x=Math.PI/2; w.position.set(dx,0.34,0); g.add(w); }
+  // 라이더 (헬멧+몸)
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(0.24,0.5,3,8),
+    M(delivery?0x2f9e5f:coatColors[Math.floor(Math.random()*coatColors.length)]));
+  body.position.set(-0.15,1.25,0); body.rotation.z=-0.35; body.castShadow=true; g.add(body);
+  const helmet=new THREE.Mesh(new THREE.SphereGeometry(0.27,12,10),
+    M(delivery?0xf2f4f5:0x22262c,0.35));
+  helmet.position.set(0.08,1.78,0); helmet.castShadow=true; g.add(helmet);
+  if(delivery) box(0.75,0.75,0.75,0xf2f4f5,-0.95,1.15,0,g); // 배달 박스
+  const hl=new THREE.MeshBasicMaterial({color:0xfff2c0});
+  box(0.08,0.2,0.3,hl,0.98,0.85,0,g).castShadow=false;
+  scene.add(g); return g;
+}
+const motos=[];
+for(let i=0;i<14;i++){
+  const lane=lanes[i%lanes.length];
+  motos.push({g:makeMotorcycle(i%2===0),lane,pos:-80+i*12+Math.random()*5,
+              speed:0,phase:Math.random()*6.28});
+}
+function updateMotos(dt,sig){
+  const f=trafficFactor(simHour);
+  const active=Math.max(2,Math.round(14*Math.min(1,f+0.25))); // 배달은 낮에도 다님
+  motos.forEach((m,i)=>{
+    m.g.visible=i<active; if(!m.g.visible)return;
+    let v=13+Math.sin(m.phase)*2; // 차보다 조금 빠르게, 차선 사이로
+    const state=m.lane.axis==='x'?sig.ew:sig.ns;
+    if(state!=='green'){
+      const d=(m.lane.dir*(m.lane.stop-m.pos)%164+164)%164;
+      if(d<12) v=Math.min(v,Math.max(0,(d-2)*1.6));
+    }
+    m.speed+=(v-m.speed)*Math.min(1,dt*2.2);
+    m.pos+=m.lane.dir*m.speed*dt;
+    if(m.pos>82)m.pos-=164; if(m.pos<-82)m.pos+=164;
+    const weave=Math.sin(m.pos*0.35+m.phase)*0.85; // 차선 사이 지그재그
+    const f2=m.lane.fixed+weave;
+    if(m.lane.axis==='x'){m.g.position.set(m.pos,0.16,f2);m.g.rotation.y=m.lane.dir>0?0:Math.PI;}
+    else{m.g.position.set(f2,0.16,m.pos);m.g.rotation.y=m.lane.dir>0?-Math.PI/2:Math.PI/2;}
+    m.g.rotation.z=Math.sin(m.pos*0.35+m.phase)*0.08;
+  });
+}
+
+// ---------- 회사원 말풍선 (상황별, 한 번에 하나씩 가끔) ----------
+const bubbleCanvas=document.createElement('canvas'); bubbleCanvas.width=640; bubbleCanvas.height=180;
+const bubbleTex=new THREE.CanvasTexture(bubbleCanvas);
+const bubble=new THREE.Sprite(new THREE.SpriteMaterial({map:bubbleTex,transparent:true,depthWrite:false}));
+bubble.scale.set(13,3.66,1); bubble.visible=false; scene.add(bubble);
+let bubbleUntil=0, bubbleNext=6, bubblePerson=null;
+function bubbleLines(){
+  const h=simHour, p=trafficFactor(h);
+  if(weather.kind==='snow') return ['눈 온다… 길 미끄럽겠다','눈길 운전 조심해야지','오늘은 버스 타야겠다'];
+  if(weather.kind==='rain') return ['비 오네, 우산 챙길걸','길 젖어서 차 밀리겠다','비 오는 날 퇴근길은…'];
+  if(p>0.75) return ['와 교통지옥이다','오늘도 금토로 꽉 막혔네','버스 탈걸 그랬나…','집에 언제 가지'];
+  if(h>=7&&h<9.5) return ['출근길이다, 커피부터','오늘도 판교 탈출 예약','버스 곧 오겠지?','지각만은 안 돼'];
+  if(h>=17&&h<19.5) return ['퇴근이다!','오늘 저녁 뭐 먹지','파미어스몰 들렀다 갈까','집 가자 집'];
+  if(h>=11.5&&h<13.5) return ['점심 뭐 먹지','파미어스몰 푸드코트 갈까','커피 한 잔 해야지'];
+  if(h>=21||h<6) return ['야근 끝…','이 시간엔 차가 없네','조용하다 판교'];
+  return ['날씨 좋다','산책하기 딱이네','판교 바람 시원하다'];
+}
+function showBubble(t){
+  const lines=bubbleLines();
+  const text=lines[Math.floor(Math.random()*lines.length)];
+  const g=bubbleCanvas.getContext('2d');
+  g.clearRect(0,0,640,180);
+  g.fillStyle='rgba(255,255,255,0.97)';
+  g.beginPath(); g.roundRect(14,10,612,118,34); g.fill();
+  g.beginPath(); g.moveTo(290,126); g.lineTo(330,126); g.lineTo(306,168); g.closePath(); g.fill();
+  g.fillStyle='#22384a'; g.font='800 46px sans-serif'; g.textAlign='center';
+  g.fillText(text,320,86);
+  bubbleTex.needsUpdate=true;
+  const visible=people.filter(pp=>pp.g.visible);
+  bubblePerson=visible.length?visible[Math.floor(Math.random()*visible.length)]:null;
+  bubble.visible=!!bubblePerson;
+  bubbleUntil=t+3.6; bubbleNext=t+9+Math.random()*8;
+}
+function updateBubble(t){
+  if(bubble.visible&&bubblePerson){
+    const pos=bubblePerson.g.position;
+    bubble.position.set(pos.x,pos.y+4.6,pos.z);
+    if(t>bubbleUntil||!bubblePerson.g.visible) bubble.visible=false;
+  }else if(t>bubbleNext){
+    showBubble(t);
+  }
 }
 
 // ---------- 날씨 (met.no, 판교 37.40,127.10) ----------
@@ -1022,6 +1217,8 @@ function animate(){
   const p=peakFactor(simHour);
   const sig=updateSignals(t);
   updateBuses(dt,sig);
+  updateMotos(dt,sig);
+  updateBubble(t);
   if(precip.visible){
     const pos=precipGeo.attributes.position.array;
     const fall=weather.kind==='snow'?3.2:26;
@@ -1062,7 +1259,8 @@ function animate(){
     });
   });
   // 사람들: 퇴근 피크에 많고, 그 외 시간엔 소수만. 횡단보도 앞에선 보행 신호 대기
-  const active=Math.round(3+61*p);
+  const commute=Math.max(p,Math.exp(-Math.pow(simHour-8.2,2)/0.7));
+  const active=Math.round(4+102*commute);
   people.forEach((pp,i)=>{
     pp.g.visible=i<active;
     if(!pp.g.visible)return;

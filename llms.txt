@@ -5,7 +5,7 @@
 ## Overview
 - Developer: G lab (지랩), 최진영
 - Contact: bongarus@gmail.com
-- Official Site: https://mulgyeolmap.com/ (https://bongaru.github.io/)
+- Official Site: https://mulgyeolmap.com/ (https://mulgyeolmap.com/)
 - RelayON Official Site: https://relayon-69d6b.web.app/
 
 ## Apps

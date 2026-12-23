@@ -231,3 +231,11 @@ body{overflow-y:auto;overflow-x:hidden}
 #view,#view canvas{touch-action:pan-y}
 
 #safetyInfo{width:13px;height:13px;font-size:9px;background:#7d8fa0;box-shadow:none;vertical-align:-1px}
+
+#nolCard{margin:28px 0;padding:18px;border:1px solid #d7e5ef;border-radius:16px;background:#f4f9fd}
+#nolCard h2{margin:0 0 12px}
+#nolLink{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;text-decoration:none;color:#17334e}
+#nolName{font-size:19px}
+#nolPrice{color:#087af1;font-weight:700}
+.nolGo{margin-left:auto;font-weight:700;color:#087af1}
+#nolShuffle{margin-top:12px;padding:7px 13px;border:1px solid #b9d4e8;border-radius:999px;background:#fff;color:#17334e;font-weight:650}

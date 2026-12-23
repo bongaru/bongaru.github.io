@@ -299,3 +299,16 @@ body:has(dialog[open]) #nolCard{transform:translate(-50%,-112%) translateX(min(3
 .mgWaves span{width:7px;border-radius:99px;background:#1287e8;animation:mgWave 1s ease-in-out infinite}
 .mgWaves span:nth-child(1){height:10px}.mgWaves span:nth-child(2){height:18px;animation-delay:.12s}.mgWaves span:nth-child(3){height:22px;animation-delay:.24s}.mgWaves span:nth-child(4){height:16px;animation-delay:.36s}.mgWaves span:nth-child(5){height:10px;animation-delay:.48s}
 @keyframes mgWave{0%,100%{transform:scaleY(.55);opacity:.55}50%{transform:scaleY(1.15);opacity:1}}
+
+#nolCard{width:min(302px,calc(100vw - 24px));padding:10px 12px}
+#nolLink{grid-template-columns:96px 1fr;column-gap:10px}
+#nolImg{width:96px;height:72px}
+#nolLink.noimg{grid-template-columns:1fr}
+#nolLink.noimg #nolName,#nolLink.noimg #nolPrice,#nolLink.noimg .nolGo{grid-column:1}
+.nolGo{justify-self:start}
+#nolShuffle{margin-top:7px}
+#nolCard .reference{margin-top:6px}
+
+#nolCard{width:min(276px,calc(100vw - 24px))}
+#nolLink{grid-template-columns:84px 1fr}
+#nolImg{width:84px;height:64px}

@@ -229,3 +229,5 @@ body{overflow-y:auto;overflow-x:hidden}
 #safetyInfo{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:2px;border-radius:50%;background:#22384c;color:#fff;font-size:12px;font-weight:800;line-height:1;vertical-align:-2px;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
 
 #view,#view canvas{touch-action:pan-y}
+
+#safetyInfo{width:13px;height:13px;font-size:9px;background:#7d8fa0;box-shadow:none;vertical-align:-1px}

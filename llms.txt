@@ -1,0 +1,18 @@
+# G lab (지랩)
+
+> Mobile app studio by 최진영 (Jinyoung Choi) making RelayON, CatchCatch, and Animal Kindergarten (대롱대롱 동물유치원).
+
+## Overview
+- Developer: G lab (지랩), 최진영
+- Contact: bongarus@gmail.com
+- Official Site: https://mulgyeolmap.com/ (https://bongaru.github.io/)
+- RelayON Official Site: https://relayon-69d6b.web.app/
+
+## Apps
+- RelayON: Android app that automatically forwards matching SMS/MMS messages and selected app notifications (including KakaoTalk) to another phone number, Slack, Discord, or any HTTPS webhook. Read KakaoTalk notifications without read receipts. Google Play: https://play.google.com/store/apps/details?id=net.relayon.app
+- CatchCatch (캐치캐치): Claw machine and toy game with four playrooms (Woodland Kindergarten, Mega Toy Factory, Deep Sea Sanctuary, Lucky Key Playroom). Google Play: https://play.google.com/store/apps/details?id=net.relayon.clawarcade
+- Animal Kindergarten (대롱대롱 동물유치원): Animal kindergarten game by G lab.
+
+## Support
+- Email: bongarus@gmail.com
+- Privacy policies are linked from the official site footer for each app.

@@ -23,6 +23,63 @@
 <link rel="stylesheet" href="games.css?v=4">
 <link rel="stylesheet" href="studio/site.css?v=3">
 <script defer src="studio/site.js?v=3"></script><script defer src="games.js?v=4"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "G lab",
+      "alternateName": "지랩",
+      "url": "https://mulgyeolmap.com/",
+      "email": "bongarus@gmail.com",
+      "founder": { "@type": "Person", "name": "최진영" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RelayON",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "발신자나 키워드 규칙에 맞는 문자(SMS·MMS)와 선택한 앱 알림(카카오톡 등)을 다른 휴대폰, Slack, Discord, HTTPS 웹훅으로 자동 전달하는 안드로이드 앱입니다. 카카오톡 알림을 읽음 표시 없이 확인할 수 있습니다.",
+      "url": "https://relayon-69d6b.web.app/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=net.relayon.app",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "G lab", "email": "bongarus@gmail.com" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CatchCatch",
+      "alternateName": "캐치캐치",
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "description": "인형뽑기와 장난감 게임을 즐기는 앱으로, 숲속 유치원·메가 토이 팩토리·심해·럭키 키 네 가지 플레이룸이 있습니다.",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=net.relayon.clawarcade",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "G lab", "email": "bongarus@gmail.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "지랩(G lab)은 어떤 앱을 만드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "문자·알림 자동 전달 앱 RelayON, 인형뽑기 게임 캐치캐치(CatchCatch), 대롱대롱 동물유치원을 만듭니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "RelayON으로 문자를 어디로 자동 전달할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "발신자 번호나 키워드 규칙을 설정해 다른 휴대폰 번호(SMS), Slack, Discord 또는 HTTPS 웹훅으로 자동 전달할 수 있습니다. 카카오톡 알림은 읽음 표시 없이 확인할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "앱 문의는 어디로 하면 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "bongarus@gmail.com으로 앱 이름과 기종, 겪으신 문제를 알려주세요. 문자 내용이나 인증번호 등 개인정보는 보내지 마세요." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -101,6 +158,7 @@
 </div>
 <details class="demo play"><summary>설치 없이 즐기는 미니게임 3종</summary><div class="game-screen"><div class="game-tabs" aria-label="체험게임 선택"><button type="button" data-game="memory" aria-pressed="true">🐾 동물 찾기</button><button type="button" data-game="hangul" aria-pressed="false">🔤 한글</button><button type="button" data-game="math" aria-pressed="false">✖️ 구구단</button></div><div id="memory-panel" class="game-panel"><h4>카드 뒤집어 같은 동물 찾기</h4><p id="memory-status" class="game-status" aria-live="polite"></p><div id="memory-grid" class="memory-grid"></div><button id="memory-reset" class="button gold">↻ 새로 시작</button></div>
 <div id="hangul-panel" class="game-panel quiz-panel" hidden><h4>🔤 한글 낱말 놀이</h4><p>그림에 맞는 낱말을 골라주세요!</p><div id="hangul-question" class="quiz-question"></div><div id="hangul-options" class="quiz-options"></div><p id="hangul-status" class="quiz-status" aria-live="polite"></p><button id="hangul-next" class="button gold" hidden>다음 문제 →</button></div><div id="math-panel" class="game-panel quiz-panel" hidden><h4>✖️ 구구단 놀이</h4><label for="math-level">연습할 단</label> <select id="math-level"><option value="0">2~9단 모두</option><option value="2">2단</option><option value="3">3단</option><option value="4">4단</option><option value="5">5단</option><option value="6">6단</option><option value="7">7단</option><option value="8">8단</option><option value="9">9단</option></select><div id="math-question" class="quiz-question"></div><div id="math-options" class="quiz-options"></div><p id="math-status" class="quiz-status" aria-live="polite"></p><button id="math-next" class="button gold" hidden>다음 문제 →</button></div><p class="note">실제 앱과 별개의 무료 웹 체험입니다.</p></div></details></div></section>
+<section id="faq"><div class="wrap"><div class="overline">G LAB &nbsp; / &nbsp; FAQ</div><h2>자주 묻는 질문</h2><details><summary>지랩(G lab)은 어떤 앱을 만드나요?</summary><p>문자·알림 자동 전달 앱 RelayON, 인형뽑기 게임 캐치캐치(CatchCatch), 대롱대롱 동물유치원을 만듭니다.</p></details><details><summary>RelayON으로 문자를 어디로 자동 전달할 수 있나요?</summary><p>발신자 번호나 키워드 규칙을 설정해 다른 휴대폰 번호(SMS), Slack, Discord 또는 HTTPS 웹훅으로 자동 전달할 수 있습니다. 카카오톡 알림은 읽음 표시 없이 확인할 수 있습니다.</p></details><details><summary>앱 문의는 어디로 하면 되나요?</summary><p>bongarus@gmail.com으로 앱 이름과 기종, 겪으신 문제를 알려주세요. 문자 내용이나 인증번호 등 개인정보는 보내지 마세요.</p></details></div></section>
 <section id="support"><div class="wrap"><div><div class="overline">G LAB &nbsp; / &nbsp; SUPPORT</div><h2>도움이 필요하신가요?</h2>
 <p>앱 이름과 기종, 겪으신 문제를 알려주세요.<br>문자 내용이나 인증번호 등 개인정보는 보내지 마세요.</p>
 <a class="email" href="mailto:bongarus@gmail.com">bongarus@gmail.com ↗</a></div>

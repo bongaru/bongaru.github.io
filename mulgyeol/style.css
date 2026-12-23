@@ -344,3 +344,5 @@ body:has(dialog[open]) #nolCard{transform:translate(-50%,-112%) translateX(min(3
 #nolShuffle{position:absolute;top:6px;right:36px;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#5b7d94;font-size:16px;line-height:1;cursor:pointer}
 #nolShuffle:hover{background:#eef4f9;color:#17334e}
 #nolCard h2{padding-right:52px}
+
+#nolCard.mgOff{display:none!important}

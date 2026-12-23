@@ -258,3 +258,6 @@ main:has(dialog[open]) #nolCard{display:none!important}
 .nolGo{font-size:13px}
 #nolShuffle{margin-top:9px;padding:5px 11px;font-size:12.5px}
 #nolCard .reference{font-size:10px;line-height:1.35;color:#7d8fa0}
+
+#nolCard{width:min(252px,78vw)}
+#nolCard .reference{white-space:nowrap;font-size:9.5px;letter-spacing:-.02em}

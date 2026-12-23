@@ -317,3 +317,30 @@ body:has(dialog[open]) #nolCard{transform:translate(-50%,-112%) translateX(min(3
 #mgFlat{color:#0b6e4f}
 #mgShare{border:0;border-radius:999px;background:#e8f3fe;color:#075a9e;font:inherit;font-weight:800;padding:3px 12px;cursor:pointer}
 #mgShare:active{background:#cfe7fd}
+
+#mgRotate{position:relative;height:30px}
+#mgRotate #tideGuide,#mgRotate #mgFlat{position:absolute;inset:0;display:block;line-height:30px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s ease,transform .6s ease}
+#mgRotate #tideGuide{padding:0 4px}
+#mgRotate #mgFlat{opacity:0;transform:translateY(4px);font-size:13.5px;font-weight:700;color:#0b6e4f;padding:0 4px;pointer-events:none}
+#mgRotate.showFlat #tideGuide{opacity:0;transform:translateY(-4px)}
+#mgRotate.showFlat #mgFlat{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#mgRotate #tideGuide,#mgRotate #mgFlat{transition:none}}
+
+#mgShare{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;background:#fee500;box-shadow:0 1px 4px rgba(60,30,0,.18)}
+#mgShare svg{width:19px;height:19px;fill:#3c1e1e}
+#mgShare.copied{background:#0b6e4f}
+#mgShare.copied svg{fill:#fff}
+#nolCard{display:grid;grid-template-columns:84px 1fr;column-gap:10px;align-items:center}
+#nolCard h2{grid-column:1/-1}
+#nolLink{display:contents}
+#nolImg{grid-row:2/4}
+#nolName{grid-column:2/-1;min-width:0}
+#nolPrice{grid-column:2/-1}
+.nolGo{grid-column:1/-1;justify-self:start;margin-top:7px;white-space:nowrap}
+#nolShuffle{grid-column:3;justify-self:end;margin-top:7px;white-space:nowrap}
+#nolCard .reference{grid-column:1/-1}
+#nolCard:has(#nolLink.noimg) #nolName,#nolCard:has(#nolLink.noimg) #nolPrice{grid-column:1/-1}
+
+#nolShuffle{position:absolute;top:6px;right:36px;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#5b7d94;font-size:16px;line-height:1;cursor:pointer}
+#nolShuffle:hover{background:#eef4f9;color:#17334e}
+#nolCard h2{padding-right:52px}

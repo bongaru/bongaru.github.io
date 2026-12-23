@@ -4161,11 +4161,14 @@ three/build/three.module.js:
 ;(()=>{let key="",cur=null;const flatIds=["masian","daebudo","jebudo","anmyeondo","ganghwa"];
 function ensure(){let el=document.querySelector("#mgInfo");if(el)return el;let g=document.querySelector("#tideGuide");if(!g)return null;
 el=document.createElement("div");el.id="mgInfo";
-el.innerHTML='<span id="mgFlat"></span><span id="mgSun"></span><button id="mgShare" type="button" aria-label="오늘 물때 요약 공유">공유</button>';
-g.after(el);
+el.innerHTML='<span id="mgSun"></span><button id="mgShare" type="button" aria-label="카카오톡으로 공유" title="카카오톡으로 공유"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21l3.9-2.1c.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8.2S17.5 3 12 3z"/></svg></button>';
+let rot=document.createElement("div");rot.id="mgRotate";g.before(rot);rot.append(g);
+let flat=document.createElement("div");flat.id="mgFlat";rot.append(flat);
+let showFlat=false;setInterval(()=>{if(!flat.textContent)return;showFlat=!showFlat;rot.classList.toggle("showFlat",showFlat)},4500);
+rot.after(el);
 el.querySelector("#mgShare").onclick=async()=>{if(!cur)return;let btn=el.querySelector("#mgShare");
-try{if(navigator.share){await navigator.share({title:"물결지도",text:cur.text,url:cur.url})}else{await navigator.clipboard.writeText(cur.text+" "+cur.url);btn.textContent="복사됐어요";setTimeout(()=>btn.textContent="공유",1600)}}
-catch(e){if(e&&e.name!=="AbortError"){try{await navigator.clipboard.writeText(cur.text+" "+cur.url);btn.textContent="복사됐어요";setTimeout(()=>btn.textContent="공유",1600)}catch(_){}}}};
+try{if(navigator.share){await navigator.share({title:"물결지도",text:cur.text,url:cur.url})}else{await navigator.clipboard.writeText(cur.text+" "+cur.url);btn.classList.add("copied");setTimeout(()=>btn.classList.remove("copied"),1600)}}
+catch(e){if(e&&e.name!=="AbortError"){try{await navigator.clipboard.writeText(cur.text+" "+cur.url);btn.classList.add("copied");setTimeout(()=>btn.classList.remove("copied"),1600)}catch(_){}}}};
 return el}
 window.__mgInfo=(Zt,an,lt,Wt,Nt,zi,ln)=>{try{
 let lows=(Nt.list||[]).filter(e=>!e[2]);if(!lows.length||!zi)return;
@@ -4181,7 +4184,7 @@ let flatText=status+" · 물 들어오기 전에 나오세요";
 let sunText="일출 "+ln(zi.rise)+" · 일몰 "+ln(zi.set);
 let k=Zt.id+an+flatText+sunText;if(k===key)return;key=k;
 let el=ensure();if(!el)return;
-el.querySelector("#mgFlat").textContent=flatText;
+document.querySelector("#mgFlat").textContent=flatText;
 el.querySelector("#mgSun").textContent=sunText;
 cur={text:Zt.title+" "+day.trim()+" 간조 "+ln(low[0])+" · "+label+" "+ln(start)+"~"+ln(end)+" · "+sunText,
 url:location.href.split(/[?#]/)[0]};

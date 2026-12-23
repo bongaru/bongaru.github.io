@@ -274,3 +274,5 @@ main:has(dialog[open]) #nolCard{display:none!important}
 
 #nolCard{transition:transform .45s ease}
 main:has(dialog[open]) #nolCard{display:block!important;transform:translate(-50%,-112%) translateX(min(320px,42vw))}
+
+#nolName{color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

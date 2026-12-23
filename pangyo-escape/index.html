@@ -71,7 +71,7 @@
   <div id="segs"></div>
 </div>
 
-<script src="three.min.js?v=20261224d"></script>
+<script src="three.min.js?v=20261224e"></script>
 <script>
 /* ============================================================
    제2판교 탈출 — 테스트 프로토타입
@@ -136,12 +136,12 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 view.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x2c4258);
-scene.fog = new THREE.Fog(0x2c4258, 230, 460);
+scene.fog = new THREE.Fog(0x2c4258, 320, 700);
 
-const camera = new THREE.OrthographicCamera(-1,1,1,-1,0.1,400);
-let camTarget = new THREE.Vector3(18,3,-46), camAz = Math.PI*0.78, camEl = 0.78, camZoom = 0.42;
+const camera = new THREE.OrthographicCamera(-1,1,1,-1,0.1,600);
+let camTarget = new THREE.Vector3(0,2,-20), camAz = Math.PI*0.57, camEl = 0.64, camZoom = 1;
 function placeCam(){
-  const d=140, a=innerWidth/innerHeight, s=(a<0.8?62:40)/camZoom;
+  const d=220, a=innerWidth/innerHeight, s=(a<0.8?86:50)/camZoom;
   camera.left=-s*a; camera.right=s*a; camera.top=s; camera.bottom=-s;
   camera.position.set(camTarget.x+Math.cos(camAz)*Math.cos(camEl)*d,
                       camTarget.y+Math.sin(camEl)*d,
@@ -159,13 +159,52 @@ sun.shadow.camera.left=-120;sun.shadow.camera.right=120;sun.shadow.camera.top=12
 scene.add(sun);
 
 const M = (c,r=0.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+// 건물 외벽 질감: 창문 격자 (색상 틴트와 곱해져 건물마다 다르게 보임)
+function buildingTexture(){
+  const c=document.createElement('canvas'); c.width=256; c.height=256;
+  const g=c.getContext('2d');
+  g.fillStyle='#e8ecee'; g.fillRect(0,0,256,256);
+  const grad=g.createLinearGradient(0,0,256,256);
+  grad.addColorStop(0,'rgba(255,255,255,0.35)'); grad.addColorStop(1,'rgba(70,90,105,0.28)');
+  g.fillStyle=grad; g.fillRect(0,0,256,256);
+  for(let f=0;f<8;f++) for(let i=0;i<6;i++){
+    const r=Math.random();
+    g.fillStyle=r<0.22?'rgba(255,214,140,0.95)':r<0.6?'rgba(38,62,78,0.92)':'rgba(140,175,190,0.9)';
+    g.fillRect(10+i*41,12+f*31,30,20);
+    g.fillStyle='rgba(255,255,255,0.35)'; g.fillRect(10+i*41,12+f*31,30,4);
+  }
+  g.fillStyle='rgba(40,55,68,0.55)';
+  for(let f=0;f<=8;f++) g.fillRect(0,f*32-1,256,2);
+  const tex=new THREE.CanvasTexture(c);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.encoding=THREE.sRGBEncoding; tex.anisotropy=8;
+  return tex;
+}
+const bTex=buildingTexture();
+const bMatCache={};
+function buildingMats(w,h,d,c){
+  const rx=Math.max(1,Math.round(Math.max(w,d)/13)), ry=Math.max(1,Math.round(h/13));
+  const key=c+'_'+rx+'_'+ry;
+  if(bMatCache[key]) return bMatCache[key];
+  const tex=bTex.clone(); tex.needsUpdate=true; tex.repeat.set(rx,ry);
+  const side=new THREE.MeshStandardMaterial({color:c,map:tex,roughness:0.55,metalness:0.12});
+  const roof=new THREE.MeshStandardMaterial({color:new THREE.Color(c).lerp(new THREE.Color(0xcfd6db),0.55),roughness:0.9});
+  const mats=[side,side,roof,roof,side,side];
+  bMatCache[key]=mats; return mats;
+}
 function box(w,h,d,c,x=0,y=0,z=0,parent=scene){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='number'?M(c):c);
+  const isBuilding=typeof c==='number'&&h>=6.5&&w>=7&&d>=7&&parent!==scene;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
+    isBuilding?buildingMats(w,h,d,c):(typeof c==='number'?M(c):c));
   m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m;
 }
 
 // 지면·잔디·인도
-box(420,1,400,0x5d7263,10,-0.5,-40).castShadow=false;
+box(1100,1,1100,0x5d7263,10,-0.5,-40).castShadow=false;
+// 도시 블록 포장 (빈 땅이 잔디로만 보이지 않게)
+for(const [bx,bz,bw,bd] of [[-8,-16,64,58],[44,-34,34,72],[72,-78,60,66],[20,-92,86,40],
+    [-52,30,52,66],[44,44,70,44],[86,-20,44,80],[-60,-70,60,70],[10,-128,130,36],[96,-110,50,50]]){
+  box(bw,0.1,bd,0x8f9a94,bx,0.05,bz).castShadow=false;
+}
 box(230,0.12,7,0x9aa3ab,10,0.06,7.5).castShadow=false;     // 금토로 북측 인도
 box(230,0.12,5,0x9aa3ab,10,0.06,24).castShadow=false;      // 남측 인도
 
@@ -433,8 +472,14 @@ function signOn(g,name,w,h,d){
 // ---- 확장 맵: 실제 도로망·건물 (위치·이름 실제 기준, 축척은 디오라마용 압축) ----
 // 경부고속도로 (서쪽 고가) + 금토TG 방향
 (function(){ const g=new THREE.Group(); g.position.set(62,0,-16); g.rotation.y=0.06; scene.add(g);
+  box(17,0.35,196,0x7d8a80,0,0.17,0,g).castShadow=false;   // 고가 아래 포장·녹지 띠
   box(13,0.7,190,0x2e343c,0,7,0,g);
-  for(let z=-88;z<92;z+=14) box(1.1,7,1.1,0x8d979e,0,3.5,z,g);
+  box(13.8,0.5,190,0x4a545e,0,6.5,0,g);                     // 상판 하부 보
+  for(let z=-88;z<92;z+=14){ box(1.1,6.6,1.1,0x8d979e,-3.6,3.3,z,g); box(1.1,6.6,1.1,0x8d979e,3.6,3.3,z,g);
+    box(9.4,0.7,1.4,0x9aa6ae,0,6.15,z,g); }                 // 교각 쌍 + 캡빔
+  // 금토로 연결 램프 (내려오는 경사로)
+  const ramp=box(6,0.6,34,0x2e343c,-9.5,3.6,38,g); ramp.rotation.x=0.19;
+  const ramp2=box(6,0.6,34,0x2e343c,9.5,3.6,-44,g); ramp2.rotation.x=-0.19;
   for(let z=-90;z<92;z+=7) box(0.35,0.06,3,0xf5f0d8,0,7.4,z,g).castShadow=false;
   box(0.4,0.9,190,0xb9c4ca,-6.4,7.8,0,g); box(0.4,0.9,190,0xb9c4ca,6.4,7.8,0,g);
   const l=roadLabel('경부고속도로',0,0); })();
@@ -448,8 +493,11 @@ roadLabel('경부고속도로',62,-64,Math.PI/2);
 roadLabel('대왕판교로',108,-64,Math.PI/2-0.32);
 // 수도권제1순환고속도로 (남쪽 동서 고가)
 (function(){ const g=new THREE.Group(); g.position.set(10,0,82); scene.add(g);
+  box(306,0.35,17,0x7d8a80,0,0.17,0,g).castShadow=false;
   box(300,0.7,13,0x2e343c,0,7,0,g);
-  for(let x=-140;x<145;x+=16) box(1.1,7,1.1,0x8d979e,x,3.5,0,g);
+  box(300,0.5,13.8,0x4a545e,0,6.5,0,g);
+  for(let x=-140;x<145;x+=16){ box(1.1,6.6,1.1,0x8d979e,x,3.3,-3.6,g); box(1.1,6.6,1.1,0x8d979e,x,3.3,3.6,g);
+    box(1.4,0.7,9.4,0x9aa6ae,x,6.15,0,g); }
   for(let x=-146;x<148;x+=7) box(3,0.06,0.35,0xf5f0d8,x,7.4,0,g).castShadow=false;
   box(300,0.9,0.4,0xb9c4ca,0,7.8,-6.4,g); box(300,0.9,0.4,0xb9c4ca,0,7.8,6.4,g);
 })();
@@ -668,6 +716,69 @@ for(let x=-60;x<=64;x+=16){
 }
 
 
+
+// ---------- 빈 구간 채우기: 텐엑스타워~파미어스몰 전 구간 블록 ----------
+// (실제 제2판교는 지식산업센터·오피스 블록이 연속됨. 이름 없는 블록은 일반 오피스/상가로 채움)
+function fillerBuilding(x,z,w,d,h,c,shop){
+  const g=new THREE.Group(); g.position.set(x,0,z); scene.add(g);
+  box(w,h,d,c,0,h/2,0,g);
+  box(w+0.6,0.7,d+0.6,0xcfd6db,0,h+0.35,0,g);                    // 옥상 파라펫
+  box(w*0.35,1.6,d*0.4,0x9aa6ae,-w*0.18,h+1.1,0,g);              // 옥상 설비
+  box(w+0.4,2.6,d+0.4,0x2c3e4c,0,1.3,0,g);                       // 1층 상가 유리
+  for(let i=0;i<Math.floor(w/3);i++)
+    box(2.2,1.9,0.15,[0xffd98a,0xbfe0ea,0xffe9c9][i%3],-w/2+1.8+i*3,1.25,d/2+0.28,g).castShadow=false;
+  if(shop) shopSign(shop,x,3.6,z+d/2+0.5,'#22384a','rgba(255,255,255,0.95)',Math.min(11,w*0.8));
+  return g;
+}
+// 금토로80번길 동쪽 블록 (텔레칩스~성남글로벌융합센터 사이)
+fillerBuilding(56,-8,15,13,13,0x6b8a94,'☕ 카페');
+fillerBuilding(56,-26,15,13,16,0x7d94a4,null);
+fillerBuilding(58,-64,16,13,12,0x8aa5ad,'🍜 식당가');
+fillerBuilding(88,-30,15,14,14,0x5d7d8c,null);       // 달래내로 동쪽
+fillerBuilding(92,-52,14,13,11,0x9db4ac,'🏪 편의점');
+// 창업로 남쪽 블록 (GT센트럴~글로벌비즈센터 사이)
+fillerBuilding(22,-66,15,13,12,0x71808a,null);
+fillerBuilding(52,-74,14,12,10,0xa8b8c0,'🥐 베이커리');
+// 텐엑스타워 북쪽·서북 블록
+fillerBuilding(-34,-34,16,14,12,0x6b7d8c,null);
+fillerBuilding(-36,-58,17,14,15,0x557684,'☕ 카페');
+fillerBuilding(-16,-58,14,13,10,0x8a9ba4,null);
+fillerBuilding(16,-34,13,12,11,0x7d8f99,null);       // 금토로80번길 서쪽
+// 금토로 남쪽 블록
+fillerBuilding(30,40,17,14,13,0x6b8a94,'🍖 고깃집');
+fillerBuilding(54,42,16,14,11,0x8aa5ad,null);
+fillerBuilding(-58,16,15,13,10,0x9db4ac,null);
+// 파미어스몰 주변·북쪽 블록
+fillerBuilding(48,-108,16,14,13,0x7d94a4,null);
+fillerBuilding(48,-132,17,14,12,0x6b7d8c,'☕ 카페');
+fillerBuilding(112,-88,15,14,12,0x8a9ba4,null);
+fillerBuilding(112,-128,16,14,14,0x5d7d8c,null);
+fillerBuilding(-24,-104,16,14,11,0x9db4ac,null);
+fillerBuilding(-26,-130,17,14,13,0x71808a,null);
+fillerBuilding(34,-128,15,13,10,0xa8b8c0,null);
+
+// 외곽 블록 (어디로 이동해도 빈 땅이 안 보이게)
+for(let x=-72;x<=132;x+=24){
+  fillerBuilding(x,-162,17,15,9+((x*7)%5+5)%5*2,[0x6b7d8c,0x8a9ba4,0x7d94a4,0x9db4ac][((x/24)%4+4)%4],null);
+  fillerBuilding(x+8,96,17,15,10+((x*3)%4+4)%4*2,[0x7d8f99,0x6b8a94,0xa8b8c0][((x/24)%3+3)%3],null);
+}
+for(let z=-138;z<=72;z+=24){
+  fillerBuilding(138,z,16,15,10+((z*5)%4+4)%4*2,0x71808a,null);
+  fillerBuilding(-88,z+6,16,15,9+((z*3)%5+5)%5*2,0x8aa5ad,null);
+}
+// 블록 사이 이면도로 (격자)
+for(const [rx,rz,rw,rd] of [[56,-17,8,44],[36,-58,52,7],[-26,-46,44,7],[86,-42,7,52],
+    [40,32,64,7],[48,-96,7,52],[-38,-84,58,7],[100,-104,7,60],[14,-118,90,7]]){
+  box(rw,0.14,rd,roadMat,rx,roadY,rz).castShadow=false;
+  if(rw>rd) for(let x=rx-rw/2+4;x<rx+rw/2-3;x+=7) box(2.6,0.05,0.32,0xf5f0d8,x,0.19,rz).castShadow=false;
+  else for(let z=rz-rd/2+4;z<rz+rd/2-3;z+=7) box(0.32,0.05,2.6,0xf5f0d8,rx,0.19,z).castShadow=false;
+}
+// 주차장 (차 몇 대)
+for(const [px,pz] of [[40,-16],[-18,-44],[66,-84],[30,-104]]){
+  box(15,0.12,11,0x4a545e,px,0.1,pz).castShadow=false;
+  for(let i=0;i<5;i++) box(0.18,0.05,4.6,0xe8ecef,px-6+i*3,0.18,pz-2.6).castShadow=false;
+}
+
 // ---------- 주변 풍경: 공원·광장·벤치·조형물·가로수 ----------
 function bench(x,z,rot=0){
   const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rot; scene.add(g);
@@ -730,9 +841,9 @@ function plaza(cx,cz,w,d,name){
   if(name) roadLabel(name,cx,cz+d/2-1.6);
 }
 // 블록 사이 빈 땅에 공원·광장 (도로와 겹치지 않는 위치만)
-park(-52,-38,26,30,'금토공원');            // 텐엑스타워 서북쪽 녹지
-park(-34,-92,24,30,'창조경제밸리 녹지');      // 창업로 서쪽 북부
-park(86,-6,16,22,'달래내 공원');          // 달래내로 동쪽
+park(-58,-24,20,24,'금토공원');            // 텐엑스타워 서북쪽 녹지
+park(-44,-92,18,26,'창조경제밸리 녹지');      // 창업로 서쪽 북부
+park(90,8,18,20,'달래내 공원');          // 달래내로 동쪽
 plaza(58,-76,16,13,'파미어스몰 광장');      // 파미어스몰 남쪽 광장
 plaza(-8,50,30,16,'텐엑스타워 앞 광장');    // 금토로 남쪽
 park(-70,66,22,18,null);                  // 서남쪽 녹지
@@ -781,6 +892,25 @@ function makeCar(isBus=false){
   box(0.08,0.22,0.4,tl,-L/2-0.02,0.72,-W/2+0.32,g).castShadow=false;
   box(0.08,0.22,0.4,tl,-L/2-0.02,0.72,W/2-0.32,g).castShadow=false;
   scene.add(g); return g;
+}
+// 고속도로 차량 (경부고속도로 고가 위 양방향)
+const highwayCars=[];
+function updateHighwayCars(dt){
+  if(!highwayCars.length) for(let i=0;i<18;i++){
+    highwayCars.push({g:makeCar(i%6===0),pos:Math.random()*190,dir:i%2?1:-1,speed:16+Math.random()*7});
+  }
+  const f=trafficFactor(simHour);
+  const active=Math.max(3,Math.round(18*Math.pow(f,0.9)));
+  highwayCars.forEach((c,i)=>{
+    c.g.visible=i<active; if(!c.g.visible)return;
+    c.pos+=c.dir*c.speed*(0.5+0.5*f)*dt;
+    if(c.pos>96)c.pos-=192; if(c.pos<-96)c.pos+=192;
+    const lx=c.dir>0?3.1:-3.1;
+    const wx=62+lx*Math.cos(0.06)+c.pos*Math.sin(0.06);
+    const wz=-16-lx*Math.sin(0.06)+c.pos*Math.cos(0.06);
+    c.g.position.set(wx,7.35,wz);
+    c.g.rotation.y=c.dir>0?-Math.PI/2+0.06:Math.PI/2+0.06;
+  });
 }
 // ---------- 신호등 (금토로×창업로 교차로) ----------
 // 주기 34초: 금토로 녹색 14 → 황색 3 → 전적색 1 → 창업로 녹색 12 → 황색 3 → 전적색 1
@@ -1244,15 +1374,23 @@ view.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};});
 addEventListener('pointerup',()=>drag=null);
 addEventListener('pointermove',e=>{
   if(!drag)return;
-  camAz-=(e.clientX-drag.x)*0.005;
-  camEl=Math.max(0.45,Math.min(1.25,camEl+(e.clientY-drag.y)*0.004));
+  // 드래그 = 지도 이동 (화면을 끄는 방향대로 맵이 따라옴)
+  const a=innerWidth/innerHeight, s=(a<0.8?86:50)/camZoom;
+  const wpp=(2*s*a)/innerWidth;                       // 픽셀당 월드 단위 (가로)
+  const dx=(e.clientX-drag.x)*wpp, dy=(e.clientY-drag.y)*wpp;
+  const right={x:Math.cos(camAz-Math.PI/2),z:Math.sin(camAz-Math.PI/2)};
+  const fwd={x:-Math.cos(camAz),z:-Math.sin(camAz)};  // 화면 위쪽 = 카메라 반대 방향
+  camTarget.x-=right.x*dx; camTarget.z-=right.z*dx;
+  camTarget.x+=fwd.x*dy/Math.sin(camEl); camTarget.z+=fwd.z*dy/Math.sin(camEl);
+  camTarget.x=Math.max(-50,Math.min(92,camTarget.x));
+  camTarget.z=Math.max(-112,Math.min(62,camTarget.z));
   drag={x:e.clientX,y:e.clientY}; placeCam();
 });
-view.addEventListener('wheel',e=>{camZoom=Math.max(0.38,Math.min(2.2,camZoom*(e.deltaY<0?1.09:0.92)));placeCam();},{passive:true});
+view.addEventListener('wheel',e=>{camZoom=Math.max(0.42,Math.min(2.6,camZoom*(e.deltaY<0?1.09:0.92)));placeCam();},{passive:true});
 view.addEventListener('touchmove',e=>{
   if(e.touches.length===2){
     const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-    if(pinch) {camZoom=Math.max(0.38,Math.min(2.2,camZoom*d/pinch));placeCam();}
+    if(pinch) {camZoom=Math.max(0.42,Math.min(2.6,camZoom*d/pinch));placeCam();}
     pinch=d;
   }
 },{passive:true});
@@ -1269,6 +1407,7 @@ function animate(){
   updateBuses(dt,sig);
   updateMotos(dt,sig);
   updateAmbientCars(dt);
+  updateHighwayCars(dt);
   updateBubble(t);
   if(precip.visible){
     const pos=precipGeo.attributes.position.array;

@@ -283,3 +283,5 @@ main:has(dialog[open]) #nolCard{display:block!important;transform:translate(-50%
 #nolName{grid-column:2}
 #nolPrice{grid-column:2}
 .nolGo{grid-column:2;float:none;justify-self:start;margin-top:5px}
+
+#nolCard:after{left:50%;margin-left:-7px}

@@ -4174,8 +4174,8 @@ yeosu:["요즘 감성돔과 볼락이 나오는 시기예요","요즘 감성돔�
 jeju:["요즘 벵에돔과 방어가 나오는 시기예요","요즘 벵에돔과 방어가 나오는 시기예요","요즘 참돔과 벵에돔이 나오는 시기예요","요즘 참돔과 벵에돔이 나오는 시기예요","요즘 벵에돔과 자리돔이 나오는 시기예요","요즘 한치와 벵에돔이 나오는 시기예요","요즘 한치와 자리돔이 나오는 시기예요","요즘 자리돔과 한치가 나오는 시기예요","요즘 무늬오징어와 갈치가 나오는 시기예요","요즘 무늬오징어와 갈치가 나오는 시기예요","요즘 갈치와 방어가 나오는 시기예요","요즘 방어와 벵에돔이 나오는 시기예요"]};
 const flatIds=["masian","daebudo","jebudo","anmyeondo","ganghwa"];
 function ensure(){let done=document.querySelector("#mgRotate");if(done)return done;let g=document.querySelector("#tideGuide");if(!g)return null;
-let btn=document.createElement("button");btn.id="mgShare";btn.type="button";btn.setAttribute("aria-label","카카오톡으로 공유");btn.title="카카오톡으로 공유";
-btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21l3.9-2.1c.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8.2S17.5 3 12 3z"/></svg>';
+let btn=document.createElement("button");btn.id="mgShare";btn.type="button";btn.setAttribute("aria-label","공유하기");btn.title="공유하기";
+btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
 let cam=document.querySelector("#camera");if(cam)cam.append(btn);else document.body.append(btn);
 let rot=document.createElement("div");rot.id="mgRotate";g.before(rot);rot.append(g);
 let flat=document.createElement("div");flat.id="mgFlat";rot.append(flat);

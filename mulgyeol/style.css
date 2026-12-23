@@ -399,3 +399,10 @@ body:has(dialog[open]) #nolCard{transform:translate(-50%,-112%) translateX(min(3
 #nolClose{top:6px;right:7px}
 #nolShuffle{top:6px;right:32px}
 }
+
+
+/* share button: clean share icon */
+#mgShare{background:#fff;color:#17334e}
+#mgShare:hover{background:#eef4f9}
+#mgShare svg{width:20px;height:20px}
+@media(max-width:670px),(max-height:540px){#mgShare svg{width:17px;height:17px}}

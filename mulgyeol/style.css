@@ -218,3 +218,5 @@ dialog{max-height:min(56dvh,var(--map-height) - 142px)}
  #camera .icon{width:29px;height:29px}
 }
 @media(max-width:305px){.sampleCopy small{display:none}.sampleCopy strong{font-size:16px}}
+
+#tideGuide{text-align:center;font-size:15px;font-weight:760;color:#075a9e;padding:2px 4px 7px;white-space:normal;line-height:1.35}

@@ -1,3 +1,4 @@
+:root{--map-height:100dvh}
 @font-face{font-family:Pretendard;src:url(font.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{--ink:#132941;--blue:#0876ed;--muted:#53687e;--pad:clamp(10px,1.5vw,22px);--edge:rgba(31,68,96,.12)}
 *{box-sizing:border-box}

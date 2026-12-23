@@ -71,7 +71,7 @@
   <div id="segs"></div>
 </div>
 
-<script src="three.min.js?v=20261224e"></script>
+<script src="three.min.js?v=20261224f"></script>
 <script>
 /* ============================================================
    제2판교 탈출 — 테스트 프로토타입
@@ -139,9 +139,9 @@ scene.background = new THREE.Color(0x2c4258);
 scene.fog = new THREE.Fog(0x2c4258, 320, 700);
 
 const camera = new THREE.OrthographicCamera(-1,1,1,-1,0.1,600);
-let camTarget = new THREE.Vector3(0,2,-20), camAz = Math.PI*0.57, camEl = 0.64, camZoom = 1;
+let camTarget = new THREE.Vector3(-2,2,-14), camAz = Math.PI*0.57, camEl = 0.70, camZoom = 1;
 function placeCam(){
-  const d=220, a=innerWidth/innerHeight, s=(a<0.8?86:50)/camZoom;
+  const d=220, a=innerWidth/innerHeight, s=(a<0.8?70:46)/camZoom;
   camera.left=-s*a; camera.right=s*a; camera.top=s; camera.bottom=-s;
   camera.position.set(camTarget.x+Math.cos(camAz)*Math.cos(camEl)*d,
                       camTarget.y+Math.sin(camEl)*d,
@@ -203,7 +203,7 @@ box(1100,1,1100,0x5d7263,10,-0.5,-40).castShadow=false;
 // 도시 블록 포장 (빈 땅이 잔디로만 보이지 않게)
 for(const [bx,bz,bw,bd] of [[-8,-16,64,58],[44,-34,34,72],[72,-78,60,66],[20,-92,86,40],
     [-52,30,52,66],[44,44,70,44],[86,-20,44,80],[-60,-70,60,70],[10,-128,130,36],[96,-110,50,50]]){
-  box(bw,0.1,bd,0x8f9a94,bx,0.05,bz).castShadow=false;
+  box(bw,0.1,bd,0x7d8c7e,bx,0.05,bz).castShadow=false;
 }
 box(230,0.12,7,0x9aa3ab,10,0.06,7.5).castShadow=false;     // 금토로 북측 인도
 box(230,0.12,5,0x9aa3ab,10,0.06,24).castShadow=false;      // 남측 인도
@@ -717,66 +717,72 @@ for(let x=-60;x<=64;x+=16){
 
 
 
-// ---------- 빈 구간 채우기: 텐엑스타워~파미어스몰 전 구간 블록 ----------
-// (실제 제2판교는 지식산업센터·오피스 블록이 연속됨. 이름 없는 블록은 일반 오피스/상가로 채움)
-function fillerBuilding(x,z,w,d,h,c,shop){
+// ---------- 빈 땅: 실제 건물만 두고, 나머지는 녹지·주차장·공원으로 ----------
+// (이름 없는 채우기 건물·외곽 링 제거. 실제 건물은 위 실제 위치 블록에만 있음)
+function greenLot(x,z,w,d,seed){
   const g=new THREE.Group(); g.position.set(x,0,z); scene.add(g);
-  box(w,h,d,c,0,h/2,0,g);
-  box(w+0.6,0.7,d+0.6,0xcfd6db,0,h+0.35,0,g);                    // 옥상 파라펫
-  box(w*0.35,1.6,d*0.4,0x9aa6ae,-w*0.18,h+1.1,0,g);              // 옥상 설비
-  box(w+0.4,2.6,d+0.4,0x2c3e4c,0,1.3,0,g);                       // 1층 상가 유리
-  for(let i=0;i<Math.floor(w/3);i++)
-    box(2.2,1.9,0.15,[0xffd98a,0xbfe0ea,0xffe9c9][i%3],-w/2+1.8+i*3,1.25,d/2+0.28,g).castShadow=false;
-  if(shop) shopSign(shop,x,3.6,z+d/2+0.5,'#22384a','rgba(255,255,255,0.95)',Math.min(11,w*0.8));
+  const lawn=[0x4f7d5f,0x5d8563,0x47755c,0x688a68][seed%4];
+  box(w,0.14,d,lawn,0,0.07,0,g).castShadow=false;
+  // 굽은 산책로 느낌의 포장 띠 (블록마다 방향 다르게)
+  const path=box(w*0.92,0.16,2.0,0xc9bda6,0,0.08,(seed%3-1)*d*0.18,g);
+  path.rotation.y=(seed%5-2)*0.16; path.castShadow=false;
+  // 불규칙한 나무 무리 (결정적 의사난수, 격자 아님)
+  let r=seed*7919+13;
+  const rnd=()=>{ r=(r*1103515245+12345)%2147483648; return r/2147483648; };
+  const n=Math.max(4,Math.round(w*d/34));
+  for(let i=0;i<n;i++) tree(x+(rnd()-0.5)*(w-3), z+(rnd()-0.5)*(d-3));
+  // 낮은 관목 덩어리
+  for(let i=0;i<3;i++){
+    const bush=new THREE.Mesh(new THREE.SphereGeometry(0.9+rnd()*0.7,8,6),M(0x3f6b4a));
+    bush.scale.y=0.55; bush.position.set((rnd()-0.5)*(w-4),0.45,(rnd()-0.5)*(d-4));
+    bush.castShadow=true; g.add(bush);
+  }
   return g;
 }
-// 금토로80번길 동쪽 블록 (텔레칩스~성남글로벌융합센터 사이)
-fillerBuilding(56,-8,15,13,13,0x6b8a94,'☕ 카페');
-fillerBuilding(56,-26,15,13,16,0x7d94a4,null);
-fillerBuilding(58,-64,16,13,12,0x8aa5ad,'🍜 식당가');
-fillerBuilding(88,-30,15,14,14,0x5d7d8c,null);       // 달래내로 동쪽
-fillerBuilding(92,-52,14,13,11,0x9db4ac,'🏪 편의점');
-// 창업로 남쪽 블록 (GT센트럴~글로벌비즈센터 사이)
-fillerBuilding(22,-66,15,13,12,0x71808a,null);
-fillerBuilding(52,-74,14,12,10,0xa8b8c0,'🥐 베이커리');
-// 텐엑스타워 북쪽·서북 블록
-fillerBuilding(-34,-34,16,14,12,0x6b7d8c,null);
-fillerBuilding(-36,-58,17,14,15,0x557684,'☕ 카페');
-fillerBuilding(-16,-58,14,13,10,0x8a9ba4,null);
-fillerBuilding(16,-34,13,12,11,0x7d8f99,null);       // 금토로80번길 서쪽
-// 금토로 남쪽 블록
-fillerBuilding(30,40,17,14,13,0x6b8a94,'🍖 고깃집');
-fillerBuilding(54,42,16,14,11,0x8aa5ad,null);
-fillerBuilding(-58,16,15,13,10,0x9db4ac,null);
-// 파미어스몰 주변·북쪽 블록
-fillerBuilding(48,-108,16,14,13,0x7d94a4,null);
-fillerBuilding(48,-132,17,14,12,0x6b7d8c,'☕ 카페');
-fillerBuilding(112,-88,15,14,12,0x8a9ba4,null);
-fillerBuilding(112,-128,16,14,14,0x5d7d8c,null);
-fillerBuilding(-24,-104,16,14,11,0x9db4ac,null);
-fillerBuilding(-26,-130,17,14,13,0x71808a,null);
-fillerBuilding(34,-128,15,13,10,0xa8b8c0,null);
-
-// 외곽 블록 (어디로 이동해도 빈 땅이 안 보이게)
-for(let x=-72;x<=132;x+=24){
-  fillerBuilding(x,-162,17,15,9+((x*7)%5+5)%5*2,[0x6b7d8c,0x8a9ba4,0x7d94a4,0x9db4ac][((x/24)%4+4)%4],null);
-  fillerBuilding(x+8,96,17,15,10+((x*3)%4+4)%4*2,[0x7d8f99,0x6b8a94,0xa8b8c0][((x/24)%3+3)%3],null);
+function parkingLot(x,z,w,d,seed){
+  const g=new THREE.Group(); g.position.set(x,0,z); scene.add(g);
+  box(w,0.12,d,0x4a545e,0,0.1,0,g).castShadow=false;
+  for(let i=0;i<Math.floor(w/3);i++)
+    box(0.18,0.05,d*0.36,0xe8ecef,-w/2+1.6+i*3,0.18,-d*0.26,g).castShadow=false;
+  let r=seed*104729+7;
+  const rnd=()=>{ r=(r*1103515245+12345)%2147483648; return r/2147483648; };
+  const carCols=[0xd8dee2,0x8a94a0,0x3a4a5c,0xb03a2e,0x2e6da4,0xe8e2d4];
+  for(let i=0;i<Math.floor(w/3);i++){
+    if(rnd()<0.45) continue;                       // 빈 자리 섞기
+    const cx=-w/2+3.1+i*3;
+    box(1.7,0.62,3.6,carCols[Math.floor(rnd()*carCols.length)],cx,0.45,-d*0.26,g);
+    box(1.5,0.5,1.9,0x22303c,cx,0.95,-d*0.26,g);
+  }
+  tree(x-w/2+1.2,z+d/2-1.2); tree(x+w/2-1.2,z+d/2-1.2);   // 주차장 가장자리 나무
+  return g;
 }
-for(let z=-138;z<=72;z+=24){
-  fillerBuilding(138,z,16,15,10+((z*5)%4+4)%4*2,0x71808a,null);
-  fillerBuilding(-88,z+6,16,15,9+((z*3)%5+5)%5*2,0x8aa5ad,null);
-}
-// 블록 사이 이면도로 (격자)
-for(const [rx,rz,rw,rd] of [[56,-17,8,44],[36,-58,52,7],[-26,-46,44,7],[86,-42,7,52],
-    [40,32,64,7],[48,-96,7,52],[-38,-84,58,7],[100,-104,7,60],[14,-118,90,7]]){
-  box(rw,0.14,rd,roadMat,rx,roadY,rz).castShadow=false;
-  if(rw>rd) for(let x=rx-rw/2+4;x<rx+rw/2-3;x+=7) box(2.6,0.05,0.32,0xf5f0d8,x,0.19,rz).castShadow=false;
-  else for(let z=rz-rd/2+4;z<rz+rd/2-3;z+=7) box(0.32,0.05,2.6,0xf5f0d8,rx,0.19,z).castShadow=false;
-}
-// 주차장 (차 몇 대)
-for(const [px,pz] of [[40,-16],[-18,-44],[66,-84],[30,-104]]){
-  box(15,0.12,11,0x4a545e,px,0.1,pz).castShadow=false;
-  for(let i=0;i<5;i++) box(0.18,0.05,4.6,0xe8ecef,px-6+i*3,0.18,pz-2.6).castShadow=false;
+// 옛 채우기 건물 자리 → 녹지/주차장으로 자연스럽게 (실제 건물 아님)
+greenLot(56,-8,17,15,1);   parkingLot(56,-26,17,14,2);
+greenLot(58,-64,18,15,3);  greenLot(88,-30,17,16,4);
+parkingLot(92,-52,16,14,5);
+greenLot(22,-66,17,15,6);  parkingLot(52,-74,16,13,7);
+greenLot(-34,-34,18,16,8); greenLot(-36,-58,19,16,9);
+parkingLot(-16,-58,16,14,10); greenLot(16,-34,15,14,11);
+parkingLot(30,40,19,15,12); greenLot(54,42,18,16,13);
+greenLot(-58,16,17,15,14);
+greenLot(48,-108,18,16,15); parkingLot(48,-132,19,15,16);
+greenLot(112,-88,17,16,17); greenLot(112,-128,18,16,18);
+greenLot(-24,-104,18,16,19); greenLot(-26,-130,19,16,20);
+parkingLot(34,-128,17,14,21);
+// 기존 주차장 유지
+for(const [px,pz] of [[40,-16],[-18,-44],[66,-84],[30,-104]]) parkingLot(px,pz,15,11,px+pz);
+// 외곽: 건물 링 대신 불규칙한 녹지 언덕·나무 무리로 자연스럽게 마감
+for(const [hx,hz,hr,seed] of [[-70,-150,26,31],[-18,-168,32,32],[46,-172,30,33],[108,-158,26,34],
+    [140,-96,24,35],[146,-30,28,36],[138,44,26,37],[86,88,30,38],[18,96,32,39],[-52,90,28,40],
+    [-96,40,26,41],[-98,-34,28,42],[-92,-104,26,43]]){
+  const hill=new THREE.Mesh(new THREE.SphereGeometry(hr,18,10),M(seed%2?0x57755f:0x4f7059));
+  hill.scale.y=0.16; hill.position.set(hx,-hr*0.05,hz); hill.receiveShadow=true; scene.add(hill);
+  let r=seed*31337+5;
+  const rnd=()=>{ r=(r*1103515245+12345)%2147483648; return r/2147483648; };
+  for(let i=0;i<14;i++){
+    const a=rnd()*Math.PI*2, dist=rnd()*hr*0.85;
+    tree(hx+Math.cos(a)*dist, hz+Math.sin(a)*dist*0.8);
+  }
 }
 
 // ---------- 주변 풍경: 공원·광장·벤치·조형물·가로수 ----------
@@ -1375,7 +1381,7 @@ addEventListener('pointerup',()=>drag=null);
 addEventListener('pointermove',e=>{
   if(!drag)return;
   // 드래그 = 지도 이동 (화면을 끄는 방향대로 맵이 따라옴)
-  const a=innerWidth/innerHeight, s=(a<0.8?86:50)/camZoom;
+  const a=innerWidth/innerHeight, s=(a<0.8?70:46)/camZoom;
   const wpp=(2*s*a)/innerWidth;                       // 픽셀당 월드 단위 (가로)
   const dx=(e.clientX-drag.x)*wpp, dy=(e.clientY-drag.y)*wpp;
   const right={x:Math.cos(camAz-Math.PI/2),z:Math.sin(camAz-Math.PI/2)};

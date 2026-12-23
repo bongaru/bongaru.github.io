@@ -383,3 +383,4 @@ body:has(dialog[open]) #nolCard{transform:translate(-50%,-112%) translateX(min(3
 #mgShare svg{width:22px;height:22px}
 #mgShare:hover{background:#ffe812}
 @media(max-width:670px),(max-height:540px){#mgShare{width:36px;height:36px}#mgShare svg{width:19px;height:19px}}
+.nolGo{margin-left:0;justify-self:start}

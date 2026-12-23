@@ -101,7 +101,7 @@ dialog a{color:#0569c4;display:block;margin-top:10px;font-size:13px}
 #dates{top:auto;bottom:calc(var(--pad) + 62px);right:50%;transform:translateX(50%);width:250px}
 #pick,#apply{border-radius:10px;padding:9px;width:100%;margin-top:9px}
 #pick{border:1px solid #c2d1df}#apply{background:var(--blue);color:white}
-#notice{bottom:calc(var(--pad) + 65px);left:var(--pad);border-radius:14px;background:white;width:min(310px,87vw);padding:11px 14px;line-height:1.45;font-size:14px}
+#notice{bottom:calc(var(--banner-row) + var(--pad) + 104px);left:50%;transform:translateX(-50%);border-radius:14px;background:white;width:max-content;max-width:min(340px,87vw);padding:11px 14px;line-height:1.45;font-size:14px;text-align:center;box-shadow:0 4px 14px #00273c33;z-index:30}
 #speech{position:absolute;transform:translate(-50%,-100%);background:white;box-shadow:0 3px 8px #00273c32;color:#19334e;padding:5px 9px;border-radius:11px;font-size:13px;font-weight:680;white-space:nowrap;pointer-events:none}
 #speech:after{content:"";position:absolute;bottom:-5px;left:calc(50% - 5px);border-width:6px 5px 0;border-color:white transparent transparent;border-style:solid}
 main:has(dialog[open],#view:active,#details:not([hidden])) #speech{display:none}
@@ -170,7 +170,7 @@ body:not(.liveAd):has(#menus[inert]) #demoBanner{display:none}
 .liveAd #demoBanner:has(.adsbygoogle[data-ad-status="unfilled"]){display:none}
 main{height:100dvh;bottom:auto}
 body:has(#demoBanner:not([hidden])) #panel{bottom:calc(var(--banner-row) + var(--pad))}
-#notice{bottom:calc(var(--banner-row) + var(--pad) + 65px)}
+
 #details{max-height:calc(var(--map-height) - 148px)}
 dialog{max-height:min(56dvh,var(--map-height) - 142px)}
 #dates{bottom:calc(var(--banner-row) + var(--pad) + 62px)}

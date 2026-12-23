@@ -245,3 +245,5 @@ body{overflow-y:auto;overflow-x:hidden}
 #nolCard h2{font-size:13px;color:#5b7d94;margin:0 0 5px}
 #nolName{font-size:16px;line-height:1.35}
 #nolCard .reference{margin:8px 0 0;font-size:11px}
+
+#nolImg{width:100%;height:110px;object-fit:cover;border-radius:11px;display:block}

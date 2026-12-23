@@ -376,3 +376,10 @@ body:has(dialog[open]) #nolCard{transform:translate(-50%,-112%) translateX(min(3
 #mgRotate.showSeason #tideGuide{opacity:0;transform:translateY(-4px)}
 #mgRotate.showSeason #mgSeason{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){#mgRotate #mgSeason{transition:none}}
+
+/* kakao share: right floating column, no sunrise/sunset row in panel */
+#mgInfo{display:none}
+#mgShare{width:42px;height:42px;border-radius:50%;background:#fee500;box-shadow:0 5px 22px #10384e21,0 2px 5px #0a36441a}
+#mgShare svg{width:22px;height:22px}
+#mgShare:hover{background:#ffe812}
+@media(max-width:670px),(max-height:540px){#mgShare{width:36px;height:36px}#mgShare svg{width:19px;height:19px}}

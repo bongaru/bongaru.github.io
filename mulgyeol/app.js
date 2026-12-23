@@ -4173,18 +4173,18 @@ mokpo:["요즘 숭어와 우럭이 나오는 시기예요","요즘 숭어와 낙
 yeosu:["요즘 감성돔과 볼락이 나오는 시기예요","요즘 감성돔과 볼락이 나오는 시기예요","요즘 감성돔과 전갱이가 나오는 시기예요","요즘 감성돔과 전갱이가 나오는 시기예요","요즘 전갱이와 벵에돔이 나오는 시기예요","요즘 전갱이와 벵에돔이 나오는 시기예요","요즘 전갱이와 고등어가 나오는 시기예요","요즘 갈치와 전갱이가 나오는 시기예요","요즘 갈치와 주꾸미가 나오는 시기예요","요즘 갑오징어와 갈치가 나오는 시기예요","요즘 감성돔과 갑오징어가 나오는 시기예요","요즘 감성돔과 볼락이 나오는 시기예요"],
 jeju:["요즘 벵에돔과 방어가 나오는 시기예요","요즘 벵에돔과 방어가 나오는 시기예요","요즘 참돔과 벵에돔이 나오는 시기예요","요즘 참돔과 벵에돔이 나오는 시기예요","요즘 벵에돔과 자리돔이 나오는 시기예요","요즘 한치와 벵에돔이 나오는 시기예요","요즘 한치와 자리돔이 나오는 시기예요","요즘 자리돔과 한치가 나오는 시기예요","요즘 무늬오징어와 갈치가 나오는 시기예요","요즘 무늬오징어와 갈치가 나오는 시기예요","요즘 갈치와 방어가 나오는 시기예요","요즘 방어와 벵에돔이 나오는 시기예요"]};
 const flatIds=["masian","daebudo","jebudo","anmyeondo","ganghwa"];
-function ensure(){let el=document.querySelector("#mgInfo");if(el)return el;let g=document.querySelector("#tideGuide");if(!g)return null;
-el=document.createElement("div");el.id="mgInfo";
-el.innerHTML='<span id="mgSun"></span><button id="mgShare" type="button" aria-label="카카오톡으로 공유" title="카카오톡으로 공유"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21l3.9-2.1c.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8.2S17.5 3 12 3z"/></svg></button>';
+function ensure(){let done=document.querySelector("#mgRotate");if(done)return done;let g=document.querySelector("#tideGuide");if(!g)return null;
+let btn=document.createElement("button");btn.id="mgShare";btn.type="button";btn.setAttribute("aria-label","카카오톡으로 공유");btn.title="카카오톡으로 공유";
+btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21l3.9-2.1c.8.2 1.6.3 2.5.3 5.5 0 10-3.6 10-8.2S17.5 3 12 3z"/></svg>';
+let cam=document.querySelector("#camera");if(cam)cam.append(btn);else document.body.append(btn);
 let rot=document.createElement("div");rot.id="mgRotate";g.before(rot);rot.append(g);
 let flat=document.createElement("div");flat.id="mgFlat";rot.append(flat);
 let seasonEl=document.createElement("div");seasonEl.id="mgSeason";rot.append(seasonEl);
 let rotStep=0;setInterval(()=>{if(!flat.textContent)return;rotStep=(rotStep+1)%3;rot.classList.toggle("showFlat",rotStep===1);rot.classList.toggle("showSeason",rotStep===2)},4500);
-rot.after(el);
-el.querySelector("#mgShare").onclick=async()=>{if(!cur)return;let btn=el.querySelector("#mgShare");
+btn.onclick=async()=>{if(!cur)return;
 try{if(navigator.share){await navigator.share({title:"물결지도",text:cur.text,url:cur.url})}else{await navigator.clipboard.writeText(cur.text+" "+cur.url);btn.classList.add("copied");setTimeout(()=>btn.classList.remove("copied"),1600)}}
 catch(e){if(e&&e.name!=="AbortError"){try{await navigator.clipboard.writeText(cur.text+" "+cur.url);btn.classList.add("copied");setTimeout(()=>btn.classList.remove("copied"),1600)}catch(_){}}}};
-return el}
+return rot}
 window.__mgInfo=(Zt,an,lt,Wt,Nt,zi,ln)=>{try{
 let lows=(Nt.list||[]).filter(e=>!e[2]);if(!lows.length||!zi)return;
 let low=lows.find(e=>e[0]+60>lt)||lows[lows.length-1];
@@ -4202,7 +4202,6 @@ let k=Zt.id+an+flatText+sunText+seasonText;if(k===key)return;key=k;
 let el=ensure();if(!el)return;
 document.querySelector("#mgFlat").textContent=flatText;
 let seasonNode=document.querySelector("#mgSeason");if(seasonNode)seasonNode.textContent=seasonText;
-el.querySelector("#mgSun").textContent=sunText;
 cur={text:Zt.title+" "+day.trim()+" 간조 "+ln(low[0])+" · "+label+" "+ln(start)+"~"+ln(end)+" · "+sunText,
 url:location.href.split(/[?#]/)[0]};
 }catch(e){}}})();

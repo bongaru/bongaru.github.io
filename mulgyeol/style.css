@@ -264,3 +264,9 @@ main:has(dialog[open]) #nolCard{display:none!important}
 
 #nolClose{position:absolute;top:6px;right:8px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#7d8fa0;font-size:17px;line-height:1;cursor:pointer}
 #nolClose:hover{background:#eef4f9;color:#17334e}
+
+#nolLink{display:block}
+#nolName{display:block;padding-right:22px}
+#nolPrice{display:inline-block;margin-top:3px}
+.nolGo{float:right;margin-top:1px;padding:5px 11px;border-radius:999px;background:#087af1;color:#fff;font-size:12.5px}
+#nolShuffle{clear:both}

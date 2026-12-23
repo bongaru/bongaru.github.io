@@ -276,3 +276,10 @@ main:has(dialog[open]) #nolCard{display:none!important}
 main:has(dialog[open]) #nolCard{display:block!important;transform:translate(-50%,-112%) translateX(min(320px,42vw))}
 
 #nolName{color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+#nolCard{width:min(330px,86vw)}
+#nolLink{display:grid;grid-template-columns:118px 1fr;column-gap:12px;align-items:start}
+#nolImg{grid-row:1/4;width:118px;height:86px}
+#nolName{grid-column:2}
+#nolPrice{grid-column:2}
+.nolGo{grid-column:2;float:none;justify-self:start;margin-top:5px}

@@ -4200,13 +4200,21 @@ sb("차이나타운",57,13.4,-24,10,"#a93d25");sb("짜장면",47,4.4,-20,6,"#7a1
 for(let sd of[-1,1])De(0xb03a2e,57+sd*4.6,3.4,-11,.55,6.8,12);
 W(0x8a2a20,57,7.1,-11,11.6,1,1.4);ha(0x1e7a5a,57,8.9,-11,.3,7.4,2.2,4);sb("인천 차이나타운",57,7.1,-10.2,8,"#a93d25");
 // 월미도 드론쇼: 매일 20:00~20:10 KST, 약 500대 (?drone=1 미리보기, ?drone=초 로 구간 점프)
-{let PV0=new URLSearchParams(location.search),ND=500,CX=-6,CY=58,CZ=32;
-let grp=new ft;grp.position.set(CX,CY,CZ);grp.rotation.y=Math.atan2(-22,-98);grp.visible=!1;g.add(grp);window.__droneGrp=grp;window.__droneSeq=()=>seq.map(x=>x[0]);
+{let PV0=new URLSearchParams(location.search),ND=650,CX=-6,CY=58,CZ=32;
+let grp=new ft;grp.position.set(CX,CY,CZ);grp.rotation.y=Math.atan2(-22,-98);grp.visible=!1;g.add(grp);window.__droneGrp=grp;window.__droneSeq=()=>seq.map(x=>x[0]);window.__droneNight=()=>({f:nightF,saved:!!nightSaved,back:backMat&&backMat.opacity,watching:typeof watching!=="undefined"?watching:null});
 let mat=new Zn({transparent:!0,opacity:.97,depthWrite:!1});
-let mesh=new er(We,mat,ND),halo=new er(We,new Zn({transparent:!0,opacity:.045,depthWrite:!1,blending:2}),ND),refl=new er(We,new Zn({transparent:!0,opacity:.08,depthWrite:!1,blending:2}),ND);
+let mesh=new er(We,mat,ND),halo=new er(We,new Zn({transparent:!0,opacity:.09,depthWrite:!1,blending:2}),ND),refl=new er(We,new Zn({transparent:!0,opacity:.08,depthWrite:!1,blending:2}),ND);
 mesh.frustumCulled=halo.frustumCulled=refl.frustumCulled=!1;grp.add(mesh,halo,refl);
-{let bc=document.createElement("canvas");bc.width=512;bc.height=256;let bx=bc.getContext("2d"),bg=bx.createRadialGradient(256,128,20,256,128,256);bg.addColorStop(0,"rgba(3,16,44,.68)");bg.addColorStop(.55,"rgba(3,16,44,.5)");bg.addColorStop(1,"rgba(3,16,44,0)");bx.save();bx.translate(256,128);bx.scale(1,.5);bx.translate(-256,-128);bx.fillStyle=bg;bx.fillRect(0,-128,512,512);bx.restore();
-let back=new Et(new On(190,95),new Zn({map:new kr(bc),transparent:!0,depthWrite:!1}));back.position.set(0,2,-9);grp.add(back)}
+let backMat;
+{let bc=document.createElement("canvas");bc.width=1024;bc.height=640;let bx=bc.getContext("2d");
+let bg=bx.createLinearGradient(0,0,0,640);bg.addColorStop(0,"#01040f");bg.addColorStop(.42,"#04122e");bg.addColorStop(.72,"#071a3d");bg.addColorStop(.88,"#0a2547");bg.addColorStop(1,"#051630");bx.fillStyle=bg;bx.fillRect(0,0,1024,640);
+let hg=bx.createRadialGradient(512,600,40,512,600,560);hg.addColorStop(0,"rgba(70,140,220,.34)");hg.addColorStop(1,"rgba(70,140,220,0)");bx.fillStyle=hg;bx.fillRect(0,0,1024,640);
+let sr=7;let srand=()=>{sr=(sr*1103515245+12345)%2147483648;return sr/2147483648};
+for(let k=0;k<900;k++){let x=srand()*1024,y=Math.pow(srand(),1.35)*560,r=srand()<.06?1.9:srand()<.3?1.25:.75;bx.globalAlpha=.25+srand()*.75;bx.fillStyle=srand()<.18?"#cfe6ff":srand()<.1?"#ffe9c4":"#ffffff";bx.beginPath();bx.arc(x,y,r,0,6.29);bx.fill()}
+bx.globalAlpha=1;let mg=bx.createRadialGradient(872,96,8,872,96,86);mg.addColorStop(0,"rgba(255,246,214,.5)");mg.addColorStop(1,"rgba(255,246,214,0)");bx.fillStyle=mg;bx.fillRect(760,0,230,210);
+bx.fillStyle="#fdf6dc";bx.beginPath();bx.arc(872,96,27,0,6.29);bx.fill();bx.fillStyle="#04122e";bx.beginPath();bx.arc(888,86,24,0,6.29);bx.fill();
+let btex=new kr(bc);btex.colorSpace="srgb";backMat=new Zn({map:btex,transparent:!0,opacity:0,depthWrite:!1});
+let back=new Et(new On(520,325),backMat);back.position.set(0,16,-20);back.renderOrder=-1;grp.add(back)}
 let seed=1;let rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
 let E=(x,y,cx,cy,rx,ry)=>{let a=(x-cx)/rx,b=(y-cy)/ry;return a*a+b*b<1};
 let C=(x,y,cx,cy,r)=>E(x,y,cx,cy,r,r);
@@ -4264,9 +4272,9 @@ let WOLMI=[
 ];
 let SEASON={
 winter:[
-["크리스마스트리",(x,y)=>TRI(x,y,-.55,.95,.55,.95,0,1.35)||TRI(x,y,-.8,.35,.8,.35,0,1.05)||TRI(x,y,-1.05,-.35,1.05,-.35,0,.7)||(Math.abs(x)<.16&&y>-.95&&y<-.35)||star(x,y,0,1.28,.3),[0x3ddc84,0xff5252,0xffd76e,0x7df0ff],19,15],
-["산타",(x,y)=>TRI(x,y,-.5,.55,.4,.62,-.02,1.3)||C(x,y,.55,.7,.17)||E(x,y,0,.48,.56,.16)||C(x,y,0,.16,.44)||TRI(x,y,-.5,.02,.5,.02,0,-.66)||(y<-.3&&y>-1.05&&Math.abs(x)<.45+(-.3-y)*.35),[0xff5252,0xffffff,0xffc9a3],18,15],
-["눈송이",(x,y)=>[0,1,2,3,4,5].some(k=>{let a=k/6*Math.PI*2,c=Math.cos(a),s=Math.sin(a);return SEG(x,y,0,0,c*1.05,s*1.05,.07)||SEG(x,y,c*.62,s*.62,c*.62+Math.cos(a+.7)*.34,s*.62+Math.sin(a+.7)*.34,.055)||SEG(x,y,c*.62,s*.62,c*.62+Math.cos(a-.7)*.34,s*.62+Math.sin(a-.7)*.34,.055)}),[0xffffff,0xbfe9ff,0x7df0ff],20,15],
+["크리스마스트리",(x,y)=>star(x,y,0,1.22,.24)||TRI(x,y,-.4,.6,.4,.6,0,1.06)||TRI(x,y,-.66,.06,.66,.06,0,.76)||TRI(x,y,-.94,-.52,.94,-.52,0,.4)||(Math.abs(x)<.11&&y>-.98&&y<-.52),[0x22b866,0xff4757,0xffd76e,0x38b6ff,0x9a6335,0x128a4c],19,15],
+["산타",(x,y)=>TRI(x,y,-.52,.58,.46,.66,-.02,1.3)||C(x,y,.56,.74,.16)||E(x,y,0,.54,.58,.15)||C(x,y,0,.24,.42)||TRI(x,y,-.5,.18,.5,.18,0,-.62)||E(x,y,0,-.34,.62,.22)||(y<-.3&&y>-1.05&&Math.abs(x)<.58+(-.3-y)*.18),[0xe8323f,0xffffff,0xffc9a3,0x2b2b33,0xffd76e,0xff8fa3],18,15],
+["눈송이",(x,y)=>RING(x,y,0,0,.2,.055)||[0,1,2,3,4,5].some(k=>{let a=k/6*Math.PI*2+Math.PI/2,c=Math.cos(a),s=Math.sin(a);return SEG(x,y,0,0,c*1.08,s*1.08,.05)||[.38,.66].some(d=>SEG(x,y,c*d,s*d,c*d+Math.cos(a+.72)*(.42-d*.22),s*d+Math.sin(a+.72)*(.42-d*.22),.042)||SEG(x,y,c*d,s*d,c*d+Math.cos(a-.72)*(.42-d*.22),s*d+Math.sin(a-.72)*(.42-d*.22),.042))||star(x,y,c*1.14,s*1.14,.1)}),[0xffffff,0xbfe9ff,0x7df0ff],20,15],
 ["눈사람",(x,y)=>C(x,y,0,-.45,.62)||C(x,y,0,.42,.44)||(Math.abs(x)<.34&&y>.78&&y<1.12)||E(x,y,0,.78,.52,.12)||TRI(x,y,.1,.42,.62,.34,.1,.3)||SEG(x,y,-.4,.05,-1.0,.45,.06)||SEG(x,y,.4,.05,1.0,.45,.06),[0xffffff,0xff5252,0xff8c42],18,15],
 ["루돌프",(x,y)=>E(x,y,0,-.15,.5,.62)||E(x,y,-.55,.28,.2,.34)||E(x,y,.55,.28,.2,.34)||C(x,y,0,-.42,.2)||[-1,1].some(s=>SEG(x,y,s*.3,.42,s*.75,1.05,.07)||SEG(x,y,s*.52,.72,s*.95,.82,.06)||SEG(x,y,s*.62,.88,s*.5,1.2,.06)),[0xc98a5a,0xff5252,0xffd76e],19,15],
 ["선물상자",(x,y)=>(Math.abs(x)<.72&&y>-.9&&y<.25)||(Math.abs(x)<.85&&y>=.25&&y<.52)||(Math.abs(x)<.13&&y>-.9&&y<.52)||RE(x,y,-.32,.72,.34,.2,.6)||RE(x,y,.32,.72,.34,.2,-.6),[0xff4d7e,0xffd76e,0x3ddc84],19,15],
@@ -4289,16 +4297,97 @@ autumn:[
 ["감",(x,y)=>C(x,y,0,-.15,.72)||E(x,y,0,.55,.42,.18)||SEG(x,y,0,.68,.15,.98,.08),[0xff8c42,0xffa726,0x3ddc84],18,15],
 ["코스모스",(x,y)=>[0,1,2,3,4,5,6,7].some(k=>{let a=k/8*Math.PI*2;return RE(x,y,Math.cos(a)*.55,.3+Math.sin(a)*.55,.3,.52,a+Math.PI/2)})||C(x,y,0,.3,.28)||SEG(x,y,0,0,0,-.95,.07),[0xff7ad9,0xffb3e8,0xffd76e],18,15]
 ]};
-let pickPts=(edge,inner)=>{let sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){let j=Math.floor(rnd()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};edge=sh(edge);inner=sh(inner);let ni=Math.min(200,inner.length),ne=ND-ni,out=[];
-let take=(arr,n)=>{for(let k=0;k<n;k++){let p=arr.length?arr[Math.floor(k*arr.length/n)]:[0,0,0];out.push([p[0]+(rnd()-.5)*.16,p[1]+(rnd()-.5)*.16,(rnd()-.5)*1.1,p[2]])}};
+// 부위별 색상: [팔레트, (x,y)=>팔레트 인덱스]
+let CF={
+"크리스마스트리":[[0x22b866,0xff4757,0xffd76e,0x38b6ff,0x7a4a26,0x128a4c,0xff7ad9],(x,y)=>{
+ if(star(x,y,0,1.22,.26))return 2;
+ if(y<-.52)return 4;
+ let orn=[[-.2,.78,1],[.24,.7,3],[0,.52,2],[-.42,.3,2],[.4,.24,1],[-.14,.16,3],[.18,-.02,1],[-.58,-.14,3],[.56,-.2,6],[-.3,-.34,1],[.3,-.38,2],[0,-.24,6]];
+ for(let o of orn)if(C(x,y,o[0],o[1],.095))return o[2];
+ if(Math.abs(y-(.62-.5*x*x))<.032||Math.abs(y-(.08-.42*x*x))<.032||Math.abs(y-(-.46-.3*x*x))<.032)return 2;
+ return y<-.1?5:0}],
+"산타":[[0xe8323f,0xffffff,0xffc9a3,0x2b2b33,0xffd76e,0xff8fa3],(x,y)=>{
+ if(C(x,y,.56,.74,.18))return 1;
+ if(y>.62)return 0;
+ if(E(x,y,0,.54,.6,.17))return 1;
+ if(y>-.34){if(C(x,y,-.14,.32,.05)||C(x,y,.14,.32,.05))return 3;
+   if(C(x,y,0,.22,.075))return 5;
+   if(C(x,y,-.27,.18,.085)||C(x,y,.27,.18,.085))return 5;
+   if(y>.1&&C(x,y,0,.24,.44))return 2;
+   return 1}
+ if(y>-.8&&y<-.64)return Math.abs(x)<.14?4:3;
+ if(Math.abs(x)<.09)return 1;
+ return 0}],
+"눈송이":[[0xffffff,0xbfe9ff,0x7df0ff],(x,y)=>{let d=Math.hypot(x,y);return d>.95?1:0}],
+"인천":[[0x29d8ff,0x7df0ff,0xffc94d],(x,y)=>x<-.25?0:x<.3?1:2],
+"월미도":[[0xffc94d,0xff7ad9,0x7df0ff],(x,y)=>x<-.3?0:x<.3?1:2],
+"물고기":[[0x38c8f0,0xbdf0ff,0xff8c42,0x1b2a3a],(x,y)=>C(x,y,.78,.14,.11)?3:x<-.62?2:E(x,y,.15,-.18,.8,.3)?1:0],
+"고래":[[0x4da6ff,0xeaf7ff,0x2e7fd9],(x,y)=>y<-.18?1:0],
+"돌고래":[[0x59c2ff,0xeaf7ff,0x2e86ff],(x,y)=>y<-.12?1:0],
+"바다거북":[[0x3ddc84,0x1f9d63,0xffd76e,0xa7f3c9],(x,y)=>E(x,y,-.1,0,.95,.68)?(Math.abs(Math.sin(x*4.2))<.22||Math.abs(Math.sin(y*5.2))<.22?1:0):3],
+"문어":[[0xff7ad9,0xffb3e8,0xb388ff],(x,y)=>y>.35?0:1],
+"게":[[0xff6b4a,0xffa07a,0xffd76e],(x,y)=>Math.abs(x)>1.0?0:y>.1?2:1],
+"해마":[[0xffc94d,0xffe29a,0xff8c42],(x,y)=>x<-.2?2:0],
+"불가사리":[[0xff9f43,0xffc46b,0xff6b81],(x,y)=>Math.hypot(x,y)<.3?2:0],
+"닻":[[0xf5f7fa,0xffd76e,0x9fd8ff],(x,y)=>y>.55?1:0],
+"돛단배":[[0xffffff,0xff6b6b,0x38e1ff,0x9a6335],(x,y)=>y<-.15?3:x>.05?0:y>.55?1:2],
+"등대":[[0xffffff,0xff5252,0xffd76e,0x8a97a5],(x,y)=>{if(y>.42)return C(x,y,0,.6,.26)?2:1;if(y<-.8)return 3;return Math.floor((y+.85)/.32)%2?1:0}],
+"하트":[[0xff4d7e,0xff8fab,0xffd1dc],(x,y)=>x<-.25&&y>.25?1:0],
+"파도":[[0x29b6f6,0xffffff,0x81d4fa],(x,y)=>y>.05?1:0],
+"달과별":[[0xffe082,0xfff3c4,0xffc94d],(x,y)=>x>.45?1:0],
+"조개":[[0xffb3c7,0xffd6e0,0xff8fab],(x,y)=>Math.floor(Math.atan2(y+.72,x)/.32)%2?0:1],
+"해파리":[[0xb388ff,0xd1b3ff,0x7df0ff],(x,y)=>y>.12?0:2],
+"상어":[[0x90caf9,0xe3f2fd,0x42a5f5],(x,y)=>y<-.1?1:0],
+"펭귄":[[0x2c4a63,0xffffff,0xffc94d],(x,y)=>y<-.85?2:E(x,y,0,-.15,.36,.68)?1:0],
+"갈매기":[[0xffffff,0xd6f0ff,0xffd76e],(x,y)=>x>.42?2:0],
+"관람차":[[0xffd76e,0xff7ad9,0x38e1ff,0x3ddc84,0xffffff],(x,y)=>{let d=Math.hypot(x,y-.12);if(d>.72)return Math.floor((Math.atan2(y-.12,x)+3.15)/.785)%4;return 4}],
+"새우":[[0xff8a65,0xffab91,0xffd76e],(x,y)=>x>.6?2:0],
+"오징어":[[0xffab91,0xffccbc,0xff8a65],(x,y)=>y>.1?2:0],
+"복어":[[0xaed581,0xdcedc8,0xffd76e],(x,y)=>Math.hypot(x+.1,y)<.68?0:2],
+"산호":[[0xff6b81,0xff9eb0,0xff8c42],(x,y)=>y>.5?1:0],
+"무지개":[[0xff5252,0xff8c42,0xffd54f,0x3ddc84,0x38b6ff,0xb388ff,0xffffff],(x,y)=>{let d=Math.hypot(x,y+.55);return y<-.42?6:d<.68?5:d<.82?4:d<.94?3:d<1.05?2:d<1.16?1:0}],
+"태양":[[0xffd54f,0xffe082,0xff8c42],(x,y)=>Math.hypot(x,y)<.52?0:2],
+"구름":[[0xffffff,0xd6f0ff,0x9fd8ff],(x,y)=>y<-.2?1:0],
+"별":[[0xffe082,0xffd54f,0xffffff],(x,y)=>Math.hypot(x,y)<.35?2:0],
+"꽃":[[0xff7ad9,0xffb3e8,0xffd76e,0x3ddc84],(x,y)=>y<.02?3:C(x,y,0,.35,.32)?2:0],
+"나비":[[0xb388ff,0xff7ad9,0x38e1ff],(x,y)=>Math.abs(x)<.14?2:x<0?0:1],
+"가오리":[[0x7e9ff2,0xb3c6ff,0xffffff],(x,y)=>y<-.12?1:0],
+"해초와물방울":[[0x3ddc84,0xa7f3c9,0x7df0ff],(x,y)=>y>.5?2:0],
+"고래꼬리":[[0x4da6ff,0x9fd8ff,0xffffff],(x,y)=>y<-.6?2:0],
+"등대와배":[[0xffffff,0xff5252,0xffd76e,0x38e1ff],(x,y)=>x<-.55?(y>.35?2:Math.floor((y+.8)/.3)%2?1:0):y<-.3?3:0],
+"바이킹":[[0xff6b6b,0xffd76e,0x38e1ff],(x,y)=>y>.8?2:y<0?0:1],
+"바다열차":[[0x38e1ff,0xffffff,0xff7ad9,0x2c4a63],(x,y)=>y<-.2?3:y>.32?1:0],
+"유람선":[[0xffffff,0x4da6ff,0xffd76e,0xe8323f],(x,y)=>y<-.3?1:y>.38?3:0],
+"인천대교":[[0x9fd8ff,0xffffff,0xffd76e],(x,y)=>Math.abs(y+.25)<.1?2:0],
+"짜장면":[[0xffffff,0x4da6ff,0xffd76e,0x5a3a22],(x,y)=>y<-.32?1:y<.02?3:2],
+"패루":[[0xff5252,0x3ddc84,0xffd76e],(x,y)=>y>.6?1:y>.3?2:0],
+"눈사람":[[0xffffff,0xff5252,0xff8c42,0x2b2b33],(x,y)=>y>.72?3:C(x,y,.28,.42,.09)?2:y>-.05&&y<.18?1:0],
+"루돌프":[[0xc98a5a,0xff5252,0xffd76e,0x8a5a33],(x,y)=>C(x,y,0,-.42,.22)?1:y>.4?3:0],
+"선물상자":[[0xff4d7e,0xffd76e,0x3ddc84],(x,y)=>Math.abs(x)<.14||y>.5?1:y>.25?2:0],
+"종":[[0xffd54f,0xffe082,0xff8c42],(x,y)=>y<-.4?2:0],
+"벚꽃":[[0xffb7d5,0xffd6e8,0xffffff,0xffd76e],(x,y)=>Math.hypot(x,y)<.32?3:0],
+"튤립":[[0xff6b81,0xff9eb0,0x3ddc84],(x,y)=>y<-.05?2:0],
+"제비":[[0x4da6ff,0xffffff,0x2c4a63],(x,y)=>y<-.05?1:0],
+"아이스크림":[[0xffb3c7,0xffffff,0xffc98a],(x,y)=>y<.05?2:x<0?0:1],
+"수박":[[0xff5252,0x3ddc84,0xffffff,0x2b2b33],(x,y)=>{let d=Math.hypot(x,y-.25);return d>.92?1:d>.82?2:Math.abs(Math.sin(x*7+y*3))<.18?3:0}],
+"해변우산":[[0xff6b6b,0xffffff,0xffd76e],(x,y)=>y<.3?2:Math.floor((Math.atan2(y-.3,x)+3.15)/.52)%2?0:1],
+"조개와진주":[[0xffd6e0,0xffffff,0xffb3c7],(x,y)=>C(x,y,0,-.45,.32)?1:0],
+"단풍잎":[[0xff7043,0xffa726,0xd84315],(x,y)=>y<-.5?2:0],
+"보름달토끼":[[0xffe082,0xffffff,0xffc9d6],(x,y)=>x>.35?1:0],
+"감":[[0xff8c42,0xffa726,0x3ddc84],(x,y)=>y>.5?2:0],
+"코스모스":[[0xff7ad9,0xffb3e8,0xffd76e,0x3ddc84],(x,y)=>y<0?3:C(x,y,0,.3,.3)?2:0]
+};
+
+let pickPts=(edge,inner)=>{let sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){let j=Math.floor(rnd()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};edge=sh(edge);inner=sh(inner);let ni=Math.min(380,inner.length),ne=ND-ni,out=[];
+let take=(arr,n)=>{for(let k=0;k<n;k++){let p=arr.length?arr[Math.floor(k*arr.length/n)]:[0,0,0,0];out.push([p[0]+(rnd()-.5)*.008,p[1]+(rnd()-.5)*.008,(rnd()-.5)*.9,p[2],p[3]||0])}};
 take(edge,ne);take(inner,ni);return out};
-let sampleShape=(fn,sx,sy)=>{let edge=[],inner=[];
-for(let gy=0;gy<120;gy++)for(let gx=0;gx<200;gx++){let x=-1.8+gx/199*3.6,y=-1.08+gy/119*2.16;
-if(fn(x,y)){let e=!fn(x+.05,y)||!fn(x-.05,y)||!fn(x,y+.05)||!fn(x,y-.05);(e?edge:inner).push([x*sx,y*sy,e?1:0])}}
+let sampleShape=(fn,cfn)=>{let edge=[],inner=[];
+for(let gy=0;gy<176;gy++)for(let gx=0;gx<296;gx++){let x=-1.86+gx/295*3.72,y=-1.14+gy/175*2.28;
+if(fn(x,y)){let e=!fn(x+.038,y)||!fn(x-.038,y)||!fn(x,y+.038)||!fn(x,y-.038);(e?edge:inner).push([x,y,e?1:0,cfn?cfn(x,y):0])}}
 return pickPts(edge,inner)};
-let textShape=(txt,sx,sy)=>{let cv=document.createElement("canvas");cv.width=360;cv.height=150;let ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.font="900 118px Pretendard, 'Malgun Gothic', sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,180,78);
-let d=ctx.getImageData(0,0,360,150).data,edge=[],inner=[],al=(x,y)=>x<0||y<0||x>=360||y>=150?0:d[(y*360+x)*4+3];
-for(let y=0;y<150;y+=2)for(let x=0;x<360;x+=2)if(al(x,y)>120){let e=al(x+5,y)<=120||al(x-5,y)<=120||al(x,y+5)<=120||al(x,y-5)<=120;(e?edge:inner).push([(x-180)/180*sx,(75-y)/75*sy,e?1:0])}
+let textShape=(txt,cfn)=>{let cv=document.createElement("canvas");cv.width=480;cv.height=200;let ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.font="900 156px Pretendard, 'Malgun Gothic', sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,240,104);
+let d=ctx.getImageData(0,0,480,200).data,edge=[],inner=[],al=(x,y)=>x<0||y<0||x>=480||y>=200?0:d[(y*480+x)*4+3];
+for(let y=0;y<200;y++)for(let x=0;x<480;x++)if(al(x,y)>120){let e=al(x+4,y)<=120||al(x-4,y)<=120||al(x,y+4)<=120||al(x,y-4)<=120;let px=(x-240)/160,py=(100-y)/160;(e?edge:inner).push([px,py,e?1:0,cfn?cfn(px,py):0])}
 return pickPts(edge,inner)};
 // 날짜 시드로 매일 다른 순서·조합
 let nowK=new Date(Date.now()+324e5),dayKey=nowK.getUTCFullYear()*10000+(nowK.getUTCMonth()+1)*100+nowK.getUTCDate();
@@ -4310,16 +4399,41 @@ let picked;
 if(mon===12&&nowK.getUTCDate()>=20&&nowK.getUTCDate()<=26){let trio=SEASON.winter.slice(0,3),rest=shuffle(sp.filter(x=>!trio.includes(x)).concat(gp.slice(0,27)));picked=trio.concat(rest)}
 else{let sn=Math.min(sp.length,7);picked=shuffle(sp.slice(0,sn).concat(gp.slice(0,34-sn)))}
 let seq=[["인천",null,[0x29d8ff,0x7df0ff,0xffc94d],50,20]].concat(picked,[["월미도",null,[0xffc94d,0xff7ad9,0x7df0ff],52,20]]);
-let forms=seq.map(s=>({pts:s[1]?sampleShape(s[1],s[3]*1.55,s[4]*1.45):textShape(s[0],s[3],s[4]),pal:s[2]}));
-let launch=[];for(let k=0;k<ND;k++){let col=k%25,row=Math.floor(k/25);launch.push([-48+col*4,-CY+2.2+(k%5)*.35,6+row*1.6,0])}
-let cols=forms.map(f=>{let main=new ze(f.pal[0]),acc=new ze(f.pal[1]||f.pal[0]),hsl={};main.getHSL(hsl);
-if(hsl.s>.08)main.setHSL(hsl.h,Math.min(1,hsl.s*1.3+.1),Math.min(.6,Math.max(.4,hsl.l)));
-let lum=.299*main.r+.587*main.g+.114*main.b,edgeC=new ze(lum>.7?0x14418f:0xffd76e),arr=[];
-for(let k=0;k<ND;k++){let p=f.pts[k],c=p[3]?edgeC:((Math.floor((p[0]+90)/15)+Math.floor((p[1]+45)/15))%5===0?acc:main);arr.push([c.r,c.g,c.b])}return arr});
+let forms=seq.map(s=>{let cf=CF[s[0]],raw=s[1]?sampleShape(s[1],cf&&cf[1]):textShape(s[0],cf&&cf[1]);
+let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let p of raw){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+let sc=Math.min(70/(x1-x0),78/(y1-y0)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+return{pts:raw.map(p=>[(p[0]-cx)*sc,(p[1]-cy)*sc,p[2],p[3],p[4]]),pal:cf?cf[0]:s[2]}});
+let launch=[];for(let k=0;k<ND;k++){let col=k%25,row=Math.floor(k/25);launch.push([-48+col*4,-CY+2.2+(k%5)*.35,6+row*1.6,0,0])}
+let cols=forms.map(f=>{let cache=f.pal.map(hex=>{let c=new ze(hex),hsl={};c.getHSL(hsl);
+if(hsl.s>.1&&hsl.l>.25)c.setHSL(hsl.h,Math.min(1,hsl.s*1.12+.04),Math.min(.64,Math.max(.38,hsl.l)));return c}),arr=[];
+for(let k=0;k<ND;k++){let p=f.pts[k],c=cache[p[4]]||cache[0],fct=p[3]?1.08:.96;
+arr.push([Math.min(1,c.r*fct),Math.min(1,c.g*fct),Math.min(1,c.b*fct)])}return arr});
+// 드론쇼 보기 시 밤 하늘로 전환 (조명·물빛·배경 페이드)
+let nightF=0,nightSaved=null,lastNT=null;
+let applyNight=f=>{let scene=grp.parent&&grp.parent.parent;if(!scene)return;
+if(f>0&&!nightSaved){let lights=[],cycle=null;
+scene.traverse(o=>{if(o.isHemisphereLight||o.isDirectionalLight)lights.push({o,i:o.intensity,c:o.color.clone()});
+let u=o.material&&o.material.uniforms;if(u&&u.lightCycle)cycle=u.lightCycle});
+nightSaved={lights,cycle,bg:scene.background,kf:Kf.value,
+cx:cycle?cycle.value.x:1,cy:cycle?cycle.value.y:0}}
+if(!nightSaved)return;
+for(let L of nightSaved.lights){let hemi=L.o.isHemisphereLight;
+L.o.intensity=mix(L.i,hemi?.34:.16,f);L.o.color.copy(L.c).lerp(new ze(hemi?0x7ea8e8:0xa9c2ff),f*.85)}
+if(nightSaved.cycle){nightSaved.cycle.value.x=mix(nightSaved.cx,0,f);nightSaved.cycle.value.y=mix(nightSaved.cy,0,f)}
+Kf.value=mix(nightSaved.kf,1,f);
+scene.background=f>.01?new ze(0x030918):nightSaved.bg;
+backMat.opacity=f*.98;{let sh=document.getElementById("droneShade");if(sh)sh.style.opacity=f}
+if(f<=0){for(let L of nightSaved.lights){L.o.intensity=L.i;L.o.color.copy(L.c)}
+if(nightSaved.cycle){nightSaved.cycle.value.x=nightSaved.cx;nightSaved.cycle.value.y=nightSaved.cy}
+Kf.value=nightSaved.kf;scene.background=nightSaved.bg;backMat.opacity=0;{let sh=document.getElementById("droneShade");if(sh)sh.style.opacity=0}nightSaved=null}};
+
 let m4=new et,q=new Ht,tmpC=new ze(),startAt=null;
 let ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*t*(t*(t*6-15)+10)};
 let mix=(a,b,t)=>a+(b-a)*t;
 e.push(t=>{
+let nowMs=performance.now(),ndt=lastNT===null?.016:Math.min(2,Math.max(0,(nowMs-lastNT)/1e3));lastNT=nowMs;
+let nTarget=(typeof watching!=="undefined"&&watching)?1:0;
+if(nightF!==nTarget){nightF=Math.max(0,Math.min(1,nightF+Math.sign(nTarget-nightF)*ndt/1.8));applyNight(nightF)}
 let pv=PV0.get("drone");
 let kst=new Date(Date.now()+324e5),sec=kst.getUTCHours()*3600+kst.getUTCMinutes()*60+kst.getUTCSeconds();
 let showT=null;
@@ -4327,7 +4441,7 @@ if(pv!==null){if(startAt===null)startAt=t;let off=parseFloat(pv);showT=((isNaN(o
 else if(sec>=72000&&sec<72600)showT=sec-72000;
 grp.visible=showT!==null;if(showT===null)return;
 let ASC=30,SLOT=15,NSLOT=forms.length,DESC=ASC+SLOT*NSLOT; // 30+540=570, 하강 570~592
-grp.rotation.y=Math.atan2(-22,-98)+Math.sin(t*.11)*.045;
+grp.rotation.y=Math.atan2(-22,-98)+Math.sin(t*.11)*.018;
 let from,to,fromC,toC,prog;
 if(showT<ASC){from=launch;to=forms[0].pts;fromC=cols[0];toC=cols[0];prog=showT/ASC}
 else if(showT<DESC){let idx=Math.min(NSLOT-1,Math.floor((showT-ASC)/SLOT)),lt=(showT-ASC)-idx*SLOT;
@@ -4340,9 +4454,9 @@ let delay=(k%50)/50*.08,p=ease((prog-delay)/(1-.08));
 let a=from[k],b=to[k];
 let x=mix(a[0],b[0],p),y=mix(a[1],b[1],p)+Math.sin(p*Math.PI)*(showT<ASC||showT>=DESC?3.5:1.6),z=mix(a[2],b[2],p);
 y+=Math.sin(t*1.3+k*1.7)*.14;x+=Math.cos(t*.9+k*2.3)*.1;
-let tw=mix(a[3]?1.02:.74,b[3]?1.02:.74,p)*(.95+.05*Math.sin(t*2.4+k*3.1));
+let tw=mix(a[3]?.82:.68,b[3]?.82:.68,p)*(.96+.04*Math.sin(t*2.4+k*3.1));
 m4.compose(new _t(x,y,z),q,new _t(tw,tw,tw));mesh.setMatrixAt(k,m4);
-m4.compose(new _t(x,y,z),q,new _t(tw*1.55,tw*1.55,tw*1.55));halo.setMatrixAt(k,m4);
+m4.compose(new _t(x,y,z),q,new _t(tw*2.1,tw*2.1,tw*2.1));halo.setMatrixAt(k,m4);
 m4.compose(new _t(x,-CY+1.2-y*.12,z+4),q,new _t(tw*1.7,tw*.55,tw));refl.setMatrixAt(k,m4);
 tmpC.setRGB(mix(fromC[k][0],toC[k][0],p),mix(fromC[k][1],toC[k][1],p),mix(fromC[k][2],toC[k][2],p));
 mesh.setColorAt(k,tmpC);halo.setColorAt(k,tmpC);refl.setColorAt(k,tmpC)}
@@ -4351,21 +4465,23 @@ mesh.instanceMatrix.needsUpdate=halo.instanceMatrix.needsUpdate=refl.instanceMat
 if(mesh.instanceColor)mesh.instanceColor.needsUpdate=halo.instanceColor.needsUpdate=refl.instanceColor.needsUpdate=!0})
 // 카운트다운(19:00~) · 드론쇼 보기 버튼 · 메뉴 자동 숨김 · 숙소 카드 숨김
 let ui=document.getElementById("droneUi");
-if(!ui){ui=document.createElement("div");ui.id="droneUi";ui.innerHTML='<div id="droneCd" hidden></div><button id="droneBtn" hidden>✨ 드론쇼 보기</button>';document.body.appendChild(ui);
-let st=document.createElement("style");st.textContent="#droneCd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:50%;transform:translateX(-50%);z-index:60;background:rgba(8,20,48,.85);color:#fff;padding:10px 18px;border-radius:999px;font:700 17px/1.2 Pretendard,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);white-space:nowrap}#droneCd b{color:#ffd76e;font-variant-numeric:tabular-nums}#droneBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 172px);transform:translateX(-50%);z-index:60;border:0;cursor:pointer;background:linear-gradient(135deg,#ff7ad9,#7c4dff 55%,#29b6f6);color:#fff;padding:14px 28px;border-radius:999px;font:800 18px/1 Pretendard,sans-serif;box-shadow:0 10px 30px rgba(124,77,255,.5);animation:dronePulse 1.6s ease-in-out infinite}@keyframes dronePulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}";
+if(!ui){ui=document.createElement("div");ui.id="droneUi";ui.innerHTML='<div id="droneShade"></div><div id="droneCd" hidden></div><button id="droneBtn" hidden>✨ 드론쇼 보기</button>';document.body.appendChild(ui);
+let st=document.createElement("style");st.textContent="#droneShade{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;background:linear-gradient(to bottom,transparent 56%,rgba(3,9,24,.5) 69%,#030918 81%)}#droneCd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:50%;transform:translateX(-50%);z-index:60;background:rgba(8,20,48,.85);color:#fff;padding:10px 18px;border-radius:999px;font:700 17px/1.2 Pretendard,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);white-space:nowrap}#droneCd b{color:#ffd76e;font-variant-numeric:tabular-nums}#droneBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 172px);transform:translateX(-50%);z-index:60;border:0;cursor:pointer;background:linear-gradient(135deg,#ff7ad9,#7c4dff 55%,#29b6f6);color:#fff;padding:14px 28px;border-radius:999px;font:800 18px/1 Pretendard,sans-serif;box-shadow:0 10px 30px rgba(124,77,255,.5);animation:dronePulse 1.6s ease-in-out infinite}@keyframes dronePulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}";
 document.head.appendChild(st)}
 let cdEl=ui.querySelector("#droneCd"),btnEl=ui.querySelector("#droneBtn"),watching=false,cdStart=Date.now();
-btnEl.onclick=()=>{watching=true;btnEl.hidden=true;try{Ot&&Ot.view&&Ot.view([-2,0,36],[-18,64,-104],innerWidth<600?.5:1.05)}catch(err){}
+btnEl.onclick=()=>{watching=true;btnEl.hidden=true;try{Ot&&Ot.view&&Ot.view([-4,74,34],[-12,16,-112],innerWidth<600?.66:1.18)}catch(err){}
 let menus=document.querySelector("#menus"),tog=document.querySelector("#menuToggle");if(menus&&tog&&!menus.inert)tog.click();
 let card=document.querySelector("#nolCard");if(card)card.hidden=true};
 if(PV0.has("droneview"))setTimeout(()=>btnEl.onclick(),900);
+{let cvEl=document.querySelector("#view");if(cvEl)cvEl.addEventListener("pointerdown",()=>{if(!watching)return;watching=false;
+let menus=document.querySelector("#menus"),tog=document.querySelector("#menuToggle");if(menus&&tog&&menus.inert)tog.click()})}
 clearInterval(window.__droneTimer);
 window.__droneTimer=setInterval(()=>{
 let q3=PV0,pv2=q3.get("drone");
 let kst2=new Date(Date.now()+324e5),sec2=kst2.getUTCHours()*3600+kst2.getUTCMinutes()*60+kst2.getUTCSeconds();
 let showOn=pv2!==null||(sec2>=72000&&sec2<72600);
 let cdOn=q3.has("droneCd")||(sec2>=68400&&sec2<72000);
-if(!location.pathname.includes("/incheon/")){cdEl.hidden=btnEl.hidden=true;return}
+if(!location.pathname.includes("/incheon/")){cdEl.hidden=btnEl.hidden=true;if(watching){watching=false;nightF=0;applyNight(0)}return}
 if(cdOn&&!showOn){let remain=q3.has("droneCd")?Math.max(0,2535-Math.floor((Date.now()-cdStart)/1000)):72000-sec2;
 cdEl.innerHTML="🎆 월미도 드론쇼까지 <b>"+String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")+"</b>";cdEl.hidden=false}else cdEl.hidden=true;
 btnEl.hidden=!(showOn&&!watching);

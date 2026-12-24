@@ -4672,11 +4672,19 @@ function follow(){if(bubble.hidden||!anchor)return;const cam=window.__mgCam;if(!
 function show(text){if(!msgs.length&&!text){bubble.hidden=true;return}bubble.textContent=text||msgs[Math.floor(Math.random()*msgs.length)];anchor=pickPerson();bubble.hidden=false;bubble.style.visibility=anchor?"visible":"hidden";bubble.classList.remove("pop");void bubble.offsetWidth;bubble.classList.add("pop");cancelAnimationFrame(raf);follow();clearTimeout(hideT);hideT=setTimeout(()=>{bubble.hidden=true;cancelAnimationFrame(raf)},4000)}
 load().then(()=>{show();setInterval(show,20000)});
 const dlg=document.createElement("div");dlg.id="shoutDlg";dlg.hidden=true;
-dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p>10자 내외로 적어주세요. '+REGION_NAMES[REGION]+'에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow"><input id="shoutInput" maxlength="12" placeholder="예: 물 빠진다!"><span id="shoutCount">0/12</span></div><p id="shoutErr"></p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
+dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p id="shoutDesc">10자 내외로 적어주세요. '+REGION_NAMES[REGION]+'에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow" id="shoutRow"><input id="shoutInput" maxlength="12" placeholder="예: 물 빠진다!"><span id="shoutCount">0/12</span></div><div id="shoutDone" hidden><div class="shoutDoneBubble" id="shoutDoneText"></div></div><p id="shoutErr"></p><p id="shoutDoneNote" hidden>✅ 오늘은 이미 등록했어요. 내일 다시 와주세요.</p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
 document.body.append(dlg);
 const input=dlg.querySelector("#shoutInput"),err=dlg.querySelector("#shoutErr"),cnt=dlg.querySelector("#shoutCount");
+const row=dlg.querySelector("#shoutRow"),doneBox=dlg.querySelector("#shoutDone"),doneText=dlg.querySelector("#shoutDoneText"),doneNote=dlg.querySelector("#shoutDoneNote"),desc=dlg.querySelector("#shoutDesc"),cancelBtn=dlg.querySelector("#shoutCancel"),okBtn=dlg.querySelector("#shoutOk");
+function shoutToday(){return new Date().toDateString()}
+function refreshShoutDlg(){let done=false,text="",reg="";try{done=!DEMO&&localStorage.getItem("mgShoutDay")===shoutToday();text=localStorage.getItem("mgShoutText")||"";reg=localStorage.getItem("mgShoutRegion")||""}catch(e){}
+row.hidden=done;okBtn.hidden=done;doneBox.hidden=!done;doneNote.hidden=!done;err.textContent="";
+cancelBtn.textContent=done?"닫기":"취소";
+if(done){doneText.textContent=text||"오늘 등록한 한마디가 있어요";desc.textContent=(reg&&REGION_NAMES[reg]?REGION_NAMES[reg]+"에 ":"")+"오늘 등록한 한마디예요. 일주일간 말풍선으로 랜덤하게 떠요."}
+else{desc.textContent="10자 내외로 적어주세요. "+REGION_NAMES[REGION]+"에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요."}
+return done}
 input.oninput=()=>{cnt.textContent=input.value.length+"/12";err.textContent=""};
-btn.onclick=()=>{dlg.hidden=false;setTimeout(()=>input.focus(),50)};
+btn.onclick=()=>{const done=refreshShoutDlg();dlg.hidden=false;if(!done)setTimeout(()=>input.focus(),50)};
 dlg.querySelector("#shoutCancel").onclick=()=>dlg.hidden=true;
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.hidden=true});
 dlg.querySelector("#shoutOk").onclick=async()=>{const t=input.value.trim();
@@ -4684,8 +4692,8 @@ if(t.length<2){err.textContent="두 글자 이상 적어주세요.";return}
 if(bad(t)){err.textContent="욕설·개인정보·광고·비난 문구는 등록할 수 없어요.";return}
 const today=new Date().toDateString();
 if(localStorage.getItem("mgShoutDay")===today&&!DEMO){err.textContent="오늘은 이미 등록했어요. 내일 다시 와주세요.";return}
-if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,region:REGION,deviceId:(()=>{try{let d=localStorage.getItem("mgShoutDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem("mgShoutDev",d)}return d}catch(e){return undefined}})()})});const j=await r.json();if(!r.ok){err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
-localStorage.setItem("mgShoutDay",today);msgs.push(t);dlg.hidden=true;input.value="";cnt.textContent="0/12";show(t)};
+if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,region:REGION,deviceId:(()=>{try{let d=localStorage.getItem("mgShoutDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem("mgShoutDev",d)}return d}catch(e){return undefined}})()})});const j=await r.json();if(!r.ok){if(r.status===429&&(j.error||"").includes("이미 등록")){try{localStorage.setItem("mgShoutDay",today);localStorage.removeItem("mgShoutText");localStorage.removeItem("mgShoutRegion")}catch(e){}refreshShoutDlg();return}err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
+try{localStorage.setItem("mgShoutDay",today);localStorage.setItem("mgShoutText",t);localStorage.setItem("mgShoutRegion",REGION)}catch(e){}msgs.push(t);dlg.hidden=true;input.value="";cnt.textContent="0/12";show(t)};
 })();
 /* 해안 위험 속보: Open-Meteo 파고·돌풍 (무료·키 불필요). 위험=파고3m↑ 또는 돌풍25m/s↑, 주의=파고2m↑ 또는 돌풍20m/s↑. ?danger=1 미리보기 */
 (()=>{const COORD={incheon:[37.473,126.596],masian:[37.428,126.417],daebudo:[37.24,126.58],jebudo:[37.17,126.62],anmyeondo:[36.50,126.32],ganghwa:[37.60,126.46],busan:[35.153,129.119],haeundae:[35.159,129.162],sokcho:[38.19,128.604],yeosu:[34.73,127.745],mokpo:[34.78,126.38],jeju:[33.522,126.538]};

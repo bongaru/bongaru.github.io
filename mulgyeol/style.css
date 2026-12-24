@@ -612,3 +612,10 @@ body:has(#facCard:not([hidden]),#masianCard:not([hidden]),#sokchoCard:not([hidde
 
 /* 상단 명소·맛집 버튼 숨김 (버튼이 너무 많아서) — 핀 자체는 그대로 표시·클릭 가능 */
 #mgPinsBtn{display:none!important}
+
+/* 한마디: 오늘 이미 등록한 경우 입력창 대신 등록한 메시지 표시 */
+#shoutDlg [hidden]{display:none!important}
+#shoutDone{display:grid;place-items:center;padding:6px 0 2px}
+.shoutDoneBubble{position:relative;max-width:100%;background:#eaf6ff;color:#17334e;border:2px solid #bfe3f7;border-radius:16px;padding:14px 20px;font-size:19px;font-weight:800;text-align:center;word-break:keep-all}
+.shoutDoneBubble:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-8px;border-width:9px 8px 0;border-color:#bfe3f7 transparent transparent;border-style:solid}
+#shoutDoneNote{margin:14px 0 0;text-align:center;color:#1d8a4e;font-size:13.5px;font-weight:800}

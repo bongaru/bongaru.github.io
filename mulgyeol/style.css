@@ -578,3 +578,16 @@ body:has(dialog[open]) #facBtn,body:has(dialog[open]) #masianBtn,body:has(dialog
 #nolClose{width:27px;height:27px;top:4px;right:5px;font-size:17px}
 #nolShuffle{right:35px}
 }
+
+/* 정보 팝업(레저·입장권/날씨 예보/이용 안내)이 떠 있는 동안 숙소추천 카드와 다른 메뉴를 숨김모드처럼 숨김 (닫으면 다시 표시) */
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #nolCard{display:none!important}
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #menus,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #facBtn,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #masianBtn,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #sokchoBtn,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #mgShare,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #mgShout,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #mgPinsBtn,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #mgPinLayer,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #mgPushWrap,
+body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #speech{visibility:hidden!important;opacity:0!important;pointer-events:none!important}

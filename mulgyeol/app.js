@@ -3980,6 +3980,55 @@ for(let sd of[-1,1])De(0x8a97a5,24+sd*2.6,1.3,-3.4,.13,2.6);sb("꽃지해변",24
 // 방포항 방파제 + 등대
 W(0x8d9299,52,-1.15,12,32,1.9,4.2);for(let k=0;k<11;k++)ae(We,0x7d8288,39+k*2.8,-2.9,14.4,1.3,1.1,1.3);
 jf(64,12,0xd63a2e);sb("방포항",52,3.2,16.8,6,"#205693");
+
+// 꽃게다리 (대하랑꽃게랑 인도교): 나선형 진입로 + 케이블 + 꽃게·새우 조형물
+{let A=[-16,-3],B=[6,36],dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L,px=uz,pz=-ux,ry=Math.atan2(dx,dz);
+let P=t=>[A[0]+dx*t,A[1]+dz*t],Y=t=>2.3+Math.sin(Math.PI*t)*2.7,Wd=t=>3.2+2.6*Math.exp(-Math.pow((t-.5)/.13,2));
+// 상판 + 난간 + 조명
+for(let k=0;k<24;k++){let t=(k+.5)/24,[x,z]=P(t),y=Y(t),w=Wd(t),pitch=-Math.atan(Math.PI*2.7/L*Math.cos(Math.PI*t));
+W(0xf0ead8,x,y,z,w,.38,L/24+.25,pitch,ry);W(0xc8552e,x,y-.34,z,w+.35,.3,L/24+.25,pitch,ry);
+for(let sd of[-1,1]){let ox=x+px*sd*(w/2-.12),oz=z+pz*sd*(w/2-.12);De(0xd8dee6,ox,y+.62,oz,.07,1.25);
+let t2=(k+1)/24,[x2,z2]=P(t2),w2=Wd(t2);it(0xf5f7fa,ox,y+1.28,oz,x2+px*sd*(w2/2-.12),Y(t2)+1.28,z2+pz*sd*(w2/2-.12),.09);
+it(0xb9c4ce,ox,y+.72,oz,x2+px*sd*(w2/2-.12),Y(t2)+.72,z2+pz*sd*(w2/2-.12),.05)}
+k%3===1&&ae(We,0xffd76e,x,y+1.55,z,.2,.2,.2)}
+// 교각
+for(let k=1;k<6;k++){let t=k/6,[x,z]=P(t);for(let sd of[-1,1])De(0x9aa3ab,x+px*sd*1.15,(Y(t)-3.4)/2,z+pz*sd*1.15,.42,Y(t)+3.4);W(0x8a97a5,x,Y(t)-.75,z,3.4,.45,1,0,ry)}
+// 사장 케이블 주탑 2기
+for(let t0 of[.3,.7]){let[x,z]=P(t0),top=Y(t0)+11;it(0xf5f7fa,x-ux*2.2,Y(t0)-.2,z-uz*2.2,x,top,z,.34);it(0xf5f7fa,x+ux*2.2,Y(t0)-.2,z+uz*2.2,x,top,z,.34);
+ae(We,0xffd76e,x,top+.35,z,.34,.34,.34);
+for(let j=-3;j<=3;j++){if(!j)continue;let t=t0+j*.055,[cx,cz]=P(t);for(let sd of[-1,1])it(0xe8eef4,x,top-.4,z,cx+px*sd*(Wd(t)/2-.15),Y(t)+.25,cz+pz*sd*(Wd(t)/2-.15),.045)}}
+// 중앙 조타기 포토존
+{let[x,z]=P(.5),y=Y(.5);De(0x5a646e,x+px*1.9,y+.8,z+pz*1.9,.16,1.6);jn(0x8a5a2e,x+px*1.9,y+2,z+pz*1.9,1.05,.13,0,ry);
+for(let j=0;j<3;j++){let a=j/3*Math.PI;it(0x8a5a2e,x+px*1.9-Math.cos(a)*Math.cos(ry),y+2-Math.sin(a),z+pz*1.9+Math.cos(a)*Math.sin(ry),x+px*1.9+Math.cos(a)*Math.cos(ry),y+2+Math.sin(a),z+pz*1.9-Math.cos(a)*Math.sin(ry),.07)}}
+// 양 끝 나선형 진입로 (꽃게 집게발 모양)
+for(let end of[0,1]){let[ex,ez]=P(end),cx=ex+(end?ux:-ux)*5.2,cz=ez+(end?uz:-uz)*5.2,y0=Y(end);
+for(let k=0;k<20;k++){let a=(k+.5)/20*Math.PI*2+(end?ry+Math.PI:ry),x=cx+Math.sin(a)*4.4,z=cz+Math.cos(a)*4.4,y=.35+(y0-.35)*(k+.5)/20;
+W(0xf0ead8,x,y,z,2.7,.34,1.65,0,a+Math.PI/2);W(0xc8552e,x,y-.32,z,3,.28,1.65,0,a+Math.PI/2);
+De(0xd8dee6,cx+Math.sin(a)*5.6,y+.6,cz+Math.cos(a)*5.6,.07,1.2);De(0xd8dee6,cx+Math.sin(a)*3.2,y+.6,cz+Math.cos(a)*3.2,.07,1.2)}
+De(0x9aa3ab,cx,(y0-3.4)/2,cz,.5,y0+3.4)}
+// 꽃게 조형물 (바다쪽 끝)
+{let cx=B[0]+ux*5.2+px*8.6,cz=B[1]+uz*5.2+pz*8.6;for(let k=0;k<6;k++)ae(We,0x7d7a72,cx+J()*5-2.5,-2.6+J(),cz+J()*5-2.5,2.6,1.8,2.6);
+let cy=2.3;ae(We,0xd64a1e,cx,cy,cz,5.4,2.5,4,0,ry);ae(We,0xe86a2e,cx-ux*.6,cy+1.1,cz-uz*.6,4.3,1.6,3.1,0,ry);
+for(let sd of[-1,1]){let hx=cx+px*sd*4.6+ux*3.9,hz=cz+pz*sd*4.6+uz*3.9;
+it(0xc23e16,cx+px*sd*2.4,cy-.3,cz+pz*sd*2.4,hx,cy+1.3,hz,.62);
+ae(We,0xe8541e,hx+ux*1.8,cy+2.2,hz+uz*1.8,2.3,1.9,2.8,0,ry+sd*.5);
+ae(We,0xf06a28,hx+ux*4+px*sd*.8,cy+3.1,hz+uz*4+pz*sd*.8,.9,.75,2.2,0,ry+sd*.85);
+ae(We,0xf06a28,hx+ux*4-px*sd*.8,cy+3.1,hz+uz*4-pz*sd*.8,.9,.75,2.2,0,ry-sd*.85);
+for(let j=0;j<4;j++){let bx=cx+px*sd*2.5-ux*(j*1.25-.6),bz=cz+pz*sd*2.5-uz*(j*1.25-.6),mx=bx+px*sd*3.4,mz=bz+pz*sd*3.4;
+it(0xc23e16,bx,cy-.7,bz,mx,cy+.8,mz,.44);it(0xc23e16,mx,cy+.8,mz,mx+px*sd*2.2-ux*1,-1.7,mz+pz*sd*2.2-uz*1,.35)}
+let ex2=cx+px*sd*1.25+ux*2,ez2=cz+pz*sd*1.25+uz*2;it(0xc23e16,ex2,cy+1.2,ez2,ex2+ux*.7,cy+3,ez2+uz*.7,.19);ae(We,0x22282e,ex2+ux*.8,cy+3.2,ez2+uz*.8,.44,.44,.44)}}
+// 새우 조형물 (육지쪽 입구)
+{let cx=A[0]-ux*5.2-px*8.2,cz=A[1]-uz*5.2-pz*8.2;De(0x8a97a5,cx,-.6,cz,1.5,3.4,24);
+for(let k=0;k<9;k++){let a=k/8*2.5,x=cx+Math.sin(a)*2.5,z=cz+(Math.cos(a)-1)*1.7,y=3.4+Math.sin(a)*2.2-k*.12,r=1.05-k*.085;
+ae(We,k%2?0xf07840:0xf58a4e,x,y,z,r,r*.92,r)}
+ae(We,0xf58a4e,cx+2.9,5.1,cz-2.9,1.15,.32,1.5,0,.7);ae(We,0xf07840,cx+3.3,4.6,cz-2.4,.95,.28,1.3,0,1.1);
+ae(We,0x22282e,cx-.75,4.15,cz+.55,.24,.24,.24);ae(We,0x22282e,cx-.75,4.15,cz-.55,.24,.24,.24);
+it(0xd85a28,cx-.9,4.4,cz+.4,cx-3.6,6.4,cz+2.2,.07);it(0xd85a28,cx-.9,4.4,cz-.4,cx-3.6,6.4,cz-2.2,.07);
+for(let j=0;j<4;j++)it(0xd85a28,cx-.4+j*.65,3.1,cz+.7,cx-.9+j*.75,1.9,cz+1.7,.09)}
+// 다리 위 산책객
+for(let[t,c]of[[.22,0xd63a2e],[.38,0x2e6f8e],[.57,0xf2b134],[.74,0x2e8e6e],[.86,0x7a4a8e]]){let[x,z]=P(t),y=Y(t)+.2;De(c,x,y+.75,z,.34,1.5);ae(We,0xf2c49b,x,y+1.78,z,.34,.36,.34);De(0x333a42,x,y+.08,z,.4,.35)}
+sb("꽃게다리",3,7.6,31,11,"#c23e16");
+}
 }else if(n==="ganghwa"){
 // 분오리돈대 (초승달 성곽)
 for(let k=0;k<=14;k++){let a=-.9+k/14*1.8,x=-38+Math.sin(a)*13,z=16-Math.cos(a)*7;W(0x8a8578,x,2.6,z,3.4,5.2,2.2,0,-a);W(0x6e6a63,x,5.5,z,3.6,.7,2.5,0,-a);k%2===0&&W(0x5d594f,x,6.3,z,1.1,1,2.3,0,-a)}

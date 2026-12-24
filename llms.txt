@@ -1,6 +1,6 @@
 # G lab (지랩)
 
-> Mobile app studio by 최진영 (Jinyoung Choi) making RelayON, CatchCatch, and Animal Kindergarten (대롱대롱 동물유치원).
+> G lab (지랩) by 최진영 (Jinyoung Choi): 물결지도 (Mulgyeol Map), a Korean tide-table service showing today's low/high tide times for 12 coasts as a 3D map, plus mobile apps RelayON, CatchCatch, and Animal Kindergarten (대롱대롱 동물유치원).
 
 ## Overview
 - Developer: G lab (지랩), 최진영
@@ -8,9 +8,24 @@
 - Official Site: https://mulgyeolmap.com/ (https://mulgyeolmap.com/)
 - RelayON Official Site: https://relayon-69d6b.web.app/
 
+## 물결지도 (Mulgyeol Map) — 오늘 물때표
+- [물결지도](https://mulgyeolmap.com/mulgyeol/): 전국 12개 해안 오늘 간조·만조 시간, 밀물·썰물, 일출·일몰을 3D 지도로 보여주는 물때표. 각 지역 페이지 하단 주간 물때표에 오늘부터 7일 간조·만조 시각과 수위(cm)가 정적 HTML로 들어 있다. 시각은 한국 표준시(KST), 국립해양조사원 조석예보 기준이며 실시간 측정값과 다를 수 있다.
+- [인천 월미도 물때표](https://mulgyeolmap.com/mulgyeol/incheon/): 인천 월미도 물때표, 매일 20:00 드론쇼
+- [인천 마시안 갯벌 물때표](https://mulgyeolmap.com/mulgyeol/masian/): 마시안 갯벌 간조·만조, 갯벌체험장
+- [안산 대부도 물때표](https://mulgyeolmap.com/mulgyeol/daebudo/): 대부도 물때표
+- [화성 제부도 물때표](https://mulgyeolmap.com/mulgyeol/jebudo/): 제부도 바닷길 열림·닫힘과 물때표
+- [태안 안면도 물때표](https://mulgyeolmap.com/mulgyeol/anmyeondo/): 안면도 꽃지해변 물때표, 꽃게다리
+- [강화 동막해변 물때표](https://mulgyeolmap.com/mulgyeol/ganghwa/): 동막해변 갯벌 물때표
+- [부산 광안리 물때표](https://mulgyeolmap.com/mulgyeol/busan/): 광안리 물때표, 광안대교 야경
+- [부산 해운대 물때표](https://mulgyeolmap.com/mulgyeol/haeundae/): 해운대 물때표
+- [속초항 물때표](https://mulgyeolmap.com/mulgyeol/sokcho/): 속초 물때표
+- [목포항 물때표](https://mulgyeolmap.com/mulgyeol/mokpo/): 목포 물때표
+- [여수 돌산 물때표](https://mulgyeolmap.com/mulgyeol/yeosu/): 여수 물때표
+- [제주항 물때표](https://mulgyeolmap.com/mulgyeol/jeju/): 제주 물때표
+
 ## Apps
-- RelayON: Android app that automatically forwards matching SMS/MMS messages and selected app notifications (including KakaoTalk) to another phone number, Slack, Discord, or any HTTPS webhook. Read KakaoTalk notifications without read receipts. Google Play: https://play.google.com/store/apps/details?id=net.relayon.app
-- CatchCatch (캐치캐치): Claw machine and toy game with four playrooms (Woodland Kindergarten, Mega Toy Factory, Deep Sea Sanctuary, Lucky Key Playroom). Google Play: https://play.google.com/store/apps/details?id=net.relayon.clawarcade
+- [RelayON](https://play.google.com/store/apps/details?id=net.relayon.app): Android app that automatically forwards matching SMS/MMS messages and selected app notifications (including KakaoTalk) to another phone number, Slack, Discord, or any HTTPS webhook. Read KakaoTalk notifications without read receipts.
+- [CatchCatch (캐치캐치)](https://play.google.com/store/apps/details?id=net.relayon.clawarcade): Claw machine and toy game with four playrooms (Woodland Kindergarten, Mega Toy Factory, Deep Sea Sanctuary, Lucky Key Playroom).
 - Animal Kindergarten (대롱대롱 동물유치원): Animal kindergarten game by G lab.
 
 ## Support

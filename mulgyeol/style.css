@@ -477,3 +477,27 @@ body.mgScroll{overflow:auto}
 .nolGo .nolArrow{display:inline-block;animation:nolArrowNudge 1.8s ease-in-out infinite;will-change:transform}
 @keyframes nolArrowNudge{0%,60%,100%{transform:translateX(0)}75%{transform:translateX(3px)}88%{transform:translateX(1px)}}
 @media(prefers-reduced-motion:reduce){.nolGo .nolArrow{animation:none}}
+
+/* 한마디 말풍선 */
+#mgShout{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#fff7ec,#ffe9f2);box-shadow:0 6px 20px #e8439340,0 2px 6px #0a364426;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+#mgShout svg{width:24px;height:24px;filter:drop-shadow(0 1px 2px #e8439355)}
+#mgShout:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 9px 24px #e8439355,0 3px 8px #0a36442e}#mgShout:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){#mgShout{transition:none}}
+@media(max-width:670px),(max-height:540px){#mgShout{width:38px;height:38px}#mgShout svg{width:21px;height:21px}}
+#shoutBubble{position:fixed;left:50%;top:40%;transform:translate(-50%,-118%);white-space:nowrap;z-index:40;background:#fff;color:#19334e;padding:8px 13px;border-radius:16px;font-size:14px;font-weight:700;box-shadow:0 6px 20px #00273c33;pointer-events:none}
+#shoutBubble:after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border-width:7px 6px 0;border-color:#fff transparent transparent;border-style:solid}
+#shoutBubble.pop{animation:shoutPop .35s ease}
+@keyframes shoutPop{from{transform:translate(-50%,-118%) scale(.7);opacity:0}to{transform:translate(-50%,-118%) scale(1);opacity:1}}
+#shoutDlg{position:fixed;inset:0;z-index:60;background:rgba(10,35,55,.45);display:grid;place-items:end center}
+#shoutDlg[hidden]{display:none}
+.shoutCard{background:#fff;width:min(420px,calc(100vw - 24px));margin-bottom:18px;border-radius:20px;padding:20px;box-shadow:0 18px 50px #00273c55}
+.shoutCard h3{margin:0 0 6px;font-size:17px;color:#17334e}
+.shoutCard p{margin:0 0 12px;font-size:13px;color:#5b7186;line-height:1.5}
+.shoutRow{display:flex;align-items:center;gap:8px;border:2px solid #d7e6f2;border-radius:14px;padding:10px 14px}
+.shoutRow input{flex:1;border:0;outline:0;font:inherit;font-size:16px;font-weight:700;color:#17334e;background:transparent}
+#shoutCount{font-size:12px;color:#93a9bc}
+#shoutErr{min-height:18px;margin:8px 0 0;color:#d64545;font-size:13px;font-weight:700}
+.shoutBtns{display:flex;gap:8px;margin-top:12px}
+.shoutBtns button{flex:1;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;cursor:pointer}
+#shoutCancel{background:#eef4f9;color:#17334e}
+#shoutOk{background:linear-gradient(135deg,#0876ed,#0fb3c2);color:#fff}
+.shoutCard{box-sizing:border-box}.shoutRow{box-sizing:border-box}.shoutRow input{min-width:0}

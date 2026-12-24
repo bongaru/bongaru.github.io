@@ -569,3 +569,12 @@ body:has(dialog[open]) #mgPinLayer,body:has(dialog[open]) #mgPinsBtn{display:non
 
 /* 해안 선택 등 다이얼로그가 열리면 시설 이모지를 숨겨 메뉴 앞에 나오지 않게 */
 body:has(dialog[open]) #facBtn,body:has(dialog[open]) #masianBtn,body:has(dialog[open]) #sokchoBtn{display:none!important}
+
+/* stay card close button slightly bigger */
+#nolClose{width:28px;height:28px;top:5px;right:6px;font-size:18px}
+#nolShuffle{right:38px}
+#nolCard h2{padding-right:62px}
+@media(max-width:670px){
+#nolClose{width:27px;height:27px;top:4px;right:5px;font-size:17px}
+#nolShuffle{right:35px}
+}

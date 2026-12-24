@@ -4980,3 +4980,51 @@ fetch("/mulgyeol/pins.json").then(r=>r.ok?r.json():null).then(data=>{
  b.onclick=open;
  if(new URLSearchParams(location.search).get("facility")==="1")setTimeout(open,600);
 }catch(e){}})();
+
+/* 시설 이모지 3D 고정: 처음 화면 위치를 3D 지점으로 역산해 카메라 회전·이동·줌을 따라간다 */
+(()=>{try{
+ const btn=document.querySelector("#masianBtn,#sokchoBtn,#facBtn");if(!btn)return;
+ const r0=btn.getBoundingClientRect();
+ const sx=(r0.left+r0.width/2)/innerWidth, sy=(r0.bottom)/innerHeight; /* 버튼 아래쪽(시설 지점) 기준 */
+ let anchor=null,lastKey="",stableSince=0;
+ function capture(cam){
+  cam.updateMatrixWorld();
+  const pr=cam.projectionMatrix.elements,mw=cam.matrixWorld.elements;
+  const nx=sx*2-1, ny=1-sy*2;
+  /* 직교 카메라: NDC -> 뷰 좌표 (vz=0 평면의 한 점) */
+  const vx=(nx-(pr[8]||0))/pr[0], vy=(ny-(pr[9]||0))/pr[5];
+  const px=mw[0]*vx+mw[4]*vy+mw[12], py=mw[1]*vx+mw[5]*vy+mw[13], pz=mw[2]*vx+mw[6]*vy+mw[14];
+  const dx=mw[8],dy=mw[9],dz=mw[10]; /* 카메라 뒤쪽 방향 */
+  const targetY=3.2;
+  if(Math.abs(dy)<1e-6)return null;
+  const t=(targetY-py)/dy;
+  return{x:px+dx*t,y:targetY,z:pz+dz*t};
+ }
+ function frame(now){
+  requestAnimationFrame(frame);
+  const cam=window.__mgCam;if(!cam)return;
+  cam.updateMatrixWorld();
+  if(!anchor){
+   const key=cam.matrixWorldInverse.elements.map(v=>v.toFixed(4)).join(",");
+   if(key!==lastKey){lastKey=key;stableSince=now;return}
+   if(now-stableSince<450)return; /* 기본 뷰가 자리 잡은 뒤 고정 */
+   anchor=capture(cam);if(!anchor)return;
+   btn.dataset.anchor3d=anchor.x.toFixed(2)+","+anchor.y+","+anchor.z.toFixed(2);
+  }
+  const e=cam.matrixWorldInverse.elements,pr=cam.projectionMatrix.elements;
+  const vx=e[0]*anchor.x+e[4]*anchor.y+e[8]*anchor.z+e[12],
+        vy=e[1]*anchor.x+e[5]*anchor.y+e[9]*anchor.z+e[13],
+        vz=e[2]*anchor.x+e[6]*anchor.y+e[10]*anchor.z+e[14],
+        vw=e[3]*anchor.x+e[7]*anchor.y+e[11]*anchor.z+e[15];
+  const cx=pr[0]*vx+pr[4]*vy+pr[8]*vz+pr[12]*vw,
+        cy=pr[1]*vx+pr[5]*vy+pr[9]*vz+pr[13]*vw,
+        cw=pr[3]*vx+pr[7]*vy+pr[11]*vz+pr[15]*vw;
+  if(!cw||vz>0){btn.style.visibility="hidden";return}
+  const nx=cx/cw,ny=cy/cw;
+  if(Math.abs(nx)>.97||ny>.95||ny<-.97){btn.style.visibility="hidden";return}
+  btn.style.visibility="visible";
+  btn.style.left=((nx+1)/2*innerWidth)+"px";
+  btn.style.top=((1-ny)/2*innerHeight)+"px";
+ }
+ requestAnimationFrame(frame);
+}catch(e){}})();

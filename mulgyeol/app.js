@@ -4684,7 +4684,7 @@ if(t.length<2){err.textContent="두 글자 이상 적어주세요.";return}
 if(bad(t)){err.textContent="욕설·개인정보·광고·비난 문구는 등록할 수 없어요.";return}
 const today=new Date().toDateString();
 if(localStorage.getItem("mgShoutDay")===today&&!DEMO){err.textContent="오늘은 이미 등록했어요. 내일 다시 와주세요.";return}
-if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,region:REGION})});const j=await r.json();if(!r.ok){err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
+if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,region:REGION,deviceId:(()=>{try{let d=localStorage.getItem("mgShoutDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem("mgShoutDev",d)}return d}catch(e){return undefined}})()})});const j=await r.json();if(!r.ok){err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
 localStorage.setItem("mgShoutDay",today);msgs.push(t);dlg.hidden=true;input.value="";cnt.textContent="0/12";show(t)};
 })();
 /* 해안 위험 속보: Open-Meteo 파고·돌풍 (무료·키 불필요). 위험=파고3m↑ 또는 돌풍25m/s↑, 주의=파고2m↑ 또는 돌풍20m/s↑. ?danger=1 미리보기 */

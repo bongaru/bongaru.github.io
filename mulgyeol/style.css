@@ -591,3 +591,21 @@ body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[o
 body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #mgPinLayer,
 body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #mgPushWrap,
 body:has(#facCard,#masianCard,#sokchoCard,#mgPinCard,#weatherInfo[open],#about[open]) #speech{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* stay card close button same size as refresh button */
+#nolClose{width:24px;height:24px;top:7px;right:8px;font-size:15px;line-height:1;background:transparent;color:#7d8fa0;display:grid;place-items:center;padding:0}
+#nolShuffle{right:36px}
+#nolCard h2{padding-right:56px}
+@media(max-width:670px){
+#nolClose{width:22px;height:22px;top:6px;right:7px;font-size:14px;background:transparent}
+#nolShuffle{right:32px}
+}
+
+/* stay card close glyph visually same size as refresh glyph */
+#nolClose{font-size:23px;font-weight:500}
+@media(max-width:670px){
+#nolClose{font-size:21px}
+}
+
+/* stay card close glyph vertical center aligned with refresh glyph */
+#nolClose{transform:translateY(-3px)}

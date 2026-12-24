@@ -501,3 +501,17 @@ body.mgScroll{overflow:auto}
 #shoutCancel{background:#eef4f9;color:#17334e}
 #shoutOk{background:linear-gradient(135deg,#0876ed,#0fb3c2);color:#fff}
 .shoutCard{box-sizing:border-box}.shoutRow{box-sizing:border-box}.shoutRow input{min-width:0}
+#mgDanger{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:80;border-radius:16px;padding:14px 44px 12px 16px;color:#fff;font-size:19px;font-weight:900;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.35);box-sizing:border-box}
+#mgDanger small{display:block;font-size:13px;font-weight:700;opacity:.92;margin-top:2px}
+#mgDanger button{position:absolute;right:8px;top:8px;border:0;background:rgba(255,255,255,.25);color:#fff;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer}
+#mgDanger.danger{background:linear-gradient(135deg,#e11d2e,#b91c1c);animation:mgDangerPulse 1s ease-in-out infinite}
+#mgDanger.warn{background:linear-gradient(135deg,#f59e0b,#ea580c);font-size:16px}
+@keyframes mgDangerPulse{0%,100%{box-shadow:0 0 0 0 rgba(225,29,46,.0),0 10px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 8px rgba(225,29,46,.45),0 10px 30px rgba(0,0,0,.35)}}
+body.mgDangerOn::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:79;border:5px solid rgba(225,29,46,.85);box-sizing:border-box;animation:mgDangerEdge 1s ease-in-out infinite}
+@keyframes mgDangerEdge{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#mgDanger.danger,body.mgDangerOn::after{animation:none}}
+
+body.mgAlertOn #nolCard{display:none!important}
+
+/* card countdown: small muted seconds beside the card label */
+#nolCount{font-weight:600;color:#a9bcc9;font-variant-numeric:tabular-nums}

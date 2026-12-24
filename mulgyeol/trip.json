@@ -1,0 +1,302 @@
+{
+ "incheon": {
+  "hotels": [
+   {
+    "name": "인천 하버파크 호텔",
+    "price": 85497,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=988279&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://yaimg.yanolja.com/v5/2023/07/10/14/64ac12aa4dccd2.41094162.jpg",
+    "rating": 4.3,
+    "reviews": 670,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "월미도 유람선",
+    "price": 19100,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/wolmido-cruise-155032533?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://dimg04.c-ctrip.com/images/1lo6m12000srm6wp120FF_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 5.0,
+    "reviews": 1,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "masian": {
+  "hotels": [
+   {
+    "name": "호텔 파크우드 인천",
+    "price": 40168,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=688825&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.0,
+    "reviews": 190,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "영종씨사이드 레일바이크",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/yeongjong-sea-side-rail-bike-129757518?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ5f12000h0f3qvp8AB2_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 5.0,
+    "reviews": 3,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "busan": {
+  "hotels": [
+   {
+    "name": "호텔 호메르스 광안리",
+    "price": 90927,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=1171946&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://yaimg.yanolja.com/v5/2022/09/15/14/6323378cf12a13.91240993.jpg",
+    "rating": 4.5,
+    "reviews": 929,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "부산 요트 투어",
+    "price": 22800,
+    "url": "https://kr.trip.com/things-to-do/detail/96899974?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://dimg04.tripcdn.com/images/1o53s12000gig3zaiB24B_C_150_140.jpg_.webp?_fr=wc",
+    "rating": 4.5,
+    "reviews": 258,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "haeundae": {
+  "hotels": [
+   {
+    "name": "그랜드 조선 부산",
+    "price": 369504,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=67688375&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://yaimg.yanolja.com/v5/2026/11/10/05/6af2b26f164ad1.00305614.jpg",
+    "rating": 4.8,
+    "reviews": 883,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "해운대 블루라인파크",
+    "price": 7200,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/haeundae-blueline-park-131154386?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 5069,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "sokcho": {
+  "hotels": [
+   {
+    "name": "롯데리조트 속초",
+    "price": 200240,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=12041327&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://yaimg.yanolja.com/v5/2022/09/22/13/632c5d856b4b80.79867824.jpg",
+    "rating": 4.5,
+    "reviews": 270,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "설악산 케이블카",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/sokcho-si/seoraksan-cable-car-99823?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 27,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "mokpo": {
+  "hotels": [
+   {
+    "name": "호텔현대 바이 라한 목포",
+    "price": 90291,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=2324162&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://yaimg.yanolja.com/v5/2022/11/15/12/63737f55635af0.46061272.JPG",
+    "rating": 4.3,
+    "reviews": 160,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "목포해상케이블카",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/mokpo/mokpo-cable-car-gohado-stop-147455424?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ7212000if278xi822B_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 3.4,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "yeosu": {
+  "hotels": [
+   {
+    "name": "소노캄 여수",
+    "price": 216340,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=1982952&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://yaimg.yanolja.com/v5/2026/11/30/01/6b0ccd9d82b263.21312089.jpg",
+    "rating": 4.6,
+    "reviews": 206,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "아쿠아플라넷 여수",
+    "price": 31000,
+    "url": "https://kr.trip.com/travel-guide/attraction/yeosu/aqua-planet-yeosu-15046129?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0ww5v12000agbnh1t5C1E_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.7,
+    "reviews": 104,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "jeju": {
+  "hotels": [
+   {
+    "name": "제주신화월드",
+    "price": 138689,
+    "url": "https://kr.trip.com/hotels/seogwipo-hotel-detail-25673737/shinhwa-jeju-shinhwa-world-hotel-resorts/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://yaimg.yanolja.com/v5/2025/12/15/03/693f7d2208f6b9.74637934.jpg",
+    "rating": null,
+    "reviews": null,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "아쿠아플라넷 제주",
+    "price": 37600,
+    "url": "https://kr.trip.com/travel-guide/attraction/seogwipo/aqua-planet-jeju-10570794?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://dimg04.tripcdn.com/images/1lo5t12000c3w0za64B82.jpg",
+    "rating": 4.6,
+    "reviews": 1233,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "daebudo": {
+  "hotels": [
+   {
+    "name": "더헤븐 리조트 대부도",
+    "price": 488209,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=101904468&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.2,
+    "reviews": 28,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "대부도",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/ansan/daebudo-81757753?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.6,
+    "reviews": 10,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "jebudo": {
+  "hotels": [
+   {
+    "name": "스위트호텔 제부도",
+    "price": 53357,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=58613806&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 3.2,
+    "reviews": 10,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "제부도해상케이블카 서해랑",
+    "price": 21000,
+    "url": "https://kr.trip.com/travel-guide/attraction/hwaseong-si/seohaerang-jebu-marine-cable-car-136470511?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "anmyeondo": {
+  "hotels": [
+   {
+    "name": "아일랜드 리솜 안면도",
+    "price": 302758,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=113590806&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.0,
+    "reviews": 12,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "안면도자연휴양림",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/taean-gun/anmyeondo-recreational-forest-58333645?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ6312000h0dqgz945A7_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.3,
+    "reviews": 4,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ },
+ "ganghwa": {
+  "hotels": [
+   {
+    "name": "바다요정펜션 강화",
+    "price": null,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=103825921&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://yaimg.yanolja.com/v5/2025/06/16/06/684fbb14a2abb7.33417256.jpg",
+    "rating": 4.5,
+    "reviews": 358,
+    "provider": "trip"
+   }
+  ],
+  "leisure": [
+   {
+    "name": "강화루지",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/ganghwa-luge-147273819?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   }
+  ]
+ }
+}

@@ -619,3 +619,22 @@ body:has(#facCard:not([hidden]),#masianCard:not([hidden]),#sokchoCard:not([hidde
 .shoutDoneBubble{position:relative;max-width:100%;background:#eaf6ff;color:#17334e;border:2px solid #bfe3f7;border-radius:16px;padding:14px 20px;font-size:19px;font-weight:800;text-align:center;word-break:keep-all}
 .shoutDoneBubble:after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-8px;border-width:9px 8px 0;border-color:#bfe3f7 transparent transparent;border-style:solid}
 #shoutDoneNote{margin:14px 0 0;text-align:center;color:#1d8a4e;font-size:13.5px;font-weight:800}
+
+/* '실제 경계와 다름' 칩 전체 클릭 (느낌표 표시는 유지) */
+#safety{cursor:pointer}
+
+/* 갯벌 안전 안내·해안 선택 팝업이 열릴 때도 숙소 카드·메뉴 숨김 */
+body:has(#mudHelp[open],#places[open]) #nolCard{display:none!important}
+body:has(#mudHelp[open],#places[open]) #menus,
+body:has(#mudHelp[open],#places[open]) #facBtn,
+body:has(#mudHelp[open],#places[open]) #masianBtn,
+body:has(#mudHelp[open],#places[open]) #sokchoBtn,
+body:has(#mudHelp[open],#places[open]) #mgShare,
+body:has(#mudHelp[open],#places[open]) #mgShout,
+body:has(#mudHelp[open],#places[open]) #mgPinsBtn,
+body:has(#mudHelp[open],#places[open]) #mgPinLayer,
+body:has(#mudHelp[open],#places[open]) #mgPushWrap,
+body:has(#mudHelp[open],#places[open]) #speech{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* 명소 핀(주요시설 표시)이 메뉴 버튼에 가려지지 않게 메뉴보다 위에 (숙소 카드·LED 간판과 겹치면 JS가 핀을 숨김) */
+#mgPinLayer{z-index:62}

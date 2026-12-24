@@ -1,24 +1,109 @@
 {
  "checkedAt": "2026-12-24",
- "note": "status=verified인 장소만 화면에 표시한다. draft는 확장 후보 초안으로, 주소·영업·폐업 여부를 검증한 뒤 verified로 바꿔야 표시된다. scene은 3D 모형 좌표[x,z]이며 실제 지리 좌표가 아니다(모형이 축척이 아니므로 해안을 따라 펼친 위치). lat/lng는 길찾기 링크용 실제 좌표다.",
+ "note": "status=verified인 장소만 화면에 표시한다. 2026-12-24 전 12개 지역 검증 완료(광안리 7곳 + 나머지 11개 지역 각 5~6곳). scene은 3D 모형 좌표[x,z]이며 실제 지리 좌표가 아니다(모형이 축척이 아니므로 해안을 따라 펼친 위치). lat/lng는 길찾기 링크용 실제 좌표다.",
  "regions": {
   "anmyeondo": {
    "label": "안면도",
    "places": [
     {
+     "id": "kkotji-beach",
      "category": "sight",
-     "name": "꽃지해변",
-     "status": "draft"
+     "name": "꽃지해수욕장",
+     "short": "꽃지해변",
+     "desc": "약 3.2km 백사장과 할미·할아비 바위가 있는 해변으로 일몰 풍경으로 알려져 있어요.",
+     "address": "충청남도 태안군 안면읍 꽃지해안로 310",
+     "hours": "상시 개방 · 연중무휴",
+     "lat": 36.501366,
+     "lng": 126.334664,
+     "source": {
+      "label": "충남관광 공식",
+      "url": "https://tour.chungnam.go.kr/prog/trsrcn/kor/sub02_01_02/view.do?trsrcnNo=1108"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
-     "category": "food",
-     "name": "방포항",
-     "status": "draft"
-    },
-    {
+     "id": "kkotge-bridge",
      "category": "sight",
      "name": "꽃게다리(대하랑꽃게랑 인도교)",
-     "status": "draft"
+     "short": "꽃게다리",
+     "desc": "드르니항과 백사장항을 잇는 약 250m 해상 인도교로, 양쪽 입구에 꽃게와 새우 조형물이 있어요.",
+     "address": "충청남도 태안군 안면읍 백사장1길 102-17",
+     "hours": "상시 개방 안내 · 기상 상황 방문 전 확인",
+     "lat": 36.5665,
+     "lng": 126.3285,
+     "source": {
+      "label": "해양수산부 바다온",
+      "url": "https://badaon.or.kr/seantour_map/travel/destination/detail.do?destId=FCID001413"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
+    },
+    {
+     "id": "anmyeondo-recreation-forest",
+     "category": "sight",
+     "name": "안면도자연휴양림",
+     "short": "자연휴양림",
+     "desc": "안면도 송림 사이에 있는 휴양림으로 산책로와 숲속의집 숙박시설을 운영해요. 겨울에는 관람시간이 짧아요.",
+     "address": "충청남도 태안군 안면읍 안면대로 3195-6",
+     "hours": "11~2월 09:00~17:00 · 3~10월 ~18:00",
+     "lat": 36.49749,
+     "lng": 126.36021,
+     "source": {
+      "label": "충청남도 안면도 자연휴양림 이용안내",
+      "url": "https://chungnam.go.kr/taean/main/contents.do?menuNo=7300016"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
+    },
+    {
+     "id": "bangpo-port",
+     "category": "food",
+     "name": "방포항",
+     "short": "방포항",
+     "desc": "꽃지해변과 이어지는 작은 어항으로 해산물 먹거리와 일몰 풍경을 함께 즐길 수 있어요.",
+     "address": "충청남도 태안군 안면읍 방포항길 64",
+     "hours": "항구 상시 방문 가능 · 식당 시간 방문 전 확인",
+     "lat": 36.508,
+     "lng": 126.333,
+     "source": {
+      "label": "태안군청 오감관광",
+      "url": "https://www.taean.go.kr/prog/tursmCn/tour/sub02_04_11/view.do?cntno=53"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "id": "ttanttuk-restaurant",
+     "category": "food",
+     "name": "딴뚝통나무집식당",
+     "short": "딴뚝통나무집",
+     "desc": "꽃지해변과 자연휴양림 인근에서 게국지와 게장, 꽃게탕 등을 파는 식당이에요.",
+     "address": "충청남도 태안군 안면읍 조운막터길 23-22",
+     "hours": "평일 09:00~20:00 · 주말 08:50~20:00 안내",
+     "lat": 36.492,
+     "lng": 126.355,
+     "source": {
+      "label": "딴뚝통나무집식당 공식 홈페이지",
+      "url": "http://www.ttanttuk.co.kr/about.htm"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -167,19 +252,104 @@
    "label": "대부도",
    "places": [
     {
+     "address": "경기도 안산시 단원구 대부황금로 1531",
      "category": "sight",
-     "name": "구봉도 낙조전망대",
-     "status": "draft"
+     "desc": "시화방조제를 건너 대부도에 들어서면 만나는 해변으로, 해송 숲과 갯벌이 있어요.",
+     "hours": "상시 개방 · 기상특보 시 출입통제 가능",
+     "id": "bangameori-beach",
+     "lat": 37.2895,
+     "lng": 126.5775,
+     "name": "방아머리해변",
+     "short": "방아머리해변",
+     "source": {
+      "label": "한국관광공사 열린관광",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=78b46e2f-c927-4dcd-b285-82e44b58865d"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "address": "경기도 안산시 단원구 대부황금로 5-20",
      "category": "sight",
-     "name": "방아머리 해변",
-     "status": "draft"
-    },
-    {
-     "category": "food",
+     "desc": "대부도 서쪽 끝의 항구로, 물때에 따라 누에섬으로 이어지는 바닷길이 드러나요.",
+     "hours": "상시 개방 · 누에섬 바닷길은 물때 확인",
+     "id": "tando-port",
+     "lat": 37.1905,
+     "lng": 126.6457,
      "name": "탄도항",
-     "status": "draft"
+     "short": "탄도항",
+     "source": {
+      "label": "경기관광플랫폼",
+      "url": "https://ggtour.or.kr/travel-info/tourism-info/7259f63a-746a-11ee-b910-0242ac120002"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "경기도 안산시 단원구 대부황금로 1546",
+     "category": "sight",
+     "desc": "방아머리 인근의 수변공원으로, 자연형 수로와 메타세콰이아 산책로가 조성돼 있어요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "daebu-badahyanggi-theme-park",
+     "lat": 37.28324,
+     "lng": 126.57812,
+     "name": "대부바다향기테마파크",
+     "short": "바다향기테마파크",
+     "source": {
+      "label": "경기관광플랫폼",
+      "url": "https://ggtour.or.kr/travel-info/tourism-info/7259b403-746a-11ee-b910-0242ac120002"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "경기도 안산시 단원구 대선로 10",
+     "category": "food",
+     "desc": "대부도 칼국수 거리권의 칼국수 전문점으로, 해물칼국수와 백합칼국수를 내요.",
+     "hours": "08:30~20:30 · 매주 화요일 휴무 안내",
+     "id": "16ho-wonjo-halmeoni-kalguksu",
+     "lat": 37.27058,
+     "lng": 126.571121,
+     "name": "16호원조할머니칼국수",
+     "short": "원조할머니칼국수",
+     "source": {
+      "label": "한국관광공사 대한민국 구석구석",
+      "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=0fa80130-a16b-463c-8205-864f9867f11c"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "경기도 안산시 단원구 대부황금로 1277",
+     "category": "food",
+     "desc": "칼국수와 간장게장을 함께 내는 대부도의 한식당이에요.",
+     "hours": "08:00~20:00 · 매주 수요일 휴무 안내",
+     "id": "hwanggeum-son-kalguksu",
+     "lat": 37.270533,
+     "lng": 126.571732,
+     "name": "황금손칼국수 간장게장",
+     "short": "황금손칼국수",
+     "source": {
+      "label": "한국관광공사 관광정보 기반 ktourmap",
+      "url": "https://www.ktourmap.com/spotDetails.jsp?contentId=2781774"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -187,19 +357,104 @@
    "label": "강화 동막",
    "places": [
     {
+     "id": "dongmak-beach",
      "category": "sight",
      "name": "동막해변",
-     "status": "draft"
+     "short": "동막해변",
+     "desc": "백사장과 소나무 숲, 썰물 때 드러나는 넓은 갯벌을 함께 만나는 강화 남쪽 해변이에요. 야영·샤워 시설은 계절 운영이에요.",
+     "address": "인천광역시 강화군 화도면 해안남로 1481",
+     "hours": "상시 개방 · 연중무휴",
+     "lat": 37.596,
+     "lng": 126.461,
+     "source": {
+      "label": "강화군청 강화로그",
+      "url": "https://www.ganghwa.go.kr/tour/travel/trspt/trsptAllDetail.do?content_id=127291&trsptdiv=seaside"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "id": "bunori-watchtower",
      "category": "sight",
-     "name": "분오리돈대",
-     "status": "draft"
+     "name": "강화 분오리돈대",
+     "short": "분오리돈대",
+     "desc": "1679년에 쌓은 돈대 중 하나로 동막해변 옆 언덕에서 갯벌과 바다를 내려다볼 수 있어요.",
+     "address": "인천광역시 강화군 화도면 사기리 산 185-1",
+     "hours": "상시 개방 · 연중무휴",
+     "lat": 37.592,
+     "lng": 126.455,
+     "source": {
+      "label": "인천투어 공식",
+      "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21112609185968450"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
     },
     {
+     "id": "dongmak-tidal-flat-experience",
      "category": "sight",
-     "name": "동막 갯벌체험장",
-     "status": "draft"
+     "name": "동막갯벌체험장",
+     "short": "갯벌체험장",
+     "desc": "동막해변 갯벌에서 생태 체험을 하는 장소로 물때와 계절에 따라 운영이 달라져요. 겨울 운영은 방문 전 확인하세요.",
+     "address": "인천광역시 강화군 화도면 해안남로 1481",
+     "hours": "물때·계절별 운영 · 방문 전 확인",
+     "lat": 37.59265,
+     "lng": 126.45817,
+     "source": {
+      "label": "강화군청 동막해변 안내",
+      "url": "https://www.ganghwa.go.kr/tour/travel/trspt/trsptAllDetail.do?trspt_seq=148"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
+    },
+    {
+     "id": "haenamhoe-jogaegui",
+     "category": "food",
+     "name": "해남회조개구이 강화도 동막해수욕장점",
+     "short": "해남회조개구이",
+     "desc": "동막해변 바로 앞 해안남로에서 조개구이와 바지락칼국수 등을 파는 식당이에요.",
+     "address": "인천광역시 강화군 화도면 해안남로 1476",
+     "hours": "매일 10:00~24:00 안내 · 방문 전 확인",
+     "lat": 37.5955,
+     "lng": 126.462,
+     "source": {
+      "label": "강화군청 강화로그 음식",
+      "url": "https://www.ganghwa.go.kr/tour/locinfo/food/foodDetail.do?loc_seq=2026&order=name2"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "id": "dongmak-haemul-kalguksu",
+     "category": "food",
+     "name": "동막해물칼국수",
+     "short": "동막해물칼국수",
+     "desc": "동막해변 인근에서 해물샤브칼국수 등을 파는 식당이에요.",
+     "address": "인천광역시 강화군 화도면 해안남로 1470",
+     "hours": "월~금 10:00~20:00 · 토·일 09:00~21:00 안내",
+     "lat": 37.595,
+     "lng": 126.463,
+     "source": {
+      "label": "최근 업데이트 장소 정보",
+      "url": "https://place.hongsi.io/p/5aa756ad-3659-4384-ab54-9e8a1cabd53c"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -207,24 +462,124 @@
    "label": "해운대",
    "places": [
     {
+     "address": "부산광역시 해운대구 해운대해변로 264",
      "category": "sight",
+     "desc": "해운대구의 대표 해수욕장으로 백사장과 관광안내소가 있어요.",
+     "hours": "연중무휴 · 해수욕 운영은 여름철",
+     "id": "haeundae-beach",
+     "lat": 35.159114,
+     "lng": 129.1603,
      "name": "해운대해수욕장",
-     "status": "draft"
+     "short": "해운대해수욕장",
+     "source": {
+      "label": "Visit Busan",
+      "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=373"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "address": "부산광역시 해운대구 동백로 99",
      "category": "sight",
-     "name": "동백섬",
-     "status": "draft"
+     "desc": "해운대해수욕장 서쪽 끝의 동백섬 해안산책로와 2005년 APEC 정상회의장인 누리마루가 있어요.",
+     "hours": "동백섬 상시 · 누리마루 09:00~18:00",
+     "id": "dongbaekseom",
+     "lat": 35.1535,
+     "lng": 129.1518,
+     "name": "동백섬·누리마루 APEC하우스",
+     "short": "동백섬",
+     "source": {
+      "label": "Visit Busan",
+      "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=284"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
     },
     {
-     "category": "food",
-     "name": "해운대 전통시장",
-     "status": "draft"
+     "address": "부산광역시 해운대구 달맞이길62번길 13",
+     "category": "sight",
+     "desc": "해변열차와 스카이캡슐을 탈 수 있는 미포 정거장으로 해운대해수욕장과 동백섬을 조망할 수 있어요.",
+     "hours": "동절기 해변열차 09:00~19:00 · 스카이캡슐 ~18:00 안내",
+     "id": "mipo-station",
+     "lat": 35.1618,
+     "lng": 129.1725,
+     "name": "해운대블루라인파크 미포정거장",
+     "short": "미포정거장",
+     "source": {
+      "label": "해운대블루라인파크 공식",
+      "url": "https://www.bluelinepark.com/tourFacilityView.do?idx=12"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
     },
     {
+     "address": "부산광역시 해운대구 청사포로 167",
+     "category": "sight",
+     "desc": "청사포 해안에서 바다 쪽으로 뻗은 전망대로 옛 동해남부선 구간 산책로 중간에 있어요.",
+     "hours": "12~2월 09:00~20:00 · 연중무휴",
+     "id": "cheongsapo-daritdol",
+     "lat": 35.1665,
+     "lng": 129.1915,
+     "name": "청사포 다릿돌전망대",
+     "short": "다릿돌전망대",
+     "source": {
+      "label": "해운대구청",
+      "url": "https://www.haeundae.go.kr/tour/board/view.do?boardId=BBS_0000103&dataSid=3004344&menuCd=DOM_000000301001000000&startPage=1"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "부산광역시 해운대구 중동1로 42-16",
      "category": "food",
-     "name": "미포",
-     "status": "draft"
+     "desc": "해운대해수욕장 인근 전통시장으로 먹거리와 상점이 모여 있어요.",
+     "hours": "09:00~22:00 · 점포별 상이",
+     "id": "haeundae-market",
+     "lat": 35.160832,
+     "lng": 129.160741,
+     "name": "해운대시장",
+     "short": "해운대시장",
+     "source": {
+      "label": "Visit Busan",
+      "url": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201003001000&uc_seq=294"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "부산광역시 해운대구 해운대해변로 333",
+     "category": "food",
+     "desc": "해운대해변로에 있는 갈비 전문점으로 생갈비와 양념갈비가 대표 메뉴로 안내돼요.",
+     "hours": "11:30~22:00 · 준비시간 15:00~17:00",
+     "id": "haeundae-galbi",
+     "lat": 35.1615,
+     "lng": 129.171,
+     "name": "해운대암소갈비집",
+     "short": "암소갈비집",
+     "source": {
+      "label": "해운대암소갈비집 공식",
+      "url": "https://www.haeundaegalbi.com/home-1"
+     },
+     "scene": [
+      30,
+      6
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -232,24 +587,124 @@
    "label": "인천 월미도",
    "places": [
     {
+     "address": "인천광역시 제물포구 월미로 131-22",
      "category": "sight",
+     "desc": "월미산을 중심으로 조성된 공원으로 전망대와 전통정원, 한국이민사박물관이 있어요.",
+     "hours": "11~2월 05:00~22:00 · 3~10월 ~23:00 · 연중무휴",
+     "id": "wolmi-park",
+     "lat": 37.474968,
+     "lng": 126.604379,
      "name": "월미공원",
-     "status": "draft"
+     "short": "월미공원",
+     "source": {
+      "label": "인천투어",
+      "url": "https://itour.incheon.go.kr/thmtour/rcmdtour/detail.do?cotId=ITA21120117061585182"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "address": "인천광역시 제물포구 월미문화로 81",
      "category": "sight",
-     "name": "월미 놀이공원",
-     "status": "draft"
+     "desc": "월미도에 있는 놀이공원으로 관람차와 각종 놀이기구가 있어요.",
+     "hours": "평일 12:00~22:00 · 주말·공휴일 11:00~22:00 안내",
+     "id": "wolmi-jjangland",
+     "lat": 37.4719,
+     "lng": 126.5972,
+     "name": "월미짱랜드",
+     "short": "월미짱랜드",
+     "source": {
+      "label": "인천투어",
+      "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122716190601298"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
     },
     {
-     "category": "food",
-     "name": "차이나타운",
-     "status": "draft"
+     "address": "인천광역시 제물포구 제물량로 269",
+     "category": "sight",
+     "desc": "월미도를 순환하는 관광 모노레일로 월미바다역에서 출발해 공원역·문화의거리역·박물관역을 지나요.",
+     "hours": "11~3월 10:00~18:00 · 매주 월요일 휴무",
+     "id": "wolmi-sea-train",
+     "lat": 37.47541,
+     "lng": 126.61653,
+     "name": "월미바다열차 월미바다역",
+     "short": "월미바다열차",
+     "source": {
+      "label": "인천교통공사",
+      "url": "https://www.ictr.or.kr/main/wst/time.jsp"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
     },
     {
+     "address": "인천광역시 제물포구 차이나타운로59번길 20",
      "category": "food",
+     "desc": "인천항 개항 이후 형성된 화교 거리로 중식당과 상점이 모여 있어요.",
+     "hours": "거리 상시 개방 · 점포별 시간 상이",
+     "id": "incheon-chinatown",
+     "lat": 37.47559,
+     "lng": 126.61788,
+     "name": "인천 차이나타운",
+     "short": "차이나타운",
+     "source": {
+      "label": "한국관광공사 열린관광",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=484571df-2071-4905-96fd-30d70cd5ee53"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "인천광역시 제물포구 차이나타운로 43",
+     "category": "food",
+     "desc": "차이나타운의 중식당으로 공화춘짜장면과 짬뽕이 대표 메뉴로 안내돼요.",
+     "hours": "10:00~21:00 · 연중무휴 안내",
+     "id": "gonghwachun",
+     "lat": 37.4748,
+     "lng": 126.6183,
+     "name": "공화춘",
+     "short": "공화춘",
+     "source": {
+      "label": "인천투어",
+      "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121017064750125"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "인천광역시 제물포구 우현로49번길 11-5",
+     "category": "food",
+     "desc": "신포동에 있는 상설시장으로 식품과 잡화 점포가 모여 있어요.",
+     "hours": "10:00~21:00 · 점포별 상이",
+     "id": "sinpo-market",
+     "lat": 37.4712,
+     "lng": 126.622,
      "name": "신포국제시장",
-     "status": "draft"
+     "short": "신포시장",
+     "source": {
+      "label": "인천투어",
+      "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122715161333869"
+     },
+     "scene": [
+      30,
+      6
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -257,19 +712,104 @@
    "label": "제부도",
    "places": [
     {
+     "id": "jebudo-sea-road",
      "category": "sight",
      "name": "제부도 바닷길",
-     "status": "draft"
+     "short": "바닷길",
+     "desc": "송교리와 제부리를 잇는 약 2.3km 길로, 물때에 따라 바닷물이 갈라지며 통행 가능 시간이 달라져요. 방문 날짜의 통행시간을 화성시 안내에서 먼저 확인하세요.",
+     "address": "경기도 화성시 서신면 해안길 421-12",
+     "hours": "물때에 따라 변동 · 방문 전 통행시간표 확인",
+     "lat": 37.175,
+     "lng": 126.638,
+     "source": {
+      "label": "화성특례시청 제부도 통행시간",
+      "url": "https://www.hscity.go.kr/www/jebudo/BD_selectPassingTime.do?pageId=K003002000"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "id": "maebawi-rock",
      "category": "sight",
-     "name": "매바위",
-     "status": "draft"
+     "name": "제부도 매바위",
+     "short": "매바위",
+     "desc": "제부도 남쪽 해변 끝자락의 바위군으로, 간조 때 모래와 자갈길로 가까이 갈 수 있어요. 만조 때는 바다에 떠 있는 섬처럼 보여요.",
+     "address": "경기도 화성시 서신면 제부리",
+     "hours": "상시 개방 · 간조 때 접근 가능",
+     "lat": 37.156295,
+     "lng": 126.617888,
+     "source": {
+      "label": "한국관광공사 대한민국 구석구석",
+      "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=d4317329-7ec8-4fa5-a705-92160d967b2d"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
     },
     {
+     "id": "jebudo-lighthouse",
      "category": "sight",
-     "name": "제부도 등대",
-     "status": "draft"
+     "name": "제부도등대",
+     "short": "빨간등대",
+     "desc": "제부항 옆 해안에 선 빨간 등대로 전망 데크와 포토존이 함께 있어요.",
+     "address": "경기도 화성시 서신면 해안길 421-17",
+     "hours": "상시 개방 · 연중무휴",
+     "lat": 37.17947,
+     "lng": 126.62206,
+     "source": {
+      "label": "한국관광공사 TourAPI 기반 안내",
+      "url": "https://livenowkr.com/kr/destinations/2743344/"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
+    },
+    {
+     "id": "seohaerang-cable-car",
+     "category": "sight",
+     "name": "서해랑 제부도 해상케이블카",
+     "short": "서해랑",
+     "desc": "전곡항과 제부도를 잇는 해상케이블카로, 바닷길 통행시간과 별개로 섬을 오갈 수 있어요. 악천후에는 운행이 바뀔 수 있어요.",
+     "address": "경기도 화성시 서신면 해안길 18",
+     "hours": "주중 09:00~19:00 · 주말·공휴일 ~20:00",
+     "lat": 37.174114,
+     "lng": 126.629549,
+     "source": {
+      "label": "서해랑 공식 운영시간",
+      "url": "https://seohaerang.com/info/infoTime"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "id": "seonchang-restaurant",
+     "category": "food",
+     "name": "제부도 선창횟집",
+     "short": "선창횟집",
+     "desc": "해안길 식당가의 조개구이·조개찜 전문점으로 창가에서 바다를 보며 식사할 수 있어요.",
+     "address": "경기도 화성시 서신면 해안길 282-1",
+     "hours": "매일 11:00~22:30 · 휴무일 방문 전 확인",
+     "lat": 37.162,
+     "lng": 126.617,
+     "source": {
+      "label": "선창횟집 공식 홈페이지",
+      "url": "https://jebudosc.com/"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -277,19 +817,104 @@
    "label": "제주",
    "places": [
     {
+     "address": "제주특별자치도 제주시 임항로 111",
      "category": "sight",
-     "name": "제주항",
-     "status": "draft"
+     "desc": "제주와 육지를 잇는 연안 여객선이 오가는 제주항의 여객터미널이에요.",
+     "hours": "운항 일정별 상이 · 방문 전 확인",
+     "id": "jeju-port-coastal-terminal",
+     "lat": 33.5197,
+     "lng": 126.5386,
+     "name": "제주항 연안여객터미널",
+     "short": "제주항",
+     "source": {
+      "label": "제주여객터미널",
+      "url": "http://company.haewoon.co.kr/CompanySite/View.aspx?CompanyID=JEJU&MenuCode=147"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "address": "제주특별자치도 제주시 중앙로 2",
+     "category": "sight",
+     "desc": "탑동 해안 광장에 있는 야외 공연장으로, 주변 산책로에서 바다와 항구를 볼 수 있어요.",
+     "hours": "광장 상시 개방 · 공연 일정 확인",
+     "id": "tapdong-beach-performance-hall",
+     "lat": 33.518116,
+     "lng": 126.524185,
+     "name": "탑동해변공연장",
+     "short": "탑동해변공연장",
+     "source": {
+      "label": "비짓제주",
+      "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500649"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "제주특별자치도 제주시 용두암길 15",
+     "category": "sight",
+     "desc": "용담 해안에 있는 바위로, 용의 머리를 닮은 형상으로 알려져 있어요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "yongduam-rock",
+     "lat": 33.514962,
+     "lng": 126.511687,
+     "name": "용두암",
+     "short": "용두암",
+     "source": {
+      "label": "비짓제주",
+      "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500469"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "제주특별자치도 제주시 관덕로14길 20",
      "category": "food",
-     "name": "동문시장",
-     "status": "draft"
+     "desc": "제주시 원도심의 상설 전통시장으로, 농수산물과 먹거리, 야시장이 함께 있어요.",
+     "hours": "일반시장 07:00~21:00 · 야시장 11~4월 18:00~24:00",
+     "id": "dongmun-traditional-market",
+     "lat": 33.511603,
+     "lng": 126.526019,
+     "name": "동문재래시장",
+     "short": "동문시장",
+     "source": {
+      "label": "비짓제주",
+      "url": "https://visitjeju.net/kr/detail/view?contentsid=CONT_000000000500745"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
     },
     {
-     "category": "sight",
-     "name": "탑동 해변공연장",
-     "status": "draft"
+     "address": "제주특별자치도 제주시 서사로 11",
+     "category": "food",
+     "desc": "제주 향토 음식인 고사리육개장을 내는 한식당이에요.",
+     "hours": "본관 06:00~22:00 · 설·추석 연휴 휴무",
+     "id": "woojin-haejangguk",
+     "lat": 33.511488,
+     "lng": 126.520086,
+     "name": "우진해장국",
+     "short": "우진해장국",
+     "source": {
+      "label": "비짓제주",
+      "url": "https://m.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018375&menuId=DOM_000001719003000000"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -297,19 +922,104 @@
    "label": "마시안",
    "places": [
     {
+     "address": "인천광역시 영종구 마시란로 118",
      "category": "sight",
-     "name": "마시안 해변",
-     "status": "draft"
+     "desc": "영종도 남서쪽 해변으로 썰물 때 모래사장과 갯벌이 함께 드러나고 소나무숲이 둘러싸고 있어요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "masian-beach",
+     "lat": 37.4317,
+     "lng": 126.4163,
+     "name": "영종도 마시안해변",
+     "short": "마시안해변",
+     "source": {
+      "label": "인천투어",
+      "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122410544703445"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "address": "인천광역시 영종구 마시란로 107-8",
      "category": "sight",
-     "name": "마시안 갯벌체험장",
-     "status": "draft"
+     "desc": "마시안마을 어촌계가 운영하는 갯벌 생태 체험장으로 조개잡이 등 체험을 할 수 있어요. 동절기 휴장 안내가 있어 방문 전 확인하세요.",
+     "hours": "물때에 따라 변동 · 동절기 휴장 안내 확인",
+     "id": "masian-mudflat",
+     "lat": 37.431,
+     "lng": 126.418,
+     "name": "마시안갯벌체험장",
+     "short": "갯벌체험장",
+     "source": {
+      "label": "마시안갯벌체험장 공식",
+      "url": "http://www.masian.co.kr/"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
     },
     {
+     "address": "인천광역시 영종구 용유서로302번길 16-15",
      "category": "sight",
-     "name": "을왕리 해수욕장",
-     "status": "draft"
+     "desc": "초승달 모양 백사장과 송림, 기암괴석이 있는 영종도의 해수욕장이에요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "eurwangni-beach",
+     "lat": 37.447737,
+     "lng": 126.372505,
+     "name": "을왕리해수욕장",
+     "short": "을왕리",
+     "source": {
+      "label": "인천투어",
+      "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21112609181739896"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "인천광역시 영종구 마시란로 39",
+     "category": "food",
+     "desc": "마시안해변 인근 칼국수집으로 바다속칼국수가 대표 메뉴로 안내돼요.",
+     "hours": "09:00~20:30 · 마지막 주문 19:50 안내",
+     "id": "miaene-kalguksu",
+     "lat": 37.42629,
+     "lng": 126.4209,
+     "name": "미애네칼국수",
+     "short": "미애네칼국수",
+     "source": {
+      "label": "인천투어",
+      "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21121410002477363"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "id": "seonnyeobawi-beach",
+     "category": "sight",
+     "name": "선녀바위해수욕장",
+     "short": "선녀바위",
+     "desc": "을왕리와 마시안 사이 해변으로, 해변에서 보이는 선녀바위와 기암들이 매력적이에요.",
+     "address": "인천광역시 영종구 선녀바위로 60",
+     "hours": "상시 개방 · 연중무휴",
+     "lat": 37.439554,
+     "lng": 126.378818,
+     "source": {
+      "label": "한국관광공사 대한민국 구석구석",
+      "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=3a6a5131-a421-49d1-bfeb-973662839e8e"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -317,19 +1027,104 @@
    "label": "목포",
    "places": [
     {
+     "address": "전라남도 목포시 유달로 180",
      "category": "sight",
+     "desc": "목포 원도심과 항구를 내려다보는 산으로, 둘레길과 등산로가 이어져 있어요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "yudalsan",
+     "lat": 34.7925,
+     "lng": 126.385,
      "name": "유달산",
-     "status": "draft"
+     "short": "유달산",
+     "source": {
+      "label": "목포문화관광",
+      "url": "https://www.mokpo.go.kr/tour/attraction/park?idx=7428&mode=view"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "address": "전라남도 목포시 해양대학로 240",
      "category": "sight",
-     "name": "목포해상케이블카",
-     "status": "draft"
+     "desc": "북항에서 유달산을 거쳐 고하도까지 바다 위를 건너는 케이블카의 북항 승강장이에요.",
+     "hours": "동절기 월~목 09:00~19:00 · 금~일·공휴일 ~20:00",
+     "id": "mokpo-marine-cable-car",
+     "lat": 34.799351,
+     "lng": 126.3701,
+     "name": "목포해상케이블카 북항승강장",
+     "short": "해상케이블카",
+     "source": {
+      "label": "목포해상케이블카 공식 홈페이지",
+      "url": "http://www.mmcablecar.com/utilize/fee.html"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
     },
     {
+     "address": "전라남도 목포시 영산로29번길 6",
+     "category": "sight",
+     "desc": "근대역사문화공간 안에 있는 역사관으로, 목포의 근대사와 항구 도시의 형성을 전시해요.",
+     "hours": "화~일 09:00~18:00 · 월요일 휴관",
+     "id": "mokpo-modern-history-museum-1",
+     "lat": 34.7878,
+     "lng": 126.3897,
+     "name": "목포근대역사관 1관",
+     "short": "근대역사관 1관",
+     "source": {
+      "label": "목포문화관광",
+      "url": "https://biz.mokpo.go.kr/tour/attraction/area?idx=7449&mode=view"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "전라남도 목포시 영산로75번길 7",
      "category": "food",
-     "name": "목포항 동명동",
-     "status": "draft"
+     "desc": "목포 원도심의 오래된 제과점으로, 새우바게트와 크림치즈바게트가 대표 메뉴로 알려져 있어요.",
+     "hours": "매일 08:00~21:00 · 연중무휴",
+     "id": "colombang-bakery",
+     "lat": 34.7909,
+     "lng": 126.3882,
+     "name": "코롬방제과점",
+     "short": "코롬방제과",
+     "source": {
+      "label": "코롬방제과점 공식 홈페이지",
+      "url": "https://colombang.cafe24.com/store"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "전라남도 목포시 번화로 42-1",
+     "category": "food",
+     "desc": "목포시가 으뜸맛집으로 안내하는 민어회 전문 횟집이에요.",
+     "hours": "10:30~22:00 · 명절 휴무 안내",
+     "id": "yeongran-hoetjip",
+     "lat": 34.7829,
+     "lng": 126.3918,
+     "name": "영란횟집",
+     "short": "영란횟집",
+     "source": {
+      "label": "목포문화관광 으뜸맛집",
+      "url": "https://www.mokpo.go.kr/tour/food_100/food_100_list?idx=80187&mode=view"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -337,24 +1132,104 @@
    "label": "속초",
    "places": [
     {
+     "address": "강원특별자치도 속초시 해오름로 186",
      "category": "sight",
+     "desc": "속초 시내와 가까운 해수욕장으로 송림 산책로와 공원이 조성돼 있어요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "sokcho-beach",
+     "lat": 38.190549,
+     "lng": 128.601933,
      "name": "속초해수욕장",
-     "status": "draft"
+     "short": "속초해수욕장",
+     "source": {
+      "label": "한국관광공사 열린관광",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=50ec7a5a-7114-4c41-8887-1bae67cb2eca"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "address": "강원특별자치도 속초시 영금정로 43",
      "category": "sight",
+     "desc": "속초등대 아래 바닷가 바위 일대에 조성된 해상 정자로 다리를 건너 들어갈 수 있어요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "yeonggeumjeong",
+     "lat": 38.2119,
+     "lng": 128.6015,
      "name": "영금정",
-     "status": "draft"
+     "short": "영금정",
+     "source": {
+      "label": "VISITKOREA",
+      "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109479"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
     },
     {
+     "address": "강원특별자치도 속초시 청호로 122",
+     "category": "sight",
+     "desc": "청호동 실향민 마을로 시내 쪽 선착장에서 사람이 줄을 당겨 움직이는 갯배를 타고 건널 수 있어요.",
+     "hours": "마을 상시 개방 · 갯배 11~4월 05:30~22:30",
+     "id": "abai-village",
+     "lat": 38.2038,
+     "lng": 128.5928,
+     "name": "아바이마을·갯배",
+     "short": "아바이마을",
+     "source": {
+      "label": "속초시시설관리공단",
+      "url": "https://sokchosiseol.or.kr/biz/ferry.do"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "강원특별자치도 속초시 중앙로147번길 12",
      "category": "food",
+     "desc": "속초 중앙동의 상설시장으로 수산물과 닭강정·순대 등 먹거리 점포가 모여 있어요.",
+     "hours": "08:00~24:00 안내 · 점포별 상이",
+     "id": "sokcho-market",
+     "lat": 38.204444,
+     "lng": 128.590096,
      "name": "속초관광수산시장",
-     "status": "draft"
+     "short": "관광수산시장",
+     "source": {
+      "label": "속초관광수산시장 공식",
+      "url": "https://www.sokcho-central.co.kr/"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
     },
     {
+     "address": "강원특별자치도 속초시 청초호반로 72",
      "category": "food",
-     "name": "아바이마을",
-     "status": "draft"
+     "desc": "청초호 인근의 닭강정 전문점으로 포장과 택배가 안내돼요.",
+     "hours": "10:00~20:00 · 연중무휴 안내",
+     "id": "manseok-dakgangjeong",
+     "lat": 38.1945,
+     "lng": 128.5905,
+     "name": "만석닭강정 본점",
+     "short": "만석닭강정",
+     "source": {
+      "label": "한국관광공사 TourAPI 기반 ktourmap",
+      "url": "https://ktourmap.com/spotDetails.jsp?contentId=2782157"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   },
@@ -362,24 +1237,104 @@
    "label": "여수",
    "places": [
     {
+     "address": "전라남도 여수시 돌산읍 돌산로 3600-1",
      "category": "sight",
-     "name": "여수해상케이블카",
-     "status": "draft"
+     "desc": "돌산과 자산공원을 바다 위로 잇는 케이블카의 돌산 쪽 정류장이에요.",
+     "hours": "09:30~21:30 · 매표 마감 21:00 안내",
+     "id": "yeosu-marine-cable-car",
+     "lat": 34.730797,
+     "lng": 127.739326,
+     "name": "여수해상케이블카 돌산정류장",
+     "short": "해상케이블카",
+     "source": {
+      "label": "여수해상케이블카 공식 홈페이지",
+      "url": "http://www.yeosucablecar.com/"
+     },
+     "scene": [
+      -44,
+      -12
+     ],
+     "status": "verified"
     },
     {
+     "address": "전라남도 여수시 오동도로 222",
      "category": "sight",
+     "desc": "방파제 길을 걸어 들어가는 섬으로, 동백나무와 해안 산책로가 있어요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "odongdo",
+     "lat": 34.7449,
+     "lng": 127.7669,
      "name": "오동도",
-     "status": "draft"
+     "short": "오동도",
+     "source": {
+      "label": "한국관광공사 열린관광",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=076d08f6-dcce-4f08-a18e-1d72b6fe2d59"
+     },
+     "scene": [
+      -28,
+      10
+     ],
+     "status": "verified"
     },
     {
-     "category": "food",
-     "name": "낭만포차거리",
-     "status": "draft"
+     "address": "전라남도 여수시 선어시장길 6",
+     "category": "sight",
+     "desc": "진남관 앞 광장으로, 실물 크기로 재현한 거북선이 전시돼 있어요.",
+     "hours": "상시 개방 · 연중무휴",
+     "id": "yi-sunsin-square",
+     "lat": 34.739559,
+     "lng": 127.735882,
+     "name": "이순신광장",
+     "short": "이순신광장",
+     "source": {
+      "label": "한국관광공사 VISITKOREA",
+      "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=33693"
+     },
+     "scene": [
+      -12,
+      -18
+     ],
+     "status": "verified"
     },
     {
+     "address": "전라남도 여수시 하멜로 102",
      "category": "food",
-     "name": "서시장",
-     "status": "draft"
+     "desc": "거북선대교 하부 광장에 포차들이 모인 야간 먹거리 거리예요.",
+     "hours": "18:00~익일 01:00 안내 · 동절기 방문 전 확인",
+     "id": "nangman-pocha-street",
+     "lat": 34.7345,
+     "lng": 127.7405,
+     "name": "여수밤바다 낭만포차거리",
+     "short": "낭만포차거리",
+     "source": {
+      "label": "여수관광문화",
+      "url": "https://www.yeosu.go.kr/tour/leisure/bambada/gun_carriage"
+     },
+     "scene": [
+      2,
+      16
+     ],
+     "status": "verified"
+    },
+    {
+     "address": "전라남도 여수시 좌수영로 16-6",
+     "category": "food",
+     "desc": "농수산물을 파는 전통시장으로, 매월 4·9일로 끝나는 날에 장이 크게 서요.",
+     "hours": "06:00~20:00 · 점포별 상이",
+     "id": "yeosu-seosijang-market",
+     "lat": 34.74178,
+     "lng": 127.72865,
+     "name": "여수 서시장",
+     "short": "서시장",
+     "source": {
+      "label": "한국관광공사 열린관광",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=41b027ab-ffa4-4a2d-bbad-c8e01dc0988f"
+     },
+     "scene": [
+      16,
+      -12
+     ],
+     "status": "verified"
     }
    ]
   }

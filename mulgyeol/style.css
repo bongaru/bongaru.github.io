@@ -472,3 +472,8 @@ body.mgScroll{overflow:auto}
 #nolCard.nolAd .nolGo{display:inline-flex;align-items:center;width:max-content;max-width:none;white-space:nowrap;word-break:keep-all;padding:7px 16px}
 #nolCard.nolAd .nolGo svg{flex:none}
 @media(max-width:670px){#nolCard.nolAd{width:min(292px,calc(100vw - 24px))}#nolCard.nolAd .nolGo{padding:6px 15px}}
+
+/* card CTA arrow: gentle nudge to invite a tap (mostly still, brief slide) */
+.nolGo .nolArrow{display:inline-block;animation:nolArrowNudge 1.8s ease-in-out infinite;will-change:transform}
+@keyframes nolArrowNudge{0%,60%,100%{transform:translateX(0)}75%{transform:translateX(3px)}88%{transform:translateX(1px)}}
+@media(prefers-reduced-motion:reduce){.nolGo .nolArrow{animation:none}}

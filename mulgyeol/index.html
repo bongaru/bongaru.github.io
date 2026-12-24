@@ -107,8 +107,8 @@
 (function(){
  /* 바로 재생되는 공개 라이브만. 포털에서 검색해야 하는 지역(제주 포함)은 버튼 없음 */
  var CAMS={
-  busan:{yt:'m_EmGDe_P84',spot:'광안리해수욕장·광안대교'},
-  haeundae:{yt:'dn0TTA0N540',spot:'해운대 블루라인파크'}
+  busan:{ch:'UC-6aUZjKbYIY0YDWapXUaZg',spot:'광안리해수욕장·광안대교'},
+  haeundae:{ch:'UCZsIhpfgnO7nNrDWu7dj89g',spot:'해운대해수욕장'}
  };
  var cam=CAMS[document.body.dataset.coast];
  if(!cam) return;
@@ -119,7 +119,7 @@
  b.addEventListener('click',function(){
   var pop=document.createElement('div'); pop.id='webcamPop';
   pop.innerHTML='<div class="box"><div class="hd"><span>🔴 '+cam.spot+' 실시간</span><button type="button" aria-label="닫기">×</button></div>'
-   +'<iframe src="https://www.youtube-nocookie.com/embed/'+cam.yt+'?autoplay=1&mute=1&playsinline=1" title="'+cam.spot+' 실시간 웹캠" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+   +'<iframe src="https://www.youtube.com/embed/live_stream?channel='+cam.ch+'&autoplay=1&mute=1&playsinline=1" title="'+cam.spot+' 실시간 웹캠" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
    +'<div class="ft">공개 유튜브 라이브 영상입니다. 방송 사정에 따라 중단될 수 있어요.</div></div>';
   function close(){pop.remove();}
   pop.addEventListener('click',function(e){if(e.target===pop)close();});

@@ -566,3 +566,6 @@ body:has(dialog[open]) #mgPinLayer,body:has(dialog[open]) #mgPinsBtn{display:non
 .mgPinGo a.naver{background:#03c75a;color:#fff}
 .mgPinSrc{display:block;margin-top:10px;font-size:11px;color:#8aa0b4;text-decoration:none}
 @media(max-width:480px){.mgPinLabel{font-size:10px;padding:1px 6px}.mgPinItemHours{display:none}}
+
+/* 해안 선택 등 다이얼로그가 열리면 시설 이모지를 숨겨 메뉴 앞에 나오지 않게 */
+body:has(dialog[open]) #facBtn,body:has(dialog[open]) #masianBtn,body:has(dialog[open]) #sokchoBtn{display:none!important}

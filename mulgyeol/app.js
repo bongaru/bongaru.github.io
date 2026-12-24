@@ -4960,7 +4960,7 @@ fetch("/mulgyeol/pins.json").then(r=>r.ok?r.json():null).then(data=>{
    el.style.top=((1-ny)/2*innerHeight)+"px";
   }
   /* LED 전광판(시설 간판)과 겹치는 명소 핀은 숨기고, 숙소 카드 아래로도 들어가지 않게 숨김 */
-  const blockers=["#facBtn","#masianBtn","#sokchoBtn","#nolCard"].map(q=>document.querySelector(q)).filter(e=>e&&!e.hidden&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
+  const blockers=["#facBtn","#masianBtn","#sokchoBtn","#nolCard","#panel"].map(q=>document.querySelector(q)).filter(e=>e&&!e.hidden&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
   if(blockers.length)for(const{el}of pinEls){
    if(el.style.visibility!=="visible")continue;
    const r=el.getBoundingClientRect();
@@ -5068,6 +5068,10 @@ fetch("/mulgyeol/pins.json").then(r=>r.ok?r.json():null).then(data=>{
   btn.style.visibility="visible";
   btn.style.left=((nx+1)/2*innerWidth)+"px";
   btn.style.top=((1-ny)/2*innerHeight)+"px";
+  /* 물때표 패널과 겹치면 LED 전광판 숨김 (패널 위로 보이지 않게) */
+  const panel=document.querySelector("#panel");
+  if(panel){const r=btn.getBoundingClientRect(),pr2=panel.getBoundingClientRect();
+   if(r.left<pr2.right&&r.right>pr2.left&&r.top<pr2.bottom&&r.bottom>pr2.top)btn.style.visibility="hidden";}
  }
  requestAnimationFrame(frame);
 }catch(e){}})();

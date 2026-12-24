@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc7f2"/><stop offset=".55" stop-color="#bdeafd"/><stop offset="1" stop-color="#ffe7bd"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17b3c9"/><stop offset="1" stop-color="#0b6fa8"/></linearGradient>
+<linearGradient id="cabinA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a66"/><stop offset="1" stop-color="#f45d43"/></linearGradient>
+<linearGradient id="cabinB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#f5a623"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#sky)"/>
+<circle cx="52" cy="46" r="24" fill="#ffdc74"/><circle cx="52" cy="46" r="38" fill="#ffdc74" opacity=".25"/>
+<path d="M286 40q15-13 32-4 12-12 28-2 14-3 19 8-36 9-79-2Z" fill="#fff" opacity=".85"/>
+<!-- ferris wheel -->
+<g>
+<circle cx="272" cy="138" r="76" fill="none" stroke="#ffffff" stroke-width="7"/>
+<circle cx="272" cy="138" r="76" fill="none" stroke="#0b6fc2" stroke-width="7" stroke-dasharray="10 14" opacity=".55"/>
+<g stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+<path d="M272 138L272 62M272 138L326 84M272 138L348 138M272 138L326 192M272 138L272 214M272 138L218 192M272 138L196 138M272 138L218 84"/>
+</g>
+<g>
+<circle cx="272" cy="62" r="11" fill="#f45d43"/><circle cx="326" cy="84" r="11" fill="#ffd166"/>
+<circle cx="348" cy="138" r="11" fill="#17b3c9"/><circle cx="326" cy="192" r="11" fill="#7bc96f"/>
+<circle cx="272" cy="214" r="11" fill="#f45d43"/><circle cx="218" cy="192" r="11" fill="#ffd166"/>
+<circle cx="196" cy="138" r="11" fill="#17b3c9"/><circle cx="218" cy="84" r="11" fill="#ff8fb2"/>
+</g>
+<circle cx="272" cy="138" r="13" fill="#ffdc74" stroke="#fff" stroke-width="4"/>
+<path d="M272 150L238 232M272 150L306 232" stroke="#0b6fc2" stroke-width="8" stroke-linecap="round"/>
+</g>
+<!-- cable car line -->
+<path d="M-6 34L300 118" stroke="#35506b" stroke-width="4" stroke-linecap="round"/>
+<path d="M-6 48L300 132" stroke="#35506b" stroke-width="2.5" opacity=".45" stroke-linecap="round"/>
+<!-- gondola 1 -->
+<g>
+<path d="M96 62v16" stroke="#35506b" stroke-width="5" stroke-linecap="round"/>
+<rect x="66" y="78" width="60" height="52" rx="12" fill="url(#cabinA)"/>
+<rect x="74" y="86" width="44" height="24" rx="7" fill="#dff4ff"/>
+<path d="M96 86v24" stroke="#f45d43" stroke-width="4"/>
+<rect x="66" y="118" width="60" height="7" fill="#c93a26"/>
+</g>
+<!-- gondola 2 -->
+<g>
+<path d="M176 84v14" stroke="#35506b" stroke-width="5" stroke-linecap="round"/>
+<rect x="150" y="98" width="52" height="46" rx="11" fill="url(#cabinB)"/>
+<rect x="157" y="105" width="38" height="21" rx="6" fill="#dff4ff"/>
+<path d="M176 105v21" stroke="#f5a623" stroke-width="4"/>
+<rect x="150" y="133" width="52" height="6" fill="#d98a12"/>
+</g>
+<!-- sea -->
+<path d="M0 232q50-16 100-4t100-4 100-4 100-2v82H0Z" fill="url(#sea)"/>
+<g stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85">
+<path d="M196 256q22-14 44 0t44 0"/><path d="M292 276q22-14 44 0t44 0"/>
+</g>
+<!-- ticket -->
+<g transform="rotate(-8 96 252)">
+<rect x="34" y="228" width="124" height="50" rx="10" fill="#fff7e6"/>
+<path d="M122 228v50" stroke="#f0c98a" stroke-width="3" stroke-dasharray="5 6"/>
+<circle cx="34" cy="253" r="8" fill="#17b3c9"/><circle cx="158" cy="253" r="8" fill="#0e93b8"/>
+<path d="M62 240l4.5 9.5L77 251l-7.5 7.3 1.8 10.4L62 264l-9.3 4.7 1.8-10.4L47 251l10.5-1.5Z" fill="#f5a623"/>
+<rect x="86" y="242" width="26" height="7" rx="3.5" fill="#f45d43"/>
+<rect x="86" y="255" width="20" height="7" rx="3.5" fill="#17b3c9"/>
+<rect x="130" y="242" width="18" height="22" rx="4" fill="#ffd166"/>
+</g>
+</svg>

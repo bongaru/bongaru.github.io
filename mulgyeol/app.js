@@ -4154,8 +4154,10 @@ W(0x8a2a20,57,7.1,-11,11.6,1,1.4);ha(0x1e7a5a,57,8.9,-11,.3,7.4,2.2,4);sb("인�
 {let PV0=new URLSearchParams(location.search),ND=500,CX=-6,CY=58,CZ=32;
 let grp=new ft;grp.position.set(CX,CY,CZ);grp.rotation.y=Math.atan2(-22,-98);grp.visible=!1;g.add(grp);window.__droneGrp=grp;window.__droneSeq=()=>seq.map(x=>x[0]);
 let mat=new Zn({transparent:!0,opacity:.97,depthWrite:!1});
-let mesh=new er(We,mat,ND),halo=new er(We,new Zn({transparent:!0,opacity:.10,depthWrite:!1,blending:2}),ND),refl=new er(We,new Zn({transparent:!0,opacity:.08,depthWrite:!1,blending:2}),ND);
+let mesh=new er(We,mat,ND),halo=new er(We,new Zn({transparent:!0,opacity:.045,depthWrite:!1,blending:2}),ND),refl=new er(We,new Zn({transparent:!0,opacity:.08,depthWrite:!1,blending:2}),ND);
 mesh.frustumCulled=halo.frustumCulled=refl.frustumCulled=!1;grp.add(mesh,halo,refl);
+{let bc=document.createElement("canvas");bc.width=512;bc.height=256;let bx=bc.getContext("2d"),bg=bx.createRadialGradient(256,128,20,256,128,256);bg.addColorStop(0,"rgba(3,16,44,.68)");bg.addColorStop(.55,"rgba(3,16,44,.5)");bg.addColorStop(1,"rgba(3,16,44,0)");bx.save();bx.translate(256,128);bx.scale(1,.5);bx.translate(-256,-128);bx.fillStyle=bg;bx.fillRect(0,-128,512,512);bx.restore();
+let back=new Et(new On(190,95),new Zn({map:new kr(bc),transparent:!0,depthWrite:!1}));back.position.set(0,2,-9);grp.add(back)}
 let seed=1;let rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
 let E=(x,y,cx,cy,rx,ry)=>{let a=(x-cx)/rx,b=(y-cy)/ry;return a*a+b*b<1};
 let C=(x,y,cx,cy,r)=>E(x,y,cx,cy,r,r);
@@ -4214,7 +4216,7 @@ let WOLMI=[
 let SEASON={
 winter:[
 ["크리스마스트리",(x,y)=>TRI(x,y,-.55,.95,.55,.95,0,1.35)||TRI(x,y,-.8,.35,.8,.35,0,1.05)||TRI(x,y,-1.05,-.35,1.05,-.35,0,.7)||(Math.abs(x)<.16&&y>-.95&&y<-.35)||star(x,y,0,1.28,.3),[0x3ddc84,0xff5252,0xffd76e,0x7df0ff],19,15],
-["산타",(x,y)=>C(x,y,0,.12,.48)||TRI(x,y,-.52,.42,.35,.5,-.15,1.15)||C(x,y,-.2,1.12,.17)||E(x,y,0,.42,.55,.18)||E(x,y,0,-.48,.52,.55),[0xff5252,0xffffff,0xffc9a3],18,15],
+["산타",(x,y)=>TRI(x,y,-.5,.55,.4,.62,-.02,1.3)||C(x,y,.55,.7,.17)||E(x,y,0,.48,.56,.16)||C(x,y,0,.16,.44)||TRI(x,y,-.5,.02,.5,.02,0,-.66)||(y<-.3&&y>-1.05&&Math.abs(x)<.45+(-.3-y)*.35),[0xff5252,0xffffff,0xffc9a3],18,15],
 ["눈송이",(x,y)=>[0,1,2,3,4,5].some(k=>{let a=k/6*Math.PI*2,c=Math.cos(a),s=Math.sin(a);return SEG(x,y,0,0,c*1.05,s*1.05,.07)||SEG(x,y,c*.62,s*.62,c*.62+Math.cos(a+.7)*.34,s*.62+Math.sin(a+.7)*.34,.055)||SEG(x,y,c*.62,s*.62,c*.62+Math.cos(a-.7)*.34,s*.62+Math.sin(a-.7)*.34,.055)}),[0xffffff,0xbfe9ff,0x7df0ff],20,15],
 ["눈사람",(x,y)=>C(x,y,0,-.45,.62)||C(x,y,0,.42,.44)||(Math.abs(x)<.34&&y>.78&&y<1.12)||E(x,y,0,.78,.52,.12)||TRI(x,y,.1,.42,.62,.34,.1,.3)||SEG(x,y,-.4,.05,-1.0,.45,.06)||SEG(x,y,.4,.05,1.0,.45,.06),[0xffffff,0xff5252,0xff8c42],18,15],
 ["루돌프",(x,y)=>E(x,y,0,-.15,.5,.62)||E(x,y,-.55,.28,.2,.34)||E(x,y,.55,.28,.2,.34)||C(x,y,0,-.42,.2)||[-1,1].some(s=>SEG(x,y,s*.3,.42,s*.75,1.05,.07)||SEG(x,y,s*.52,.72,s*.95,.82,.06)||SEG(x,y,s*.62,.88,s*.5,1.2,.06)),[0xc98a5a,0xff5252,0xffd76e],19,15],
@@ -4238,13 +4240,17 @@ autumn:[
 ["감",(x,y)=>C(x,y,0,-.15,.72)||E(x,y,0,.55,.42,.18)||SEG(x,y,0,.68,.15,.98,.08),[0xff8c42,0xffa726,0x3ddc84],18,15],
 ["코스모스",(x,y)=>[0,1,2,3,4,5,6,7].some(k=>{let a=k/8*Math.PI*2;return RE(x,y,Math.cos(a)*.55,.3+Math.sin(a)*.55,.3,.52,a+Math.PI/2)})||C(x,y,0,.3,.28)||SEG(x,y,0,0,0,-.95,.07),[0xff7ad9,0xffb3e8,0xffd76e],18,15]
 ]};
-let sampleShape=(fn,sx,sy)=>{let pts=[];for(let gy=0;gy<110;gy++)for(let gx=0;gx<180;gx++){let x=-1.8+gx/179*3.6+(rnd()-.5)*.02,y=-1.05+gy/109*2.1+(rnd()-.5)*.02;if(fn(x,y))pts.push([x*sx,y*sy])}
-if(!pts.length)pts=[[0,0]];
-pts.sort((a,b)=>Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0])||Math.hypot(a[0],a[1])-Math.hypot(b[0],b[1]));
-let out=[];for(let k=0;k<ND;k++){let p=pts[Math.floor(k*pts.length/ND)];out.push([p[0]+(rnd()-.5)*.5,p[1]+(rnd()-.5)*.5,(rnd()-.5)*3])}return out};
+let pickPts=(edge,inner)=>{let sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){let j=Math.floor(rnd()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};edge=sh(edge);inner=sh(inner);let ni=Math.min(200,inner.length),ne=ND-ni,out=[];
+let take=(arr,n)=>{for(let k=0;k<n;k++){let p=arr.length?arr[Math.floor(k*arr.length/n)]:[0,0,0];out.push([p[0]+(rnd()-.5)*.16,p[1]+(rnd()-.5)*.16,(rnd()-.5)*1.1,p[2]])}};
+take(edge,ne);take(inner,ni);return out};
+let sampleShape=(fn,sx,sy)=>{let edge=[],inner=[];
+for(let gy=0;gy<120;gy++)for(let gx=0;gx<200;gx++){let x=-1.8+gx/199*3.6,y=-1.08+gy/119*2.16;
+if(fn(x,y)){let e=!fn(x+.05,y)||!fn(x-.05,y)||!fn(x,y+.05)||!fn(x,y-.05);(e?edge:inner).push([x*sx,y*sy,e?1:0])}}
+return pickPts(edge,inner)};
 let textShape=(txt,sx,sy)=>{let cv=document.createElement("canvas");cv.width=360;cv.height=150;let ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.font="900 118px Pretendard, 'Malgun Gothic', sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,180,78);
-let d=ctx.getImageData(0,0,360,150).data,pts=[];for(let y=0;y<150;y+=2)for(let x=0;x<360;x+=2)if(d[(y*360+x)*4+3]>120)pts.push([(x-180)/180*sx,(75-y)/75*sy]);
-pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let out=[];for(let k=0;k<ND;k++){let p=pts[Math.floor(k*pts.length/ND)]||[0,0];out.push([p[0],p[1],(rnd()-.5)*2])}return out};
+let d=ctx.getImageData(0,0,360,150).data,edge=[],inner=[],al=(x,y)=>x<0||y<0||x>=360||y>=150?0:d[(y*360+x)*4+3];
+for(let y=0;y<150;y+=2)for(let x=0;x<360;x+=2)if(al(x,y)>120){let e=al(x+5,y)<=120||al(x-5,y)<=120||al(x,y+5)<=120||al(x,y-5)<=120;(e?edge:inner).push([(x-180)/180*sx,(75-y)/75*sy,e?1:0])}
+return pickPts(edge,inner)};
 // 날짜 시드로 매일 다른 순서·조합
 let nowK=new Date(Date.now()+324e5),dayKey=nowK.getUTCFullYear()*10000+(nowK.getUTCMonth()+1)*100+nowK.getUTCDate();
 seed=dayKey*7919+13;
@@ -4252,12 +4258,15 @@ let shuffle=a=>{for(let k=a.length-1;k>0;k--){let j=Math.floor(rnd()*(k+1));[a[k
 let mon=nowK.getUTCMonth()+1,seasonName=mon===12||mon<=2?"winter":mon<=5?"spring":mon<=8?"summer":"autumn";
 let sp=shuffle(SEASON[seasonName].slice()),gp=shuffle(SHAPES.concat(WOLMI));
 let picked;
-if(mon===12&&nowK.getUTCDate()>=20&&nowK.getUTCDate()<=26){let trio=SEASON.winter.slice(0,3),rest=shuffle(sp.filter(x=>!trio.includes(x)).slice(0,3).concat(gp.slice(0,12)));picked=trio.concat(rest)}
-else picked=shuffle(sp.slice(0,6).concat(gp.slice(0,12)));
+if(mon===12&&nowK.getUTCDate()>=20&&nowK.getUTCDate()<=26){let trio=SEASON.winter.slice(0,3),rest=shuffle(sp.filter(x=>!trio.includes(x)).concat(gp.slice(0,27)));picked=trio.concat(rest)}
+else{let sn=Math.min(sp.length,7);picked=shuffle(sp.slice(0,sn).concat(gp.slice(0,34-sn)))}
 let seq=[["인천",null,[0x29d8ff,0x7df0ff,0xffc94d],50,20]].concat(picked,[["월미도",null,[0xffc94d,0xff7ad9,0x7df0ff],52,20]]);
 let forms=seq.map(s=>({pts:s[1]?sampleShape(s[1],s[3]*1.55,s[4]*1.45):textShape(s[0],s[3],s[4]),pal:s[2]}));
-let launch=[];for(let k=0;k<ND;k++){let col=k%25,row=Math.floor(k/25);launch.push([-48+col*4,-CY+2.2+(k%5)*.35,6+row*1.6])}
-let cols=forms.map(f=>{let arr=[];for(let k=0;k<ND;k++){let c=new ze(f.pal[k%f.pal.length]);arr.push([c.r,c.g,c.b])}return arr});
+let launch=[];for(let k=0;k<ND;k++){let col=k%25,row=Math.floor(k/25);launch.push([-48+col*4,-CY+2.2+(k%5)*.35,6+row*1.6,0])}
+let cols=forms.map(f=>{let main=new ze(f.pal[0]),acc=new ze(f.pal[1]||f.pal[0]),hsl={};main.getHSL(hsl);
+if(hsl.s>.08)main.setHSL(hsl.h,Math.min(1,hsl.s*1.3+.1),Math.min(.6,Math.max(.4,hsl.l)));
+let lum=.299*main.r+.587*main.g+.114*main.b,edgeC=new ze(lum>.7?0x14418f:0xffd76e),arr=[];
+for(let k=0;k<ND;k++){let p=f.pts[k],c=p[3]?edgeC:((Math.floor((p[0]+90)/15)+Math.floor((p[1]+45)/15))%5===0?acc:main);arr.push([c.r,c.g,c.b])}return arr});
 let m4=new et,q=new Ht,tmpC=new ze(),startAt=null;
 let ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*t*(t*(t*6-15)+10)};
 let mix=(a,b,t)=>a+(b-a)*t;
@@ -4268,23 +4277,23 @@ let showT=null;
 if(pv!==null){if(startAt===null)startAt=t;let off=parseFloat(pv);showT=((isNaN(off)||off===1?0:off)+(t-startAt))%600}
 else if(sec>=72000&&sec<72600)showT=sec-72000;
 grp.visible=showT!==null;if(showT===null)return;
-let ASC=40,SLOT=26,NSLOT=forms.length,DESC=ASC+SLOT*NSLOT; // 45+500=545, 하강 545~590
+let ASC=30,SLOT=15,NSLOT=forms.length,DESC=ASC+SLOT*NSLOT; // 30+540=570, 하강 570~592
 grp.rotation.y=Math.atan2(-22,-98)+Math.sin(t*.11)*.045;
 let from,to,fromC,toC,prog;
 if(showT<ASC){from=launch;to=forms[0].pts;fromC=cols[0];toC=cols[0];prog=showT/ASC}
 else if(showT<DESC){let idx=Math.min(NSLOT-1,Math.floor((showT-ASC)/SLOT)),lt=(showT-ASC)-idx*SLOT;
 from=idx===0?forms[0].pts:forms[idx-1].pts;to=forms[idx].pts;fromC=idx===0?cols[0]:cols[idx-1];toC=cols[idx];
-prog=idx===0?1:Math.min(1,lt/9)}
-else{from=forms[NSLOT-1].pts;to=launch;fromC=cols[NSLOT-1];toC=cols[NSLOT-1];prog=Math.min(1,(showT-DESC)/35)}
-let dim=showT>585?Math.max(0,1-(showT-585)/10):1;
+prog=idx===0?1:Math.min(1,lt/4.5)}
+else{from=forms[NSLOT-1].pts;to=launch;fromC=cols[NSLOT-1];toC=cols[NSLOT-1];prog=Math.min(1,(showT-DESC)/22)}
+let dim=showT>588?Math.max(0,1-(showT-588)/10):1;
 for(let k=0;k<ND;k++){
-let delay=(k%50)/50*.14,p=ease((prog-delay)/(1-.14));
+let delay=(k%50)/50*.08,p=ease((prog-delay)/(1-.08));
 let a=from[k],b=to[k];
 let x=mix(a[0],b[0],p),y=mix(a[1],b[1],p)+Math.sin(p*Math.PI)*(showT<ASC||showT>=DESC?3.5:1.6),z=mix(a[2],b[2],p);
 y+=Math.sin(t*1.3+k*1.7)*.14;x+=Math.cos(t*.9+k*2.3)*.1;
-let tw=.62+.14*Math.sin(t*2.4+k*3.1);
+let tw=mix(a[3]?1.02:.74,b[3]?1.02:.74,p)*(.95+.05*Math.sin(t*2.4+k*3.1));
 m4.compose(new _t(x,y,z),q,new _t(tw,tw,tw));mesh.setMatrixAt(k,m4);
-m4.compose(new _t(x,y,z),q,new _t(tw*2.1,tw*2.1,tw*2.1));halo.setMatrixAt(k,m4);
+m4.compose(new _t(x,y,z),q,new _t(tw*1.55,tw*1.55,tw*1.55));halo.setMatrixAt(k,m4);
 m4.compose(new _t(x,-CY+1.2-y*.12,z+4),q,new _t(tw*1.7,tw*.55,tw));refl.setMatrixAt(k,m4);
 tmpC.setRGB(mix(fromC[k][0],toC[k][0],p),mix(fromC[k][1],toC[k][1],p),mix(fromC[k][2],toC[k][2],p));
 mesh.setColorAt(k,tmpC);halo.setColorAt(k,tmpC);refl.setColorAt(k,tmpC)}

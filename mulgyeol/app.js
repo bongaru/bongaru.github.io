@@ -4468,12 +4468,12 @@ if(half)halo.instanceMatrix.needsUpdate=refl.instanceMatrix.needsUpdate=!0;
 if(needCol&&mesh.instanceColor)mesh.instanceColor.needsUpdate=halo.instanceColor.needsUpdate=refl.instanceColor.needsUpdate=!0})
 // 카운트다운(19:00~) · 드론쇼 보기 버튼 · 메뉴 자동 숨김 · 숙소 카드 숨김
 let ui=document.getElementById("droneUi");
-if(!ui){ui=document.createElement("div");ui.id="droneUi";ui.innerHTML='<div id="droneShade"></div><div id="droneCd" hidden></div><button id="droneBtn" hidden>✨ 드론쇼 보기</button>';document.body.appendChild(ui);
-let st=document.createElement("style");st.textContent="#droneShade{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;background:linear-gradient(to bottom,transparent 64%,rgba(3,9,24,.38) 100%)}#droneCd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:50%;transform:translateX(-50%);z-index:60;background:rgba(8,20,48,.85);color:#fff;padding:10px 18px;border-radius:999px;font:700 17px/1.2 Pretendard,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);white-space:nowrap}#droneCd b{color:#ffd76e;font-variant-numeric:tabular-nums}#droneBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 172px);transform:translateX(-50%);z-index:60;border:0;cursor:pointer;background:linear-gradient(135deg,#ff7ad9,#7c4dff 55%,#29b6f6);color:#fff;padding:14px 28px;border-radius:999px;font:800 18px/1 Pretendard,sans-serif;box-shadow:0 10px 30px rgba(124,77,255,.5);animation:dronePulse 1.6s ease-in-out infinite}@keyframes dronePulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}";
+if(!ui){ui=document.createElement("div");ui.id="droneUi";ui.innerHTML='<div id="droneShade"></div><div id="droneCd" hidden></div><button id="droneBtn" hidden>✨ 드론쇼 보기</button><button id="droneBtnX" hidden aria-label="오늘은 드론쇼 보기 버튼 숨기기" title="오늘은 숨기기">✕</button>';document.body.appendChild(ui);
+let st=document.createElement("style");st.textContent="#droneShade{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;background:linear-gradient(to bottom,transparent 64%,rgba(3,9,24,.38) 100%)}#droneCd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:50%;transform:translateX(-50%);z-index:60;background:rgba(8,20,48,.85);color:#fff;padding:10px 18px;border-radius:999px;font:700 17px/1.2 Pretendard,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);white-space:nowrap}#droneCd b{color:#ffd76e;font-variant-numeric:tabular-nums}#droneBtn{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 172px);transform:translateX(-50%);z-index:60;border:0;cursor:pointer;background:linear-gradient(135deg,#ff7ad9,#7c4dff 55%,#29b6f6);color:#fff;padding:14px 28px;border-radius:999px;font:800 18px/1 Pretendard,sans-serif;box-shadow:0 10px 30px rgba(124,77,255,.5);animation:dronePulse 1.6s ease-in-out infinite}@keyframes dronePulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}#droneBtnX{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 203px);transform:translateX(68px);z-index:61;width:22px;height:22px;padding:0;border:0;border-radius:50%;cursor:pointer;background:rgba(255,255,255,.96);color:#334155;font:700 11px/1 Pretendard,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.3)}";
 document.head.appendChild(st)}
-let cdEl=ui.querySelector("#droneCd"),btnEl=ui.querySelector("#droneBtn"),watching=false,cdStart=Date.now();
+let cdEl=ui.querySelector("#droneCd"),btnEl=ui.querySelector("#droneBtn"),xEl=ui.querySelector("#droneBtnX"),watching=false,cdStart=Date.now();let droneToday=()=>new Date(Date.now()+324e5).toISOString().slice(0,10);let droneDismissed=()=>{try{return localStorage.getItem("mgDroneBtnHidden")===droneToday()}catch(e){return false}};if(xEl)xEl.onclick=()=>{try{localStorage.setItem("mgDroneBtnHidden",droneToday())}catch(e){}btnEl.hidden=true;xEl.hidden=true};
 let setShadowFreeze=on=>{let r=window.__mgRenderer;if(!r)return;r.shadowMap.autoUpdate=!on;if(on)r.shadowMap.needsUpdate=!0};
-btnEl.onclick=()=>{watching=true;setShadowFreeze(!0);btnEl.hidden=true;try{Ot&&Ot.view&&Ot.view([-5,innerWidth<600?48:52,33],[-12,16,-112],innerWidth<600?.72:.72)}catch(err){}
+btnEl.onclick=()=>{watching=true;setShadowFreeze(!0);btnEl.hidden=true;if(xEl)xEl.hidden=true;try{Ot&&Ot.view&&Ot.view([-5,innerWidth<600?48:52,33],[-12,16,-112],innerWidth<600?.66:.70)}catch(err){}
 let menus=document.querySelector("#menus"),tog=document.querySelector("#menuToggle");if(menus&&tog&&!menus.inert)tog.click();
 let card=document.querySelector("#nolCard");if(card)card.hidden=true};
 if(PV0.has("droneview"))setTimeout(()=>btnEl.onclick(),900);
@@ -4485,10 +4485,10 @@ let q3=PV0,pv2=q3.get("drone");
 let kst2=new Date(Date.now()+324e5),sec2=kst2.getUTCHours()*3600+kst2.getUTCMinutes()*60+kst2.getUTCSeconds();
 let showOn=pv2!==null||(sec2>=72000&&sec2<72600);
 let cdOn=q3.has("droneCd")||(sec2>=68400&&sec2<72000);
-if(!location.pathname.includes("/incheon/")){cdEl.hidden=btnEl.hidden=true;if(watching){watching=false;setShadowFreeze(!1);nightF=0;applyNight(0)}return}
+if(!location.pathname.includes("/incheon/")){cdEl.hidden=btnEl.hidden=true;if(xEl)xEl.hidden=true;if(watching){watching=false;setShadowFreeze(!1);nightF=0;applyNight(0)}return}
 if(cdOn&&!showOn){let remain=q3.has("droneCd")?Math.max(0,2535-Math.floor((Date.now()-cdStart)/1000)):72000-sec2;
 cdEl.innerHTML="🎆 월미도 드론쇼까지 <b>"+String(Math.floor(remain/60)).padStart(2,"0")+":"+String(remain%60).padStart(2,"0")+"</b>";cdEl.hidden=false}else cdEl.hidden=true;
-btnEl.hidden=!(showOn&&!watching);
+btnEl.hidden=!(showOn&&!watching&&!droneDismissed());if(xEl)xEl.hidden=btnEl.hidden;
 if(showOn){let card=document.querySelector("#nolCard");if(card&&!card.hidden)card.hidden=true}
 else if(watching){watching=false;setShadowFreeze(!1);let menus=document.querySelector("#menus"),tog=document.querySelector("#menuToggle");if(menus&&tog&&menus.inert)tog.click()}
 },250);

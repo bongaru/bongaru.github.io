@@ -515,3 +515,54 @@ body.mgAlertOn #nolCard{display:none!important}
 
 /* card countdown: small muted seconds beside the card label */
 #nolCount{font-weight:600;color:#a9bcc9;font-variant-numeric:tabular-nums}
+/* ===== 공유 카드 미리보기 ===== */
+#mgCardDlg{position:fixed;inset:0;z-index:70;background:rgba(10,35,55,.5);display:grid;place-items:end center}
+#mgCardDlg[hidden]{display:none}
+.mgCardSheet{background:#fff;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;margin-bottom:16px;border-radius:22px;padding:16px 16px 14px;box-shadow:0 18px 50px #00273c55;box-sizing:border-box}
+.mgCardHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mgCardHead h3{margin:0;font-size:17px;color:#17334e}
+#mgCardClose{width:34px;height:34px;border-radius:50%;background:#eef4f9;color:#17334e;font-size:15px}
+.mgCardPreview{position:relative;border-radius:16px;overflow:hidden;background:#e8f6fd;min-height:200px;display:grid;place-items:center}
+.mgCardPreview img{width:100%;display:block}
+#mgCardWait{position:absolute;margin:0;font-size:14px;font-weight:700;color:#5b7186}
+.mgCardBtns{display:flex;gap:8px;margin-top:12px}
+.mgCardBtns button{flex:1;border-radius:14px;padding:13px 4px;font-weight:800;font-size:14.5px;background:#eef4f9;color:#17334e}
+#mgCardShare{background:linear-gradient(135deg,#0876ed,#0fb3c2);color:#fff}
+.mgCardNote{margin:10px 2px 0;font-size:12.5px;color:#7d8fa0;text-align:center}
+
+/* ===== 명소·맛집 핀 (미리보기) ===== */
+#mgPinLayer{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden}
+body:has(dialog[open]) #mgPinLayer,body:has(dialog[open]) #mgPinsBtn{display:none}
+.mgPin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;display:grid;justify-items:center;gap:1px;padding:2px;background:none;border:0;cursor:pointer;font:inherit}
+.mgPin:hover{background:none}
+.mgPinLabel{white-space:nowrap;font-size:11px;font-weight:750;letter-spacing:-.02em;color:#132941;background:rgba(255,255,255,.93);border:1px solid rgba(19,41,65,.14);border-radius:999px;padding:2px 7px;box-shadow:0 2px 8px rgba(10,45,75,.22)}
+.mgPinDot{width:13px;height:13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(10,45,75,.4)}
+.mgPin.sight .mgPinDot{background:#0876ed}
+.mgPin.food .mgPinDot{background:#e8590c}
+.mgPin.on .mgPinLabel{background:#132941;color:#fff}
+.mgPin.on .mgPinDot{width:17px;height:17px}
+#mgPinsBtn{position:fixed;left:var(--pad);top:calc(max(var(--pad),env(safe-area-inset-top)) + 56px);z-index:26;display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid rgba(255,255,255,.77);border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 5px 22px #10384e21;color:#0864cb;font-size:14px;font-weight:760;cursor:pointer}
+#mgPinsBtn.off{opacity:.55}
+#mgPinList{position:fixed;left:var(--pad);top:calc(max(var(--pad),env(safe-area-inset-top)) + 102px);z-index:35;width:min(320px,calc(100vw - 2*var(--pad)));max-height:min(58dvh,520px);overflow:auto;background:rgba(255,255,255,.97);border:1px solid rgba(19,41,65,.1);border-radius:17px;box-shadow:0 14px 38px rgba(10,45,75,.28);padding:12px}
+.mgPinListHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.mgPinListHead strong{font-size:15px}
+.mgPinClose{width:30px;height:30px;border-radius:50%;background:#f0f5fa;color:#455970;font-size:18px;line-height:1;cursor:pointer;border:0}
+.mgPinItem{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;text-align:left;padding:9px 8px;border-radius:11px;background:none;border:0;cursor:pointer;font:inherit}
+.mgPinItem:hover{background:#eaf4ff}
+.mgPinItemName{font-size:14px;font-weight:730;color:#132941}
+.mgPinItemHours{margin-left:auto;font-size:11px;color:#7d8fa0;text-align:right;max-width:44%}
+.mgPinChip{flex:none;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;color:#fff}
+.mgPinChip.sight{background:#0876ed}
+.mgPinChip.food{background:#e8590c}
+.mgPinNote{margin:8px 4px 2px;font-size:11px;line-height:1.45;color:#7d8fa0}
+#mgPinCard{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(var(--pad),env(safe-area-inset-bottom)) + 118px);z-index:40;width:min(370px,calc(100vw - 20px));background:rgba(255,255,255,.98);border:1px solid rgba(19,41,65,.1);border-radius:19px;box-shadow:0 18px 44px rgba(10,45,75,.32);padding:16px 18px 14px}
+#mgPinCard .mgPinClose{position:absolute;right:10px;top:10px}
+#mgPinCard h2{margin:7px 34px 5px 0;font-size:19px}
+.mgPinDesc{margin:0;font-size:14px;line-height:1.55;color:#33475e}
+.mgPinMeta{margin:9px 0 0;font-size:13px;line-height:1.55;color:#5b7186}
+.mgPinGo{display:flex;gap:8px;margin-top:13px}
+.mgPinGo a{flex:1;text-align:center;text-decoration:none;font-size:14px;font-weight:800;border-radius:12px;padding:12px 6px}
+.mgPinGo a.kakao{background:#fee500;color:#191919}
+.mgPinGo a.naver{background:#03c75a;color:#fff}
+.mgPinSrc{display:block;margin-top:10px;font-size:11px;color:#8aa0b4;text-decoration:none}
+@media(max-width:480px){.mgPinLabel{font-size:10px;padding:1px 6px}.mgPinItemHours{display:none}}

@@ -4712,9 +4712,9 @@ Promise.all([
 /* 마시안 갯벌체험장 정보 버튼 */
 (function(){try{
  if(!document.body||(document.querySelector("[data-coast]")||{}).dataset?.coast!=="masian")return;
- var st=document.createElement("style");st.textContent="#masianBtn{position:fixed;left:50%;top:38%;transform:translate(-50%,-100%);z-index:60;background:linear-gradient(135deg,#ff8a3d,#ff5f6d);color:#fff;border:2px solid #fff;border-radius:999px;padding:8px 14px;font:700 13px Pretendard,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}#masianBtn:after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#ff6a5e}#masianCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(320px,88vw);background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:Pretendard,sans-serif;color:#123}#masianCard h3{margin:0 24px 8px 0;font-size:17px}#masianCard p{margin:4px 0;font-size:13.5px;line-height:1.55}#masianCard .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;cursor:pointer}#masianCard a{display:block;text-align:center;margin-top:12px;background:#0b7a75;color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px}";
+ var st=document.createElement("style");st.textContent="#masianBtn{position:fixed;left:50%;top:38%;transform:translate(-50%,-100%);z-index:20;background:none;border:0;box-shadow:none;padding:10px;margin:0;font-size:24px;line-height:1;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;animation:facBob 2.4s ease-in-out infinite alternate}@keyframes facBob{from{transform:translate(-50%,calc(-100% - 3px))}to{transform:translate(-50%,calc(-100% + 3px))}}@media (prefers-reduced-motion:reduce){#masianBtn{animation:none}}#masianCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(320px,88vw);background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:Pretendard,sans-serif;color:#123}#masianCard h3{margin:0 24px 8px 0;font-size:17px}#masianCard p{margin:4px 0;font-size:13.5px;line-height:1.55}#masianCard .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;cursor:pointer}#masianCard a{display:block;text-align:center;margin-top:12px;background:#0b7a75;color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px}";
  document.head.appendChild(st);
- var b=document.createElement("button");b.id="masianBtn";b.textContent="🦪 갯벌체험장 정보";document.body.appendChild(b);
+ var b=document.createElement("button");b.id="masianBtn";b.textContent="🦪";b.title="갯벌체험장 정보";b.setAttribute("aria-label","갯벌체험장 정보");document.body.appendChild(b);
  b.onclick=function(){
   if(document.getElementById("masianCard"))return;
   var c=document.createElement("div");c.id="masianCard";
@@ -4726,9 +4726,9 @@ Promise.all([
 
 /* 속초아이 탑승 정보: 속초 지역에만 버튼+정보 카드 (공식 인스타그램 연결) */
 (()=>{if(document.body?.dataset?.coast!=="sokcho")return;
- var st=document.createElement("style");st.textContent="#sokchoBtn{position:fixed;left:42%;top:30%;transform:translate(-50%,-100%);z-index:60;background:linear-gradient(135deg,#0876ed,#ff5f8f);color:#fff;border:2px solid #fff;border-radius:999px;padding:8px 14px;font:700 13px Pretendard,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}#sokchoBtn:after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#c94f8d}#sokchoCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(330px,88vw);background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:Pretendard,sans-serif;color:#123;box-sizing:border-box}#sokchoCard h3{margin:0 24px 8px 0;font-size:17px}#sokchoCard p{margin:4px 0;font-size:13.5px;line-height:1.55}#sokchoCard .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;cursor:pointer}#sokchoCard a{display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,#0876ed,#ff5f8f);color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px}#sokchoCard small{color:#678}";
+ var st=document.createElement("style");st.textContent="#sokchoBtn{position:fixed;left:42%;top:30%;transform:translate(-50%,-100%);z-index:20;background:none;border:0;box-shadow:none;padding:10px;margin:0;font-size:24px;line-height:1;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;animation:facBob 2.4s ease-in-out infinite alternate}@keyframes facBob{from{transform:translate(-50%,calc(-100% - 3px))}to{transform:translate(-50%,calc(-100% + 3px))}}@media (prefers-reduced-motion:reduce){#sokchoBtn{animation:none}}#sokchoCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(330px,88vw);background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:Pretendard,sans-serif;color:#123;box-sizing:border-box}#sokchoCard h3{margin:0 24px 8px 0;font-size:17px}#sokchoCard p{margin:4px 0;font-size:13.5px;line-height:1.55}#sokchoCard .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;cursor:pointer}#sokchoCard a{display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,#0876ed,#ff5f8f);color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px}#sokchoCard small{color:#678}";
  document.head.appendChild(st);
- var b=document.createElement("button");b.id="sokchoBtn";b.textContent="🎡 속초아이 탑승 정보";document.body.appendChild(b);
+ var b=document.createElement("button");b.id="sokchoBtn";b.textContent="🎡";b.title="속초아이 탑승 정보";b.setAttribute("aria-label","속초아이 탑승 정보");document.body.appendChild(b);
  b.onclick=function(){
   if(document.getElementById("sokchoCard"))return;
   var c=document.createElement("div");c.id="sokchoCard";
@@ -4743,3 +4743,240 @@ Promise.all([
   document.body.appendChild(c);
  };
 })();
+
+/* ===== 지역별 공유 카드 (미리보기) ===== */
+;(()=>{let data=null,origShare=null,blobUrl=null;
+const flatIds=["masian","daebudo","jebudo","anmyeondo","ganghwa"];
+const prevInfo=window.__mgInfo;
+window.__mgInfo=(Zt,an,lt,Wt,Nt,zi,ln)=>{try{prevInfo&&prevInfo(Zt,an,lt,Wt,Nt,zi,ln)}catch(e){}
+data={Zt,an,lt,Wt,Nt,zi,ln};hook()};
+function hook(){let btn=document.querySelector("#mgShare");if(!btn||btn.dataset.mgCard)return;
+btn.dataset.mgCard="1";origShare=btn.onclick;btn.title="공유 카드 만들기";btn.setAttribute("aria-label","공유 카드 만들기");
+btn.onclick=()=>{if(data)openCard()}}
+const dlg=document.createElement("div");dlg.id="mgCardDlg";dlg.hidden=true;
+dlg.innerHTML='<div class="mgCardSheet" role="dialog" aria-modal="true" aria-label="공유 카드 미리보기">'
++'<div class="mgCardHead"><h3>공유 카드</h3><button id="mgCardClose" aria-label="닫기">✕</button></div>'
++'<div class="mgCardPreview"><img id="mgCardImg" alt="지역 물때 공유 카드 미리보기"><p id="mgCardWait">카드 만드는 중…</p></div>'
++'<div class="mgCardBtns"><button id="mgCardShare">이미지 공유</button><button id="mgCardSave">저장</button><button id="mgCardText">텍스트 공유</button></div>'
++'<p class="mgCardNote">카카오톡·인스타그램에 바로 보낼 수 있는 이미지예요.</p></div>';
+document.body.append(dlg);
+const img=dlg.querySelector("#mgCardImg"),wait=dlg.querySelector("#mgCardWait");
+dlg.querySelector("#mgCardClose").onclick=()=>dlg.hidden=true;
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")dlg.hidden=true});
+function loadImg(src){return new Promise((res,rej)=>{let i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+function heroSource(id){try{let v=document.querySelector("#view");
+if(v&&v.width>50){let t=document.createElement("canvas");t.width=64;t.height=64;
+let c=t.getContext("2d",{willReadFrequently:true});c.drawImage(v,0,0,64,64);
+let px=c.getImageData(0,0,64,64).data,seen=new Set();
+for(let i=0;i<px.length;i+=64)seen.add(px[i]+","+px[i+1]+","+px[i+2]+","+px[i+3]);
+if(seen.size>12)return{img:v,kind:"live"}}}catch(e){}
+return null}
+async function openCard(){dlg.hidden=false;img.removeAttribute("src");wait.hidden=false;
+try{let cv=await drawCard();let blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(blob);
+img.src=blobUrl;wait.hidden=true;
+let name="mulgyeol-"+data.Zt.id+"-"+data.an+".png";
+dlg.querySelector("#mgCardSave").onclick=()=>{let a=document.createElement("a");a.href=blobUrl;a.download=name;a.click()};
+dlg.querySelector("#mgCardShare").onclick=async()=>{let f=new File([blob],name,{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:data.Zt.title+" 물때",text:data.Zt.title+" 오늘 물때 · mulgyeolmap.com"});return}catch(e){if(e&&e.name==="AbortError")return}}
+let a=document.createElement("a");a.href=blobUrl;a.download=name;a.click()};
+dlg.querySelector("#mgCardText").onclick=()=>{dlg.hidden=true;origShare&&origShare()};
+}catch(e){wait.textContent="카드를 만들지 못했어요. 다시 시도해 주세요."}}
+async function drawCard(){let{Zt,an,lt,Wt,Nt,zi,ln}=data;
+await document.fonts.ready;
+let hero=heroSource(Zt.id),qr=null;
+if(!hero){try{hero={img:await loadImg("/mulgyeol/"+Zt.id+"/share.png"),kind:"share"}}catch(e){}}
+try{qr=await loadImg(({"incheon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABpElEQVR42u2by43DMAxEiVUBLCmtuyQXYEAr8yd6T1kgAeYwOgi2w5MexBlSisx3xyEMZShD/xV6SozXelpfxpTX+smnGGOF/sjbg6HfCb1pDSe38FxB5v624AU3DyEtFFrGyPZW22VO8LRX0sKjZXtL13Q/zUNJC5zWYmS0UrdIC1a3LBNqKhh1C5LWVqvyFjXRE4LReoxkdE/6NPtcLBTd8tpKrQIbmfpsR2kQJC2gvWWFsdaTxNQIkhYGrcunkCfDo1cgm+k3SAuLVvaiRms6OTfqFlQm7NZP07J7IaZ08IC0RjHK1q5VXtQt3Op4pFt33RodI2nh0DqjTt7mPRpRMlhvgbmMGLq7g1lqUbdQPaGb93KCTbyoWziZsBoa1cYNZHP27MjFQullHNsd6vYbl7RmIWnh7K0qh1vzokI8RXKxsHrwmQ5ba3fyNBJub/kIJ1j5r+BRtxCr493a/VMYMxMi0RLZtwh36qNuYdO6nkdb8UrdgqS1DyLrmlo7ReZi4elWMcorUDzfQvWEIq3V5OZ9bzAuFtydJ/7Fg6EM/UzoL0EEMG190OwiAAAAAElFTkSuQmCC", "masian": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABl0lEQVR42u2bSw7DIAxEreYAHClXz5E4ABIl/gFdtVIrTaVhgdLEqzzZYw+p9HfXJQxlKEM/Cq3i6xxX487R5RyPbPN1jNCHvL0Y+pvQm9Zh5AaeNm6U+7reyKpzsxDSQqGl2eN4qli+OcGqSUdaeLS09JUWNbGQFjSt5jI2dYu0YHUr1MqRUbcQac2e8OivG3tCMFrLal4YXcH2Zp8vC0W3ssHQeWvdipdI0gLKrepkLMEuEdsswS5WQhxaTWLeSjwlkOlT5hZYT6g8tp/2VLlRt/AqoQ3G6WrEPXbwcJVQxyrTrbR2b1DULUgvQ/2mULDQLTc5mFtY0/GyJSMzojStqFtgtGIcDlc3Ri3qFp5uTcnaOvgUL+oWXCU03TrDNlyaDuYWVAc/nfdl/OrzKJm6hahbiid1S7YsIy0wD77uneB20kVaqOdbIVmrq0FacN889R72+zYYU7fAvIxlHM4mkLr1H7QMVBybULcgaVW3CKdtGFlGWoC6tXbwcTjJ8y3gnnB+nJH+BntCyHmLf/FgKEO/FvoERYcp2nsfyecAAAAASUVORK5CYII=", "busan": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABtUlEQVR42u2bS24EIQxErfQBOBJX50gcAIk0+AdZTaREqkWxGM2HVT+Vq2wYmZ+uJtzKrdz6q61dbNX9TZlTpIz3836n63l/+JKPF7f+z9ZF61FyUte7tr5rzkgJ7i2khUIryWxFvbQeU1ldyqukhUhraA3V0md6Iy1QWrsmbhsL3yItWN96tWXlUM7qSN9CohWZsJvAjhdmQjBax9raGpYJ64+wz4eF4lsqJk0ZjkxLZLd0SFpIKWN1WTtWhFHNJEjfQvKt3WAZskweLiv6FhitGUOn6pXQAr3/QFo4Cb6VK7zXLhE1hthogw8LiZYiW42xpvp65w3SAqqEBkoFZlFj92BCbYH1W+5RluB9/GTI6Ftgs4yaOvJTratZprZgtDXE+60rCR7mRd/Cm2VINF0zCqPKitpC0paRKdFbHaONQd9CS/B5qqWXMySH8w+numCZ0I3KuOU0Ks8qSQvtfMs74UyC7LcgK6H3xFYO43zfpEZaSJkw72W0Ixi6b1FbiLRyEN/PKxn0LVxtlXnfLGQlRPWtEaXPimDqjbTg7jydY0NzsLy6y4cFdueJf/HgVm79q63fYvom0VWEM5wAAAAASUVORK5CYII=", "haeundae": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABqElEQVR42u2bza3DMAyDhecBMlJWz0geIIDqH9FWeuoDWoAH+hAkqU75QImSXfNP12UKVahC/xVaLdbZXoyLX8fdno/2GKu0d3/28VLob0I7rTLJAVRn1Gmd7Yf5boSIFgutoZ5G5rZ913TX77ryTtHipAVtOfQmWszaGsUrlTHRYq1bjczIf+1i4TJUt9hoLU84bMXzIk9IRiut+11b2ezrY7FkwmtadrNUqBymQ7S4tBU+4oDAZi2r8ImqW0S0dm8VKsOco0SfPHKiaNE4+CmhmfrubAd3+yVaNNpylCxIzeZlTzVEi4bWvIvUF8VrJEF5Qk5PuLrjbTWAUf0WmydEjUpefqpsERQtmu54ecJkDJM7FC0uBw8dxdbWzoSH+i1CB+/LxmOMmwdRosVXtwzc3u2gaFF5Qse2MVqtgsQIgqLFNoPfA926kcVepWix7W9h73jS8mQRpS2uTIhd/eQ8ak6HosV4isZxLiOB0uSJkVYtyQ7GIH5NNUSLTVvr2MyyiK4zT6x1C40xfiuPAaI+FtmZp+cMPk0MRYuv39JfPBSq0K+FvgAlz0MPVjojawAAAABJRU5ErkJggg==", "sokcho": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABoUlEQVR42u2by43DMAxEiXUBKcmtqyQXYEDR8q9gDwmQBeYwOji2w1MeOBxSisx31xCGMpShH4Ve4uu8jmmP5/q0i6/1xfiRtxdD/yf0l9Zh5JSWkjFu4+HILIS0UGgFo5csi3cnaQHSsjxa70boH2lh51biEVElJC3UujVv0Wrl6zpYt/Bo9Wr1eqEnBKPV1t1KViWdm33+WChKOPJxRLVad3eraqSF5DLcCTq3BUov69H9BmmBKKF7i8AT3PapBmnB1C2XvrQamWr2BT0hZL8VEwyVvv2OtGCU0E2g3qkmSnKjg8dTQrMVZjBm2IrHbJ0XaQG5DAnLPgKUt82BjLSwlFAnT80EWk+sTRc9IdLkyX1EtMPeZclmOkgLhlY2wbXJVXJIT4hFyytTyWGzg94ikxZYbllamRzWlqRbDdJCm8HnbmQ5QVNC5haUEkpOmUbMcivfSAtr8tSGhT7kDWQzplGkhXrm6a89L9ICpNW2u8xqcKqLSmvGdFBqA1m4dwxat/LA7rkf0+CcENYT1tb+7u9JC+3ME//iwVCGfiv0CZU5AfAd9bRJAAAAAElFTkSuQmCC", "mokpo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABqElEQVR42u1bSw5CIRCbyAE40rs6R3oHIEEY5oOuNNGki7IgT53VazrtFJTx6WrCUpay9KvSW2xd/qQ/ybU2W2WWPuTjxdL/lC60ynB4uoxW1/P8boJXNmS7hGihoKXsUW5NthnLDMFbPxItPLQmt0SqbcoyogWM1hKq6pJ1kVvQurVxc79B3YJEKz1heIvY6AnB0DpWN2+hjVHqq9nny0LRrZQsc4eLTMqoOgZ1C6wT6qg11MGrHRT38kqwxk6I1AktxlBk9uaQre5IbqE5+J1gRGN0g7Fxo26BOfjEqDqZThjJLTxubfEyg2Gmg7oFOm9F67PkSSzkILcAXcYGKsy7RfJSOG+h6VaTPCIJyKITkltA3HIKGY96DF3lmJiJFoxuZRDvuEmcSwb9+LJwdKtETtgjl+9yhIVEC8gTejp4kOnwiUQLiFu2Mn4K3z54Ggk6b11v/e9OvhEtqOTJj/ZzJj4HY3pCrOQp7mUcFzHeRjK+LLg7T4mRx0/ULVC03B1aBvUS8hItwLu6iZGfUPJ8C9gTtoiazisA5BbevMW/eLCUpT8rfQIsfhthBmOOHAAAAABJRU5ErkJggg==", "yeosu": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABqElEQVR42u2by43DMAxEiU0BLkmtqyQXYEArUfxpT1kgAeYwOhiOzVMehhySiYx3TxeGMpSh/wq9xU4bz7xe6/Fld/7qNZ/9yNuHod8JXbRem9yktfBMUJtWmy/02Q4hLRRaqp6tLWW0kemzpbxGWpi0UmV2R1qwtDTryZKVljHSQq5bCkWclroM1i00WuEJ1VacF3pCMFrluLcQd/DV7PPLQsmEYdn1zrOjennSQtOWg9J+ywvVuMMnsm7h0HqkeMIetP7kRNJCcRk76+Wlhx1MvZEWjsu43fqNHD/tpsucB2nhZMKW2nKDsZHRE+LROoYXbgetoLHfwqtbYeO3om7xfksHUaxbeP2WFBNoaxNLgqQF1m+5ynqZxqfUmAmhtHUwqrMMsbekhePgl8uwhHcmQXtLWkja2jbemy7rvOJjo4PH6o5jjWWZ0CpY7ipJC22/VZbFvlSOcS9pwe2ObW1cQA1u+uFoZXnKjXGZHdJlINIqXt4m7+Y8mAkRtfWUBUoxhsyEiHUrfkrY5TTv1BagJ7xjEJX7/evhVBez3+JfPBjK0I+F/gKHjEIEYtpJRwAAAABJRU5ErkJggg==", "jeju": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABqElEQVR42u2bS44DIQxErXAAjpSr95E4ABLT+Esym0SakWpRLFh0Oxueyi67iaxP1yUMZShDvwod4us52v2kT/u5PPfma794yMeLof8Tumm1VXhuWgFqw7NnGkJaKLRUPTee/UC1NSQENlJ0PCwsWpH6LB2aykgLmlZlQmoLum4Nl1UxYt2Co3V6wveNnhCM1ssKv9EsJ55mn4eFUre8ZEUSNDHp1t3LkxaMtm5a2hNPL2OXGkN931dw42Hh1K3myNRlSNBSgtQWFq0Qk3t5y3/VebFuYdFaMWo6xLTKalBbUJ5QK5OtkSrr3iyzbiHRmmEMY/PJUyZGagtrlpF4DN5VpiNFR1o4dUtHTYYlbXxmQmoLrN8a53z3zIR9LU6eILVlAst+q4fpoLawtGXWr59zQvPyNSwkLaB+65xguDHMEFUZaYHN4K0dnnL49sWvkXDaslWfH69wgjXVIC3MO0+/G2PSgqIlNYM/TOBbA83DgrtF4zNBfWUqY90CpTXqi/GUkFrjVBe0brkdjPluCIz9FqonrCsZK0YbrFuQ/Rb/4sFQhv5Z6A8M3Sluuu0jdQAAAABJRU5ErkJggg==", "daebudo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABqElEQVR42u2by43DMAxEiagAleTWXZILEKClxZ/ivSTALjCH0UFQbJ78QM6QdmR+uk5hKEMZ+lXoJb4OPdnPQ2/Z5qtp6Es+Xgz9n9AbTzNyzujya3pqds1CSAuF1sqeLbekD3GCK9VIC5DWqo0KSk9K6+ykBU1rWG49CiNpQepWqVUwom7B0SpP2OZzoycEo7WtcRuMNO/93ezzYaHo1oZnVT3JrXuJJC2Q3Bph2cNgKCg9net+n8GNDwsmt6LLsqYraRlL5hZaJRzhDmOzu2f0yaQF4wk38TpStwxZp4PH646XPPVlNe4xhvg16hZiv5U98UJm9c+QRZaRFlJ33GZp1DaIsppI3cJy8FKD+Bbi1Sd1C3SWMcS3K5zgJl7ULaxKaO9JapYRCpaOkbSAcutt3mSVMMeG1C04lyFJJocXGWI+kQ8Lawafs4zsjsvfkxbi+60ty9IdUregZhnxan9E1Xs0xqyEWJMnab8/xKBuwdPyOaG7ejtRtxBpXTXkjc/UNmvPh4X4rW6bjzeU7LcwPWFJVpr3SjA+LLBvnvgXD4Yy9K9CfwCQiyoTgPLI4QAAAABJRU5ErkJggg==", "jebudo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABpklEQVR42u2bTY6DMAxGreEAHImr50g9AJInOP5jNAsqtdK3+LJAULziKfaLk4o+HUMYylCGvhX6Eh/HvLNHeyXHdfGxzdAfeTwY+p3QC8+mjmfeOTIjuTuyFUJaKLRs9jgtPcXu1osL3nokLTBaE9ScUWdmR9KCnlvF6PrNMiFpodatcI+qVqxbcLTKCbN45YVOCEarjShZaRld9vmxUDLhkNsEsxfuG17VSAtmbrlHVGKcoOwyf3PfIC2gubXwuAQ2jT9SOkgLxzJsHtkUksyErRvFTAhEK/oWruytl2FJkLSwaI1/tEJp8KAGbx3cko6lFbu2lRdpgdCKNu4qVAEvCpqSFt56KxqDsvcelGdHOiESrVv7PeHJTTVIC8cy9lO8B28rryUdng7phKhOWFskLYarY6zVsZ/B2LTaGK13yEyIZfBrZE4sE9Q6psGPBba/VYkxVOMgLTyD90Z8IBvRfve3tAwog2/nMprGS7dD0oI8RfNH7dnVBaWVzYtRO13CvWPQuhXFqx3TGCI8oQbrhNGD0tj45yka1PUW/+LBUIZ+LPQXr78SW6TQ5B8AAAAASUVORK5CYII=", "anmyeondo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQMAAADS6sNKAAAABlBMVEUTKUH////P4p3FAAACAklEQVR42u1bSY7DMAwTJg/ok/x1PykPMKAmsha7mEtPMwzoQ5DWQg9hJJKSK/rV6sJ4xjP+P8Wf4qudh4q8xv0bQ+zuuqjG/nHF/8h3i/F/G3/je0ysDV/tN749UL1egAvzZvsn8UXF15Lzwje+65mwtmsbjfg+AN9ZrptGaW7E91n5O0G+8XU6VuL7FP5VVZdR4krLgSf/IuO76effLtTPyPjWMqRfZptEKn9XP8XniYfv+LS+hvS89ORf5i8yvhpZO6VzFO4lp8m/yPxrDY3Xh2q20lztDuILm7+lpLuBPGv2qrnIv8D4TlQlXZE7pbXdYUlMfGH185h3MVDwIh34kn/x67OnafY3WirpTv+Lra82VFNaFf8a9bI+g+J7pDWqgjxm1q4b1Few/OtcO01wdTo+elqsz9D6KmpxyOkcF/orQHxx9VUxrKdzeaZgZ+pnXH0VDY0jZFTmbylp6itg/k3BHEfrtplSY33G1s91TGPpdLRsfEzNRXxh+XfxvyLbcaye0pn8C+9/a2AkcVJWc/RL/wvtj7zDXNbX5ZYEMdP/AutnqfzNcXC2o5chIfHFrM8uqMZWpGd9DuplfUbWz7KN8dMaVXbT/+LjWyc5cuBbd+Tfx+TvSrhSJ+2ILzj/nvVxLFP9tXHJ5wmsn9Mk7Uc36I8e4n/5/3fGMx4q/g1cP6JUibnyTwAAAABJRU5ErkJggg==", "ganghwa": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQMAAABB54RGAAAABlBMVEUTKUH////P4p3FAAABqklEQVR42u2bS44DIQxEUTiAj8TV+0gcAIkB/AEym0SakWpRLFDU7RVPdpVNJ/VP15MYylCGfhVak61Scx/b/DVe6WYrj9BX+ngx9H9CJ62s5IzRprXgrVeVtIBorexRPPqst2QEqyUdaaHRGox0SzJoPUJa0LSWkuV+6BZpwerWILNoqfOgbkHSevOE10ZPCEbrWpZMy7zLbfZ5WCi6pb2VtLTFyzYxL09aILnVrNbNmuimYynYXBLweFgguqVOcJIxjVoOPlgyt9Byy+3g48jsmVifTFpIDt5SyHJLC2N2q8HcwqK1t2iRtTBSt+AcvJc+Hz/p5MmfMbewdMsdRT91q/Tmow3qFlZuedXbYwzjRt3C84TFE8zH7+23q+dhocwJS70GUY+a9350zKSFUwlLMOp+bWyNmHBOiDfLuHpi060IWVlGWmAz+Ljfiu5433SRFtz9ViiYO0GriaQFNnkK8ZKYZezGmJUQiVba32UcQ3fqFjatdow2fPxE3QKlVUPGxDtmrYTsjhF1qzmo+MY68X4L2BNeDj5dCcbDgvvmiX/xYChD/yb0B/jUIHGcZs8UAAAAAElFTkSuQmCC"})[Zt.id])}catch(e){}
+dlg.dataset.hero=hero?hero.kind:"none";
+let W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+let c=cv.getContext("2d"),F=(w,s)=>w+" "+s+"px Pretendard, 'Malgun Gothic', sans-serif";
+let grad=c.createLinearGradient(0,0,0,H);grad.addColorStop(0,"#7cc7ee");grad.addColorStop(.45,"#e8f6fd");grad.addColorStop(1,"#dff2fb");
+c.fillStyle=grad;c.fillRect(0,0,W,H);
+let heroH=600;
+if(hero){let im=hero.img,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+// share.png에는 제목 글자가 박혀 있어 아래쪽을 잘라 쓰고, 라이브 3D 캡처는 전체를 쓴다
+let sh=hero.kind==="share"?ih*.66:ih;
+let sc=Math.max(W/iw,heroH/sh),dw=iw*sc,dh=sh*sc;
+c.save();c.beginPath();c.rect(0,0,W,heroH);c.clip();
+c.drawImage(im,0,0,iw,sh,(W-dw)/2,(heroH-dh)/2,dw,dh);c.restore()}
+let shade=c.createLinearGradient(0,heroH-300,0,heroH);
+shade.addColorStop(0,"rgba(8,42,70,0)");shade.addColorStop(1,"rgba(8,42,70,.62)");
+c.fillStyle=shade;c.fillRect(0,heroH-300,W,300);
+let rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+// logo chip
+c.fillStyle="rgba(255,255,255,.94)";rr(48,44,268,76,24);c.fill();
+c.fillStyle="#087af1";rr(64,58,48,48,15);c.fill();
+c.fillStyle="#ffdc74";c.beginPath();c.arc(96,73,5,0,7);c.fill();
+c.strokeStyle="#fff";c.lineWidth=5;c.lineCap="round";
+for(let k=0;k<2;k++){c.beginPath();c.moveTo(72,86+k*10);c.quadraticCurveTo(80,79+k*10,88,86+k*10);c.quadraticCurveTo(96,93+k*10,104,86+k*10);c.stroke()}
+c.fillStyle="#132941";c.font=F(850,38);c.textBaseline="middle";c.fillText("물결지도",128,84);
+// title + date
+let d=new Date(an+"T12:00:00"),dow="일월화수목금토"[d.getDay()];
+c.fillStyle="#fff";c.shadowColor="rgba(4,30,55,.45)";c.shadowBlur=14;
+c.font=F(850,88);c.fillText(Zt.title,52,heroH-108);
+c.font=F(700,40);c.fillText((Wt?"오늘 · ":"")+(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+dow+") 물때",56,heroH-42);
+c.shadowBlur=0;
+// rows
+let ev=(Nt.events&&Nt.events.length?Nt.events:(Nt.list||[]).filter(e=>e[0]>=0&&e[0]<1440));
+let lows=ev.filter(e=>!e[2]),highs=ev.filter(e=>e[2]);
+let fmtList=a=>a.length?a.map(e=>ln(e[0])+" ("+e[1]+"cm)").join("  ·  "):"—";
+let allLows=(Nt.list||[]).filter(e=>!e[2]);
+let low=allLows.find(e=>e[0]+60>lt)||allLows[allLows.length-1];
+let flat=flatIds.includes(Zt.id);
+let rows=[["간조","#0b7ea8","#e2f4fb",fmtList(lows)],
+["만조","#0759b8","#e2efff",fmtList(highs)],
+[flat?"해루질·갯벌":"간조 산책","#9a5b06","#fff1dc",low?ln(low[0]-120)+" ~ "+ln(low[0]+60):"—"],
+["일출 · 일몰","#c24a12","#ffeadd",zi?ln(zi.rise)+"  ·  "+ln(zi.set):"—"]];
+if(Zt.id==="incheon")rows.push(["월미도 드론쇼","#5b3ea8","#efe9ff","매일 20:00 ~ 20:10"]);
+let cardY=heroH+40,rowH=rows.length>4?92:104,cardH=rows.length*rowH+36;
+c.fillStyle="rgba(255,255,255,.97)";c.shadowColor="rgba(16,56,78,.16)";c.shadowBlur=26;c.shadowOffsetY=8;
+rr(48,cardY,W-96,cardH,36);c.fill();c.shadowBlur=0;c.shadowOffsetY=0;
+rows.forEach((r,i)=>{let y=cardY+18+i*rowH+rowH/2;
+if(i>0){c.strokeStyle="#e6eff6";c.lineWidth=2;c.beginPath();c.moveTo(92,y-rowH/2);c.lineTo(W-92,y-rowH/2);c.stroke()}
+c.font=F(800,34);let lw=c.measureText(r[0]).width+44;
+c.fillStyle=r[2];rr(88,y-31,lw,62,31);c.fill();
+c.fillStyle=r[1];c.fillText(r[0],110,y+2);
+c.fillStyle="#17334e";c.font=F(760,rows.length>4?38:41);
+c.fillText(r[3],88+lw+30,y+2,W-88-lw-118)});
+// footer
+let fy=cardY+cardH+34;
+c.fillStyle="#0876ed";c.font=F(850,44);c.fillText("mulgyeolmap.com",56,fy+44);
+c.fillStyle="#53687e";c.font=F(620,31);
+c.fillText("QR을 찍으면 "+Zt.title+" 오늘 물때를 바로 볼 수 있어요",56,fy+104,W-330);
+c.font=F(560,26);c.fillStyle="#8aa2b5";
+c.fillText("조석예보 기준 · 안전 판단에는 사용하지 마세요",56,fy+150);
+if(qr){c.fillStyle="#fff";rr(W-248,fy-6,200,200,24);c.fill();
+c.drawImage(qr,W-236,fy+6,176,176)}
+return cv}})();
+
+/* ===== 명소·맛집 핀 (미리보기): pins.json의 verified 장소만 3D 장면 위에 핀+목록+설명 카드로 표시 ===== */
+(()=>{
+const region=document.body?.dataset?.coast;
+if(!region)return;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kakao=p=>"https://map.kakao.com/link/to/"+encodeURIComponent(p.name)+","+p.lat+","+p.lng;
+const naver=p=>"https://map.naver.com/p/directions/-/"+p.lng+","+p.lat+","+encodeURIComponent(p.name)+",,/-/walk";
+fetch("/mulgyeol/pins.json").then(r=>r.ok?r.json():null).then(data=>{
+ const places=(data?.regions?.[region]?.places||[]).filter(p=>p.status==="verified"&&Array.isArray(p.scene));
+ if(!places.length)return;
+ let visible=true,selected=null;
+ const layer=document.createElement("div");layer.id="mgPinLayer";layer.setAttribute("aria-label","명소·맛집 핀");
+ const btn=document.createElement("button");btn.id="mgPinsBtn";btn.type="button";
+ btn.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>명소·맛집 '+places.length+'</span>';
+ btn.setAttribute("aria-expanded","false");btn.title="명소·맛집 목록 열기";
+ const list=document.createElement("div");list.id="mgPinList";list.hidden=true;
+ list.innerHTML='<div class="mgPinListHead"><strong>'+esc(data.regions[region].label)+' 명소·맛집</strong><button type="button" class="mgPinClose" aria-label="목록 닫기">×</button></div>'+
+  places.map(p=>'<button type="button" class="mgPinItem" data-id="'+esc(p.id)+'"><span class="mgPinChip '+p.category+'">'+(p.category==="food"?"맛집":"명소")+'</span><span class="mgPinItemName">'+esc(p.name)+'</span><span class="mgPinItemHours">'+esc(p.hours)+'</span></button>').join("")+
+  '<p class="mgPinNote">핀 위치는 3D 모형 기준이라 실제 위치와 다를 수 있어요. 길찾기는 실제 좌표로 연결됩니다.</p>';
+ const card=document.createElement("section");card.id="mgPinCard";card.hidden=true;card.setAttribute("aria-label","장소 설명");
+ const pinEls=places.map(p=>{
+  const el=document.createElement("button");el.type="button";el.className="mgPin "+p.category;el.dataset.id=p.id;
+  el.innerHTML='<span class="mgPinLabel">'+esc(p.short||p.name)+'</span><span class="mgPinDot" aria-hidden="true"></span>';
+  el.setAttribute("aria-label",p.name+" 설명 보기");
+  el.addEventListener("click",()=>select(p));
+  layer.append(el);return{el,p};
+ });
+ function select(p){
+  selected=p;
+  pinEls.forEach(({el,p:q})=>el.classList.toggle("on",q===p));
+  card.innerHTML='<button type="button" class="mgPinClose" aria-label="설명 닫기">×</button>'+
+   '<span class="mgPinChip '+p.category+'">'+(p.category==="food"?"맛집":"명소")+'</span>'+
+   '<h2>'+esc(p.name)+'</h2><p class="mgPinDesc">'+esc(p.desc)+'</p>'+
+   '<p class="mgPinMeta">'+esc(p.address)+'<br>'+esc(p.hours)+'</p>'+
+   '<div class="mgPinGo"><a class="kakao" target="_blank" rel="noopener" href="'+kakao(p)+'">카카오맵 길찾기</a>'+
+   '<a class="naver" target="_blank" rel="noopener" href="'+naver(p)+'">네이버지도 길찾기</a></div>'+
+   (p.source?'<a class="mgPinSrc" target="_blank" rel="noopener" href="'+esc(p.source.url)+'">출처: '+esc(p.source.label)+' · '+esc(data.checkedAt)+' 확인</a>':"");
+  card.hidden=false;list.hidden=true;btn.setAttribute("aria-expanded","false");
+  card.querySelector(".mgPinClose").addEventListener("click",()=>{card.hidden=true;selected=null;pinEls.forEach(({el})=>el.classList.remove("on"))});
+ }
+ btn.addEventListener("click",()=>{
+  if(!visible){visible=true;layer.hidden=false;btn.classList.remove("off")}
+  list.hidden=!list.hidden;btn.setAttribute("aria-expanded",String(!list.hidden));
+  if(!list.hidden)card.hidden=true;
+ });
+ btn.addEventListener("dblclick",()=>{visible=false;layer.hidden=true;list.hidden=true;card.hidden=true;btn.classList.add("off")});
+ list.querySelector(".mgPinClose").addEventListener("click",()=>{list.hidden=true;btn.setAttribute("aria-expanded","false")});
+ list.querySelectorAll(".mgPinItem").forEach(el=>el.addEventListener("click",()=>{
+  const p=places.find(q=>q.id===el.dataset.id);if(p)select(p);
+ }));
+ document.body.append(layer,btn,list,card);
+ /* 3D 좌표 -> 화면 좌표 투영 (한마디 말풍선과 같은 방식) */
+ let lastCamKey="";
+ function frame(){
+  requestAnimationFrame(frame);
+  if(!visible)return;
+  const cam=window.__mgCam;if(!cam)return;
+  cam.updateMatrixWorld();
+  const camKey=cam.matrixWorldInverse.elements.join(",")+innerWidth+"x"+innerHeight;
+  if(camKey===lastCamKey)return;
+  lastCamKey=camKey;
+  const e=cam.matrixWorldInverse.elements,pr=cam.projectionMatrix.elements;
+  for(const{el,p}of pinEls){
+   const[x,z]=p.scene,y=3.2;
+   const vx=e[0]*x+e[4]*y+e[8]*z+e[12],vy=e[1]*x+e[5]*y+e[9]*z+e[13],vz=e[2]*x+e[6]*y+e[10]*z+e[14],vw=e[3]*x+e[7]*y+e[11]*z+e[15];
+   const cx=pr[0]*vx+pr[4]*vy+pr[8]*vz+pr[12]*vw,cy=pr[1]*vx+pr[5]*vy+pr[9]*vz+pr[13]*vw,cw=pr[3]*vx+pr[7]*vy+pr[11]*vz+pr[15]*vw;
+   if(!cw){el.style.visibility="hidden";continue}
+   const nx=cx/cw,ny=cy/cw;
+   if(Math.abs(nx)>.97||ny>.93||ny<-.97){el.style.visibility="hidden";continue}
+   el.style.visibility="visible";
+   el.style.left=((nx+1)/2*innerWidth)+"px";
+   el.style.top=((1-ny)/2*innerHeight)+"px";
+  }
+ }
+ frame();
+ /* 미리보기 캡처용: ?pin=<id> 면 설명 카드, ?pinlist=1 이면 목록을 바로 연다 */
+ const q=new URLSearchParams(location.search);
+ if(q.get("pin")){const p=places.find(x=>x.id===q.get("pin"));if(p)select(p)}
+ else if(q.has("pinlist"))btn.click();
+}).catch(()=>{});
+})();
+
+/* 지역 핵심 시설 정보 버튼 (10개 지역) */
+(function(){try{
+ var coast=(document.querySelector("[data-coast]")||{}).dataset?.coast;
+ var F={
+  incheon:{tripKey:"월미도 유람선",icon:"⛴️",btn:"월미도 크루즈 정보",name:"월미도해양관광 행복크루즈",pos:[50,34],lines:["약 1시간 20분 운항 · 선상 공연과 갈매기 먹이주기","신분증 필요 · 월요일 휴무 안내가 있어요"],price:"대인 17,000원 · 소인 11,000원 · 48개월 미만 증빙 시 무료",url:"https://wolmidocruise.com/",link:"공식 홈페이지에서 확인 →"},
+  busan:{tripKey:"요트",icon:"⛵",btn:"요트투어 정보",name:"블루윙 퍼블릭 요트투어",pos:[50,36],lines:["광안리해양레포츠센터 출항 · 약 50분","승선 30분 전 도착 · 신분증 필수"],price:"주간 대인 20,000원 · 선셋·야간 30,000원대",url:"https://www.gwanganli.co.kr/",link:"공식 홈페이지에서 확인 →"},
+  haeundae:{tripKey:"블루라인파크",icon:"🚃",btn:"블루라인파크 정보",name:"해운대블루라인파크",pos:[46,34],lines:["해변열차 미포~송정 약 25분 · 스카이캡슐 미포~청사포 약 30분","동절기 해변열차 09:00~19:00 · 스카이캡슐 ~18:00"],price:"해변열차 1회 10,000원(청사포 출발 8,000원) · 스카이캡슐 2인 50,000원 · 3인 55,000원 · 4인 60,000원",url:"https://www.bluelinepark.com/fare.do",link:"공식 홈페이지에서 확인 →"},
+  mokpo:{tripKey:"목포해상케이블카",icon:"🚠",btn:"해상케이블카 정보",name:"목포해상케이블카",pos:[50,32],lines:["북항~유달산~고하도 · 왕복 약 40분","동절기 월~목 09:00~19:00 · 금~일/공휴일 ~20:00 · 발권 마감 1시간 전"],price:"일반 왕복 대인 24,000원 · 소인 18,000원 / 크리스탈 왕복 29,000원 · 23,000원",url:"http://www.mmcablecar.com/utilize/fee.html",link:"공식 홈페이지에서 확인 →"},
+  yeosu:{tripKey:"아쿠아플라넷 여수",icon:"🐠",btn:"아쿠아플라넷 정보",name:"아쿠아플라넷 여수",pos:[50,34],lines:["연중무휴 09:30~19:00 · 매표 마감 18:00","관람 약 2시간"],price:"대인 37,900원 · 청소년·경로 34,900원 · 소인 32,900원 · 36개월 미만 무료",url:"https://www.aquaplanet.co.kr/yeosu/information/use_price.do",link:"공식 홈페이지에서 확인 →"},
+  jeju:{tripKey:"아쿠아플라넷 제주",icon:"🐠",btn:"아쿠아플라넷 정보",name:"아쿠아플라넷 제주",pos:[50,34],lines:["연중무휴 09:30~18:00 · 매표 17:00 · 입장 17:30 마감","관람 약 2시간 20분"],price:"대인 45,500원 · 청소년·경로 43,600원 · 소인 41,400원 · 36개월 미만 무료",url:"https://www.aquaplanet.co.kr/jeju/information/use_price.do",link:"공식 홈페이지에서 확인 →"},
+  daebudo:{icon:"🌅",btn:"낙조전망대 정보",name:"구봉도 낙조전망대",pos:[50,34],lines:["상시 개방 · 연중무휴 · 해안산책로 도보 30~40분","서해 일몰 명소예요. 물때와 일몰 시간을 확인하고 가세요"],price:"입장료 없음(무료 전망대)",url:"https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=C0001971",link:"안산시 관광 안내에서 확인 →"},
+  jebudo:{tripKey:"서해랑",icon:"🚠",btn:"서해랑 케이블카 정보",name:"제부도해상케이블카 서해랑",pos:[50,32],lines:["주중 09:00~19:00 · 주말·공휴일 ~20:00","왕복 약 15~20분"],price:"일반 왕복 대인 22,000원 · 소인 18,000원 / 크리스탈 왕복 25,000원 · 20,000원",url:"https://seohaerang.com/info/infoFee",link:"공식 홈페이지에서 확인 →"},
+  anmyeondo:{icon:"🌲",btn:"자연휴양림 정보",name:"안면도자연휴양림",pos:[50,34],lines:["하절기 09:00~18:00 · 동절기 09:00~17:00 · 폐장 1시간 전 입장","매월 첫째 수요일 휴무 안내가 있어요"],price:"입장 일반 1,500원 · 청소년·군인 1,300원 · 어린이 700원 · 주차 소·중형 3,000원",url:"https://www.foresttrip.go.kr/pot/rm/ug/selectFcltUseGdncView.do?hmpgId=ID02030086&menuId=004002005&ruleId=205",link:"숲나들e에서 확인 →"},
+  ganghwa:{tripKey:"강화루지",icon:"🛷",btn:"강화루지 정보",name:"강화루지 (강화씨사이드리조트)",pos:[50,34],lines:["1.8km 2코스 · 케이블카 포함 약 20분","운영시간은 월별로 달라지고 기상에 따라 휴장할 수 있어요","동막해변에서 차로 이동해야 하는 강화 대표 체험이에요"],price:"루지&케이블카 1회 19,000원 · 2회 31,000원 · 3회 38,000원 · 어린이 1회 7,000원 · 케이블카 왕복만 17,000원",url:"https://www.ganghwa-resort.co.kr/sub/use/use02.jsp",link:"공식 홈페이지에서 확인 →"}
+ };
+ var f=F[coast];if(!f||!document.body)return;
+ var tripUrl=null;
+ function buyHtml(){var ou=tripUrl;if(/Android/i.test(navigator.userAgent)){try{var u=new URL(tripUrl);ou="intent://"+u.host+u.pathname+u.search+"#Intent;scheme=https;package=ctrip.english;S.browser_fallback_url="+encodeURIComponent(tripUrl)+";end"}catch(e){}}
+  return '<a class="buy" href="'+ou+'"'+(ou.indexOf("intent:")===0?"":' target="_blank" rel="noopener"')+">🎟️ 트립닷컴에서 구매하러 가기 →</a>";}
+ if(f.tripKey){fetch("/mulgyeol/trip.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(td){
+  var list=(td[coast]||{}).leisure||[];
+  for(var i=0;i<list.length;i++){if(list[i].name&&list[i].name.indexOf(f.tripKey)>=0&&list[i].url){tripUrl=list[i].url;break}}
+  var c=document.getElementById("facCard");
+  if(tripUrl&&c&&!c.querySelector("a.buy")){var off=c.querySelector("a:not(.buy)");var tmp=document.createElement("div");tmp.innerHTML=buyHtml()+'<p class="disc">구매 링크를 통해 예약하시면 수수료를 지급받습니다.</p>';
+   c.insertBefore(tmp.firstChild,off);c.appendChild(tmp.lastChild);}
+ }).catch(function(){});}
+ var st=document.createElement("style");
+ st.textContent="#facBtn{position:fixed;transform:translate(-50%,-100%);z-index:20;background:none;border:0;box-shadow:none;padding:10px;margin:0;font-size:24px;line-height:1;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;animation:facBob 2.4s ease-in-out infinite alternate}@keyframes facBob{from{transform:translate(-50%,calc(-100% - 3px))}to{transform:translate(-50%,calc(-100% + 3px))}}@media (prefers-reduced-motion:reduce){#facBtn{animation:none}}#facCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(330px,88vw);max-height:82vh;overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:Pretendard,sans-serif;color:#123}#facCard h3{margin:0 24px 8px 0;font-size:17px}#facCard p{margin:4px 0;font-size:13.5px;line-height:1.55}#facCard .note{color:#678;font-size:12px}#facCard .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;cursor:pointer;color:#123}#facCard a{display:block;text-align:center;margin-top:10px;background:#fff;color:#0b7a75;border:1.5px solid #0b7a75;text-decoration:none;font-weight:700;padding:10px;border-radius:12px}#facCard a.buy{background:linear-gradient(135deg,#ff8a3d,#ff5f6d);color:#fff;border:0;padding:12px}#facCard .disc{color:#89a;font-size:11px;text-align:center;margin-top:8px}";
+ document.head.appendChild(st);
+ var b=document.createElement("button");b.id="facBtn";b.textContent=f.icon;b.title=f.btn;b.setAttribute("aria-label",f.btn);
+ b.style.left=f.pos[0]+"%";b.style.top=f.pos[1]+"%";
+ document.body.appendChild(b);
+ function open(){
+  if(document.getElementById("facCard"))return;
+  var c=document.createElement("div");c.id="facCard";
+  var html='<button class="x" aria-label="닫기">✕</button><h3>'+f.icon+" "+f.name+"</h3>";
+  f.lines.forEach(function(l){html+="<p>"+l+"</p>"});
+  html+="<p><b>요금</b> "+f.price+"</p>";
+  html+='<p class="note">운영시간·요금은 기상과 운영 사정에 따라 달라질 수 있어요. 가기 전 공식 홈페이지에서 확인하세요.</p>';
+  if(tripUrl)html+=buyHtml();
+  html+='<a href="'+f.url+'" target="_blank" rel="noopener">'+f.link+"</a>";
+  if(tripUrl)html+='<p class="disc">구매 링크를 통해 예약하시면 수수료를 지급받습니다.</p>';
+  c.innerHTML=html;document.body.appendChild(c);
+  c.querySelector(".x").onclick=function(){c.remove()};
+ }
+ b.onclick=open;
+ if(new URLSearchParams(location.search).get("facility")==="1")setTimeout(open,600);
+}catch(e){}})();

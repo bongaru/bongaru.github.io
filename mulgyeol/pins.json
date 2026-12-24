@@ -1,0 +1,388 @@
+{
+ "checkedAt": "2026-12-24",
+ "note": "status=verified인 장소만 화면에 표시한다. draft는 확장 후보 초안으로, 주소·영업·폐업 여부를 검증한 뒤 verified로 바꿔야 표시된다. scene은 3D 모형 좌표[x,z]이며 실제 지리 좌표가 아니다(모형이 축척이 아니므로 해안을 따라 펼친 위치). lat/lng는 길찾기 링크용 실제 좌표다.",
+ "regions": {
+  "anmyeondo": {
+   "label": "안면도",
+   "places": [
+    {
+     "category": "sight",
+     "name": "꽃지해변",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "방포항",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "꽃게다리(대하랑꽃게랑 인도교)",
+     "status": "draft"
+    }
+   ]
+  },
+  "busan": {
+   "label": "부산 광안리",
+   "places": [
+    {
+     "address": "부산광역시 수영구 광안해변로 219",
+     "category": "sight",
+     "desc": "광안대교를 정면으로 보는 부산 대표 해변. 해변 테마거리를 따라 카페와 식당이 이어져요.",
+     "hours": "상시 개방 · 연중무휴 (해수욕은 개장 기간에만)",
+     "id": "gwangalli-beach",
+     "lat": 35.153193,
+     "lng": 129.118976,
+     "name": "광안리해수욕장",
+     "scene": [
+      -14,
+      6
+     ],
+     "source": {
+      "label": "비짓부산(부산관광포털)",
+      "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=377"
+     },
+     "status": "verified"
+    },
+    {
+     "address": "부산광역시 수영구 광안해변로 219 (광안리 해변 일원)",
+     "category": "sight",
+     "desc": "매주 토요일 저녁 광안리 앞바다에서 열리는 무료 드론쇼. 10~2월 19:00·21:00, 3~9월 20:00·22:00. 날씨에 따라 취소될 수 있어요.",
+     "hours": "매주 토요일 저녁 2회 · 무료",
+     "id": "gwangalli-drone",
+     "lat": 35.153193,
+     "lng": 129.118976,
+     "name": "광안리 M 드론라이트쇼",
+     "scene": [
+      2,
+      22
+     ],
+     "source": {
+      "label": "광안리 M 드론라이트쇼 공식 안내 정리(2026-12-22 확인)",
+      "url": "https://gilpost.com/ko/%EC%B6%95%EC%A0%9C/2026-%EA%B2%A8%EC%9A%B8/%EA%B4%91%EC%95%88%EB%A6%ACM%EB%93%9C%EB%A1%A0%EB%9D%BC%EC%9D%B4%ED%8A%B8%EC%87%BC/"
+     },
+     "status": "verified",
+     "short": "드론라이트쇼"
+    },
+    {
+     "address": "부산광역시 수영구 민락동 110-19",
+     "category": "sight",
+     "desc": "광안대교와 마린시티 야경을 가장 가까이서 보는 바닷가 공원. 2023년부터 금주구역이에요.",
+     "hours": "상시 개방 · 연중무휴 · 무료",
+     "id": "millak-park",
+     "lat": 35.154538,
+     "lng": 129.133027,
+     "name": "민락수변공원",
+     "scene": [
+      24,
+      2
+     ],
+     "source": {
+      "label": "비짓부산(부산관광포털)",
+      "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=285"
+     },
+     "status": "verified"
+    },
+    {
+     "address": "부산광역시 수영구 민락수변로 1",
+     "category": "food",
+     "desc": "1층 활어시장에서 횟감을 고르면 위층 횟집에서 바로 먹는 회타운. 광안대교 야경과 함께 즐기기 좋아요.",
+     "hours": "매일 09:00~02:00 (가게별 상이) · 연중무휴",
+     "id": "millak-hoetown",
+     "lat": 35.155559,
+     "lng": 129.123821,
+     "name": "민락회타운",
+     "scene": [
+      18,
+      -15
+     ],
+     "source": {
+      "label": "비짓부산(부산관광포털)",
+      "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201013001000&uc_seq=293"
+     },
+     "status": "verified"
+    },
+    {
+     "address": "부산광역시 수영구 광안해변로370번길 9-32 1층",
+     "category": "food",
+     "desc": "민락수변공원 근처 24시간 돼지국밥집. 대표 메뉴는 항정살만 넣은 항정국밥이에요.",
+     "hours": "매일 24시간 · 연중무휴",
+     "id": "subyeon-gukbap",
+     "lat": 35.156745,
+     "lng": 129.134284,
+     "name": "수변최고돼지국밥 민락본점",
+     "scene": [
+      29,
+      -22
+     ],
+     "source": {
+      "label": "수변최고돼지국밥 공식 매장안내",
+      "url": "https://subyeon.com/stores"
+     },
+     "status": "verified",
+     "short": "수변최고돼지국밥"
+    },
+    {
+     "address": "부산광역시 수영구 남천바다로 32",
+     "category": "food",
+     "desc": "30여 년 전통의 언양불고기집. 얇게 썬 한우를 숯불에 구워 먹는 언양불고기가 대표 메뉴예요.",
+     "hours": "11:00~21:30 · 연중무휴",
+     "id": "eonyang-bulgogi",
+     "lat": 35.147933,
+     "lng": 129.113558,
+     "name": "광안리 언양불고기부산집",
+     "scene": [
+      -34,
+      -16
+     ],
+     "source": {
+      "label": "비짓부산(부산관광포털)",
+      "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002001000&uc_seq=950"
+     },
+     "status": "verified",
+     "short": "언양불고기부산집"
+    },
+    {
+     "address": "부산광역시 수영구 남천바다로10번길 70 101호",
+     "category": "food",
+     "desc": "큼직한 가래떡 떡볶이와 오징어튀김으로 유명한 남천동 떡볶이 전문점.",
+     "hours": "11:30~21:00 (라스트오더 20:30) · 화요일 휴무",
+     "id": "darijip",
+     "lat": 35.147349,
+     "lng": 129.11089,
+     "name": "다리집 본점",
+     "scene": [
+      -50,
+      -18
+     ],
+     "source": {
+      "label": "비짓부산(부산관광포털)",
+      "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=942"
+     },
+     "status": "verified"
+    }
+   ]
+  },
+  "daebudo": {
+   "label": "대부도",
+   "places": [
+    {
+     "category": "sight",
+     "name": "구봉도 낙조전망대",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "방아머리 해변",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "탄도항",
+     "status": "draft"
+    }
+   ]
+  },
+  "ganghwa": {
+   "label": "강화 동막",
+   "places": [
+    {
+     "category": "sight",
+     "name": "동막해변",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "분오리돈대",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "동막 갯벌체험장",
+     "status": "draft"
+    }
+   ]
+  },
+  "haeundae": {
+   "label": "해운대",
+   "places": [
+    {
+     "category": "sight",
+     "name": "해운대해수욕장",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "동백섬",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "해운대 전통시장",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "미포",
+     "status": "draft"
+    }
+   ]
+  },
+  "incheon": {
+   "label": "인천 월미도",
+   "places": [
+    {
+     "category": "sight",
+     "name": "월미공원",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "월미 놀이공원",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "차이나타운",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "신포국제시장",
+     "status": "draft"
+    }
+   ]
+  },
+  "jebudo": {
+   "label": "제부도",
+   "places": [
+    {
+     "category": "sight",
+     "name": "제부도 바닷길",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "매바위",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "제부도 등대",
+     "status": "draft"
+    }
+   ]
+  },
+  "jeju": {
+   "label": "제주",
+   "places": [
+    {
+     "category": "sight",
+     "name": "제주항",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "동문시장",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "탑동 해변공연장",
+     "status": "draft"
+    }
+   ]
+  },
+  "masian": {
+   "label": "마시안",
+   "places": [
+    {
+     "category": "sight",
+     "name": "마시안 해변",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "마시안 갯벌체험장",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "을왕리 해수욕장",
+     "status": "draft"
+    }
+   ]
+  },
+  "mokpo": {
+   "label": "목포",
+   "places": [
+    {
+     "category": "sight",
+     "name": "유달산",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "목포해상케이블카",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "목포항 동명동",
+     "status": "draft"
+    }
+   ]
+  },
+  "sokcho": {
+   "label": "속초",
+   "places": [
+    {
+     "category": "sight",
+     "name": "속초해수욕장",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "영금정",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "속초관광수산시장",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "아바이마을",
+     "status": "draft"
+    }
+   ]
+  },
+  "yeosu": {
+   "label": "여수",
+   "places": [
+    {
+     "category": "sight",
+     "name": "여수해상케이블카",
+     "status": "draft"
+    },
+    {
+     "category": "sight",
+     "name": "오동도",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "낭만포차거리",
+     "status": "draft"
+    },
+    {
+     "category": "food",
+     "name": "서시장",
+     "status": "draft"
+    }
+   ]
+  }
+ },
+ "version": 1
+}

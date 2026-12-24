@@ -449,3 +449,5 @@ body{--creative-height:104px}
 #nolCard.nolKinder #nolPrice{grid-row:3}
 #nolCard.nolKinder #nolRating{grid-row:4;margin-top:3px}
 @media(max-width:670px){#nolCard.nolAd{width:min(308px,calc(100vw - 24px))}}
+
+#nolCard::after,#nolCard.nolAd::after{content:none!important;display:none!important}

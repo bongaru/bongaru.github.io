@@ -609,3 +609,6 @@ body:has(#facCard:not([hidden]),#masianCard:not([hidden]),#sokchoCard:not([hidde
 
 /* stay card close glyph vertical center aligned with refresh glyph */
 #nolClose{transform:translateY(-3px)}
+
+/* 상단 명소·맛집 버튼 숨김 (버튼이 너무 많아서) — 핀 자체는 그대로 표시·클릭 가능 */
+#mgPinsBtn{display:none!important}

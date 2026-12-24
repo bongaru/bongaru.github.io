@@ -4687,14 +4687,24 @@ document.body.append(dlg);
 const input=dlg.querySelector("#shoutInput"),err=dlg.querySelector("#shoutErr"),cnt=dlg.querySelector("#shoutCount");
 const row=dlg.querySelector("#shoutRow"),doneBox=dlg.querySelector("#shoutDone"),doneText=dlg.querySelector("#shoutDoneText"),doneNote=dlg.querySelector("#shoutDoneNote"),desc=dlg.querySelector("#shoutDesc"),cancelBtn=dlg.querySelector("#shoutCancel"),okBtn=dlg.querySelector("#shoutOk");
 function shoutToday(){return new Date().toDateString()}
+async function fetchMine(){let dev="";try{dev=localStorage.getItem("mgShoutDev")||""}catch(e){}
+if(!API||!dev){doneText.textContent="오늘 등록한 한마디가 있어요";return}
+try{const r=await fetch(API+"/mine?deviceId="+encodeURIComponent(dev)+"&region="+REGION);const j=await r.json();
+if(j&&j.done){try{localStorage.setItem("mgShoutDay",shoutToday());if(j.text)localStorage.setItem("mgShoutText",j.text);if(j.region)localStorage.setItem("mgShoutRegion",j.region)}catch(e){}
+if(j.text){doneText.textContent=j.text;if(j.region&&REGION_NAMES[j.region])desc.textContent=REGION_NAMES[j.region]+"에 오늘 등록한 한마디예요. 일주일간 말풍선으로 랜덤하게 떠요.";return}}
+doneText.textContent="오늘 등록한 한마디가 있어요"}catch(e){doneText.textContent="오늘 등록한 한마디가 있어요"}}
 function refreshShoutDlg(){let done=false,text="",reg="";try{done=!DEMO&&localStorage.getItem("mgShoutDay")===shoutToday();text=localStorage.getItem("mgShoutText")||"";reg=localStorage.getItem("mgShoutRegion")||""}catch(e){}
 row.hidden=done;okBtn.hidden=done;doneBox.hidden=!done;doneNote.hidden=!done;err.textContent="";
 cancelBtn.textContent=done?"닫기":"취소";
-if(done){doneText.textContent=text||"오늘 등록한 한마디가 있어요";desc.textContent=(reg&&REGION_NAMES[reg]?REGION_NAMES[reg]+"에 ":"")+"오늘 등록한 한마디예요. 일주일간 말풍선으로 랜덤하게 떠요."}
+if(done){doneText.textContent=text||"불러오는 중…";desc.textContent=(reg&&REGION_NAMES[reg]?REGION_NAMES[reg]+"에 ":"")+"오늘 등록한 한마디예요. 일주일간 말풍선으로 랜덤하게 떠요.";if(!text)fetchMine()}
 else{desc.textContent="10자 내외로 적어주세요. "+REGION_NAMES[REGION]+"에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요."}
 return done}
 input.oninput=()=>{cnt.textContent=input.value.length+"/12";err.textContent=""};
-btn.onclick=()=>{const done=refreshShoutDlg();dlg.hidden=false;if(!done)setTimeout(()=>input.focus(),50)};
+btn.onclick=async()=>{let done=refreshShoutDlg();dlg.hidden=false;if(done)return;
+let dev="";try{dev=localStorage.getItem("mgShoutDev")||""}catch(e){}
+if(API&&dev&&!DEMO){try{const r=await fetch(API+"/mine?deviceId="+encodeURIComponent(dev)+"&region="+REGION);const j=await r.json();
+if(j&&j.done){try{localStorage.setItem("mgShoutDay",shoutToday());if(j.text)localStorage.setItem("mgShoutText",j.text);if(j.region)localStorage.setItem("mgShoutRegion",j.region)}catch(e){}refreshShoutDlg();return}}catch(e){}}
+if(!dlg.hidden)setTimeout(()=>input.focus(),50)};
 dlg.querySelector("#shoutCancel").onclick=()=>dlg.hidden=true;
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.hidden=true});
 dlg.querySelector("#shoutOk").onclick=async()=>{const t=input.value.trim();
@@ -4702,7 +4712,7 @@ if(t.length<2){err.textContent="두 글자 이상 적어주세요.";return}
 if(bad(t)){err.textContent="욕설·개인정보·광고·비난 문구는 등록할 수 없어요.";return}
 const today=new Date().toDateString();
 if(localStorage.getItem("mgShoutDay")===today&&!DEMO){err.textContent="오늘은 이미 등록했어요. 내일 다시 와주세요.";return}
-if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,region:REGION,deviceId:(()=>{try{let d=localStorage.getItem("mgShoutDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem("mgShoutDev",d)}return d}catch(e){return undefined}})()})});const j=await r.json();if(!r.ok){if(r.status===429&&(j.error||"").includes("이미 등록")){try{localStorage.setItem("mgShoutDay",today);localStorage.removeItem("mgShoutText");localStorage.removeItem("mgShoutRegion")}catch(e){}refreshShoutDlg();return}err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
+if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,region:REGION,deviceId:(()=>{try{let d=localStorage.getItem("mgShoutDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem("mgShoutDev",d)}return d}catch(e){return undefined}})()})});const j=await r.json();if(!r.ok){if(r.status===429&&(j.error||"").includes("이미 등록")){try{localStorage.setItem("mgShoutDay",today)}catch(e){}refreshShoutDlg();return}err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
 try{localStorage.setItem("mgShoutDay",today);localStorage.setItem("mgShoutText",t);localStorage.setItem("mgShoutRegion",REGION)}catch(e){}msgs.push(t);dlg.hidden=true;input.value="";cnt.textContent="0/12";show(t)};
 })();
 /* 해안 위험 속보: Open-Meteo 파고·돌풍 (무료·키 불필요). 위험=파고3m↑ 또는 돌풍25m/s↑, 주의=파고2m↑ 또는 돌풍20m/s↑. ?danger=1 미리보기 */
@@ -4740,7 +4750,9 @@ Promise.all([
  b.onclick=function(){
   if(document.getElementById("masianCard"))return;
   var c=document.createElement("div");c.id="masianCard";
-  c.innerHTML='<button class="x" aria-label="닫기">✕</button><h3>마시안 갯벌체험장</h3><p>동죽·골뱅이·소라를 직접 캐는 모래갯벌 체험이에요.</p><p><b>이용료</b> 대인 10,000원 · 초등 5,000원 · 미취학 3,000원</p><p><b>대여</b> 장화 2,000원 · 갈고리 1,000원 · 갯벌마차 들어갈 때 2,000원/나올 때 1,000원</p><p>체험 시간은 물때마다 달라요. 가기 전 홈페이지 체험시간표를 확인하세요.</p><p>인천 영종구 마시란로 107-8 · 032-746-3093</p><a href="http://www.masian.co.kr/" target="_blank" rel="noopener">공식 홈페이지에서 확인 →</a>';
+  var kstDay=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+  var closed=kstDay>="2026-11-04"&&kstDay<="2027-02-28";
+  c.innerHTML='<button class="x" aria-label="닫기">✕</button><h3>마시안 갯벌체험장</h3>'+(closed?'<p style="background:#eaf2fb;border:1.5px solid #9cc3e8;border-radius:12px;padding:10px 12px;color:#14406e"><b>❄️ 동절기 휴장 중이에요</b><br>2026년 11월 4일~2027년 2월 28일 휴장<br>2027년 3월 1일 다시 개장 예정이에요.</p>':'')+'<p>동죽·골뱅이·소라를 직접 캐는 모래갯벌 체험이에요.</p><p><b>이용료</b> 대인 10,000원 · 초등 5,000원 · 미취학 3,000원</p><p><b>대여</b> 장화 2,000원 · 갈고리 1,000원 · 갯벌마차 들어갈 때 2,000원/나올 때 1,000원</p><p>체험 시간은 물때마다 달라요. 가기 전 홈페이지 체험시간표를 확인하세요.</p><p>인천 영종구 마시란로 107-8 · 032-746-3093</p><a href="http://www.masian.co.kr/" target="_blank" rel="noopener">공식 홈페이지에서 확인 →</a>';
   document.body.appendChild(c);
   c.querySelector(".x").onclick=function(){c.remove()};
  };
@@ -5058,4 +5070,21 @@ fetch("/mulgyeol/pins.json").then(r=>r.ok?r.json():null).then(data=>{
   btn.style.top=((1-ny)/2*innerHeight)+"px";
  }
  requestAnimationFrame(frame);
+}catch(e){}})();
+
+/* LED 전광판 팝업: 딤(바깥 어두운 영역) 터치하면 닫힘 */
+(()=>{try{
+ const IDS=["facCard","masianCard","sokchoCard"];
+ function sync(){
+  const card=IDS.map(id=>document.getElementById(id)).find(e=>e&&!e.hidden);
+  let dim=document.getElementById("facDim");
+  if(card&&!dim){
+   dim=document.createElement("div");dim.id="facDim";
+   dim.style.cssText="position:fixed;inset:0;z-index:60;background:rgba(8,18,32,.45);-webkit-tap-highlight-color:transparent";
+   dim.addEventListener("click",()=>{card.remove();dim.remove()});
+   document.body.appendChild(dim);
+  }else if(!card&&dim){dim.remove()}
+ }
+ new MutationObserver(sync).observe(document.body,{childList:true});
+ sync();
 }catch(e){}})();

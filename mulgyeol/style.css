@@ -459,3 +459,10 @@ body:has(#demoBanner .adsbygoogle[data-ad-status="filled"]) #demoBanner{display:
 @media(max-width:670px){#nolCard{width:min(248px,calc(100vw - 24px))}#nolCard.nolAd{width:min(272px,calc(100vw - 24px))}}
 html,body{overflow:hidden}
 body.mgScroll{overflow:auto}
+
+/* Hakwonkok ad card: warm coral icon, emerald button (no blue-on-blue) */
+#nolCard:has(#nolImg[src*="hakwonkok"]){background:rgba(255,250,244,.96);box-shadow:0 10px 28px rgba(120,45,20,.20)}
+#nolCard:has(#nolImg[src*="hakwonkok"]) h2{color:#b08968}
+#nolCard:has(#nolImg[src*="hakwonkok"]) #nolName{color:#3d2c29}
+#nolCard:has(#nolImg[src*="hakwonkok"]) #nolPrice{color:#6b4f45}
+#nolCard:has(#nolImg[src*="hakwonkok"]) .nolGo{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.35)}

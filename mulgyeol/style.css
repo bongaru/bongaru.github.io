@@ -437,3 +437,15 @@ body{--creative-height:104px}
  .relayGo{padding:9px 11px;font-size:12px}
 }
 @media(max-width:380px){.relayGo{display:none}.relayCopy strong{font-size:15px}}
+#nolCard.nolAd::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;background:rgba(255,255,255,.94);transform:translateX(-50%) rotate(45deg);border-radius:3px;box-shadow:4px 4px 8px rgba(10,45,75,.12)}
+#nolCard.nolAd #nolImg{object-fit:cover;background:none;padding:0;aspect-ratio:1/1;height:auto;min-height:0;align-self:start;border-radius:14px}
+#nolCard.nolAd #nolPrice{color:#3d5a73;font-size:13px;line-height:1.45;font-weight:600}
+
+/* card title: no reserved second line — 1-line titles pull the rows below up and the card shrinks to fit */
+#nolName{height:auto;min-height:0;align-self:start}
+#nolCard.nolAd #nolName{white-space:nowrap}
+/* KinderCare ad card: pale-yellow icon tile, description above rating (mockup order) */
+#nolCard.nolKinder #nolImg{background:#fff7dd;object-fit:contain;padding:4px;box-sizing:border-box}
+#nolCard.nolKinder #nolPrice{grid-row:3}
+#nolCard.nolKinder #nolRating{grid-row:4;margin-top:3px}
+@media(max-width:670px){#nolCard.nolAd{width:min(308px,calc(100vw - 24px))}}

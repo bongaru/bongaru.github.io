@@ -4008,6 +4008,17 @@ for(let k=0;k<14;k++){let z=1+k*2.9;W(0xf5d76e,8,roadTop(z)+.04,z,.26,.06,1.5,Ma
 for(let k=0;k<6;k++)for(let sd of[-1,1]){let z=1+k*6,top=roadTop(z);De(0x9aa3ab,8+sd*2.05,top+.5,z,.1,1);ae(We,0xffd76e,8+sd*2.05,top+1.05,z,.22,.22,.22)}
 });
 e.push((t,y)=>{causeway.visible=y<-1.4});
+// 교차로 모서리 아스팔트 (큰 도로와 바닷길 연결)
+W(0x42474f,3.1,-.03,-7.4,4.6,.3,3.2,0,.62);W(0x42474f,12.9,-.03,-7.4,4.6,.3,3.2,0,-.62);
+// 바닷길 차단봉 + 열림/닫힘 표지판
+W(0x5a646e,5.55,.62,-5.5,.55,1.25,.55);W(0xf5f7fa,5.55,1.32,-5.5,.62,.18,.62);W(0x5a646e,10.45,.5,-5.5,.34,1,.34);
+for(let sd of[-1,1])De(0x8a97a5,8+sd*2.75,1.8,-5.5,.16,3.6);W(0x5a646e,8,3.62,-5.5,5.9,.22,.22);
+let gateArm=new ft;gateArm.position.set(5.55,1.18,-5.5);g.add(gateArm);It(gateArm,()=>{for(let k=0;k<5;k++)W(k%2?0xf5f7fa:0xd63a2e,.55+k*.95,0,0,.95,.34,.18);W(0x333a42,-.42,0,0,.5,.42,.3)});
+let signClosed=new ft;g.add(signClosed);It(signClosed,()=>{pa("바닷길 닫힘",8,2.72,-5.5,5.6,1.65,"#c0392b")});
+let signOpen=new ft;g.add(signOpen);It(signOpen,()=>{pa("바닷길 열림",8,2.72,-5.5,5.6,1.65,"#1e8449")});
+let lampRed=new ft;g.add(lampRed);It(lampRed,()=>{ae(We,0xff2a1a,5.55,1.72,-5.5,.3,.3,.3)});
+let lampGreen=new ft;g.add(lampGreen);It(lampGreen,()=>{ae(We,0x2ee66b,5.55,1.72,-5.5,.3,.3,.3)});
+let armA=0;e.push((t,y)=>{let open=y<-4.6;armA+=((open?1.22:0)-armA)*.055;gateArm.rotation.z=armA;signClosed.visible=!open;signOpen.visible=open;lampRed.visible=!open;lampGreen.visible=open});
 for(let sd of[-1,1])De(0x8a97a5,15.5+sd*2.4,1.3,-3.4,.13,2.6);sb("제부도 바닷길",15.5,3.2,-3.3,8,"#a93d25");
 // 매바위
 for(let k=0;k<9;k++)ae(We,k%2?0x6e6a63:0x7d7a72,-40+J()*7-3.5,-1.6+k*.85,22+J()*5-2.5,4.2-k*.3,2.6,3.6-k*.22);
@@ -4024,7 +4035,19 @@ if(n==="anmyeondo"){let sun=new ft;sun.position.set(-29,2.6,44);i.add(sun);It(su
 else if(n==="ganghwa"){let boat=new ft;i.add(boat);It(boat,()=>{W(0x2e6f8e,0,.6,0,2.2,1,5.4);W(0xffffff,0,1.6,-.6,1.7,1.1,2);De(0x8a97a5,0,3.4,.8,.09,4)});e.push(t=>{let p=((t*.014)%1+1)%1,q=p<.5?p*2:2-p*2;boat.position.set(-14+40*q,-2.9,34);boat.rotation.y=p<.5?Math.PI/2:-Math.PI/2})}
 else if(n==="daebudo"){for(let k=0;k<3;k++){let b=new ft;b.position.set(42+k*11,9.1,10.75);i.add(b);It(b,()=>{for(let a=0;a<3;a++)W(0xffffff,0,2.9,0,.5,5.8,.14,0,0,a*Yt/3)});e.push(t=>b.rotation.z=t*1.15+k*2.1)}}
 else if(n==="jebudo"){for(let k=0;k<3;k++){let c=new ft;i.add(c);It(c,()=>{W(0x2c4a63,0,1.05,0,.16,2.1,.16);W(k%2?0xff8c1a:0x2e86c1,0,-.5,0,2.1,2,2.1);W(0xbfd9ea,0,-.15,1.08,1.8,1,.08);W(0xbfd9ea,0,-.15,-1.08,1.8,1,.08);W(0xffffff,0,.62,0,2.3,.28,2.3)});e.push(t=>{let p=((t*.016+k/3)%1+1)%1,q=p<.5?p*2:2-p*2;c.position.set(30+24*q+(p<.5?-1.6:1.6),11.6,-16+52*q)})}
-let car=new ft;i.add(car);It(car,()=>{W(0xd63a2e,0,.55,0,1.9,.75,3.6);W(0xbfd9ea,0,1.15,-.2,1.7,.6,1.9);for(let[x,z]of[[-.85,1.25],[.85,1.25],[-.85,-1.25],[.85,-1.25]])ae(We,0x222222,x,.32,z,.34,.34,.2)});e.push((t,y)=>{let p=((t*.02)%1+1)%1,q=p<.5?p*2:2-p*2;car.visible=y<-2.2;let cz=-1+38*q;car.position.set(8+(p<.5?-1:1),(cz<0?.1:.1-2.9*(1-Math.exp(-cz/16))),cz);car.rotation.y=p<.5?0:st})}}function rb(i,e,n){let g=new ft;g.name="regional-"+n;i.add(g);It(g,()=>{let sb=(t,x,y,z,w,c)=>{pa(t,x,y,z,w,w*.3,c||"#126760")};
+// 큰 도로에서 바닷길로 회전 진입하는 차량 (닫히면 큰 도로로 직진)
+let rt=z=>z<0?.1:.1-2.9*(1-Math.exp(-z/16));
+for(let k=0;k<2;k++){let car=new ft;i.add(car);It(car,()=>Zf(0,0,.9));
+e.push((t,y)=>{let open=y<-4.6,s=((t*8+k*111.4)%222.7+222.7)%222.7,x,z,dx,dz,cy=0;
+if(!open){let u=s%240;if(u<120){x=-60+u;z=-8.8;dx=1;dz=0}else{x=60-(u-120);z=-12.8;dx=-1;dz=0}}
+else if(s<62){x=-60+s;z=-8.8;dx=1;dz=0}
+else if(s<69.85){let a=(s-62)/5;x=2+5*Math.sin(a);z=-3.8-5*Math.cos(a);dx=Math.cos(a);dz=Math.sin(a);cy=rt(z)*Math.min(1,(s-62)/7.85)}
+else if(s<107.65){x=7;z=-3.8+(s-69.85);dx=0;dz=1;cy=rt(z)}
+else if(s<110.79){let a=s-107.65;x=8-Math.cos(a);z=34+Math.sin(a);dx=Math.sin(a);dz=Math.cos(a);cy=rt(34)}
+else if(s<148.59){x=9;z=34-(s-110.79);dx=0;dz=-1;cy=rt(z)}
+else if(s<162.73){let a=(s-148.59)/9;x=9*Math.cos(a);z=-3.8-9*Math.sin(a);dx=-Math.sin(a);dz=-Math.cos(a);cy=rt(z)*Math.max(0,1-(s-148.59)/14.14)}
+else{x=-(s-162.73);z=-12.8;dx=-1;dz=0}
+car.position.set(x,cy,z);car.rotation.y=-Math.atan2(dz,dx)})}}}function rb(i,e,n){let g=new ft;g.name="regional-"+n;i.add(g);It(g,()=>{let sb=(t,x,y,z,w,c)=>{pa(t,x,y,z,w,w*.3,c||"#126760")};
 if(n==="jeju"){
 // 현무암 돌담 + 돌집 3채 (초가/검은 기와)
 for(let k=0;k<26;k++)ae(We,k%2?0x3a3a3c:0x4a4a4e,30+k*1.35,.55,-13.5,1.15,.95,.9);

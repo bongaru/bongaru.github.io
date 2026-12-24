@@ -451,3 +451,11 @@ body{--creative-height:104px}
 @media(max-width:670px){#nolCard.nolAd{width:min(308px,calc(100vw - 24px))}}
 
 #nolCard::after,#nolCard.nolAd::after{content:none!important;display:none!important}
+body{--banner-row:0px!important}
+body:has(#demoBanner .adsbygoogle[data-ad-status="filled"]){--banner-row:calc(var(--creative-height) + 10px + env(safe-area-inset-bottom,0px))!important}
+#demoBanner{display:none!important}
+body:has(#demoBanner .adsbygoogle[data-ad-status="filled"]) #demoBanner{display:block!important}
+#nolCard{width:min(272px,calc(100vw - 24px))}
+@media(max-width:670px){#nolCard{width:min(248px,calc(100vw - 24px))}#nolCard.nolAd{width:min(272px,calc(100vw - 24px))}}
+html,body{overflow:hidden}
+body.mgScroll{overflow:auto}

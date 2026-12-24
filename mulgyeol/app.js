@@ -4709,3 +4709,37 @@ Promise.all([
  else if((wave!=null&&wave>=2)||(gust!=null&&gust>=20))show("warn",wave,gust);
 }).catch(()=>{});
 })();
+/* 마시안 갯벌체험장 정보 버튼 */
+(function(){try{
+ if(!document.body||(document.querySelector("[data-coast]")||{}).dataset?.coast!=="masian")return;
+ var st=document.createElement("style");st.textContent="#masianBtn{position:fixed;left:50%;top:38%;transform:translate(-50%,-100%);z-index:60;background:linear-gradient(135deg,#ff8a3d,#ff5f6d);color:#fff;border:2px solid #fff;border-radius:999px;padding:8px 14px;font:700 13px Pretendard,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}#masianBtn:after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#ff6a5e}#masianCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(320px,88vw);background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:Pretendard,sans-serif;color:#123}#masianCard h3{margin:0 24px 8px 0;font-size:17px}#masianCard p{margin:4px 0;font-size:13.5px;line-height:1.55}#masianCard .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;cursor:pointer}#masianCard a{display:block;text-align:center;margin-top:12px;background:#0b7a75;color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px}";
+ document.head.appendChild(st);
+ var b=document.createElement("button");b.id="masianBtn";b.textContent="🦪 갯벌체험장 정보";document.body.appendChild(b);
+ b.onclick=function(){
+  if(document.getElementById("masianCard"))return;
+  var c=document.createElement("div");c.id="masianCard";
+  c.innerHTML='<button class="x" aria-label="닫기">✕</button><h3>마시안 갯벌체험장</h3><p>동죽·골뱅이·소라를 직접 캐는 모래갯벌 체험이에요.</p><p><b>이용료</b> 대인 10,000원 · 초등 5,000원 · 미취학 3,000원</p><p><b>대여</b> 장화 2,000원 · 갈고리 1,000원 · 갯벌마차 들어갈 때 2,000원/나올 때 1,000원</p><p>체험 시간은 물때마다 달라요. 가기 전 홈페이지 체험시간표를 확인하세요.</p><p>인천 영종구 마시란로 107-8 · 032-746-3093</p><a href="http://www.masian.co.kr/" target="_blank" rel="noopener">공식 홈페이지에서 확인 →</a>';
+  document.body.appendChild(c);
+  c.querySelector(".x").onclick=function(){c.remove()};
+ };
+}catch(e){}})();
+
+/* 속초아이 탑승 정보: 속초 지역에만 버튼+정보 카드 (공식 인스타그램 연결) */
+(()=>{if(document.body?.dataset?.coast!=="sokcho")return;
+ var st=document.createElement("style");st.textContent="#sokchoBtn{position:fixed;left:42%;top:30%;transform:translate(-50%,-100%);z-index:60;background:linear-gradient(135deg,#0876ed,#ff5f8f);color:#fff;border:2px solid #fff;border-radius:999px;padding:8px 14px;font:700 13px Pretendard,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}#sokchoBtn:after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#c94f8d}#sokchoCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;width:min(330px,88vw);background:#fff;border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.4);font-family:Pretendard,sans-serif;color:#123;box-sizing:border-box}#sokchoCard h3{margin:0 24px 8px 0;font-size:17px}#sokchoCard p{margin:4px 0;font-size:13.5px;line-height:1.55}#sokchoCard .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:18px;cursor:pointer}#sokchoCard a{display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,#0876ed,#ff5f8f);color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px}#sokchoCard small{color:#678}";
+ document.head.appendChild(st);
+ var b=document.createElement("button");b.id="sokchoBtn";b.textContent="🎡 속초아이 탑승 정보";document.body.appendChild(b);
+ b.onclick=function(){
+  if(document.getElementById("sokchoCard"))return;
+  var c=document.createElement("div");c.id="sokchoCard";
+  c.innerHTML="<button class='x' aria-label='닫기'>×</button><h3>🎡 속초아이 대관람차</h3>"
+   +"<p><b>운영</b> 평일 10:00~20:00 (매표 마감 19:30)<br>주말·공휴일 10:00~21:00 (매표 마감 20:30) · 연중무휴</p>"
+   +"<p><b>요금</b> 일반 12,000원 · 소인/속초시민 6,000원<br>경로 9,000원 · 단체(20인 이상) 9,000원<br>영유아(36개월 미만) 무료</p>"
+   +"<p><b>탑승</b> 약 15분 · 6인승 캐빈 · 생수 외 음식 반입 금지</p>"
+   +"<p><b>위치</b> 속초시 청호해안길 2 (속초해수욕장) · 주차 가능</p>"
+   +"<p><small>강풍 등 기상이나 운영 사정에 따라 운행이 바뀔 수 있어요. 방문 전 공식 채널에서 확인하세요. 문의 0507-1482-0107</small></p>"
+   +"<a href='https://www.instagram.com/sokchoeye' target='_blank' rel='noopener'>공식 인스타그램에서 보기 →</a>";
+  c.querySelector(".x").onclick=function(){c.remove()};
+  document.body.appendChild(c);
+ };
+})();

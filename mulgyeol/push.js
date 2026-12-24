@@ -3,8 +3,8 @@
    비어 있으면 미리보기 모드: 신청 내용을 이 기기에만 저장하고 실제 알림은 보내지 않는다. */
 (function () {
   'use strict';
-  var API_BASE = '';        // 예: 'https://mulgyeol-push.<계정>.workers.dev'
-  var VAPID_PUBLIC_KEY = ''; // VAPID 공개키 (base64url). 비밀키는 절대 여기 넣지 않는다.
+  var API_BASE = 'https://mulgyeol-push.bongarus.workers.dev';
+  var VAPID_PUBLIC_KEY = 'BMx5GpMq2n3kaj6SNuFvvi6BAjc45mwqvyy8OUwR1KPib7PFJJR4tNvBPYH27j0rL8VI3TPoxiX9PAvJgy1rXf4'; // VAPID 공개키 (base64url). 비밀키는 절대 여기 넣지 않는다.
 
   var REGIONS = [
     ['incheon', '인천 월미도'], ['masian', '인천 마시안 갯벌'], ['ganghwa', '강화 동막해변'],
@@ -143,7 +143,10 @@
         setMsg('크롬·엣지·삼성 인터넷 등 최신 브라우저에서 열어주세요.', 'err');
         return;
       }
-      if (p) {
+      if (p && p.preview && !preview) {
+        mainBtn.textContent = '알림 신청하기';
+        setMsg('서버가 연결됐어요. 신청 버튼을 눌러야 실제 알림이 와요.', 'ok');
+      } else if (p) {
         mainBtn.textContent = '알림 해지하기';
         mainBtn.className = 'danger';
         setMsg('✅ ' + regionName(p.region) + ' ' +
@@ -165,7 +168,7 @@
 
     mainBtn.addEventListener('click', function () {
       var existing = loadPrefs();
-      if (existing) { unsubscribe().then(render); return; }
+      if (existing && !(existing.preview && !preview)) { unsubscribe().then(render); return; }
       var p = currentPrefs();
       if (!p.types.length) { setMsg('만조와 간조 중 하나 이상 선택해주세요.', 'err'); return; }
       subscribe(p).then(render).catch(function (err) { setMsg(err.message, 'err'); render(); });
@@ -174,6 +177,7 @@
     function subscribe(p) {
       if (preview) {
         /* 미리보기: 권한 팝업 없이 신청 흐름만 확인 */
+        p.preview = true;
         savePrefs(p);
         return Promise.resolve();
       }
@@ -209,6 +213,14 @@
       }).catch(function () {});
     }
 
+    /* 미리보기 때 신청해 둔 기기: 실제 구독이 없으면 재신청 안내로 전환 */
+    if (!preview && loadPrefs() && regPromise) {
+      regPromise.then(function (reg) { return reg && reg.pushManager.getSubscription(); })
+        .then(function (sub) {
+          var p = loadPrefs();
+          if (p && !sub && !p.preview) { p.preview = true; savePrefs(p); render(); }
+        }).catch(function () {});
+    }
     btn.addEventListener('click', function () { wrap.hidden = false; render(); });
     $('mgPushClose').addEventListener('click', function () { wrap.hidden = true; });
     wrap.addEventListener('click', function (e) { if (e.target === wrap) wrap.hidden = true; });

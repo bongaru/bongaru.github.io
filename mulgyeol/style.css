@@ -466,3 +466,9 @@ body.mgScroll{overflow:auto}
 #nolCard:has(#nolImg[src*="hakwonkok"]) #nolName{color:#3d2c29}
 #nolCard:has(#nolImg[src*="hakwonkok"]) #nolPrice{color:#6b4f45}
 #nolCard:has(#nolImg[src*="hakwonkok"]) .nolGo{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.35)}
+
+/* ad card button: one line, wider pill */
+#nolCard.nolAd{width:min(308px,calc(100vw - 24px))}
+#nolCard.nolAd .nolGo{display:inline-flex;align-items:center;width:max-content;max-width:none;white-space:nowrap;word-break:keep-all;padding:7px 16px}
+#nolCard.nolAd .nolGo svg{flex:none}
+@media(max-width:670px){#nolCard.nolAd{width:min(292px,calc(100vw - 24px))}#nolCard.nolAd .nolGo{padding:6px 15px}}

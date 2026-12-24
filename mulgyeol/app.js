@@ -4650,23 +4650,25 @@ url:location.href.split(/[?#]/)[0]};
 
 /* ===== 한마디 말풍선 ===== */
 (()=>{const API="https://mulgyeol-shout.bongarus.workers.dev";const DEMO=new URLSearchParams(location.search).has("shout");
+const REGION_NAMES={incheon:"인천 월미도",masian:"마시안",busan:"부산 광안리",haeundae:"해운대",sokcho:"속초",mokpo:"목포",yeosu:"여수",jeju:"제주",daebudo:"대부도",jebudo:"제부도",anmyeondo:"안면도",ganghwa:"강화 동막"};
+const REGION=(()=>{const c=document.body?.dataset?.coast;if(REGION_NAMES[c])return c;const seg=location.pathname.split("/").filter(Boolean).pop();return REGION_NAMES[seg]?seg:"incheon"})();
 const BAD=["하지마","하지말","그만해","없애","폐지","항의","민원","신고","대통령","국회","선거","투표","정당","좌파","우파","빨갱이","수구","탄핵","시위","집회","여론","조작","가짜뉴스","논란","사건사고","씨발","시발","병신","개새끼","좆","fuck","shit","카톡주세요","텔레그램","대출","코인","주식리딩","http","www.",".com",".kr","010","주민번호","계좌","바보","멍청","죽어","혐오"];
 const SAMPLE=["물 빠진다!","조개 캐러 왔어요","노을 예쁘다","해루질 가즈아","바람 시원해요","오늘 만조 몇시?","갯벌 최고!"];
-function bad(t){const s=t.replace(/\s/g,"").toLowerCase();return BAD.some(w=>s.includes(w))||/\d{3,}/.test(s)||/(.)\1{4,}/.test(s)||/[@#<>:;\\/|*_+=~`$%^&{}\[\]"']/.test(t)||/[^\uAC00-\uD7A3a-zA-Z0-9 ?!.,()]/.test(t)}
+function bad(t){const s=t.replace(/\s/g,"").toLowerCase();return BAD.some(w=>s.includes(w))||/\d{3,}/.test(s)||/(.)\1{4,}/.test(s)||/[@#<>:\/\\`]/.test(t)}
 const cam=document.querySelector("#camera");if(!cam)return;
 const btn=document.createElement("button");btn.id="mgShout";btn.type="button";btn.setAttribute("aria-label","한마디 남기기");btn.title="한마디 남기기";
 btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mgShoutG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb03a"/><stop offset=".55" stop-color="#ff6b6b"/><stop offset="1" stop-color="#e84393"/></linearGradient></defs><path d="M3.5 10.2v3.6c0 .6.4 1 1 1h1.7l8.3 4.6c.7.4 1.5-.1 1.5-.9v-13c0-.8-.8-1.3-1.5-.9L6.2 9.2H4.5c-.6 0-1 .4-1 1z" fill="url(#mgShoutG)"/><path d="M8.2 15.2l1.1 4.1c.2.7.9 1.1 1.6.9.6-.2 1-.8.8-1.4l-.9-3.1z" fill="#ff8a5c"/><path d="M18.6 9.2a4.2 4.2 0 0 1 0 5.6" fill="none" stroke="#0fb3c2" stroke-width="1.9" stroke-linecap="round"/><path d="M20.6 6.8a7.6 7.6 0 0 1 0 10.4" fill="none" stroke="#0876ed" stroke-width="1.9" stroke-linecap="round" opacity=".65"/></svg>';
 cam.append(btn);
 const bubble=document.createElement("div");bubble.id="shoutBubble";bubble.hidden=true;document.body.append(bubble);
 let msgs=DEMO?SAMPLE.slice():[];
-async function load(){if(!API)return;try{const r=await fetch(API+"/messages");const j=await r.json();msgs=j.messages||[]}catch(e){}}
+async function load(){if(!API)return;try{const r=await fetch(API+"/messages?region="+encodeURIComponent(REGION));const j=await r.json();msgs=j.messages||[]}catch(e){}}
 let anchor=null,raf=0,hideT=0;
 function pickPerson(){const pool=[];for(const d of(window.__mgCrowd||[]))if(d.pose)pool.push(()=>({x:d.pose.elements[12],y:d.pose.elements[13],z:d.pose.elements[14]}));for(const c of(window.__mgWalkers||[]))pool.push(()=>({x:c.position.x,y:c.position.y,z:c.position.z}));return pool.length?pool[Math.floor(Math.random()*pool.length)]:null}
 function follow(){if(bubble.hidden||!anchor)return;const cam=window.__mgCam;if(!cam){bubble.hidden=true;return}const p=anchor();const v={x:p.x,y:p.y+3.6,z:p.z};cam.updateMatrixWorld();const e=cam.matrixWorldInverse.elements,pr=cam.projectionMatrix.elements;const vx=e[0]*v.x+e[4]*v.y+e[8]*v.z+e[12],vy=e[1]*v.x+e[5]*v.y+e[9]*v.z+e[13],vz=e[2]*v.x+e[6]*v.y+e[10]*v.z+e[14],vw=e[3]*v.x+e[7]*v.y+e[11]*v.z+e[15];const cx=pr[0]*vx+pr[4]*vy+pr[8]*vz+pr[12]*vw,cy=pr[1]*vx+pr[5]*vy+pr[9]*vz+pr[13]*vw,cw=pr[3]*vx+pr[7]*vy+pr[11]*vz+pr[15]*vw;if(!cw){bubble.style.visibility="hidden"}else{const nx=cx/cw,ny=cy/cw;if(Math.abs(nx)>.92||Math.abs(ny)>.9){bubble.style.visibility="hidden"}else{bubble.style.visibility="visible";bubble.style.left=((nx+1)/2*innerWidth)+"px";bubble.style.top=((1-ny)/2*innerHeight)+"px"}}raf=requestAnimationFrame(follow)}
 function show(text){if(!msgs.length&&!text){bubble.hidden=true;return}bubble.textContent=text||msgs[Math.floor(Math.random()*msgs.length)];anchor=pickPerson();bubble.hidden=false;bubble.style.visibility=anchor?"visible":"hidden";bubble.classList.remove("pop");void bubble.offsetWidth;bubble.classList.add("pop");cancelAnimationFrame(raf);follow();clearTimeout(hideT);hideT=setTimeout(()=>{bubble.hidden=true;cancelAnimationFrame(raf)},4000)}
 load().then(()=>{show();setInterval(show,20000)});
 const dlg=document.createElement("div");dlg.id="shoutDlg";dlg.hidden=true;
-dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p>10자 내외로 적어주세요. 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow"><input id="shoutInput" maxlength="12" placeholder="예: 물 빠진다!"><span id="shoutCount">0/12</span></div><p id="shoutErr"></p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
+dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p>10자 내외로 적어주세요. '+REGION_NAMES[REGION]+'에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow"><input id="shoutInput" maxlength="12" placeholder="예: 물 빠진다!"><span id="shoutCount">0/12</span></div><p id="shoutErr"></p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
 document.body.append(dlg);
 const input=dlg.querySelector("#shoutInput"),err=dlg.querySelector("#shoutErr"),cnt=dlg.querySelector("#shoutCount");
 input.oninput=()=>{cnt.textContent=input.value.length+"/12";err.textContent=""};
@@ -4678,6 +4680,6 @@ if(t.length<2){err.textContent="두 글자 이상 적어주세요.";return}
 if(bad(t)){err.textContent="욕설·개인정보·광고·비난 문구는 등록할 수 없어요.";return}
 const today=new Date().toDateString();
 if(localStorage.getItem("mgShoutDay")===today&&!DEMO){err.textContent="오늘은 이미 등록했어요. 내일 다시 와주세요.";return}
-if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t})});const j=await r.json();if(!r.ok){err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
+if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,region:REGION})});const j=await r.json();if(!r.ok){err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
 localStorage.setItem("mgShoutDay",today);msgs.push(t);dlg.hidden=true;input.value="";cnt.textContent="0/12";show(t)};
 })();

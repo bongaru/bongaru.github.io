@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>말풍선 관리자 · 물결지도</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:linear-gradient(180deg,#e8f6fb,#fdf3ec);color:#17323f;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5b7683;font-size:13px;margin:0 0 20px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 8px 28px rgba(23,50,63,.10)}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:8px}
+input{width:100%;padding:13px 14px;border:1.5px solid #cfe3ec;border-radius:12px;font-size:16px;outline:none}
+input:focus{border-color:#12a5c4}
+button{cursor:pointer;border:0;font-family:inherit}
+.primary{width:100%;margin-top:12px;padding:13px;border-radius:12px;background:linear-gradient(90deg,#ff8a3d,#ff5f8f);color:#fff;font-size:15px;font-weight:800}
+.err{color:#d33;font-size:13px;min-height:18px;margin-top:10px}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.bar b{font-size:15px}.bar span{color:#5b7683;font-size:13px}
+.refresh{background:#fff;border:1.5px solid #cfe3ec;color:#0b7d99;padding:7px 13px;border-radius:999px;font-weight:700;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:9px;box-shadow:0 3px 12px rgba(23,50,63,.06)}
+.row .txt{flex:1;font-size:16px;font-weight:650;word-break:keep-all}
+.row .when{color:#8aa3ae;font-size:11.5px;margin-top:2px}
+.x{flex:none;width:36px;height:36px;border-radius:50%;background:#fff0f2;color:#e0314f;font-size:17px;font-weight:800;line-height:1}
+.x:active{background:#ffd9e0}.x:disabled{opacity:.4}
+.empty{text-align:center;color:#8aa3ae;padding:36px 0;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 2px 14px}
+.chip{background:#fff;border:1.5px solid #cfe3ec;color:#44606e;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.chip.on{background:linear-gradient(90deg,#ff8a3d,#ff5f8f);border-color:transparent;color:#fff}
+.chip small{opacity:.75;font-weight:600}
+.badge{display:inline-block;background:#e8f6fb;color:#0b7d99;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-right:6px;vertical-align:2px}
+.badge.legacy{background:#f1e8e8;color:#a05a5a}
+.note{color:#8aa3ae;font-size:12px;line-height:1.6;margin-top:16px}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<h1>💬 말풍선 관리자</h1>
+<p class="sub">등록된 한마디를 확인하고, 문제 있는 문구는 X를 눌러 바로 삭제하세요.</p>
+
+<section id="login" class="card">
+<label for="pw">관리자 비밀번호</label>
+<input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호 입력">
+<button id="go" class="primary">목록 보기</button>
+<div id="err" class="err"></div>
+</section>
+
+<section id="panel" hidden>
+<div class="bar"><b>등록 문구 <span id="count"></span></b><button id="refresh" class="refresh">↻ 새로고침</button></div>
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<p class="note">X를 누르면 확인 없이 서버에서 즉시 삭제되고, 말풍선에도 더 이상 나오지 않아요. 비밀번호는 이 탭을 닫으면 사라져요.</p>
+</section>
+</div>
+<script>
+const API="https://mulgyeol-shout.bongarus.workers.dev";
+const DEMO=new URLSearchParams(location.search).has("demo");
+const $=id=>document.getElementById(id);
+let token=sessionStorage.getItem("shoutAdmin")||"";
+const REGIONS={incheon:"인천 월미도",masian:"마시안",busan:"부산 광안리",haeundae:"해운대",sokcho:"속초",mokpo:"목포",yeosu:"여수",jeju:"제주",daebudo:"대부도",jebudo:"제부도",anmyeondo:"안면도",ganghwa:"강화 동막",legacy:"미분류(기존)"};
+let allItems=[],filter="all";
+const fmt=ts=>ts?new Date(ts).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+function renderChips(){
+ const counts={};for(const it of allItems)counts[it.region]=(counts[it.region]||0)+1;
+ const keys=["all",...Object.keys(REGIONS).filter(k=>k!=="legacy"||counts.legacy)];
+ $("chips").innerHTML="";
+ for(const k of keys){
+  const b=document.createElement("button");b.className="chip"+(filter===k?" on":"");
+  b.innerHTML=(k==="all"?"전체":REGIONS[k])+" <small>"+(k==="all"?allItems.length:(counts[k]||0))+"</small>";
+  b.onclick=()=>{filter=k;render();};
+  $("chips").append(b);
+ }
+}
+function render(){
+ renderChips();
+ const items=filter==="all"?allItems:allItems.filter(it=>it.region===filter);
+ $("count").textContent=items.length?`(${items.length}개)`:"";
+ $("list").innerHTML=items.length?"":'<div class="empty">이 지역에 등록된 문구가 없어요.</div>';
+ for(const it of items){
+  const row=document.createElement("div");row.className="row";
+  const main=document.createElement("div");main.style.flex="1";
+  const t=document.createElement("div");t.className="txt";
+  const badge=document.createElement("span");badge.className="badge"+(it.region==="legacy"?" legacy":"");
+  badge.textContent=REGIONS[it.region]||it.region||"미분류";
+  t.append(badge,document.createTextNode(it.text));
+  const w=document.createElement("div");w.className="when";w.textContent=fmt(it.ts)+" 등록";
+  main.append(t,w);
+  const x=document.createElement("button");x.className="x";x.textContent="✕";x.title="삭제";
+  x.onclick=async()=>{x.disabled=true;
+   try{
+    if(!DEMO){const r=await fetch(API+"/admin/messages",{method:"DELETE",headers:{authorization:"Bearer "+token,"content-type":"application/json"},body:JSON.stringify({key:it.key})});
+     if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||"삭제 실패");}
+    allItems=allItems.filter(o=>o.key!==it.key);render();
+   }catch(e){x.disabled=false;alert(e.message);}
+  };
+  row.append(main,x);$("list").append(row);
+ }
+}
+async function load(){
+ if(DEMO){const now=Date.now();
+  allItems=[{key:"msg:incheon:1:a",text:"쭈꾸미 먹고싶다",ts:now-36e5,region:"incheon"},{key:"msg:busan:2:b",text:"광안대교 예쁘다",ts:now-72e5,region:"busan"},{key:"msg:jeju:3:c",text:"노을 예쁘다",ts:now-9e7,region:"jeju"},{key:"msg:4:d",text:"지역 없는 기존 문구",ts:now-18e7,region:"legacy"}];render();
+  return true;}
+ const r=await fetch(API+"/admin/messages",{headers:{authorization:"Bearer "+token}});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(d.error||"불러오기 실패");
+ allItems=d.items||[];render();return true;
+}
+async function enter(){
+ token=$("pw").value.trim();if(!token)return;
+ $("err").textContent="확인 중…";
+ try{await load();sessionStorage.setItem("shoutAdmin",token);
+  $("login").hidden=true;$("panel").hidden=false;}
+ catch(e){$("err").textContent=e.message;}
+}
+$("go").onclick=enter;
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")enter();});
+$("refresh").onclick=()=>load().catch(e=>alert(e.message));
+if(DEMO){$("login").hidden=true;$("panel").hidden=false;load();}
+else if(token){load().then(()=>{$("login").hidden=true;$("panel").hidden=false;}).catch(()=>sessionStorage.removeItem("shoutAdmin"));}
+</script></body></html>

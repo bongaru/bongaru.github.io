@@ -16,9 +16,33 @@
    종류: nol-stay(놀 숙소), trip-hotel(트립 호텔), trip-leisure(트립 레저),
          trip-promo(트립 할인특가), app-ad(앱 광고)
    그 밖의 이벤트: facility_open, facility_buy_click, pin_open,
-                   pin_directions_click, share_open, push_subscribe */
+                   pin_directions_click, share_open, push_subscribe
+
+   본인 제외(?mg-owner=1, count-daily.js 참고)가 켜진 브라우저와
+   테스트 접근(미리보기 파라미터·?mg-test=1·자동화 브라우저·로컬 주소,
+   테스트 세션 중 지역 이동 포함)에서는 카드 노출·클릭을 포함해
+   어떤 이벤트도 기록하지 않는다. 판정 목록은 count-daily.js와 맞춘다. */
 (() => {
   "use strict";
+  try {
+    const params = new URLSearchParams(location.search);
+    const TEST_PARAMS = ["mg-test", "v", "card", "ad", "danger", "dangerSec",
+      "dangerReset", "drone", "droneview", "fireworks", "season", "day",
+      "minute", "shout", "pin", "pinlist", "facility", "preview", "test"];
+    const isLocal = location.protocol === "file:" ||
+      /(^|\.)localhost$|^127\.|^10\.|^192\.168\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^0\.0\.0\.0$/
+        .test(location.hostname);
+    let testSession = false;
+    try { testSession = sessionStorage.getItem("mgTestSession") === "1"; } catch (_) {}
+    if (localStorage.getItem("mgOwnerExclude") === "1" ||
+        localStorage.getItem("skipgc") === "t" ||
+        params.get("mg-owner") === "1") return;
+    if (testSession || isLocal || navigator.webdriver === true ||
+        TEST_PARAMS.some((name) => params.has(name) && params.get(name) !== "0")) {
+      try { sessionStorage.setItem("mgTestSession", "1"); } catch (_) {}
+      return;
+    }
+  } catch (_) {}
   const region = () => document.body?.dataset?.coast || location.pathname.split("/").filter(Boolean)[1] || "main";
   const device = () => (innerWidth < 670 ? "mobile" : "desktop");
   const queue = [];

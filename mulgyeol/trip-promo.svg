@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#287dfa"/><stop offset=".6" stop-color="#5b5bd6"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+<linearGradient id="ticket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef4ff"/></linearGradient>
+</defs>
+<rect width="320" height="400" fill="url(#bg)"/>
+<circle cx="36" cy="42" r="30" fill="#ffffff" opacity=".14"/>
+<circle cx="292" cy="356" r="44" fill="#ffffff" opacity=".12"/>
+<circle cx="272" cy="58" r="14" fill="#ffd166" opacity=".9"/>
+<path d="M16 338q26-18 52 0t52 0 52 0 52 0 52 0 52 0" stroke="#ffffff" stroke-width="7" fill="none" opacity=".35" stroke-linecap="round"/>
+<g transform="rotate(-5 160 200)">
+<rect x="38" y="132" width="244" height="136" rx="18" fill="url(#ticket)"/>
+<circle cx="38" cy="200" r="13" fill="#4a63e7"/>
+<circle cx="282" cy="200" r="13" fill="#7c3aed"/>
+<line x1="196" y1="144" x2="196" y2="256" stroke="#c7d7f5" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+<text x="60" y="192" font-family="sans-serif" font-size="30" font-weight="800" fill="#16324a">할인 쿠폰</text>
+<text x="60" y="228" font-family="sans-serif" font-size="18" font-weight="650" fill="#5b7a99">특가 모아보기</text>
+<text x="212" y="226" font-family="sans-serif" font-size="54" font-weight="900" fill="#287dfa">%</text>
+</g>
+</svg>

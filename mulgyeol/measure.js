@@ -38,6 +38,7 @@
     const head = card.querySelector("h2")?.textContent || "";
     let type = "unknown";
     if (go.includes("Play 스토어")) type = "app-ad";
+    else if (head.includes("할인 특가")) type = "trip-promo";
     else if (go.includes("트립닷컴")) type = head.includes("레저") ? "trip-leisure" : "trip-hotel";
     else if (go.includes("NOL")) type = "nol-stay";
     const priceText = document.querySelector("#nolPrice")?.textContent || "";

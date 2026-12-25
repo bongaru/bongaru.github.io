@@ -26,7 +26,7 @@
   "use strict";
   try {
     const params = new URLSearchParams(location.search);
-    const TEST_PARAMS = ["mg-test", "v", "card", "ad", "danger", "dangerSec",
+    const TEST_PARAMS = ["mg-test", "wallpaper", "v", "card", "ad", "danger", "dangerSec",
       "dangerReset", "drone", "droneview", "fireworks", "season", "day",
       "minute", "shout", "pin", "pinlist", "facility", "preview", "test"];
     const isLocal = location.protocol === "file:" ||

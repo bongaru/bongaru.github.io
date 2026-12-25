@@ -19,6 +19,7 @@
      시크릿 모드·사이트 데이터 삭제 후에는 다시 열어야 한다.
 
    테스트 접근 제외:
+   - 배경화면 모드(?wallpaper=1) 접속도 집계하지 않는다.
    - 미리보기·확인용 주소(?v= 캐시 확인, ?card=·?ad= 카드 미리보기,
      ?danger=·?drone=·?fireworks=·?season=·?day=·?minute=·?shout=·?pin=·
      ?facility= 등), 명시적 ?mg-test=1, 자동화 브라우저(navigator.webdriver),
@@ -96,7 +97,7 @@
     }
     /* 테스트 접근: 미리보기 파라미터·자동화·로컬 주소는 집계하지 않는다.
        measure.js도 같은 판정을 하므로 카드 노출·클릭까지 함께 빠진다. */
-    const TEST_PARAMS = ["mg-test", "v", "card", "ad", "danger", "dangerSec",
+    const TEST_PARAMS = ["mg-test", "wallpaper", "v", "card", "ad", "danger", "dangerSec",
       "dangerReset", "drone", "droneview", "fireworks", "season", "day",
       "minute", "shout", "pin", "pinlist", "facility", "preview", "test"];
     const isLocal = location.protocol === "file:" ||

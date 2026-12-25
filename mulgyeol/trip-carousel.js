@@ -20,6 +20,10 @@
   function won(n) { return n.toLocaleString('ko-KR') + '원~'; }
   function dateLabel(d) {
     if (!d) return '';
+    var today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+    if (d < today) return '';
     var p = d.split('-');
     return ' ' + Number(p[1]) + '/' + Number(p[2]) + ' 기준';
   }

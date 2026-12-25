@@ -20,10 +20,11 @@
       "url": "https://tour.chungnam.go.kr/prog/trsrcn/kor/sub02_01_02/view.do?trsrcnNo=1108"
      },
      "scene": [
-      -44,
-      -12
+      24,
+      -3
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 5
     },
     {
      "id": "kkotge-bridge",
@@ -40,10 +41,11 @@
       "url": "https://badaon.or.kr/seantour_map/travel/destination/detail.do?destId=FCID001413"
      },
      "scene": [
-      -28,
-      10
+      -5,
+      16
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 10
     },
     {
      "id": "anmyeondo-recreation-forest",
@@ -63,7 +65,8 @@
       -12,
       -18
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "id": "bangpo-port",
@@ -80,10 +83,11 @@
       "url": "https://www.taean.go.kr/prog/tursmCn/tour/sub02_04_11/view.do?cntno=53"
      },
      "scene": [
-      2,
-      16
+      52,
+      12
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 4
     },
     {
      "id": "ttanttuk-restaurant",
@@ -103,7 +107,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -127,7 +132,8 @@
       "label": "비짓부산(부산관광포털)",
       "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=377"
      },
-     "status": "verified"
+     "status": "verified",
+     "height": 3
     },
     {
      "address": "부산광역시 수영구 광안해변로 219 (광안리 해변 일원)",
@@ -147,7 +153,8 @@
       "url": "https://gilpost.com/ko/%EC%B6%95%EC%A0%9C/2026-%EA%B2%A8%EC%9A%B8/%EA%B4%91%EC%95%88%EB%A6%ACM%EB%93%9C%EB%A1%A0%EB%9D%BC%EC%9D%B4%ED%8A%B8%EC%87%BC/"
      },
      "status": "verified",
-     "short": "드론라이트쇼"
+     "short": "드론라이트쇼",
+     "listOnly": true
     },
     {
      "address": "부산광역시 수영구 민락동 110-19",
@@ -166,7 +173,8 @@
       "label": "비짓부산(부산관광포털)",
       "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=285"
      },
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "부산광역시 수영구 민락수변로 1",
@@ -178,14 +186,15 @@
      "lng": 129.123821,
      "name": "민락회타운",
      "scene": [
-      18,
-      -15
+      51,
+      -18
      ],
      "source": {
       "label": "비짓부산(부산관광포털)",
       "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201013001000&uc_seq=293"
      },
-     "status": "verified"
+     "status": "verified",
+     "height": 9
     },
     {
      "address": "부산광역시 수영구 광안해변로370번길 9-32 1층",
@@ -205,7 +214,8 @@
       "url": "https://subyeon.com/stores"
      },
      "status": "verified",
-     "short": "수변최고돼지국밥"
+     "short": "수변최고돼지국밥",
+     "listOnly": true
     },
     {
      "address": "부산광역시 수영구 남천바다로 32",
@@ -225,7 +235,8 @@
       "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002001000&uc_seq=950"
      },
      "status": "verified",
-     "short": "언양불고기부산집"
+     "short": "언양불고기부산집",
+     "listOnly": true
     },
     {
      "address": "부산광역시 수영구 남천바다로10번길 70 101호",
@@ -244,7 +255,8 @@
       "label": "비짓부산(부산관광포털)",
       "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201002001000&uc_seq=942"
      },
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -266,10 +278,11 @@
       "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=78b46e2f-c927-4dcd-b285-82e44b58865d"
      },
      "scene": [
-      -44,
-      -12
+      20,
+      -3
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 5
     },
     {
      "address": "경기도 안산시 단원구 대부황금로 5-20",
@@ -286,10 +299,11 @@
       "url": "https://ggtour.or.kr/travel-info/tourism-info/7259f63a-746a-11ee-b910-0242ac120002"
      },
      "scene": [
-      -28,
+      52,
       10
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 13
     },
     {
      "address": "경기도 안산시 단원구 대부황금로 1546",
@@ -309,7 +323,8 @@
       -12,
       -18
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "경기도 안산시 단원구 대선로 10",
@@ -329,7 +344,8 @@
       2,
       16
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "경기도 안산시 단원구 대부황금로 1277",
@@ -349,7 +365,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -371,10 +388,11 @@
       "url": "https://www.ganghwa.go.kr/tour/travel/trspt/trsptAllDetail.do?content_id=127291&trsptdiv=seaside"
      },
      "scene": [
-      -44,
-      -12
+      0,
+      2
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 3
     },
     {
      "id": "bunori-watchtower",
@@ -391,10 +409,11 @@
       "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21112609185968450"
      },
      "scene": [
-      -28,
-      10
+      -38,
+      12
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 9
     },
     {
      "id": "dongmak-tidal-flat-experience",
@@ -411,10 +430,11 @@
       "url": "https://www.ganghwa.go.kr/tour/travel/trspt/trsptAllDetail.do?trspt_seq=148"
      },
      "scene": [
-      -12,
-      -18
+      44,
+      -16
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 7
     },
     {
      "id": "haenamhoe-jogaegui",
@@ -434,7 +454,8 @@
       2,
       16
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "id": "dongmak-haemul-kalguksu",
@@ -454,7 +475,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -476,10 +498,11 @@
       "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=373"
      },
      "scene": [
-      -44,
-      -12
+      -6,
+      5
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 3
     },
     {
      "address": "부산광역시 해운대구 동백로 99",
@@ -496,10 +519,11 @@
       "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=284"
      },
      "scene": [
-      -28,
-      10
+      -27,
+      13
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 11
     },
     {
      "address": "부산광역시 해운대구 달맞이길62번길 13",
@@ -516,10 +540,11 @@
       "url": "https://www.bluelinepark.com/tourFacilityView.do?idx=12"
      },
      "scene": [
-      -12,
-      -18
+      60,
+      3
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 10
     },
     {
      "address": "부산광역시 해운대구 청사포로 167",
@@ -539,7 +564,8 @@
       2,
       16
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "부산광역시 해운대구 중동1로 42-16",
@@ -559,7 +585,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "부산광역시 해운대구 해운대해변로 333",
@@ -579,7 +606,8 @@
       30,
       6
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -604,7 +632,8 @@
       -44,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "인천광역시 제물포구 월미문화로 81",
@@ -621,10 +650,11 @@
       "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122716190601298"
      },
      "scene": [
-      -28,
-      10
+      -11,
+      -22
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 21
     },
     {
      "address": "인천광역시 제물포구 제물량로 269",
@@ -644,7 +674,8 @@
       -12,
       -18
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "인천광역시 제물포구 차이나타운로59번길 20",
@@ -661,10 +692,11 @@
       "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=484571df-2071-4905-96fd-30d70cd5ee53"
      },
      "scene": [
-      2,
-      16
+      57,
+      -11
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 12
     },
     {
      "address": "인천광역시 제물포구 차이나타운로 43",
@@ -684,7 +716,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "인천광역시 제물포구 우현로49번길 11-5",
@@ -704,7 +737,8 @@
       30,
       6
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -726,10 +760,11 @@
       "url": "https://www.hscity.go.kr/www/jebudo/BD_selectPassingTime.do?pageId=K003002000"
      },
      "scene": [
-      -44,
-      -12
+      8,
+      24
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 4
     },
     {
      "id": "maebawi-rock",
@@ -746,10 +781,11 @@
       "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=d4317329-7ec8-4fa5-a705-92160d967b2d"
      },
      "scene": [
-      -28,
-      10
+      -40,
+      22
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 9
     },
     {
      "id": "jebudo-lighthouse",
@@ -766,10 +802,11 @@
       "url": "https://livenowkr.com/kr/destinations/2743344/"
      },
      "scene": [
-      -12,
-      -18
+      40,
+      16
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 15
     },
     {
      "id": "seohaerang-cable-car",
@@ -786,10 +823,11 @@
       "url": "https://seohaerang.com/info/infoTime"
      },
      "scene": [
-      2,
-      16
+      30,
+      -16
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 15
     },
     {
      "id": "seonchang-restaurant",
@@ -809,7 +847,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -834,7 +873,8 @@
       -44,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "제주특별자치도 제주시 중앙로 2",
@@ -854,7 +894,8 @@
       -28,
       10
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "제주특별자치도 제주시 용두암길 15",
@@ -871,10 +912,11 @@
       "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500469"
      },
      "scene": [
-      -12,
-      -18
+      -41,
+      13
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 9
     },
     {
      "address": "제주특별자치도 제주시 관덕로14길 20",
@@ -894,7 +936,8 @@
       2,
       16
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "제주특별자치도 제주시 서사로 11",
@@ -914,7 +957,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -936,10 +980,11 @@
       "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21122410544703445"
      },
      "scene": [
-      -44,
-      -12
+      -10,
+      2
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 3
     },
     {
      "address": "인천광역시 영종구 마시란로 107-8",
@@ -956,10 +1001,11 @@
       "url": "http://www.masian.co.kr/"
      },
      "scene": [
-      -28,
-      10
+      54,
+      -16
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 7
     },
     {
      "address": "인천광역시 영종구 용유서로302번길 16-15",
@@ -979,7 +1025,8 @@
       -12,
       -18
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "인천광역시 영종구 마시란로 39",
@@ -999,7 +1046,8 @@
       2,
       16
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "id": "seonnyeobawi-beach",
@@ -1019,7 +1067,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -1041,10 +1090,11 @@
       "url": "https://www.mokpo.go.kr/tour/attraction/park?idx=7428&mode=view"
      },
      "scene": [
-      -44,
-      -12
+      -8,
+      -46
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 33
     },
     {
      "address": "전라남도 목포시 해양대학로 240",
@@ -1064,7 +1114,8 @@
       -28,
       10
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "전라남도 목포시 영산로29번길 6",
@@ -1081,10 +1132,11 @@
       "url": "https://biz.mokpo.go.kr/tour/attraction/area?idx=7449&mode=view"
      },
      "scene": [
-      -12,
-      -18
+      54,
+      -20
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 14
     },
     {
      "address": "전라남도 목포시 영산로75번길 7",
@@ -1104,7 +1156,8 @@
       2,
       16
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "전라남도 목포시 번화로 42-1",
@@ -1124,7 +1177,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -1146,10 +1200,11 @@
       "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=50ec7a5a-7114-4c41-8887-1bae67cb2eca"
      },
      "scene": [
-      -44,
-      -12
+      0,
+      5
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 3
     },
     {
      "address": "강원특별자치도 속초시 영금정로 43",
@@ -1166,10 +1221,11 @@
       "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=109479"
      },
      "scene": [
-      -28,
-      10
+      -45,
+      19
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 10
     },
     {
      "address": "강원특별자치도 속초시 청호로 122",
@@ -1189,7 +1245,8 @@
       -12,
       -18
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "강원특별자치도 속초시 중앙로147번길 12",
@@ -1209,7 +1266,8 @@
       2,
       16
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "강원특별자치도 속초시 청초호반로 72",
@@ -1229,7 +1287,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   },
@@ -1254,7 +1313,8 @@
       -44,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "전라남도 여수시 오동도로 222",
@@ -1274,7 +1334,8 @@
       -28,
       10
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "전라남도 여수시 선어시장길 6",
@@ -1294,7 +1355,8 @@
       -12,
       -18
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     },
     {
      "address": "전라남도 여수시 하멜로 102",
@@ -1311,10 +1373,11 @@
       "url": "https://www.yeosu.go.kr/tour/leisure/bambada/gun_carriage"
      },
      "scene": [
-      2,
-      16
+      57,
+      -15
      ],
-     "status": "verified"
+     "status": "verified",
+     "height": 9
     },
     {
      "address": "전라남도 여수시 좌수영로 16-6",
@@ -1334,7 +1397,8 @@
       16,
       -12
      ],
-     "status": "verified"
+     "status": "verified",
+     "listOnly": true
     }
    ]
   }

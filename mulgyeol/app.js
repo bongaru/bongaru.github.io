@@ -4829,17 +4829,17 @@ let px=c.getImageData(0,0,64,64).data,seen=new Set();
 for(let i=0;i<px.length;i+=64)seen.add(px[i]+","+px[i+1]+","+px[i+2]+","+px[i+3]);
 if(seen.size>12)return{img:v,kind:"live"}}}catch(e){}
 return null}
-async function openCard(){dlg.hidden=false;img.removeAttribute("src");wait.hidden=false;
+async function openCard(){dlg.hidden=false;img.removeAttribute("src");img.hidden=true;wait.textContent="카드 만드는 중…";wait.classList.add("loading");wait.hidden=false;
 try{let cv=await drawCard();let blob=await new Promise(r=>cv.toBlob(r,"image/png"));
 if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(blob);
-img.src=blobUrl;wait.hidden=true;
+img.onload=()=>{img.hidden=false;wait.hidden=true;wait.classList.remove("loading")};img.src=blobUrl;
 let name="mulgyeol-"+data.Zt.id+"-"+data.an+".png";
 dlg.querySelector("#mgCardSave").onclick=()=>{let a=document.createElement("a");a.href=blobUrl;a.download=name;a.click()};
 dlg.querySelector("#mgCardShare").onclick=async()=>{let f=new File([blob],name,{type:"image/png"});
 if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:data.Zt.title+" 물때",text:data.Zt.title+" 오늘 물때 · https://mulgyeolmap.com/mulgyeol"});return}catch(e){if(e&&e.name==="AbortError")return}}
 let a=document.createElement("a");a.href=blobUrl;a.download=name;a.click()};
 dlg.querySelector("#mgCardText").onclick=()=>{dlg.hidden=true;origShare&&origShare()};
-}catch(e){wait.textContent="카드를 만들지 못했어요. 다시 시도해 주세요."}}
+}catch(e){wait.classList.remove("loading");wait.textContent="카드를 만들지 못했어요. 다시 시도해 주세요."}}
 async function drawCard(){let{Zt,an,lt,Wt,Nt,zi,ln}=data;
 await document.fonts.ready;
 let hero=heroSource(Zt.id),qr=null;
@@ -4883,9 +4883,8 @@ let low=allLows.find(e=>e[0]+60>lt)||allLows[allLows.length-1];
 let flat=flatIds.includes(Zt.id);
 let rows=[["간조","#0b7ea8","#e2f4fb",fmtList(lows)],
 ["만조","#0759b8","#e2efff",fmtList(highs)],
-[flat?"해루질·갯벌":"간조 산책","#9a5b06","#fff1dc",low?ln(low[0]-120)+" ~ "+ln(low[0]+60):"—"],
+[flat?"해루질·갯벌":"간조 산책","#9a5b06","#fff1dc",low?ln(((low[0]-120)%1440+1440)%1440)+" ~ "+ln(((low[0]+60)%1440+1440)%1440):"—"],
 ["일출 · 일몰","#c24a12","#ffeadd",zi?ln(zi.rise)+"  ·  "+ln(zi.set):"—"]];
-if(Zt.id==="incheon")rows.push(["월미도 드론쇼","#5b3ea8","#efe9ff","매일 20:00 ~ 20:10"]);
 let cardY=heroH+40,rowH=rows.length>4?92:104,cardH=rows.length*rowH+36;
 c.fillStyle="rgba(255,255,255,.97)";c.shadowColor="rgba(16,56,78,.16)";c.shadowBlur=26;c.shadowOffsetY=8;
 rr(48,cardY,W-96,cardH,36);c.fill();c.shadowBlur=0;c.shadowOffsetY=0;

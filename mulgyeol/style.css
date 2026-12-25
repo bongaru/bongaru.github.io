@@ -522,9 +522,13 @@ body.mgAlertOn #nolCard{display:none!important}
 .mgCardHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .mgCardHead h3{margin:0;font-size:17px;color:#17334e}
 #mgCardClose{width:34px;height:34px;border-radius:50%;background:#eef4f9;color:#17334e;font-size:15px}
-.mgCardPreview{position:relative;border-radius:16px;overflow:hidden;background:#e8f6fd;min-height:200px;display:grid;place-items:center}
+.mgCardPreview{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#d9f0fd,#e8f6fd 55%,#cdeefb);min-height:320px;display:grid;place-items:center}
 .mgCardPreview img{width:100%;display:block}
-#mgCardWait{position:absolute;margin:0;font-size:14px;font-weight:700;color:#5b7186}
+.mgCardPreview img[hidden],.mgCardPreview img:not([src]){display:none}
+#mgCardWait{position:absolute;margin:0;font-size:14px;font-weight:700;color:#0b4f86;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px}
+#mgCardWait[hidden]{display:none}
+#mgCardWait.loading::before{content:"";width:44px;height:44px;border-radius:50%;border:5px solid rgba(18,135,232,.22);border-top-color:#1287e8;animation:mgCardSpin .8s linear infinite}
+@keyframes mgCardSpin{to{transform:rotate(360deg)}}
 .mgCardBtns{display:flex;gap:8px;margin-top:12px}
 .mgCardBtns button{flex:1;border-radius:14px;padding:13px 4px;font-weight:800;font-size:14.5px;background:#eef4f9;color:#17334e}
 #mgCardShare{background:linear-gradient(135deg,#0876ed,#0fb3c2);color:#fff}

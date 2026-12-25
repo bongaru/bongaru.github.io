@@ -70,3 +70,7 @@ body.mgGuideView #mgPinLayer,body.mgGuideView #facBtn{display:none!important}
 .tcHint{white-space:nowrap}
 @media(max-width:430px){.tcHint{display:none}}
 #guide p.tcNote{color:#3d5a73;font-size:12px}
+/* 물때표(가이드) 화면 버그 수정: 마시안·속초 LED 전광판도 가이드에서 숨김 */
+body.mgGuideView #masianBtn,body.mgGuideView #sokchoBtn{display:none!important}
+/* 스크롤 잠금 해제 시 html까지 풀어야 모바일 터치 스크롤이 됨 (html overflow:hidden이 남아 있으면 막힘) */
+html:has(body.mgScroll){overflow-y:auto;overflow-x:hidden}

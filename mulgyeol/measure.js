@@ -1,8 +1,22 @@
 /* 물결지도 수익 카드 측정 (GoatCounter 이벤트)
-   개인정보는 기록하지 않는다. 지역·카드종류·상품명·가격대·기기 구분만 남긴다.
-   이벤트: card_impression, card_click, card_close, card_next,
-           facility_open, facility_buy_click, pin_open, pin_directions_click,
-           share_open, push_subscribe */
+   개인정보는 기록하지 않는다. 지역·기기·위치·카드종류·상품명·가격대만 남긴다.
+
+   집계용 이벤트(no_session: 노출·클릭 매번 기록):
+     event/card_impression/<위치>/<종류>/<지역>/<기기>
+     event/card_click/<위치>/<종류>/<지역>/<기기>
+     event/card_close/<위치>/<종류>/<지역>/<기기>
+     event/card_next/<위치>/<종류>/<지역>/<기기>
+   상품별 상세 이벤트(종류별 합계와 중복 집계하지 말 것):
+     event/card_impression_product/<위치>/<종류>/<지역>/<상품명>
+     event/card_click_product/<위치>/<종류>/<지역>/<상품명>
+     event/card_close_product/<위치>/<종류>/<지역>/<상품명>
+     event/card_next_product/<위치>/<종류>/<지역>/<상품명>
+
+   위치: main(지도 위 추천카드), carousel(주간 물때표 아래 캐러셀)
+   종류: nol-stay(놀 숙소), trip-hotel(트립 호텔), trip-leisure(트립 레저),
+         trip-promo(트립 할인특가), app-ad(앱 광고)
+   그 밖의 이벤트: facility_open, facility_buy_click, pin_open,
+                   pin_directions_click, share_open, push_subscribe */
 (() => {
   "use strict";
   const region = () => document.body?.dataset?.coast || location.pathname.split("/").filter(Boolean)[1] || "main";
@@ -13,15 +27,18 @@
     if (window.goatcounter && typeof window.goatcounter.count === "function") {
       while (queue.length) {
         const e = queue.shift();
-        try { window.goatcounter.count({ path: e.path, title: e.title, event: true }); } catch (_) {}
+        try { window.goatcounter.count({ path: e.path, title: e.title, event: true, no_session: true }); } catch (_) {}
       }
       clearInterval(timer); timer = null;
     }
   }
-  function send(name, detail) {
+  function send(name, detail, pathSuffix) {
     const parts = [region(), device(), ...(detail || [])].filter(Boolean).join(" · ");
-    queue.push({ path: "event/" + name, title: name + " | " + parts });
-    if (queue.length > 50) queue.shift();
+    queue.push({
+      path: "event/" + name + (pathSuffix ? "/" + pathSuffix : ""),
+      title: name + " | " + parts
+    });
+    if (queue.length > 100) queue.shift();
     flush();
     if (queue.length && !timer) {
       let tries = 0;
@@ -29,6 +46,24 @@
     }
   }
   window.__mgMeasure = send;
+
+  function productSlug(name) {
+    return String(name || "unknown")
+      .trim()
+      .replace(/[/?#\\]+/g, "-")
+      .replace(/\s+/g, "-")
+      .slice(0, 80) || "unknown";
+  }
+  function priceBucket(price) {
+    return !price ? "" : price < 50000 ? "~5만" : price < 100000 ? "5~10만" : price < 200000 ? "10~20만" : "20만~";
+  }
+  function sendCard(action, info) {
+    if (!info || !info.name) return;
+    const base = [info.placement, info.type, region()].join("/");
+    const detail = [info.placement, info.type, info.name, info.bucket];
+    send("card_" + action, detail, base + "/" + device());
+    send("card_" + action + "_product", detail, base + "/" + productSlug(info.name));
+  }
 
   function cardInfo() {
     const card = document.querySelector("#nolCard");
@@ -43,11 +78,21 @@
     else if (go.includes("NOL")) type = "nol-stay";
     const priceText = document.querySelector("#nolPrice")?.textContent || "";
     const price = Number((priceText.match(/[\d,]+/) || ["0"])[0].replace(/,/g, ""));
-    const bucket = !price ? "" : price < 50000 ? "~5만" : price < 100000 ? "5~10만" : price < 200000 ? "10~20만" : "20만~";
-    return { card, name, type, bucket };
+    /* 프로모션·앱 광고의 설명 문구에 들어간 숫자를 가격으로 오인하지 않는다. */
+    const bucket = (type === "trip-promo" || type === "app-ad" || price < 1000) ? "" : priceBucket(price);
+    return { card, placement: "main", name, type, bucket };
+  }
+  function carouselInfo(card) {
+    if (!card) return null;
+    const name = card.querySelector("strong")?.textContent?.trim() || "";
+    const tag = card.querySelector(".tcTag");
+    const type = tag?.classList.contains("leisure") ? "trip-leisure" : "trip-hotel";
+    const priceText = card.querySelector(".tcPrice")?.textContent || "";
+    const price = Number((priceText.match(/[\d,]+/) || ["0"])[0].replace(/,/g, ""));
+    return { card, placement: "carousel", name, type, bucket: priceBucket(price) };
   }
 
-  /* 카드 노출: 보이기 시작하거나 상품이 바뀔 때 1회 */
+  /* 메인 카드 노출: 보이기 시작하거나 상품이 바뀔 때 1회 */
   let lastShown = "";
   function checkImpression() {
     const info = cardInfo();
@@ -55,7 +100,7 @@
     const key = info.type + "|" + info.name;
     if (key !== lastShown) {
       lastShown = key;
-      send("card_impression", [info.type, info.name, info.bucket]);
+      sendCard("impression", info);
     }
   }
   const card = document.querySelector("#nolCard");
@@ -64,14 +109,44 @@
   }
   setInterval(checkImpression, 2000);
 
+  /* 캐러셀 노출: 카드가 화면에 절반 이상 들어온 첫 순간에 카드당 1회.
+     캐러셀은 fetch 뒤에 생기므로 주기적으로 새 카드를 찾아 관찰한다. */
+  if ("IntersectionObserver" in window) {
+    const seen = new WeakSet();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
+        const el = entry.target;
+        if (seen.has(el)) return;
+        seen.add(el);
+        observer.unobserve(el);
+        sendCard("impression", carouselInfo(el));
+      });
+    }, { threshold: [0.5] });
+    const scanCarousel = () => {
+      document.querySelectorAll(".tcCard:not([data-mg-observed])").forEach((el) => {
+        el.dataset.mgObserved = "1";
+        observer.observe(el);
+      });
+    };
+    scanCarousel();
+    setInterval(scanCarousel, 2000);
+  }
+
   document.addEventListener("click", (e) => {
     const t = e.target;
     if (!(t instanceof Element)) return;
-    if (t.closest("#nolClose")) { const i = cardInfo(); send("card_close", [i?.type, i?.name]); return; }
-    if (t.closest("#nolShuffle")) { const i = cardInfo(); send("card_next", [i?.type, i?.name]); return; }
-    if (t.closest("#nolCard")) { const i = cardInfo(); send("card_click", [i?.type, i?.name, i?.bucket]); return; }
+    if (t.closest("#nolClose")) { sendCard("close", cardInfo()); return; }
+    if (t.closest("#nolShuffle")) { sendCard("next", cardInfo()); return; }
+    const carousel = t.closest(".tcCard");
+    if (carousel) { sendCard("click", carouselInfo(carousel)); return; }
+    if (t.closest("#nolCard")) { sendCard("click", cardInfo()); return; }
     const buy = t.closest("#facCard a.buy");
-    if (buy) { send("facility_buy_click", [document.querySelector("#facCard h2,#facCard h3")?.textContent?.trim()]); return; }
+    if (buy) {
+      const facility = document.querySelector("#facCard h2,#facCard h3")?.textContent?.trim() || "unknown";
+      send("facility_buy_click", [facility], region() + "/" + productSlug(facility));
+      return;
+    }
     if (t.closest("#facBtn,#masianBtn,#sokchoBtn")) { send("facility_open", [t.closest("#facBtn,#masianBtn,#sokchoBtn").textContent.trim().slice(0, 30)]); return; }
     const pin = t.closest(".mgPin,.mgPinItem");
     if (pin) { send("pin_open", [pin.getAttribute("aria-label") || pin.textContent.trim().slice(0, 30)]); return; }

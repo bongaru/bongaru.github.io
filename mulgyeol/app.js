@@ -4724,12 +4724,14 @@ function show(level,wave,gust){
  document.body.classList.toggle("mgDangerOn",level==="danger");document.body.classList.add("mgAlertOn");
  const d=document.createElement("div");d.id="mgDanger";d.className=level;
  const why=[wave!=null?"파고 "+wave.toFixed(1)+"m":null,gust!=null?"돌풍 "+Math.round(gust)+"m/s":null].filter(Boolean).join(" · ");
- d.innerHTML=(level==="danger"?"🚨 위험! 바다 근처에 가지 마세요":"⚠️ 해안 주의 · 파도가 높으니 조심하세요")+"<small>"+NAMES[region]+(why?" · "+why:"")+"</small><button aria-label='닫기'>×</button>";
+ const waveHit=wave!=null&&wave>=(level==="danger"?3:2),gustHit=gust!=null&&gust>=(level==="danger"?25:20);
+ const cause=waveHit&&gustHit?"파도와 바람이 강하니":gustHit?"바람이 강하니":"파도가 높으니";
+ d.innerHTML=(level==="danger"?"🚨 위험! "+cause+" 바다 근처에 가지 마세요":"⚠️ 해안 주의 · "+cause+" 조심하세요")+"<small>"+NAMES[region]+(why?" · 앞으로 6시간 최대 "+why:"")+"</small><button aria-label='닫기'>×</button>";
  d.querySelector("button").onclick=()=>{d.remove();document.body.classList.remove("mgDangerOn","mgAlertOn")};
  document.body.append(d);
 }
 const q=new URLSearchParams(location.search).get("danger");
-if(q){show(q==="warn"?"warn":"danger",3.4,27);return}
+if(q){if(q==="wind")show("warn",1.2,24);else if(q==="wave")show("warn",2.4,12);else show(q==="warn"?"warn":"danger",3.4,27);return}
 const[lat,lon]=COORD[region];
 const max6=a=>{const h=new Date().getHours();const v=(a||[]).slice(h,h+7).filter(x=>x!=null);return v.length?Math.max(...v):null};
 Promise.all([
@@ -5078,17 +5080,17 @@ fetch("/mulgyeol/pins.json").then(r=>r.ok?r.json():null).then(data=>{
 
 /* LED 전광판 팝업: 딤(바깥 어두운 영역) 터치하면 닫힘 */
 (()=>{try{
- const IDS=["facCard","masianCard","sokchoCard"];
+ const IDS=["facCard","masianCard","sokchoCard","mgPinCard"];
  function sync(){
   const card=IDS.map(id=>document.getElementById(id)).find(e=>e&&!e.hidden);
   let dim=document.getElementById("facDim");
   if(card&&!dim){
    dim=document.createElement("div");dim.id="facDim";
    dim.style.cssText="position:fixed;inset:0;z-index:60;background:rgba(8,18,32,.45);-webkit-tap-highlight-color:transparent";
-   dim.addEventListener("click",()=>{card.remove();dim.remove()});
+   dim.addEventListener("click",()=>{if(card.id==="mgPinCard"){const x=card.querySelector(".mgPinClose");if(x)x.click();else card.hidden=true}else card.remove();dim.remove()});
    document.body.appendChild(dim);
   }else if(!card&&dim){dim.remove()}
  }
- new MutationObserver(sync).observe(document.body,{childList:true});
+ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
  sync();
 }catch(e){}})();

@@ -4720,6 +4720,11 @@ try{localStorage.setItem("mgShoutDay",today);localStorage.setItem("mgShoutText",
 const region=document.body?.dataset?.coast;if(!COORD[region])return;
 const NAMES={incheon:"인천 월미도",masian:"마시안",busan:"부산 광안리",haeundae:"해운대",sokcho:"속초",mokpo:"목포",yeosu:"여수",jeju:"제주",daebudo:"대부도",jebudo:"제부도",anmyeondo:"안면도",ganghwa:"강화 동막"};
 function show(level,wave,gust){
+ const todayKST=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const hideKey="mgDangerHide:"+region,rank=level==="danger"?2:1;
+ try{if(new URLSearchParams(location.search).get("dangerReset")==="1")localStorage.removeItem(hideKey);
+  const h=JSON.parse(localStorage.getItem(hideKey)||"null");
+  if(h&&h.d===todayKST&&h.r>=rank)return}catch(e){}
  const old=document.getElementById("mgDanger");if(old)old.remove();
  document.body.classList.toggle("mgDangerOn",level==="danger");document.body.classList.add("mgAlertOn");
  const d=document.createElement("div");d.id="mgDanger";d.className=level;
@@ -4729,7 +4734,7 @@ function show(level,wave,gust){
  const autoSecs=level==="warn"?Math.min(60,Math.max(1,parseInt(new URLSearchParams(location.search).get("dangerSec"))||15)):0;
  d.innerHTML=(level==="danger"?"🚨 위험! "+cause+" 바다 근처에 가지 마세요":"⚠️ 해안 주의 · "+cause+" 조심하세요")+"<small>"+NAMES[region]+(why?" · 6시간 최대 "+why:"")+(autoSecs?"<span class='mgDangerCd'> · "+autoSecs+"초 뒤 닫힘</span>":"")+"</small><button aria-label='닫기'>×</button>";
  let closed=false,autoT=null,cdT=null;
- const close=()=>{if(closed)return;closed=true;clearTimeout(autoT);clearInterval(cdT);
+ const close=()=>{if(closed)return;closed=true;clearTimeout(autoT);clearInterval(cdT);try{localStorage.setItem(hideKey,JSON.stringify({d:todayKST,r:rank}))}catch(e){}
   d.style.transition="opacity .3s,transform .3s";d.style.opacity="0";d.style.transform="translateY(-8px)";d.style.pointerEvents="none";
   setTimeout(()=>{d.remove();document.body.classList.remove("mgDangerOn","mgAlertOn");
    if(window.__mgCardShowNow)window.__mgCardShowNow();else window.__mgCardPending=true;},300)};

@@ -1467,6 +1467,44 @@
      },
      "status": "verified",
      "checkedAt": "2026-12-26"
+    },
+    {
+     "id": "sihwa-fish", "status": "scene",
+     "name": "낚시 포인트 · 연출",
+     "short": "낚시 풍경",
+     "category": "sight",
+     "desc": "만조 버튼으로 낚시 장면을 볼 수 있어요. 지도 속 연출 위치입니다. 실제 허용 지점이 아니며 현장 통제와 어업권을 확인하세요.",
+     "address": "시화방조제 모형 내 위치",
+     "hours": "실제 출입·채취 가능 여부는 현장 확인",
+     "scene": [
+      -64,
+      0
+     ],
+     "height": 3,
+     "search": "시화나래휴게소",
+     "source": {
+      "label": "K-water",
+      "url": "https://www.kwater.or.kr/website/tlight/sub03_02.do"
+     }
+    },
+    {
+     "id": "sihwa-dig", "status": "scene",
+     "name": "해루질 포인트 · 연출",
+     "short": "해루질 풍경",
+     "category": "sight",
+     "desc": "간조 버튼으로 갯벌 장면을 볼 수 있어요. 지도 속 연출 위치입니다. 실제 허용 지점이 아니며 현장 통제와 어업권을 확인하세요.",
+     "address": "시화방조제 모형 내 위치",
+     "hours": "실제 출입·채취 가능 여부는 현장 확인",
+     "scene": [
+      -8,
+      39
+     ],
+     "height": 3,
+     "search": "시화나래휴게소",
+     "source": {
+      "label": "K-water",
+      "url": "https://www.kwater.or.kr/website/tlight/sub03_02.do"
+     }
     }
    ]
   }

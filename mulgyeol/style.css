@@ -642,3 +642,9 @@ body:has(#mudHelp[open],#places[open]) #speech{visibility:hidden!important;opaci
 
 /* 명소 핀(주요시설 표시)이 메뉴 버튼에 가려지지 않게 메뉴보다 위에 (숙소 카드·LED 간판과 겹치면 JS가 핀을 숨김) */
 #mgPinLayer{z-index:62}
+/* Keep the map visible behind the active information dialog. */
+body:has(dialog[open]) :is(#menus,#menuToggle,#panel,#mgPinLayer,#mgPinList,#mgPinCard,#nolCard,#mgPinsBtn,#facBtn,.tcCard,.downGuide,#mgShare,.mgCalBar,#droneUi,#demoBanner):not(:has(dialog[open])){visibility:hidden!important;pointer-events:none!important}
+body:has(dialog[open]) button:not(dialog button){visibility:hidden!important}
+body dialog[open]::backdrop{background:rgba(12,37,56,.26)}
+#mgRotate :is(#mgFlat,#mgSeason,#tideGuide){transition:none}
+body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#menuToggle,#menus,.tcCard):not(:has(#mgPinCard)){visibility:hidden!important}

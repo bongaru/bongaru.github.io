@@ -98,6 +98,50 @@
 <p id="siTime"></p><p id="siState"></p>
 <div class="siViews"><button id="siCast">낚시 장면 보기</button><button id="siDig">해루질 장면 보기</button></div>
 <p class="siNote">갯벌에서 꽃게를 눌러 보세요. 주변 꽃게들이 굴로 숨어요. 낚시는 만조, 해루질은 낮에 물이 빠진 장면으로 이동해요. 낮 간조가 없으면 일출·일몰 무렵 중 수위가 더 낮은 시각을 보여 줍니다. 인물 위치와 갯벌은 연출이며, 현장 출입이나 채취 허용 여부를 표시하지 않습니다.</p>
+<style>
+#siGuide .bioHead{display:flex;align-items:center;gap:6px;margin:12px 0 6px}
+#siGuide .bioHead h3{margin:0 auto 0 0}
+.bioHead button{border:none;background:#deeff0;color:#075866;font:bold 21px/1 inherit;border-radius:50%;height:34px;width:34px;cursor:pointer;font-size:21px}
+.bioHead button:disabled{opacity:.35;cursor:default}
+#bioCount{font-size:12px;color:#42606e;font-variant-numeric:tabular-nums}
+#bioStrip{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#68adae transparent;padding-bottom:4px}
+#bioStrip article{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;border-radius:16px;padding:13px;background:#e4f5f1;color:#193a46;font-size:13px;line-height:1.52}
+#bioStrip svg{float:left;margin:0 11px 4px 0;border-radius:50%;background:#fff9eb;width:66px;height:66px}
+#bioStrip b{display:block;font-size:18px;color:#105868}
+#bioStrip small{font-size:12px;color:#376764}
+#siGuide #bioStrip p{clear:both;margin:8px 0 5px;padding-top:5px}
+#bioStrip aside{border-top:1px solid #bededa;padding-top:6px;color:#635138;font-size:12px}
+</style>
+<section aria-label="갯벌 생물 도감">
+<div class="bioHead"><h3>갯벌 생물 도감</h3><span id="bioCount" aria-live="polite">1 / 5</span><button type="button" id="bioPrev" aria-label="이전 생물" disabled>‹</button><button type="button" id="bioNext" aria-label="다음 생물">›</button></div>
+<div id="bioStrip" tabindex="0" aria-label="좌우로 넘겨 보기"><article><svg viewBox="0 0 96 96" aria-hidden="true"><g transform="rotate(28 48 48)"><rect x="36" y="10" width="23" height="75" rx="8" fill="#bc763f"/><path d="M42 16V78M54 16V78" stroke="#f8d694" stroke-width="5"/><path d="M36 27h23m-23 12h23m-23 12h23m-23 12h23" stroke="#905c36"/></g></svg><b>맛조개</b><small>모래가 섞인 갯벌</small><p>가늘고 긴 껍데기 끝에 두 개의 관이 보여요. 구멍에서 물이 솟기도 해요.</p><aside>굴에 소금을 붓지 말고 물을 뿜는 모습을 관찰해요.</aside></article>
+<article><svg viewBox="0 0 96 96" aria-hidden="true"><path fill="#d6ac7a" d="M10 56Q10 39 39 20Q57 9 81 48C106 85 11 94 10 56Z"/><path fill="none" stroke="#855744" stroke-width="3" d="M14 44Q37 73 78 44M11 54Q40 84 84 54M23 33Q44 59 70 33M43 20L25 73M50 19L60 77M56 22L77 69"/></svg><b>바지락</b><small>모래와 펄이 섞인 곳</small><p>둥근 삼각형 껍데기에 가로세로 잔줄이 겹쳐요. 색과 무늬는 제각각이에요.</p><aside>작은 조개는 그대로 두고 뒤집은 돌은 제자리에 놓아요.</aside></article>
+<article><svg viewBox="0 0 96 96" aria-hidden="true"><path stroke="#297f98" stroke-width="5" fill="none" d="M32 50L15 35L12 19M64 50L81 35L84 19M31 54L13 63L7 71M65 54L83 63L89 71M36 58L23 77M60 58L73 77"/><path fill="#359593" d="M5 43Q48 21 91 43L65 66H31Z"/><path fill="#e97d49" d="M7 33L3 9L13 18L23 12L19 32M89 33L93 9L83 18L73 12L77 32"/><ellipse cx="21" cy="77" rx="10" ry="5" fill="#297f98"/><ellipse cx="75" cy="77" rx="10" ry="5" fill="#297f98"/><circle cx="34" cy="36" r="4"/><circle cx="62" cy="36" r="4"/></svg><b>꽃게</b><small>바닷물이 얕게 고인 곳</small><p>등딱지 양옆이 뾰족하고 마지막 다리는 노처럼 납작해서 헤엄을 잘 쳐요.</p><aside>집게가 강해요. 손을 넣거나 맨손으로 잡지 마세요.</aside></article>
+<article><svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke="#b45d4e" stroke-width="6" stroke-linecap="round"><path d="M40 43Q12 36 8 60M41 44Q28 72 9 74M44 46Q41 76 25 81M46 44Q53 72 42 86M51 46Q49 66 58 85M55 43Q66 84 77 77M55 42Q81 69 88 59M55 40Q79 35 88 45"/></g><ellipse fill="#cf7054" cx="48" cy="30" rx="18" ry="23"/><circle cx="39" cy="36" r="3"/><circle cx="57" cy="36" r="3"/></svg><b>낙지</b><small>부드러운 펄 속</small><p>길고 유연한 팔이 여덟 개예요. 굴 주변에 작은 조개껍데기가 쌓이기도 해요.</p><aside>깊은 펄이나 갯골에는 들어가지 마세요.</aside></article>
+<article><svg viewBox="0 0 96 96" aria-hidden="true"><g transform="rotate(-32 48 48)" fill="#d89767" stroke="#955132" stroke-width="2"><path d="M34 27L25 10L19 25L33 38M62 27L71 10L77 25L63 38M39 69L28 83H68L57 69Z"/><rect x="34" y="18" width="28" height="55" rx="13"/><path d="M34 42H62M34 51H62M35 60H61M34 37L20 44M62 37L76 44M34 45L22 53M62 45L74 53"/><circle cx="41" cy="24" r="3"/><circle cx="55" cy="24" r="3"/></g></svg><b>쏙</b><small>모래가 섞인 단단한 펄</small><p>새우처럼 마디가 있고 굴 속에서 물을 걸러 먹이를 얻어요. 작은 구멍이 무리 지어 보이기도 해요.</p><aside>구멍만으로 종류를 구별하기 어려워요. 굴을 파헤치지 않아요.</aside></article>
+</div><p class="siNote">옆으로 넘겨 보세요. 서해 갯벌의 대표 생물로, 현지 출현이나 채취 허용을 보장하지 않아요.</p></section>
+<script>
+(()=>{
+ const el=document.getElementById('bioStrip'),prev=document.getElementById('bioPrev'),next=document.getElementById('bioNext'),count=document.getElementById('bioCount');
+ const total=el.children.length,step=()=>el.children[1].offsetLeft-el.children[0].offsetLeft;
+ let current=0;
+ function go(index,smooth=true){
+  current=Math.max(0,Math.min(total-1,index));
+  el.scrollTo({left:current*step(),behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+ }
+ el.addEventListener('scroll',()=>{
+  if(!step())return;
+  const index=Math.round(el.scrollLeft/step());
+  if(index<0||index>=total)return;
+  current=index;prev.disabled=index===0;next.disabled=index===total-1;
+  const label=(index+1)+' / '+total;
+  if(count.textContent!==label)count.textContent=label;
+ });
+ prev.onclick=()=>go(current-1);next.onclick=()=>go(current+1);
+ el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(current+(e.key==='ArrowRight'?1:-1))}};
+ new ResizeObserver(()=>{if(el.clientWidth)go(current,false)}).observe(el);
+})();
+</script>
 <h3 id="siTitle">계절 어종</h3><p id="siText"></p>
 <p class="siNote">과거의 계절별 기록입니다. 최근 조황과 실제 입질은 수온·바람·물살에 따라 달라집니다.</p>
 <h3>낚시 전 확인</h3><p>시화호 안쪽과 조력발전소·휴게공원 앞바다, 배수갑문과 중간선착장 일대에 통제 구역이 있습니다. 현장 표지와 관할 지자체의 최신 고시를 먼저 확인하세요.</p>

@@ -10,6 +10,46 @@
     "reviews": 1083,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "해월관광호텔",
+    "price": 45719,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-15314384/sea-moon-tourist-hotel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.2,
+    "reviews": 54,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "베니키아더블리스호텔",
+    "price": 102266,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-3269279/wolmido-benikea-the-bliss-hotel-incheon/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.2,
+    "reviews": 88,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "인천(월미도) W호텔",
+    "price": 35091,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-7619609/w-hotel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.1,
+    "reviews": 15,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "하운드관광호텔 인천월미도점",
+    "price": 79607,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-136659298/hound-tourist-hotel-incheon-wolmido-branch/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -23,6 +63,36 @@
     "provider": "trip",
     "kind": "leisure",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "인천아트플랫폼",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/incheon-art-platform-22864866/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ2212000haockcpC197_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.5,
+    "reviews": 2,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "신포국제시장",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/sinpo-international-market-incheon-142830425/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ4d12000hc5nl61FB88_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 5.0,
+    "reviews": 2,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "제물포구락부",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/chemulpo-club-65176786/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ2o12000i3l0xyeCC7E_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
    }
   ]
  },
@@ -37,6 +107,46 @@
     "reviews": 190,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "인스파이어 리조트",
+    "price": 408061,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-113752459/inspire-entertainment-resort?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.6,
+    "reviews": 2420,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "파라다이스시티",
+    "price": 679166,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-7240662/paradise-hotel-and-resort-paradise-city/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 1537,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "네스트 호텔, 디자인 호텔 회원",
+    "price": 193704,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-1460411/nest-hotel-a-member-of-design-hotels/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 827,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "영종도 펜션 디오션",
+    "price": 354722,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-135492149/yeongjongdo-pension-the-ocean/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -49,6 +159,47 @@
     "reviews": 3,
     "provider": "trip",
     "kind": "leisure"
+   },
+   {
+    "name": "씨메르",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/paradise-city-cimer-61887232?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.8,
+    "reviews": 108,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "마시안해변",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/masian-beach-23034929/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.0,
+    "reviews": 22,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "문화탐방로(을왕리~선녀바위)",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/culture-trail-142947980/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/fd/tg/g1/M06/FC/24/CghzflW7H_iATdynAAA-FlXAIeA738_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "르 스페이스 인스파이어",
+    "price": 28000,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/le-space-148860273/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 3,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
    }
   ]
  },
@@ -63,6 +214,46 @@
     "reviews": 929,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "켄트호텔",
+    "price": 138360,
+    "url": "https://kr.trip.com/hotels/busan-hotel-detail-5215454/kent-hotel-gwangalli-by-kensington/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/1mc5g12000rbxdyf895B4_W_960_540_R5.webp",
+    "rating": 4.3,
+    "reviews": 280,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "호텔 센트럴베이 광안리",
+    "price": 90235,
+    "url": "https://kr.trip.com/hotels/busan-hotel-detail-71496078/hotel-central-bay/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.4,
+    "reviews": 237,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "광안리 호텔 1",
+    "price": 42711,
+    "url": "https://kr.trip.com/hotels/busan-hotel-detail-11494968/gwanganli-hotel-1/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 110,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "엘모멘토 광안",
+    "price": 78604,
+    "url": "https://kr.trip.com/hotels/busan-hotel-detail-77942156/el-momento-gwangan/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.4,
+    "reviews": 309,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -76,6 +267,50 @@
     "provider": "trip",
     "kind": "leisure",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "아르떼뮤지엄 부산",
+    "price": 19000,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/arte-museum-busan-148886287/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.9,
+    "reviews": 358,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "송도해상케이블카",
+    "price": 18000,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/busan-songdo-sea-cable-car-68151207/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/1lo5o12000sxm08r79810_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.7,
+    "reviews": 1134,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "스파랜드 신세계백화점 센텀시티점",
+    "price": 22000,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/spa-land-centum-city-52529207?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.6,
+    "reviews": 964,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "키자니아 부산",
+    "price": 12000,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/kidzania-busan-144597082/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ0e12000ia2j6s258F0_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 3.1,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
    }
   ]
  },
@@ -90,6 +325,46 @@
     "reviews": 883,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "파라다이스 호텔 부산",
+    "price": 239222,
+    "url": "https://kr.trip.com/hotels/busan-hotel-detail-689014/paradise-hotel-busan/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.8,
+    "reviews": 744,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "웨스틴 조선 부산",
+    "price": 342089,
+    "url": "https://kr.trip.com/hotels/busan-hotel-detail-992194/the-westin-chosun-busan/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.8,
+    "reviews": 288,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "신라스테이 부산 해운대",
+    "price": 188891,
+    "url": "https://kr.trip.com/hotels/busan-hotel-detail-7074941/shilla-stay-busan-haeundae/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 1377,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "L7 해운대 바이 롯데호텔",
+    "price": 209946,
+    "url": "https://kr.trip.com/hotels/busan-hotel-detail-118354608/l7-haeundae-by-lotte-hotels/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.6,
+    "reviews": 1415,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -103,6 +378,47 @@
     "provider": "trip",
     "kind": "leisure",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "롯데월드 어드벤처 부산",
+    "price": 39500,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/lotte-world-adventure-busan-136624941/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/1lo0e12000ue7ekseB4CD_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.4,
+    "reviews": 417,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "더베이101 요트투어",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/the-bay-101-28619078/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 43,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "뮤지엄 원",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/museum-1-99592827/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.6,
+    "reviews": 48,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "해동용궁사",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/busan/haedong-yonggungsa-temple-89364/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/10051f000001gsri99F3C_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.8,
+    "reviews": 449,
+    "provider": "trip",
+    "kind": "leisure"
    }
   ]
  },
@@ -117,6 +433,46 @@
     "reviews": 270,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "카시아 속초",
+    "price": 230800,
+    "url": "https://kr.trip.com/hotels/yangyang-hotel-detail-117185967/cassia-sokcho?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 351,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "한화리조트 설악",
+    "price": 75797,
+    "url": "https://kr.trip.com/hotels/sokcho-si-hotel-detail-1015097/hanwha-resort-seorak/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.2,
+    "reviews": 174,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "홈 마리나 속초",
+    "price": 169842,
+    "url": "https://kr.trip.com/hotels/sokcho-si-hotel-detail-119822850/homm-marina-sokcho?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 178,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "더 호텔 속초",
+    "price": 59555,
+    "url": "https://kr.trip.com/hotels/sokcho-si-hotel-detail-122935160/the-hotel-sokcho/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.6,
+    "reviews": 1157,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -127,6 +483,46 @@
     "img": null,
     "rating": 4.5,
     "reviews": 27,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "아바이마을",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/sokcho-si/abai-village-96166/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 98,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "설악산",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/inje-gun/seoraksan-61142505/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "설악산 울산바위",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/sokcho-si/ulsanbawi-rock-96202/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "청초호",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/sokcho-si/cheongcho-lake-23033217/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
     "provider": "trip",
     "kind": "leisure"
    }
@@ -143,6 +539,46 @@
     "reviews": 161,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "목포 플레이스 호텔",
+    "price": 44917,
+    "url": "https://kr.trip.com/hotels/detail/?hotelId=134280139&Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.9,
+    "reviews": 87,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "목포 신안비치호텔",
+    "price": 80209,
+    "url": "https://kr.trip.com/hotels/mokpo-hotel-detail-9590952/mokpo-shinan-beach-hotel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.2,
+    "reviews": 49,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "목포 에이원 호텔 - 구 에프원",
+    "price": 33086,
+    "url": "https://kr.trip.com/hotels/mokpo-hotel-detail-9591315/a1-hotel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.2,
+    "reviews": 114,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "호텔우인",
+    "price": 58151,
+    "url": "https://kr.trip.com/hotels/mokpo-hotel-detail-76971977/hotel-wooin/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 89,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -152,6 +588,46 @@
     "url": "https://kr.trip.com/travel-guide/attraction/mokpo/mokpo-cable-car-gohado-stop-147455424?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
     "img": "https://ak-d.tripcdn.com/images/0HJ7212000if278xi822B_W_960_0_R5_Q50.webp?proc=source/trip",
     "rating": 3.4,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "목포 근대역사관 1관",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/mokpo/mokpo-modern-history-hall-1-137202552/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "국립해양유산연구소",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/mokpo/national-research-institute-of-maritime-cultural-heritage-95589/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ0312000hap15ly1704_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.0,
+    "reviews": 6,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "목포 스카이워크",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/mokpo/mokpo-skywalk-150608536/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/fd/tg/g1/M06/FC/24/CghzflW7H_iATdynAAA-FlXAIeA738_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "목포대교",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/mokpo/mokpo-bridge-56049988/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
     "reviews": null,
     "provider": "trip",
     "kind": "leisure"
@@ -169,6 +645,46 @@
     "reviews": 206,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "신라스테이 여수 엑스포역",
+    "price": 113094,
+    "url": "https://kr.trip.com/hotels/yeosu-hotel-detail-99826260/shilla-stay-yeosu-expo-station/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/1mc3t12000bevkyab416B_C_480_270_R5.jpg_.webp",
+    "rating": 4.7,
+    "reviews": 712,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "라마다 프라자 바이 윈덤 여수",
+    "price": 54141,
+    "url": "https://kr.trip.com/hotels/yeosu-hotel-detail-65808964/ramada-plaza-by-wyndham-yeosu/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/1mc1112000h8r3tnj63C2_C_480_270_R5.jpg_.webp",
+    "rating": 4.5,
+    "reviews": 699,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "여수 베네치아호텔 & 스위트",
+    "price": 97854,
+    "url": "https://kr.trip.com/hotels/yeosu-hotel-detail-23778487/yeosu-venezia-hotel-and-suite?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/1mc6w12000dlbq31jA22A_C_480_270_R5.jpg_.webp",
+    "rating": 4.6,
+    "reviews": 758,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "유탑마리나호텔&리조트",
+    "price": 73190,
+    "url": "https://kr.trip.com/hotels/yeosu-hotel-detail-42693130/yeosu-expo-utop-marina-hotel-resort/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0223m120009zue1vnE8DA_C_480_270_R5.jpg_.webp",
+    "rating": 4.5,
+    "reviews": 687,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -182,6 +698,48 @@
     "provider": "trip",
     "kind": "leisure",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "여수해상케이블카 돌산정류장",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/yeosu/yeosu-cable-car-dolsan-station-36856163/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 23,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "오동도",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/yeosu/odong-island-10547976/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 58,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "아르떼뮤지엄 여수",
+    "price": 19000,
+    "url": "https://kr.trip.com/travel-guide/attraction/yeosu/arte-museum-yeosu-136452490/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.8,
+    "reviews": 56,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "유월드 루지 테마파크",
+    "price": 54900,
+    "url": "https://kr.trip.com/travel-guide/attraction/yeosu/u-world-luge-theme-park-yeosu-141442713/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 5.0,
+    "reviews": 2,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
    }
   ]
  },
@@ -196,6 +754,46 @@
     "reviews": null,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "오션스위츠 제주 호텔",
+    "price": 81011,
+    "url": "https://kr.trip.com/hotels/jeju-hotel-detail-992231/ocean-suites-jeju-hotel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 1065,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "호텔레오",
+    "price": 73792,
+    "url": "https://kr.trip.com/hotels/jeju-hotel-detail-1979709/hotel-leo/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 814,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "제주오리엔탈호텔",
+    "price": 80209,
+    "url": "https://kr.trip.com/hotels/jeju-hotel-detail-839230/jeju-oriental-hotel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.2,
+    "reviews": 520,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "호텔 휘슬락 제주",
+    "price": 76599,
+    "url": "https://kr.trip.com/hotels/jeju-hotel-detail-6633704/hotel-whistlelark-jeju/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.4,
+    "reviews": 2381,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -209,6 +807,47 @@
     "provider": "trip",
     "kind": "leisure",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "제주동문시장",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/jeju-city/dongmun-traditional-market-61761957/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.8,
+    "reviews": 138,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "9.81 파크",
+    "price": 34000,
+    "url": "https://kr.trip.com/travel-guide/attraction/jeju/981-park-jeju-133524981/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://dimg04.tripcdn.com/images/1lo4g12000d0n8c3b5A3D.jpg",
+    "rating": 4.6,
+    "reviews": 376,
+    "provider": "trip",
+    "kind": "leisure",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "성산 일출봉",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/seogwipo/seongsan-ilchulbong-78993/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 2306,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "제주 카멜리아힐 입장권",
+    "price": null,
+    "url": "https://kr.trip.com/things-to-do/detail/31599691/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://dimg04.tripcdn.com/images/1o53s12000gig3zaiB24B_C_150_140.jpg_.webp?_fr=wc",
+    "rating": 4.6,
+    "reviews": 37,
+    "provider": "trip",
+    "kind": "leisure"
    }
   ]
  },
@@ -223,6 +862,46 @@
     "reviews": 28,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "대부도(영흥도) 도자기펜션",
+    "price": 98657,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-9363597/dojagi-pension-incheon/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "대부도(영흥도) 그랑블루펜션",
+    "price": 79420,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-45925914/daebudo-grand-blue-pension/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 1,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "대부도(영흥도) 온더비치풀빌라",
+    "price": 174654,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-52542492/daebu-do-on-the-beach-pool-villa/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 5.0,
+    "reviews": 6,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "구봉도 힐링캠프",
+    "price": 316022,
+    "url": "https://kr.trip.com/hotels/ansan-hotel-detail-100299955/daebudo-healing-stay/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 5.0,
+    "reviews": 1,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -233,6 +912,46 @@
     "img": null,
     "rating": 4.6,
     "reviews": 10,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "탄도항",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/ansan/tando-port-62044530/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 5.0,
+    "reviews": 1,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "안산어촌민속박물관",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/ansan/ansan-fishing-village-folk-museum-136940174?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ4612000gw7bf32FB2B_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "안산별빛마을포토랜드",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/ansan/ansan-star-village-photo-land-61423389/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.4,
+    "reviews": 7,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "안산식물원",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/ansan/ansan-botanical-garden-23491815/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.8,
+    "reviews": 4,
     "provider": "trip",
     "kind": "leisure"
    }
@@ -355,6 +1074,45 @@
     "reviews": 10,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "제부도 아일랜드",
+    "price": 98055,
+    "url": "https://kr.trip.com/hotels/hwaseong-si-hotel-detail-109256978/jebudo-island/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 3.3,
+    "reviews": 4,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "제부도(궁평항) 필무인텔",
+    "price": 44716,
+    "url": "https://kr.trip.com/hotels/hwaseong-si-hotel-detail-10217288/jebudo-feel-motel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 3.7,
+    "reviews": 5,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "화성(제부도) 수에뇨펜션",
+    "price": 122318,
+    "url": "https://kr.trip.com/hotels/hwaseong-si-hotel-detail-45906812/hwaseong-sueno-pension/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.3,
+    "reviews": 125,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "화성(제부도) 디앤와이관광펜션",
+    "price": null,
+    "url": "https://kr.trip.com/hotels/hwaseong-si-hotel-detail-60162847/hwaseong-d-y-tourist-pension/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.6,
+    "reviews": 35,
+    "provider": "trip"
    }
   ],
   "leisure": [
@@ -368,6 +1126,46 @@
     "provider": "trip",
     "kind": "leisure",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "제부도",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/hwaseong-si/chebu-do-58275053/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 5.0,
+    "reviews": 2,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "융릉과 건릉",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/hwaseong-si/yungneung-and-geolleung-royal-tombs-38610053?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.8,
+    "reviews": 5,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "동탄복합문화센터",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/hwaseong-si/dongtan-multi-culture-center-146267434?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ3x12000ih5xchw81C3_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "수원화성",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/suwon/suwon-hwaseong-fortress-10793740?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 155,
+    "provider": "trip",
+    "kind": "leisure"
    }
   ]
  },
@@ -382,6 +1180,45 @@
     "reviews": 12,
     "provider": "trip",
     "priceDate": "2026-12-24"
+   },
+   {
+    "name": "추억더하기",
+    "price": 118308,
+    "url": "https://kr.trip.com/hotels/boryeong-si-hotel-detail-109816451/anmyeondo-chueogdeohagi/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 2,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "태안(안면도) 갤러리펜션",
+    "price": 55344,
+    "url": "https://kr.trip.com/hotels/taean-gun-hotel-detail-1460924/taean-gallary-pension/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 2.6,
+    "reviews": 57,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "태안(안면도) 오션비치",
+    "price": 37698,
+    "url": "https://kr.trip.com/hotels/taean-gun-hotel-detail-6140517/anmyeondo-ocean-beach-motel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.3,
+    "reviews": 5,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "태안(안면도) 동아리조트펜션",
+    "price": null,
+    "url": "https://kr.trip.com/hotels/taean-gun-hotel-detail-13307728/donga-resort-taean/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 2.5,
+    "reviews": 1,
+    "provider": "trip"
    }
   ],
   "leisure": [
@@ -392,6 +1229,46 @@
     "img": "https://ak-d.tripcdn.com/images/0HJ6312000h0dqgz945A7_W_960_0_R5_Q50.webp?proc=source/trip",
     "rating": 4.3,
     "reviews": 4,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "안면도쥬라기박물관",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/taean-gun/anmyeondo-jurassic-museum-95998318/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ6w12000hcofeeeEDC3_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "태안해안국립공원",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/taean-gun/taeanhaean-national-park-18700258/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/100j1f000001gpujw30B4_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.9,
+    "reviews": 20,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "태안 신두리 해안사구",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/taean-gun/taean-sinduri-coastal-dune-137091035/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.7,
+    "reviews": 3,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "천리포수목원",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/taean-gun/chollipo-arboretum-50533023/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 5.0,
+    "reviews": 2,
     "provider": "trip",
     "kind": "leisure"
    }
@@ -407,6 +1284,46 @@
     "rating": 4.5,
     "reviews": 358,
     "provider": "trip"
+   },
+   {
+    "name": "강화 정원펜션",
+    "price": 77401,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-122011157/gangwha-jeongwon-pension/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "강화도 나랑스테이 풀빌라 펜션",
+    "price": 495889,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-120152572/ganghwado-narangstay-poolvilla-pension/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 5.0,
+    "reviews": 4,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "강화 초콜릿 펜션",
+    "price": 87628,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-45753880/ganghwa-chocolate-pension/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 5.0,
+    "reviews": 3,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "강화 크로바펜션",
+    "price": 84219,
+    "url": "https://kr.trip.com/hotels/incheon-hotel-detail-113898978/ganghwa-keurobapensyeon/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.2,
+    "reviews": 1,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -415,6 +1332,46 @@
     "price": null,
     "url": "https://kr.trip.com/travel-guide/attraction/incheon/ganghwa-luge-147273819?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
     "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "은암자연사박물관",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/eunam-natural-history-museum-23035237/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0104w120009cg0tf7D2B9_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.0,
+    "reviews": 9,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "옥토끼우주센터",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/oktokki-space-center-38642703/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0ww68120008yo9zq4CE1E_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": null,
+    "reviews": 27,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "대한불교조계종 전등사",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/jeondeungsa-temple-96556?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.3,
+    "reviews": 63,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "인천 강화도 소규모 일일투어 | 루지 & 레일바이크 & 갈매기 페리",
+    "price": null,
+    "url": "https://kr.trip.com/things-to-do/detail/59195851/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0350w12000tp25x1x8C18_Z_1000_0.jpg?proc=resize/m_z,w_1000;crop/m_c,w_1000,h_1000,x_0,y_0,DD72",
     "rating": null,
     "reviews": null,
     "provider": "trip",

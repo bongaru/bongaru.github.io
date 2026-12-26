@@ -249,6 +249,46 @@
     "reviews": 252,
     "provider": "trip",
     "priceDate": "2026-12-26"
+   },
+   {
+    "name": "오이도 웨스트레이븐 호텔",
+    "price": 49529,
+    "url": "https://kr.trip.com/hotels/siheung-si-hotel-detail-114979103/oido-westlaven-hotel/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.6,
+    "reviews": 12,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "시흥(거북섬) 호텔 지뜨",
+    "price": 38099,
+    "url": "https://kr.trip.com/hotels/siheung-si-hotel-detail-108674082/hotel-gite/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.4,
+    "reviews": 67,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "웨이브엠 호텔 (웨스트)",
+    "price": 96451,
+    "url": "https://kr.trip.com/hotels/siheung-si-hotel-detail-117203240/wave-m-hotel-west/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": 4.5,
+    "reviews": 150,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
+   },
+   {
+    "name": "어반스테이 시흥 거북섬",
+    "price": 51534,
+    "url": "https://kr.trip.com/hotels/siheung-si-hotel-detail-121287202/urbanstay-siheung-geobukseom/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/1mc2y12000f7tuf6a8B81_R_960_274_R5_Q10.webp",
+    "rating": 4.4,
+    "reviews": 247,
+    "provider": "trip",
+    "priceDate": "2026-12-26"
    }
   ],
   "leisure": [
@@ -259,6 +299,46 @@
     "img": "https://ak-d.tripcdn.com/images/0102w1200094rbbj38262_W_960_0_R5_Q50.webp?proc=source/trip",
     "rating": 5.0,
     "reviews": 1,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "시흥오이도박물관",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/siheung-si/city-138568778?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "배곧 한울공원",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/siheung-si/baegot-hanul-park-133525394/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": null,
+    "rating": null,
+    "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "오이도포구 해양관광단지",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/siheung-si/oidopo-gu-marine-tourism-complex-65179406/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/10051f000001gsriqE680_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.5,
+    "reviews": 2,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "오이도 선사유적공원",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/siheung-si/siheung-archaeological-site-in-oido-144080094/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0HJ2x12000ia0nqoi0E1F_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": null,
+    "reviews": null,
     "provider": "trip",
     "kind": "leisure"
    }

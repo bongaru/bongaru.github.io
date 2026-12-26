@@ -1,6 +1,6 @@
 {
  "checkedAt": "2026-12-24",
- "note": "status=verified인 장소만 화면에 표시한다. 2026-12-24 전 12개 지역 검증 완료(광안리 7곳 + 나머지 11개 지역 각 5~6곳). scene은 3D 모형 좌표[x,z]이며 실제 지리 좌표가 아니다(모형이 축척이 아니므로 해안을 따라 펼친 위치). lat/lng는 길찾기 링크용 실제 좌표다.",
+ "note": "status=verified인 장소만 화면에 표시한다. 2026-12-24 전 12개 지역 검증 완료(광안리 7곳 + 나머지 11개 지역 각 5~6곳). scene은 3D 모형 좌표[x,z]이며 실제 지리 좌표가 아니다(모형이 축척이 아니므로 해안을 따라 펼친 위치). lat/lng는 길찾기 링크용 실제 좌표다. 시화나래 시설은 K-water에서 확인했으며 지도 링크는 명칭으로 검색한다.",
  "regions": {
   "anmyeondo": {
    "label": "안면도",
@@ -1399,6 +1399,74 @@
      ],
      "status": "verified",
      "listOnly": true
+    }
+   ]
+  },
+  "sihwa": {
+   "label": "안산 시화방조제",
+   "places": [
+    {
+     "id": "sihwa-rest",
+     "category": "sight",
+     "name": "시화나래휴게소",
+     "short": "시화나래휴게소",
+     "desc": "서해와 시화호 사이에 있는 휴게소예요. 편의점과 푸드코트, 간식 가판대가 있어요.",
+     "address": "경기도 안산시 단원구 대부황금로 1927",
+     "hours": "휴게소 문의 032-880-7000",
+     "scene": [
+      -25,
+      -6
+     ],
+     "height": 6.6,
+     "search": "시화나래휴게소",
+     "source": {
+      "label": "K-water",
+      "url": "https://www.kwater.or.kr/website/tlight/sub03_02.do"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-26"
+    },
+    {
+     "id": "sihwa-moon",
+     "category": "sight",
+     "name": "시화나래 달전망대",
+     "short": "달전망대",
+     "desc": "시화호와 서해를 양쪽으로 내려다볼 수 있는 원형 전망대예요.",
+     "address": "경기도 안산시 단원구 대부황금로 1927",
+     "hours": "10:00~20:00 · 입장 마감 19:30 · 방문 전 확인",
+     "scene": [
+      2,
+      -6.7
+     ],
+     "height": 27,
+     "search": "시화나래 달전망대",
+     "source": {
+      "label": "K-water",
+      "url": "https://www.kwater.or.kr/website/tlight/sub02_03_01.do"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-26"
+    },
+    {
+     "id": "sihwa-park",
+     "category": "sight",
+     "name": "시화나래조력공원",
+     "short": "조력공원",
+     "desc": "달 조형물과 토끼, 산책로가 있는 공원입니다. 낚시 구역과는 구분해 주세요.",
+     "address": "경기도 안산시 단원구 대부황금로 1927",
+     "hours": "주차장 이용은 현장 안내 확인",
+     "scene": [
+      -7,
+      -4
+     ],
+     "height": 6,
+     "search": "시화나래조력공원",
+     "source": {
+      "label": "K-water",
+      "url": "https://www.kwater.or.kr/website/tlight/sub03_01.do"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-26"
     }
    ]
   }

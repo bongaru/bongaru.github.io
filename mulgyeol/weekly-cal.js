@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var REGIONS = {
-    incheon: '인천 월미도', masian: '인천 마시안 갯벌', daebudo: '안산 대부도',
+    incheon: '인천 월미도', masian: '인천 마시안 갯벌', sihwa: "안산 시화방조제", daebudo: '안산 대부도',
     jebudo: '화성 제부도', anmyeondo: '태안 안면도', ganghwa: '강화 동막해변',
     busan: '부산 광안리', haeundae: '부산 해운대', yeosu: '여수 돌산',
     mokpo: '목포 목포항', jeju: '제주 제주항', sokcho: '속초 속초항'
@@ -39,7 +39,7 @@
   }
   function loadData(id) {
     if (!cache[id]) {
-      cache[id] = fetch('/mulgyeol/data/' + id + '.json')
+      cache[id] = fetch('/mulgyeol/data/' + (id === 'sihwa' ? 'daebudo' : id) + '.json')
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .catch(function (e) { delete cache[id]; throw e; });
     }

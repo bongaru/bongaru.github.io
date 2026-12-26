@@ -3,7 +3,7 @@ import json, re, time, urllib.request, concurrent.futures
 # Mapping mirrors Kh() in mulgyeol/app.js so the site can use entries as-is.
 REGIONS = {
     "incheon": [37.473, 126.596], "masian": [37.428, 126.417],
-    "daebudo": [37.24, 126.58], "jebudo": [37.17, 126.62],
+    "sihwa": [37.31, 126.61], "daebudo": [37.24, 126.58], "jebudo": [37.17, 126.62],
     "anmyeondo": [36.50, 126.32], "ganghwa": [37.60, 126.46],
     "busan": [35.153, 129.119], "haeundae": [35.159, 129.162],
     "sokcho": [38.19, 128.604], "yeosu": [34.73, 127.745],

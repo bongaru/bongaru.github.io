@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COORDS = {
     "incheon": (37.473, 126.596), "masian": (37.428, 126.417),
-    "daebudo": (37.24, 126.58), "jebudo": (37.17, 126.62),
+    "sihwa": (37.31, 126.61), "daebudo": (37.24, 126.58), "jebudo": (37.17, 126.62),
     "anmyeondo": (36.50, 126.32), "ganghwa": (37.60, 126.46),
     "busan": (35.153, 129.119), "haeundae": (35.159, 129.162),
     "sokcho": (38.19, 128.604), "yeosu": (34.73, 127.745),
@@ -40,7 +40,8 @@ def sun(d, lat, lon):
     return round(noon - ha), round(noon + ha)
 
 def rows(region, start):
-    data = json.loads((ROOT / "mulgyeol/data" / f"{region}.json").read_text())
+    station = "daebudo" if region == "sihwa" else region  # Both use the Ansan station.
+    data = json.loads((ROOT / "mulgyeol/data" / f"{station}.json").read_text())
     out = []
     for i in range(7):
         d = start + timedelta(days=i)

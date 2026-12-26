@@ -115,7 +115,7 @@
   const OLD_KEY = "mgCountedDay";
   const REGION_NAMES = {
     home: "메인 홈", main: "물결지도 메인",
-    incheon: "인천 월미도", masian: "인천 마시안", daebudo: "안산 대부도",
+    incheon: "인천 월미도", masian: "인천 마시안", sihwa: "안산 시화방조제", daebudo: "안산 대부도",
     jebudo: "화성 제부도", anmyeondo: "태안 안면도", ganghwa: "강화 동막",
     busan: "부산 광안리", haeundae: "부산 해운대", sokcho: "속초",
     mokpo: "목포", yeosu: "여수", jeju: "제주"

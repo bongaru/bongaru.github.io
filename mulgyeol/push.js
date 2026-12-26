@@ -69,6 +69,7 @@
     tools.insertBefore(btn, help || null);
 
     var coast = document.body.getAttribute('data-coast') || 'incheon';
+    if(coast==='sihwa'){coast='daebudo';REGIONS=REGIONS.map(r=>r[0]==='daebudo'?[r[0],'안산 기준 · 시화방조제 / 대부도']:r)}
     var prefs = loadPrefs();
     var sel = {
       region: (prefs && prefs.region) || coast,

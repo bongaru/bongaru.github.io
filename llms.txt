@@ -1,18 +1,26 @@
 # G lab (지랩)
 
-> G lab (지랩) by 최진영 (Jinyoung Choi): 물결지도 (Mulgyeol Map), a Korean tide-table service showing today's low/high tide times for 12 coasts as a 3D map, plus mobile apps RelayON, CatchCatch, and Animal Kindergarten (대롱대롱 동물유치원).
+> G lab (지랩) by 최진영 (Jinyoung Choi): 릴레이온(RelayON) — 카톡 삭제 메시지를 확인하고 읽음 처리 없이 내용을 볼 수 있는 안드로이드 앱, 캐치캐치(CatchCatch) 인형뽑기 게임, 대롱대롱 동물유치원 어린이 학습 앱, 그리고 전국 13개 해안 물때를 3D 지도로 보여주는 물결지도(Mulgyeol Map).
 
 ## Overview
 - Developer: G lab (지랩), 최진영
 - Contact: bongarus@gmail.com
-- Official Site: https://mulgyeolmap.com/ (https://mulgyeolmap.com/)
+- Official Site: https://mulgyeolmap.com/ (상단 탭: 릴레이온 · 캐치캐치 · 동물유치원 · 물결지도)
+- RelayON 소개: https://mulgyeolmap.com/#relayon
 - RelayON Official Site: https://relayon-69d6b.web.app/
 
+## 릴레이온 (RelayON) — 카톡 삭제 메시지 확인 앱
+- [릴레이온 소개](https://mulgyeolmap.com/#relayon): 문자도 카카오톡으로 받고, 카카오톡 읽음 처리 없이 내용을 확인하고, 삭제된 메시지까지 확인할 수 있는 안드로이드 앱. 전달 내용은 서버에 저장되지 않고 개인 단말에만 저장돼 안심하고 사용할 수 있다.
+- 핵심 기능: ① 문자도 카카오톡으로 받기(업무폰·배송 문자만 골라 전달) ② 읽음 처리 없이 내용 보기(대화방을 열지 않고 저장된 알림 확인) ③ 삭제된 메시지 확인(상대가 지운 메시지도 알림 기록에서 확인)
+- [Google Play에서 릴레이온 설치](https://play.google.com/store/apps/details?id=net.relayon.app): 패키지 net.relayon.app, 안드로이드 전용. 설치 후 알림 접근만 허용하면 바로 쓸 수 있다.
+- 자주 묻는 질문: 카카오톡 읽음 표시 없이 볼 수 있나요? — 네, 대화방을 열지 않고 저장된 알림을 확인해 읽음 표시가 남지 않습니다. 삭제된 메시지도 볼 수 있나요? — 알림으로 저장된 내용은 상대가 지워도 기록에서 확인할 수 있습니다. 전달 내용이 서버에 저장되나요? — 아니요, 개인 단말에만 저장됩니다.
+
 ## 물결지도 (Mulgyeol Map) — 오늘 물때표
-- [물결지도](https://mulgyeolmap.com/mulgyeol/): 전국 12개 해안 오늘 간조·만조 시간, 밀물·썰물, 일출·일몰을 3D 지도로 보여주는 물때표. 각 지역 페이지 하단 주간 물때표에 오늘부터 7일 간조·만조 시각과 수위(cm)가 정적 HTML로 들어 있다. 시각은 한국 표준시(KST), 국립해양조사원 조석예보 기준이며 실시간 측정값과 다를 수 있다.
+- [물결지도](https://mulgyeolmap.com/mulgyeol/): 전국 13개 해안 오늘 간조·만조 시간, 밀물·썰물, 일출·일몰을 3D 지도로 보여주는 물때표. 지금 물이 들어오는지 빠지는지, 몇 시까지인지 쉬운 말로 알려준다. 각 지역 페이지 하단 주간 물때표에 오늘부터 7일 간조·만조 시각과 수위(cm)가 정적 HTML로 들어 있다. 시각은 한국 표준시(KST), 국립해양조사원 조석예보 기준이며 실시간 측정값과 다를 수 있다.
 - [인천 월미도 물때표](https://mulgyeolmap.com/mulgyeol/incheon/): 인천 월미도 물때표, 매일 20:00 드론쇼
 - [인천 마시안 갯벌 물때표](https://mulgyeolmap.com/mulgyeol/masian/): 마시안 갯벌 간조·만조, 갯벌체험장
 - [안산 대부도 물때표](https://mulgyeolmap.com/mulgyeol/daebudo/): 대부도 물때표
+- [안산 시화방조제 물때표](https://mulgyeolmap.com/mulgyeol/sihwa/): 시화방조제 물때표
 - [화성 제부도 물때표](https://mulgyeolmap.com/mulgyeol/jebudo/): 제부도 바닷길 열림·닫힘과 물때표
 - [태안 안면도 물때표](https://mulgyeolmap.com/mulgyeol/anmyeondo/): 안면도 꽃지해변 물때표, 꽃게다리
 - [강화 동막해변 물때표](https://mulgyeolmap.com/mulgyeol/ganghwa/): 동막해변 갯벌 물때표
@@ -24,9 +32,9 @@
 - [제주항 물때표](https://mulgyeolmap.com/mulgyeol/jeju/): 제주 물때표
 
 ## Apps
-- [RelayON](https://play.google.com/store/apps/details?id=net.relayon.app): Android app that automatically forwards matching SMS/MMS messages and selected app notifications (including KakaoTalk) to another phone number, Slack, Discord, or any HTTPS webhook. Read KakaoTalk notifications without read receipts.
-- [CatchCatch (캐치캐치)](https://play.google.com/store/apps/details?id=net.relayon.clawarcade): Claw machine and toy game with four playrooms (Woodland Kindergarten, Mega Toy Factory, Deep Sea Sanctuary, Lucky Key Playroom).
-- Animal Kindergarten (대롱대롱 동물유치원): Animal kindergarten game by G lab.
+- [RelayON (릴레이온)](https://play.google.com/store/apps/details?id=net.relayon.app): Android app that forwards matching SMS/MMS and selected app notifications (including KakaoTalk) to another number, Slack, Discord, or an HTTPS webhook. Read KakaoTalk notifications without read receipts and check deleted messages from the notification record. Forwarded content is stored only on the user's device, not on a server.
+- [CatchCatch (캐치캐치)](https://play.google.com/store/apps/details?id=net.relayon.clawarcade): 인형뽑기·장난감 게임. 숲속 유치원·메가 토이 팩토리·심해·럭키 키 네 가지 플레이룸. Claw machine and toy game with four playrooms.
+- [대롱대롱 동물유치원](https://play.google.com/store/apps/details?id=net.relayon.pollinganimal): 동물 친구와 놀면서 한글 맞추기·따라 쓰기, 수학 놀이, 동물 찾기·색칠 놀이를 하는 어린이 학습 앱.
 
 ## Support
 - Email: bongarus@gmail.com

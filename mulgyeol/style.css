@@ -652,3 +652,13 @@ body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#
 /* 추천카드 우측 상단 고정 (2026-12-27) */
 #nolCard{top:56px!important;right:10px!important;left:auto!important;bottom:auto!important;transform:none!important}
 #nolCard::after,#nolCard.nolAd::after{content:none!important;display:none!important}
+.mgPin{margin-top:calc(0px - var(--lift,0px))}
+.mgPin::after{content:"";position:absolute;top:100%;left:50%;height:var(--lift,0px);width:1px;background:#21466d99;pointer-events:none}
+#mgPinCard{max-height:calc(100dvh - 155px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box}
+.mgExplore,.mgOffers a,.mgOffers summary{display:block;border:0;border-radius:10px;font-family:inherit;font-size:13px;font-weight:700;line-height:1.45;padding:9px 11px;text-align:center;cursor:pointer;text-decoration:none;color:#064995;background:#e7f1ff}
+.mgExplore{width:100%;background:#163e5d;color:white;margin:8px 0}
+.mgOffers:not([hidden]){display:grid;gap:6px;margin:12px 0;font-size:13px;color:#19334a}
+.mgOffers small{font-size:11px;color:#53697e;line-height:1.45}
+.mgOffers summary{display:list-item;list-style-position:inside}
+.mgOffers details a{margin-top:4px;background:#f3f7fb;text-align:left}
+@media(max-height:550px){#mgPinCard{bottom:10px;max-height:calc(100dvh - 20px)}}

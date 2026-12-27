@@ -1,6 +1,6 @@
 {
  "checkedAt": "2026-12-24",
- "note": "status=verified인 장소만 화면에 표시한다. 2026-12-24 전 12개 지역 검증 완료(광안리 7곳 + 나머지 11개 지역 각 5~6곳). scene은 3D 모형 좌표[x,z]이며 실제 지리 좌표가 아니다(모형이 축척이 아니므로 해안을 따라 펼친 위치). lat/lng는 길찾기 링크용 실제 좌표다. 시화나래 시설은 K-water에서 확인했으며 지도 링크는 명칭으로 검색한다.",
+ "note": "3D 모형이 없는 주변 장소는 listOnly로 목록에 표시한다. scene은 모형 좌표이며 지도 연결에는 search 또는 lat/lng를 사용한다.",
  "regions": {
   "anmyeondo": {
    "label": "안면도",
@@ -24,7 +24,8 @@
       -3
      ],
      "status": "verified",
-     "height": 5
+     "height": 5,
+     "tripPath": "/travel-guide/attraction/taean-gun/kkotji-beach-56079156/"
     },
     {
      "id": "kkotge-bridge",
@@ -66,7 +67,49 @@
       -18
      ],
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/taean-gun/anmyeondo-recreational-forest-58333645"
+    },
+    {
+     "id": "anmyeondo-near-1",
+     "category": "sight",
+     "name": "안면암",
+     "desc": "안면도 동쪽 바닷가의 절이에요. 소나무 숲을 지나 경내에 들어서면 천수만이 내려다보여요.",
+     "address": "안면읍",
+     "hours": "",
+     "search": "태안 안면암",
+     "source": {
+      "label": "태안군",
+      "url": "https://www.taean.go.kr/prog/tourStory/TS00/tour/sub05_11/view.do?cntno=89&pageIndex=1&searchCondition=tag&searchKeyword=%EC%86%8C%EB%82%98%EB%AC%B4"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -52,
+      4
+     ],
+     "height": 12,
+     "tripPath": "/travel-guide/attraction/taean-gun/anmyeon-am-147090731"
+    },
+    {
+     "id": "anmyeondo-near-2",
+     "category": "sight",
+     "name": "백사장항",
+     "desc": "꽃게다리 아래로 어선이 드나드는 항구예요. 다리를 건너면 드르니항까지 이어져요.",
+     "address": "안면읍",
+     "hours": "",
+     "search": "백사장항",
+     "source": {
+      "label": "태안군",
+      "url": "https://www.taean.go.kr/prog/tursmCn/tour/sub02_04_12/view.do?cntno=54"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      2,
+      12
+     ],
+     "height": 4
     },
     {
      "id": "bangpo-port",
@@ -133,7 +176,8 @@
       "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=377"
      },
      "status": "verified",
-     "height": 3
+     "height": 3,
+     "tripPath": "/travel-guide/attraction/busan/gwangalli-beach-99772"
     },
     {
      "address": "부산광역시 수영구 광안해변로 219 (광안리 해변 일원)",
@@ -174,7 +218,49 @@
       "url": "https://visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=285"
      },
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/busan/millak-waterside-park-65179358/"
+    },
+    {
+     "id": "busan-near-1",
+     "category": "sight",
+     "name": "광안대교",
+     "desc": "광안리 백사장에서 바라보면 다리 전체가 한눈에 들어와요. 해가 진 뒤에는 수면에 비친 조명도 함께 담아보세요.",
+     "address": "광안리 앞바다",
+     "hours": "",
+     "search": "광안대교",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=f7f56f68-4f50-4195-a2fb-05f0df0ffb72"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      5,
+      42
+     ],
+     "height": 10,
+     "tripPath": "/travel-guide/attraction/busan/gwangan-bridge-10559279/"
+    },
+    {
+     "id": "busan-near-2",
+     "category": "sight",
+     "name": "민락항",
+     "desc": "광안리 해변을 따라 민락동 쪽으로 걸으면 작은 어선들이 정박한 포구를 만날 수 있어요.",
+     "address": "수영구 민락동",
+     "hours": "",
+     "search": "부산 민락항",
+     "source": {
+      "label": "비짓부산",
+      "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201013001000&uc_seq=1200"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      47,
+      16
+     ],
+     "height": 4
     },
     {
      "address": "부산광역시 수영구 민락수변로 1",
@@ -282,7 +368,8 @@
       -3
      ],
      "status": "verified",
-     "height": 5
+     "height": 5,
+     "tripPath": "/travel-guide/attraction/ansan/bangameori-beach-137134115"
     },
     {
      "address": "경기도 안산시 단원구 대부황금로 5-20",
@@ -303,7 +390,8 @@
       10
      ],
      "status": "verified",
-     "height": 13
+     "height": 13,
+     "tripPath": "/travel-guide/attraction/ansan/tando-port-62044530/"
     },
     {
      "address": "경기도 안산시 단원구 대부황금로 1546",
@@ -324,7 +412,49 @@
       -18
      ],
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/ansan/daebu-bada-hyanggi-theme-park-62045517"
+    },
+    {
+     "id": "daebudo-near-1",
+     "category": "sight",
+     "name": "구봉도 낙조전망대",
+     "desc": "구봉도 해안길 끝에서 바다로 지는 해를 둥근 조형물 안에 담아보세요.",
+     "address": "대부북동",
+     "hours": "",
+     "search": "구봉도 낙조전망대",
+     "source": {
+      "label": "안산시",
+      "url": "https://ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=C0001971"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -40,
+      21
+     ],
+     "height": 6
+    },
+    {
+     "id": "daebudo-near-2",
+     "category": "sight",
+     "name": "바다향기수목원",
+     "desc": "서해의 섬들을 내려다보는 상상전망돼와 계절마다 꽃이 달라지는 정원을 함께 둘러보세요.",
+     "address": "선감동",
+     "hours": "",
+     "search": "바다향기수목원",
+     "source": {
+      "label": "안산시",
+      "url": "https://www.ansan.go.kr/tourinfo/common/cntnts/selectContents.do?cntnts_id=t0002070"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      42,
+      -3
+     ],
+     "height": 5,
+     "tripPath": "/travel-guide/attraction/ansan/badahyanggi-arboretum-136939914/"
     },
     {
      "address": "경기도 안산시 단원구 대선로 10",
@@ -392,7 +522,8 @@
       2
      ],
      "status": "verified",
-     "height": 3
+     "height": 3,
+     "tripPath": "/travel-guide/attraction/incheon/dongmak-beach-23034198/"
     },
     {
      "id": "bunori-watchtower",
@@ -413,7 +544,8 @@
       12
      ],
      "status": "verified",
-     "height": 9
+     "height": 9,
+     "tripPath": "/travel-guide/attraction/incheon/bunori-dondae-fort-147412049"
     },
     {
      "id": "dongmak-tidal-flat-experience",
@@ -435,6 +567,48 @@
      ],
      "status": "verified",
      "height": 7
+    },
+    {
+     "id": "ganghwa-near-1",
+     "category": "sight",
+     "name": "마니산",
+     "desc": "산길을 따라 참성단 부근까지 오르면 강화 남쪽 갯벌과 섬들이 펼쳐져요.",
+     "address": "강화군 화도면",
+     "hours": "",
+     "search": "강화 마니산",
+     "source": {
+      "label": "강화군",
+      "url": "https://www.ganghwa.go.kr/manisan/"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -56,
+      -2
+     ],
+     "height": 13,
+     "tripPath": "/travel-guide/attraction/incheon/manisan-chamseongdan-38575588"
+    },
+    {
+     "id": "ganghwa-near-2",
+     "category": "sight",
+     "name": "전등사",
+     "desc": "정족산 숲길을 따라 들어가는 사찰이에요. 대웅보전 처마 아래의 조각을 찾아보세요.",
+     "address": "강화군 길상면",
+     "hours": "",
+     "search": "강화 전등사",
+     "source": {
+      "label": "강화군",
+      "url": "https://www.ganghwa.go.kr/tour/travel/trspt/trsptAllDetail.do?content_id=125534"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      23,
+      -2
+     ],
+     "height": 5,
+     "tripPath": "/travel-guide/attraction/incheon/jeondeungsa-temple-96556"
     },
     {
      "id": "haenamhoe-jogaegui",
@@ -502,7 +676,8 @@
       5
      ],
      "status": "verified",
-     "height": 3
+     "height": 3,
+     "tripPath": "/travel-guide/attraction/busan/haeundae-beach-78843"
     },
     {
      "address": "부산광역시 해운대구 동백로 99",
@@ -544,7 +719,9 @@
       3
      ],
      "status": "verified",
-     "height": 10
+     "height": 10,
+     "tripPath": "/travel-guide/attraction/busan/haeundae-blueline-park-131154386",
+     "ticketLabel": "블루라인파크 탑승권 확인"
     },
     {
      "address": "부산광역시 해운대구 청사포로 167",
@@ -565,7 +742,52 @@
       16
      ],
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/busan/cheongsapo-daritdol-skywalk-56812831/"
+    },
+    {
+     "id": "haeundae-near-1",
+     "category": "sight",
+     "name": "부산 엑스 더 스카이",
+     "desc": "엘시티 전망대에서 해운대 해변의 곡선과 동백섬을 위에서 내려다볼 수 있어요.",
+     "address": "해운대구 중동",
+     "hours": "",
+     "search": "부산 엑스 더 스카이",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=22cfc6cc-9a73-45b9-88ea-b2ae2dc9a71c"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      20,
+      -24
+     ],
+     "height": 44,
+     "tripPath": "/travel-guide/attraction/busan/busan-x-the-sky-131154384",
+     "ticketLabel": "전망대 입장권 확인"
+    },
+    {
+     "id": "haeundae-near-2",
+     "category": "sight",
+     "name": "씨라이프 부산아쿠아리움",
+     "desc": "해변 바로 아래에 있는 수족관이에요. 해저터널에서 머리 위로 지나가는 상어를 볼 수 있어요.",
+     "address": "해운대해수욕장",
+     "hours": "",
+     "search": "씨라이프 부산아쿠아리움",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=0c74c653-d3bc-4ecd-8132-fa7abd66e103"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      36,
+      1
+     ],
+     "height": 8,
+     "tripPath": "/travel-guide/attraction/busan/sealife-busan-aquarium-92862",
+     "ticketLabel": "아쿠아리움 입장권 확인"
     },
     {
      "address": "부산광역시 해운대구 중동1로 42-16",
@@ -676,6 +898,48 @@
      ],
      "status": "verified",
      "listOnly": true
+    },
+    {
+     "id": "incheon-near-1",
+     "category": "sight",
+     "name": "월미문화의거리",
+     "desc": "바다 쪽 난간을 따라 걷다가 벤치에 앉아 인천항을 오가는 배와 서해 노을을 감상해 보세요.",
+     "address": "월미도 해안",
+     "hours": "",
+     "search": "월미문화의거리",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://access.visitkorea.or.kr/opentour/detail.do?cotId=2eb501ef-6585-49eb-aec3-e108187b045d"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      35,
+      5
+     ],
+     "height": 6,
+     "tripPath": "/travel-guide/attraction/incheon/wolmido-culture-street-144631872"
+    },
+    {
+     "id": "incheon-near-2",
+     "category": "sight",
+     "name": "한국이민사박물관",
+     "desc": "인천항에서 하와이로 떠난 이민자들의 여정과 현지 생활을 사진과 자료로 만날 수 있어요.",
+     "address": "월미로 329",
+     "hours": "",
+     "search": "한국이민사박물관",
+     "source": {
+      "label": "인천투어",
+      "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=ITD21121513550057943"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -60,
+      1
+     ],
+     "height": 8,
+     "tripPath": "/travel-guide/attraction/incheon/museum-of-korea-emigration-history-13640877/"
     },
     {
      "address": "인천광역시 제물포구 차이나타운로59번길 20",
@@ -827,7 +1091,49 @@
       -16
      ],
      "status": "verified",
-     "height": 15
+     "height": 15,
+     "tripPath": "/travel-guide/attraction/hwaseong-si/seohaerang-jebu-marine-cable-car-136470511",
+     "ticketLabel": "서해랑 케이블카 탑승권 확인"
+    },
+    {
+     "id": "jebudo-near-1",
+     "category": "sight",
+     "name": "제비꼬리길",
+     "desc": "빨간 등대에서 출발해 바다 위 데크와 탑재산 능선을 걷는 길이에요.",
+     "address": "서신면 제부리",
+     "hours": "",
+     "search": "제비꼬리길",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=772144f3-b18e-46b7-9b42-edaaf90bc7e1"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -18,
+      12
+     ],
+     "height": 3
+    },
+    {
+     "id": "jebudo-near-2",
+     "category": "sight",
+     "name": "제부도 아트파크",
+     "desc": "해변 옆 컨테이너를 전시와 휴식 공간으로 꾸몄어요. 건물 사이로 보이는 바다도 감상해 보세요.",
+     "address": "서신면 해안길 322",
+     "hours": "",
+     "search": "제부도 아트파크",
+     "source": {
+      "label": "경기관광공사",
+      "url": "https://www.ggtour.or.kr/travel-info/tourism-info/72616abe-746a-11ee-b910-0242ac120002"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -29,
+      -1
+     ],
+     "height": 6
     },
     {
      "id": "seonchang-restaurant",
@@ -916,7 +1222,50 @@
       13
      ],
      "status": "verified",
-     "height": 9
+     "height": 9,
+     "tripPath": "/travel-guide/attraction/jeju-city/yongduam-rock-78982/"
+    },
+    {
+     "id": "jeju-near-1",
+     "category": "sight",
+     "name": "용연구름다리",
+     "desc": "용연 양쪽의 절벽을 잇는 다리예요. 저녁에는 물에 비친 다리 조명을 볼 수 있어요.",
+     "address": "제주시 흥운길 73",
+     "hours": "",
+     "search": "용연구름다리",
+     "source": {
+      "label": "비짓제주",
+      "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_300000000012854"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -10,
+      10
+     ],
+     "height": 6,
+     "tripPath": "/travel-guide/attraction/jeju-city/yongyeon-suspension-bridge-15031450/"
+    },
+    {
+     "id": "jeju-near-2",
+     "category": "sight",
+     "name": "삼성혈",
+     "desc": "탐라의 세 시조가 솟아났다는 전설이 깃든 곳이에요. 오래된 나무 사이로 산책로가 이어져요.",
+     "address": "제주시 이도일동",
+     "hours": "",
+     "search": "제주 삼성혈",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=662e4212-4e10-4942-b516-cfb88826985b"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      46,
+      -1
+     ],
+     "height": 5,
+     "tripPath": "/travel-guide/attraction/jeju-city/samseonghyeol-78983/"
     },
     {
      "address": "제주특별자치도 제주시 관덕로14길 20",
@@ -984,7 +1333,8 @@
       2
      ],
      "status": "verified",
-     "height": 3
+     "height": 3,
+     "tripPath": "/travel-guide/attraction/incheon/masian-beach-23034929/"
     },
     {
      "address": "인천광역시 영종구 마시란로 107-8",
@@ -1026,7 +1376,48 @@
       -18
      ],
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/incheon/eurwangni-beach-10574720"
+    },
+    {
+     "id": "masian-near-1",
+     "category": "sight",
+     "name": "하나개해수욕장",
+     "desc": "무의대교 건너 만나는 해변이에요. 썰물 때는 고운 모래사장 너머로 넓은 갯벌이 드러나요.",
+     "address": "무의도",
+     "hours": "",
+     "search": "하나개해수욕장",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://access.visitkorea.or.kr/ms/detail_print.do?cotId=d063f21c-2b8c-4421-baa6-1cef7c4ee5eb"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -46,
+      7
+     ],
+     "height": 5
+    },
+    {
+     "id": "masian-near-2",
+     "category": "sight",
+     "name": "거잠포선착장",
+     "desc": "잠진도로 향하는 길목에 있어요. 앞바다의 매도랑을 배경으로 해돋이를 담기 좋은 곳이에요.",
+     "address": "영종도 남쪽",
+     "hours": "",
+     "search": "거잠포선착장",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=15849437-9e89-4846-ae23-64f57563d6f3"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      34,
+      13
+     ],
+     "height": 4
     },
     {
      "address": "인천광역시 영종구 마시란로 39",
@@ -1094,7 +1485,8 @@
       -46
      ],
      "status": "verified",
-     "height": 33
+     "height": 33,
+     "tripPath": "/travel-guide/attraction/mokpo/city-138258515/"
     },
     {
      "address": "전라남도 목포시 해양대학로 240",
@@ -1136,7 +1528,50 @@
       -20
      ],
      "status": "verified",
-     "height": 14
+     "height": 14,
+     "tripPath": "/travel-guide/attraction/mokpo/mokpo-modern-history-hall-1-137202552/"
+    },
+    {
+     "id": "mokpo-near-1",
+     "category": "sight",
+     "name": "목포 갓바위",
+     "desc": "해상 보행교에서 바다 쪽으로 돌아보면 삿갓을 쓴 두 사람을 닮은 바위가 보여요.",
+     "address": "목포시 용해동",
+     "hours": "",
+     "search": "목포 갓바위",
+     "source": {
+      "label": "목포시",
+      "url": "https://www.mokpo.go.kr/tour/attraction/nineplace/gatbawi"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      37,
+      15
+     ],
+     "height": 7,
+     "tripPath": "/travel-guide/attraction/mokpo/mokpo-gatbawi-rock-18093196"
+    },
+    {
+     "id": "mokpo-near-2",
+     "category": "sight",
+     "name": "수중유산박물관",
+     "desc": "바닷속에서 건져 올린 옛 선박과 도자기를 통해 해상 교역의 역사를 살펴볼 수 있어요.",
+     "address": "목포시 남농로",
+     "hours": "",
+     "search": "목포 수중유산박물관",
+     "source": {
+      "label": "국립해양유산연구소",
+      "url": "https://www.seamuse.go.kr/exhibition/mokpo_exhibition"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -44,
+      0
+     ],
+     "height": 10,
+     "tripPath": "/travel-guide/attraction/mokpo/national-research-institute-of-maritime-cultural-heritage-95589/"
     },
     {
      "address": "전라남도 목포시 영산로75번길 7",
@@ -1204,7 +1639,8 @@
       5
      ],
      "status": "verified",
-     "height": 3
+     "height": 3,
+     "tripPath": "/travel-guide/attraction/sokcho-si/sokcho-beach-10640454/"
     },
     {
      "address": "강원특별자치도 속초시 영금정로 43",
@@ -1225,7 +1661,8 @@
       19
      ],
      "status": "verified",
-     "height": 10
+     "height": 10,
+     "tripPath": "/travel-guide/attraction/sokcho-si/yeonggeumjeong-sunrise-pavilion-65178454"
     },
     {
      "address": "강원특별자치도 속초시 청호로 122",
@@ -1246,7 +1683,50 @@
       -18
      ],
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/sokcho-si/abai-village-96166/"
+    },
+    {
+     "id": "sokcho-near-1",
+     "category": "sight",
+     "name": "속초 엑스포타워",
+     "desc": "청초호 옆 전망대에서 속초 시가지와 동해, 설악산을 한눈에 볼 수 있어요.",
+     "address": "청초호",
+     "hours": "",
+     "search": "속초 엑스포타워",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://access.visitkorea.or.kr/ms/detail_print.do?cotId=de7cf5ab-29d9-4e13-b3c1-6cfd17fbe544"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -25,
+      1
+     ],
+     "height": 15,
+     "tripPath": "/travel-guide/attraction/sokcho-si/expo-tower-23033295"
+    },
+    {
+     "id": "sokcho-near-2",
+     "category": "sight",
+     "name": "영랑호",
+     "desc": "호숫가를 따라 걷다 범바위 부근에서 호수 너머 설악산을 바라보세요.",
+     "address": "속초시 북부",
+     "hours": "",
+     "search": "속초 영랑호",
+     "source": {
+      "label": "속초시",
+      "url": "https://www.sokcho.go.kr/ct/tour/attraction/nature?contentSeq=71"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      49,
+      2
+     ],
+     "height": 5,
+     "tripPath": "/travel-guide/attraction/sokcho-si/yeongnangho-100370/"
     },
     {
      "address": "강원특별자치도 속초시 중앙로147번길 12",
@@ -1314,7 +1794,8 @@
       -12
      ],
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/yeosu/yeosu-cable-car-dolsan-station-36856163/"
     },
     {
      "address": "전라남도 여수시 오동도로 222",
@@ -1335,7 +1816,8 @@
       10
      ],
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/yeosu/odong-island-10547976/"
     },
     {
      "address": "전라남도 여수시 선어시장길 6",
@@ -1356,7 +1838,50 @@
       -18
      ],
      "status": "verified",
-     "listOnly": true
+     "listOnly": true,
+     "tripPath": "/travel-guide/attraction/yeosu/yi-sun-sin-square-65177757"
+    },
+    {
+     "id": "yeosu-near-1",
+     "category": "sight",
+     "name": "돌산공원",
+     "desc": "돌산대교와 여수 구항을 내려다보는 공원이에요. 해 질 무렵부터 다리에 불이 들어올 때까지 머물러 보세요.",
+     "address": "돌산읍 우두리",
+     "hours": "",
+     "search": "여수 돌산공원",
+     "source": {
+      "label": "여수시",
+      "url": "https://yeosu.go.kr/tour/travel/info_each_area?idx=237&mode=view"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -46,
+      24
+     ],
+     "height": 10,
+     "tripPath": "/travel-guide/attraction/yeosu/dolsan-park-58286586"
+    },
+    {
+     "id": "yeosu-near-2",
+     "category": "sight",
+     "name": "하멜등대",
+     "desc": "여수 구항 방파제 끝에 선 빨간 등대예요. 하멜전시관과 함께 둘러보기 좋아요.",
+     "address": "여수시 종화동",
+     "hours": "",
+     "search": "여수 하멜등대",
+     "source": {
+      "label": "한국관광공사",
+      "url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=4471c466-874b-46b2-beb4-3fcdcbe794b3"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      45,
+      14
+     ],
+     "height": 11,
+     "tripPath": "/travel-guide/attraction/yeosu/hamel-lighthouse-142841740/"
     },
     {
      "address": "전라남도 여수시 하멜로 102",
@@ -1466,10 +1991,53 @@
       "url": "https://www.kwater.or.kr/website/tlight/sub03_01.do"
      },
      "status": "verified",
-     "checkedAt": "2026-12-26"
+     "checkedAt": "2026-12-26",
+     "tripPath": "/travel-guide/attraction/ansan/t-light-park-62045518"
     },
     {
-     "id": "sihwa-fish", "status": "scene",
+     "id": "sihwa-near-1",
+     "category": "sight",
+     "name": "시화조력문화관",
+     "desc": "시화호의 변화와 밀물·썰물로 전기를 만드는 원리를 영상과 전시로 살펴보세요.",
+     "address": "시화방조제",
+     "hours": "",
+     "search": "시화조력문화관",
+     "source": {
+      "label": "안산시",
+      "url": "https://www.ansan.go.kr/tourinfo/common/bbs/selectBbsDetail.do?bbs_code=B0737&bbs_seq=1629673"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      26,
+      -11
+     ],
+     "height": 8
+    },
+    {
+     "id": "sihwa-near-2",
+     "category": "sight",
+     "name": "오이도 빨강등대",
+     "desc": "시화방조제 시흥 쪽에 있는 붉은 등대예요. 해안 산책로에서 등대와 갯벌 너머 노을을 함께 담아보세요.",
+     "address": "시흥시 오이도",
+     "hours": "",
+     "search": "오이도 빨강등대",
+     "source": {
+      "label": "시흥시",
+      "url": "https://www.siheung.go.kr/cultour/contents.do?mId=0401110000"
+     },
+     "status": "verified",
+     "checkedAt": "2026-12-27",
+     "scene": [
+      -58,
+      11
+     ],
+     "height": 11,
+     "tripPath": "/travel-guide/attraction/siheung-si/oido-red-lighthouse-gyeonggi-do-55473217/"
+    },
+    {
+     "id": "sihwa-fish",
+     "status": "scene",
      "name": "낚시 포인트 · 연출",
      "short": "낚시 풍경",
      "category": "sight",
@@ -1488,7 +2056,8 @@
      }
     },
     {
-     "id": "sihwa-dig", "status": "scene",
+     "id": "sihwa-dig",
+     "status": "scene",
      "name": "해루질 포인트 · 연출",
      "short": "해루질 풍경",
      "category": "sight",

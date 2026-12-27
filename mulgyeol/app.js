@@ -6874,36 +6874,39 @@ async function showTripOffers(card,p){
  card.querySelector('.mgPinGo').before(slot);
  const data=await tripCatalog;
  if(!data||!card.contains(slot))return;
- const hotels=data.hotels.filter(h=>h.url.startsWith('https://kr.trip.com/hotels/')&&h.url.includes('Allianceid=')&&h.url.includes('SID='));
- const link=(label,url,parent=slot)=>{
-  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='sponsored noopener noreferrer';a.textContent=label;parent.append(a)
+ const hotels=(data.hotels||[]).filter(h=>h.url.startsWith('https://kr.trip.com/hotels/')&&h.url.includes('Allianceid=')&&h.url.includes('SID='));
+ slot.innerHTML='<div class="mgAffHead"><img class="mgAffLogo" src="/mulgyeol/trip-logo.svg" alt="Trip.com"><span class="mgAffChip">제휴</span></div><div class="mgAffList"></div>';
+ const list=slot.querySelector('.mgAffList');
+ const link=(emoji,label,url,main,badge)=>{
+  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='sponsored noopener noreferrer';
+  a.className='mgAffRow'+(main?' main':'');
+  a.innerHTML='<span class="mgAffEm" aria-hidden="true">'+emoji+'</span><span class="mgAffName"></span>'+(badge?'<span class="mgAffBadge">'+badge+'</span>':'')+'<span class="mgAffGo" aria-hidden="true">↗</span>';
+  a.querySelector('.mgAffName').textContent=label;list.append(a)
  };
- slot.innerHTML='<strong>트립닷컴 · 제휴</strong><small>이 링크로 예약하면 물결지도가 수수료를 받을 수 있어요.</small>';
  if(p.tripPath&&hotels.length){
   const url=new URL(p.tripPath,'https://kr.trip.com');
   const tags=new URL(hotels[0].url).searchParams;
   for(const key of ['Allianceid','SID','trip_sub1','trip_sub3'])if(tags.has(key))url.searchParams.set(key,tags.get(key));
-  if(url.origin==='https://kr.trip.com')link(p.ticketLabel||'트립닷컴에서 명소 정보 보기',url.href)
+  if(url.origin==='https://kr.trip.com'){
+   if(p.ticketLabel)link('🎟️',p.ticketLabel,url.href);
+   else{const info=document.createElement('a');info.className='mgSightInfo';info.href=url.href;info.target='_blank';info.rel='sponsored noopener noreferrer';info.textContent='명소 정보 보기 ↗';card.append(info)}
+  }
  }
  if(p.id==='gwangalli-beach'||p.id==='busan-near-1'){
   const tour=data.leisure?.find(x=>x.url.includes('/detail/96899974'));
-  if(tour)link('광안리 요트 투어 확인',tour.url)
+  if(tour)link('🎟️','광안리 요트 투어',tour.url)
  }
- const options=(title,items)=>{
-  if(!items.length)return;
-  const group=document.createElement('details'),summary=document.createElement('summary');
-  summary.textContent=title+' '+items.length+'곳 보기';
-  group.append(summary);
-  for(const item of items)link(item.name,item.url,group);
-  slot.append(group)
- };
- const displayed=new Set([...slot.querySelectorAll('a')].map(a=>a.pathname.replace(/\/$/,'')));
+ const displayed=new Set([...card.querySelectorAll('.mgAffRow,.mgSightInfo')].map(a=>a.pathname.replace(/\/$/,'')));
  const activities=(data.leisure||[]).filter(item=>item.price&&item.url.startsWith('https://kr.trip.com/')&&item.url.includes('Allianceid=')&&item.url.includes('SID=')&&!displayed.has(new URL(item.url).pathname.replace(/\/$/,'')));
- options('이 지역 입장권·체험',activities);
- options('이 지역 숙소',hotels);
- slot.hidden=!slot.querySelector('a')
+ for(const item of activities)link('🎟️',item.name,item.url);
+ hotels.forEach((item,i)=>link('🏨',item.name,item.url,false,i===0?'추천':''));
+ if(!list.querySelector('a'))return;
+ const note=document.createElement('p');note.className='mgAffNote';
+ note.textContent='위 링크로 예약하면 물결지도가 수수료를 받을 수 있어요.';
+ card.append(note);
+ slot.hidden=false
 }
-fetch("/mulgyeol/pins.json?v=coast19-models").then(r=>r.ok?r.json():null).then(data=>{
+fetch("/mulgyeol/pins.json?v=coast20-popup").then(r=>r.ok?r.json():null).then(data=>{
  const places=(data?.regions?.[region]?.places||[]).filter(p=>(p.status==="verified"||p.status==="scene")&&(p.listOnly||Array.isArray(p.scene)));
  if(!places.length)return;
  let visible=true,selected=null;
@@ -6946,7 +6949,7 @@ fetch("/mulgyeol/pins.json?v=coast19-models").then(r=>r.ok?r.json():null).then(d
   if(p.id==="wolmi-jjangland"&&window.WolmiPark){
    let row=document.createElement('div');row.className='wm-links';
    for(const [type,title]of [['claw','인형뽑기'],['ride','관람차 탑승']]){
-    let link=document.createElement('button');link.textContent=title;
+    let link=document.createElement('button');link.className='mgPlayBtn '+(type==='claw'?'claw':'ferris');link.textContent=title;
     link.onclick=()=>{card.querySelector('.mgPinClose').click();window.WolmiPark.open(type)};
     row.append(link)
    }

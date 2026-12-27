@@ -662,3 +662,30 @@ body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#
 .mgOffers summary{display:list-item;list-style-position:inside}
 .mgOffers details a{margin-top:4px;background:#f3f7fb;text-align:left}
 @media(max-height:550px){#mgPinCard{bottom:10px;max-height:calc(100dvh - 20px)}}
+
+/* 명소 팝업 제휴 목록 (2026-12-28 승인 디자인) */
+.mgOffers:not([hidden]){display:block;background:#eef2f8;border:1.5px solid #cfdcec;border-radius:18px;padding:12px;margin:12px 0}
+.mgAffHead{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.mgAffLogo{height:20px;width:auto;display:block}
+.mgAffChip{background:#5a6b80;color:#fff;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.mgAffList{max-height:38dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;gap:7px;padding-right:1px}
+.mgOffers a.mgAffRow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dde6f2;border-radius:13px;padding:11px 14px;text-align:left;color:#16233a}
+.mgAffEm{flex:0 0 24px;width:24px;text-align:center;font-size:17px;line-height:1}
+.mgAffName{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgAffGo{color:#2470d8;font-size:17px;font-weight:800}
+.mgOffers a.mgAffRow.main{background:#2470d8;border-color:#2470d8;color:#fff}
+.mgOffers a.mgAffRow.main .mgAffGo{color:#fff}
+.mgAffNote{margin:6px 2px 0;color:#a3b0c0;font-size:11.5px;line-height:1.4}
+.wm-links{display:flex;gap:10px;background:linear-gradient(135deg,#fff3e2,#ffe7ec);border:1.5px solid #ffc9a3;border-radius:16px;padding:8px;margin:12px 0}
+.wm-links button.mgPlayBtn{flex:1;border:0;border-radius:13px;padding:9px 6px;text-align:center;color:#fff;font-size:16px;font-weight:800;letter-spacing:-.3px;cursor:pointer;box-shadow:0 6px 14px rgba(230,110,60,.35)}
+.wm-links button.mgPlayBtn.claw{background:linear-gradient(160deg,#ff8a5c,#f45d7a)}
+.wm-links button.mgPlayBtn.ferris{background:linear-gradient(160deg,#ffb03a,#f47b3a)}
+.mgAffBadge{flex:none;background:#ff7a45;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;line-height:1.3}
+.mgSightInfo{position:absolute;top:13px;right:48px;font-size:12.5px;font-weight:700;color:#2470d8;text-decoration:none;padding:4px 2px}
+.wm-links{background:#f6f1ea;border-color:#e8ddd0}
+.wm-links button.mgPlayBtn{box-shadow:none;color:#8a6a52;font-weight:700;font-size:14.5px;padding:8px 6px}
+.wm-links button.mgPlayBtn.claw{background:#f3e2d8}
+.wm-links button.mgPlayBtn.ferris{background:#f3ead8}
+.mgPinGo a{padding:10px 6px;font-size:13.5px;font-weight:700;border-radius:11px}
+.mgPinGo a.kakao{background:#f5efc8;color:#6b621f}
+.mgPinGo a.naver{background:#e2f0e6;color:#2e6b45}

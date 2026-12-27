@@ -433,7 +433,8 @@
       -40,
       21
      ],
-     "height": 6
+     "height": 6,
+     "tripPath": "/travel-guide/attraction/ansan/gubongdo-147490964"
     },
     {
      "id": "daebudo-near-2",
@@ -1074,7 +1075,8 @@
       16
      ],
      "status": "verified",
-     "height": 15
+     "height": 15,
+     "tripPath": "/travel-guide/attraction/hwaseong-si/jebudo-lighthouse-146754236"
     },
     {
      "id": "seohaerang-cable-car",

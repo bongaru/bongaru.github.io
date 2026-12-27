@@ -7142,10 +7142,10 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
  sync();
 }catch(e){}})();
 
-/* 팝업 뒤로가기: 팝업이 열려 있으면 이전 페이지로 가지 않고 팝업만 닫음 */
+/* 팝업 뒤로가기: 팝업이 열려 있으면 이전 페이지로 가지 않고 팝업만 닫음. UI로 닫을 때 history.back()을 부르면 지역 이동(location.assign)이 취소되므로 dummy 항목을 남기고 다음 뒤로가기에서 건너뜀 */
 (()=>{try{
  const IDS=["mgPinCard","facCard","masianCard","sokchoCard","mgCardDlg"];
- let pushed=false,closing=false;const stack=[];
+ let pushed=false,dummy=false;const stack=[];
  const openSet=()=>{const set=IDS.map(id=>document.getElementById(id)).filter(e=>e&&!e.hidden);const d=document.querySelector("dialog[open]");if(d)set.push(d);return set};
  function closeOne(el){
   if(el.tagName==="DIALOG"){el.close();return}
@@ -7159,12 +7159,12 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
   for(const el of set)if(!stack.includes(el))stack.push(el);
   for(let i=stack.length-1;i>=0;i--)if(!set.includes(stack[i]))stack.splice(i,1);
   if(set.length&&!pushed)push();
-  else if(!set.length&&pushed&&!closing){pushed=false;closing=true;history.back()}
+  else if(!set.length&&pushed){pushed=false;dummy=true;try{history.replaceState(Object.assign({},history.state,{mgOverlay:false}),"",location.href)}catch(e){}}
  }
  window.addEventListener("popstate",()=>{
-  if(closing){closing=false;return}
   const el=stack[stack.length-1]||openSet()[0];
-  if(el){pushed=false;closeOne(el);setTimeout(sync,0)}
+  if(el){pushed=false;dummy=true;closeOne(el);setTimeout(sync,0)}
+  else if(dummy){history.back()}
  });
  new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
  sync();

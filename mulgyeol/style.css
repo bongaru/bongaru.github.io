@@ -648,3 +648,7 @@ body:has(dialog[open]) button:not(dialog button){visibility:hidden!important}
 body dialog[open]::backdrop{background:rgba(12,37,56,.26)}
 #mgRotate :is(#mgFlat,#mgSeason,#tideGuide){transition:none}
 body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#menuToggle,#menus,.tcCard):not(:has(#mgPinCard)){visibility:hidden!important}
+
+/* 추천카드 우측 상단 고정 (2026-12-27) */
+#nolCard{top:56px!important;right:10px!important;left:auto!important;bottom:auto!important;transform:none!important}
+#nolCard::after,#nolCard.nolAd::after{content:none!important;display:none!important}

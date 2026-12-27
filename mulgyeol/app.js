@@ -6889,7 +6889,7 @@ async function showTripOffers(card,p){
   for(const key of ['Allianceid','SID','trip_sub1','trip_sub3'])if(tags.has(key))url.searchParams.set(key,tags.get(key));
   if(url.origin==='https://kr.trip.com'){
    if(p.ticketLabel)link('🎟️',p.ticketLabel,url.href);
-   else{const info=document.createElement('a');info.className='mgSightInfo';info.href=url.href;info.target='_blank';info.rel='sponsored noopener noreferrer';info.textContent='명소 정보 보기 ↗';card.append(info)}
+   else{const info=document.createElement('a');info.className='mgSightInfo';info.href=url.href;info.target='_blank';info.rel='sponsored noopener noreferrer';info.textContent='자세히 보기 ↗';card.querySelector('h2').append(info)}
   }
  }
  if(p.id==='gwangalli-beach'||p.id==='busan-near-1'){
@@ -6906,7 +6906,7 @@ async function showTripOffers(card,p){
  card.append(note);
  slot.hidden=false
 }
-fetch("/mulgyeol/pins.json?v=coast20-popup").then(r=>r.ok?r.json():null).then(data=>{
+fetch("/mulgyeol/pins.json?v=coast21-popup").then(r=>r.ok?r.json():null).then(data=>{
  const places=(data?.regions?.[region]?.places||[]).filter(p=>(p.status==="verified"||p.status==="scene")&&(p.listOnly||Array.isArray(p.scene)));
  if(!places.length)return;
  let visible=true,selected=null;

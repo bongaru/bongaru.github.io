@@ -689,3 +689,10 @@ body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#
 .mgPinGo a{padding:10px 6px;font-size:13.5px;font-weight:700;border-radius:11px}
 .mgPinGo a.kakao{background:#f5efc8;color:#6b621f}
 .mgPinGo a.naver{background:#e2f0e6;color:#2e6b45}
+.mgSightInfo{position:static;display:inline-block;margin-left:8px;vertical-align:2px;font-size:12.5px;padding:0;white-space:nowrap}
+#mgPinCard{display:flex;flex-direction:column;max-height:calc(100dvh - 20px)}
+#mgPinCard>*{flex:none}
+#mgPinCard:has(.mgOffers:not([hidden])){overflow:hidden}
+#mgPinCard .mgOffers:not([hidden]){display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.mgAffList{flex:1 1 auto;min-height:72px;max-height:none}
+#mgPinCard{bottom:64px;max-height:calc(100dvh - 74px)}

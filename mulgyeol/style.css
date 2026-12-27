@@ -696,3 +696,6 @@ body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#
 #mgPinCard .mgOffers:not([hidden]){display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
 .mgAffList{flex:1 1 auto;min-height:72px;max-height:none}
 #mgPinCard{bottom:64px;max-height:calc(100dvh - 74px)}
+
+/* 명소·맛집 배지는 내용 너비만큼만 (flex 팝업에서 가로로 늘어나지 않게) */
+#mgPinCard .mgPinChip{align-self:flex-start}

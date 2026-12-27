@@ -6906,7 +6906,7 @@ async function showTripOffers(card,p){
  card.append(note);
  slot.hidden=false
 }
-fetch("/mulgyeol/pins.json?v=coast21-popup").then(r=>r.ok?r.json():null).then(data=>{
+fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(data=>{
  const places=(data?.regions?.[region]?.places||[]).filter(p=>(p.status==="verified"||p.status==="scene")&&(p.listOnly||Array.isArray(p.scene)));
  if(!places.length)return;
  let visible=true,selected=null;

@@ -43,13 +43,13 @@
    },
    {
     "name": "하운드관광호텔 인천월미도점",
-    "price": 79607,
+    "price": 89661,
     "url": "https://kr.trip.com/hotels/incheon-hotel-detail-136659298/hound-tourist-hotel-incheon-wolmido-branch/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
     "img": "https://ak-d.tripcdn.com/images/1z65812000uibhpsu79AF_R_960_660_R5_D.jpg",
     "rating": null,
     "reviews": null,
     "provider": "trip",
-    "priceDate": "2026-12-26"
+    "priceDate": "2027-01-03"
    }
   ],
   "leisure": [
@@ -91,6 +91,16 @@
     "img": "https://ak-d.tripcdn.com/images/0HJ2o12000i3l0xyeCC7E_W_960_0_R5_Q50.webp?proc=source/trip",
     "rating": null,
     "reviews": null,
+    "provider": "trip",
+    "kind": "leisure"
+   },
+   {
+    "name": "인천 차이나타운",
+    "price": null,
+    "url": "https://kr.trip.com/travel-guide/attraction/incheon/incheon-chinatown-96550?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
+    "img": "https://ak-d.tripcdn.com/images/0106t120008gyyfreFC75_W_960_0_R5_Q50.webp?proc=source/trip",
+    "rating": 4.5,
+    "reviews": 275,
     "provider": "trip",
     "kind": "leisure"
    }
@@ -140,13 +150,13 @@
    },
    {
     "name": "영종도 펜션 디오션",
-    "price": 354722,
+    "price": 394549,
     "url": "https://kr.trip.com/hotels/incheon-hotel-detail-135492149/yeongjongdo-pension-the-ocean/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
     "img": "https://ak-d.tripcdn.com/images/0581l12000upjun2n8AD3_R_960_660_R5_D.jpg",
     "rating": null,
     "reviews": null,
     "provider": "trip",
-    "priceDate": "2026-12-26"
+    "priceDate": "2027-01-01"
    }
   ],
   "leisure": [
@@ -165,8 +175,8 @@
     "price": null,
     "url": "https://kr.trip.com/travel-guide/attraction/incheon/paradise-city-cimer-61887232?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
     "img": "https://ak-d.tripcdn.com/images/350b1e000001fk32aD812.jpg",
-    "rating": 4.8,
-    "reviews": 108,
+    "rating": 4.7,
+    "reviews": 109,
     "provider": "trip",
     "kind": "leisure"
    },
@@ -1217,7 +1227,7 @@
     "url": "https://kr.trip.com/hotels/taean-gun-hotel-detail-13307728/donga-resort-taean/?Allianceid=11824044&SID=339054500&trip_sub1=&trip_sub3=D22587749",
     "img": "https://ak-d.tripcdn.com/images/0582p12000ofiyun937B1_R_960_660_R5_D.jpg",
     "rating": 2.5,
-    "reviews": 1,
+    "reviews": 99,
     "provider": "trip"
    }
   ],

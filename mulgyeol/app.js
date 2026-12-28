@@ -7558,12 +7558,43 @@ btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient
 cam.append(btn);
 const bubble=document.createElement("div");bubble.id="shoutBubble";bubble.hidden=true;document.body.append(bubble);
 let msgs=DEMO?SAMPLE.slice():[];
-async function load(){if(!API)return;try{const r=await fetch(API+"/messages?region="+encodeURIComponent(REGION));const j=await r.json();msgs=j.messages||[]}catch(e){}}
+// Public messages only. Empty lists are valid cache hits too.
+const listKey="mgShoutList:v1:"+REGION;
+function readList(){
+ try{
+  const data=JSON.parse(localStorage.getItem(listKey));
+  const age=Date.now()-data.time;
+  if(age>=0&&age<300000&&Array.isArray(data.messages)&&data.messages.every(t=>typeof t==="string"))return data.messages;
+ }catch(e){}
+ return null;
+}
+let posted=false;
+async function load(){
+ if(!API||DEMO||posted)return;
+ const cached=readList();
+ if(cached){msgs=cached;return}
+ try{
+  const r=await fetch(API+"/messages?region="+encodeURIComponent(REGION));
+  if(!r.ok)return;
+  const j=await r.json();
+  if(posted||!Array.isArray(j.messages)||!j.messages.every(t=>typeof t==="string"))return;
+  msgs=j.messages;
+  localStorage.setItem(listKey,JSON.stringify({time:Date.now(),messages:msgs}));
+ }catch(e){}
+}
 let anchor=null,raf=0,hideT=0;
 function pickPerson(){const pool=[];for(const d of(window.__mgCrowd||[]))if(d.pose)pool.push(()=>({x:d.pose.elements[12],y:d.pose.elements[13],z:d.pose.elements[14]}));for(const c of(window.__mgWalkers||[]))pool.push(()=>({x:c.position.x,y:c.position.y,z:c.position.z}));return pool.length?pool[Math.floor(Math.random()*pool.length)]:null}
 function follow(){if(bubble.hidden||!anchor)return;const cam=window.__mgCam;if(!cam){bubble.hidden=true;return}const p=anchor();const v={x:p.x,y:p.y+3.6,z:p.z};cam.updateMatrixWorld();const e=cam.matrixWorldInverse.elements,pr=cam.projectionMatrix.elements;const vx=e[0]*v.x+e[4]*v.y+e[8]*v.z+e[12],vy=e[1]*v.x+e[5]*v.y+e[9]*v.z+e[13],vz=e[2]*v.x+e[6]*v.y+e[10]*v.z+e[14],vw=e[3]*v.x+e[7]*v.y+e[11]*v.z+e[15];const cx=pr[0]*vx+pr[4]*vy+pr[8]*vz+pr[12]*vw,cy=pr[1]*vx+pr[5]*vy+pr[9]*vz+pr[13]*vw,cw=pr[3]*vx+pr[7]*vy+pr[11]*vz+pr[15]*vw;if(!cw){bubble.style.visibility="hidden"}else{const nx=cx/cw,ny=cy/cw;if(Math.abs(nx)>.92||Math.abs(ny)>.9){bubble.style.visibility="hidden"}else{bubble.style.visibility="visible";bubble.style.left=((nx+1)/2*innerWidth)+"px";bubble.style.top=((1-ny)/2*innerHeight)+"px"}}raf=requestAnimationFrame(follow)}
 function show(text){if(!msgs.length&&!text){bubble.hidden=true;return}bubble.textContent="📢 "+(text||msgs[Math.floor(Math.random()*msgs.length)]);anchor=pickPerson();bubble.hidden=false;bubble.style.visibility=anchor?"visible":"hidden";bubble.classList.remove("pop");void bubble.offsetWidth;bubble.classList.add("pop");cancelAnimationFrame(raf);follow();clearTimeout(hideT);hideT=setTimeout(()=>{bubble.hidden=true;cancelAnimationFrame(raf)},4000)}
-load().then(()=>{show();setInterval(show,20000)});
+function startMessages(){
+ if(document.hidden)return;
+ document.removeEventListener("visibilitychange",startMessages);
+ load().then(()=>{if(!posted)show();setInterval(show,20000)});
+}
+setTimeout(()=>{
+ document.addEventListener("visibilitychange",startMessages);
+ startMessages();
+},DEMO?0:2500);
 const dlg=document.createElement("div");dlg.id="shoutDlg";dlg.hidden=true;
 dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p id="shoutDesc">12자까지 적어주세요. '+REGION_NAMES[REGION]+'에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow" id="shoutRow"><input id="shoutInput" maxlength="12" placeholder="예: 물 빠진다!"><span id="shoutCount">0/12</span></div><div id="shoutDone" hidden><div class="shoutDoneBubble" id="shoutDoneText"></div></div><p id="shoutErr"></p><p id="shoutDoneNote" hidden>✅ 오늘은 이미 등록했어요. 내일 다시 와주세요.</p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
 document.body.append(dlg);
@@ -7596,7 +7627,7 @@ if(bad(t)){err.textContent="욕설·개인정보·광고·비난 문구는 등�
 const today=new Date().toDateString();
 if(localStorage.getItem("mgShoutDay")===today&&!DEMO){err.textContent="오늘은 이미 등록했어요. 내일 다시 와주세요.";return}
 if(API){try{const r=await fetch(API+"/messages",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t,region:REGION,deviceId:(()=>{try{let d=localStorage.getItem("mgShoutDev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():"d"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem("mgShoutDev",d)}return d}catch(e){return undefined}})()})});const j=await r.json();if(!r.ok){if(r.status===429&&(j.error||"").includes("이미 등록")){try{localStorage.setItem("mgShoutDay",today)}catch(e){}refreshShoutDlg();return}err.textContent=j.error||"등록에 실패했어요.";return}}catch(e){err.textContent="등록에 실패했어요.";return}}
-try{localStorage.setItem("mgShoutDay",today);localStorage.setItem("mgShoutText",t);localStorage.setItem("mgShoutRegion",REGION)}catch(e){}msgs.push(t);dlg.hidden=true;input.value="";cnt.textContent="0/12";show(t)};
+try{localStorage.setItem("mgShoutDay",today);localStorage.setItem("mgShoutText",t);localStorage.setItem("mgShoutRegion",REGION)}catch(e){}posted=true;if(!DEMO){try{localStorage.removeItem(listKey)}catch(e){}}msgs.push(t);dlg.hidden=true;input.value="";cnt.textContent="0/12";show(t)};
 })();
 /* 해안 위험 속보: Open-Meteo 파고·돌풍 (무료·키 불필요). 위험=파고3m↑ 또는 돌풍25m/s↑, 주의=파고2m↑ 또는 돌풍20m/s↑. ?danger=1 미리보기 */
 (()=>{const COORD={incheon:[37.473,126.596],masian:[37.428,126.417],sihwa:[37.31,126.61],daebudo:[37.24,126.58],jebudo:[37.17,126.62],anmyeondo:[36.50,126.32],ganghwa:[37.60,126.46],busan:[35.153,129.119],haeundae:[35.159,129.162],sokcho:[38.19,128.604],yeosu:[34.73,127.745],mokpo:[34.78,126.38],jeju:[33.522,126.538]};

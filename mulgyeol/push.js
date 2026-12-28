@@ -55,7 +55,10 @@
   /* ---- UI ---- */
   var bellSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
 
+  var pauseSignups = true;
   function build() {
+    var saved = loadPrefs();
+    if (pauseSignups && (!saved || saved.preview)) return;
     var tools = document.getElementById('tools');
     if (!tools || document.getElementById('mgPushBtn')) return;
     var btn = document.createElement('button');
@@ -66,7 +69,12 @@
     btn.setAttribute('aria-label', '만조·간조 알림 신청');
     btn.innerHTML = bellSvg;
     var help = document.getElementById('help');
-    tools.insertBefore(btn, help || null);
+    if (pauseSignups) {
+      btn.className = '';
+      btn.textContent = '기존 물때 알림 관리';
+      btn.setAttribute('aria-label', btn.textContent);
+      (document.querySelector('#guide .guideInner') || tools).appendChild(btn);
+    } else tools.insertBefore(btn, help || null);
 
     var coast = document.body.getAttribute('data-coast') || 'incheon';
     if(coast==='sihwa'){coast='daebudo';REGIONS=REGIONS.map(r=>r[0]==='daebudo'?[r[0],'안산 기준 · 시화방조제 / 대부도']:r)}
@@ -123,6 +131,11 @@
 
     function render() {
       var p = loadPrefs();
+      if (pauseSignups && (!p || p.preview)) {
+        wrap.hidden = true;
+        btn.remove();
+        return;
+      }
       btn.classList.toggle('on', !!p);
       extra.innerHTML = '';
       mainBtn.className = '';
@@ -170,6 +183,7 @@
     mainBtn.addEventListener('click', function () {
       var existing = loadPrefs();
       if (existing && !(existing.preview && !preview)) { unsubscribe().then(render); return; }
+      if (pauseSignups) return;
       var p = currentPrefs();
       if (!p.types.length) { setMsg('만조와 간조 중 하나 이상 선택해주세요.', 'err'); return; }
       subscribe(p).then(render).catch(function (err) { setMsg(err.message, 'err'); render(); });

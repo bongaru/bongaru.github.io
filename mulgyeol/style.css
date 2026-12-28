@@ -459,8 +459,8 @@ body:has(#demoBanner .adsbygoogle[data-ad-status="filled"]) #demoBanner{display:
 @media(max-width:670px){#nolCard{width:min(248px,calc(100vw - 24px))}#nolCard.nolAd{width:min(272px,calc(100vw - 24px))}}
 html,body{overflow:hidden}
 body.mgScroll{overflow:auto}
-/* 주간 물때표(가이드) 스크롤 상태에서는 지도 위 고정 버튼(해양박물관 VR·승선하기 배지)을 숨김 */
-body.mgScroll :is(#mgMuseumBtn,#mgCruiseBadge){visibility:hidden!important;pointer-events:none!important}
+/* 주간 물때표(가이드) 스크롤 상태에서는 지도 위 고정 버튼(해양박물관 VR·승선하기 배지)과 사람들 말풍선(사람 대사·한마디)을 숨김 */
+body.mgScroll :is(#mgMuseumBtn,#mgCruiseBadge,#speech,#shoutBubble){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 
 /* Hakwonkok ad card: warm coral icon, emerald button (no blue-on-blue) */
 #nolCard:has(#nolImg[src*="hakwonkok"]){background:rgba(255,250,244,.96);box-shadow:0 10px 28px rgba(120,45,20,.20)}

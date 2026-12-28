@@ -725,3 +725,86 @@ canvas#view{display:block}
 /* 앱 광고 카드 폭을 숙소 카드와 동일하게 (PC 272 / 모바일 248) */
 #nolCard.nolAd{width:min(272px,calc(100vw - 24px))}
 @media(max-width:670px){#nolCard.nolAd{width:min(248px,calc(100vw - 24px))}#nolCard.nolAd .nolGo{padding:6px 8px;font-size:11px}}
+
+/* Tide panel */
+#map #panel{--ink:#123751;--sea:#086e90;border:1px solid #fff9;background:linear-gradient(155deg,#fffffff7,#f2f9fffa);box-shadow:0 8px 34px #07385529,0 2px 6px #062c4312;border-radius:22px;color:var(--ink)}
+#map #panel:has(#details:not([hidden])){padding:15px 17px 12px;width:min(720px,calc(100% - 28px))}
+#map #details{padding:0 2px 12px;scrollbar-width:thin;border-color:#dbe9ee}
+#map .topline{min-height:42px;gap:9px;margin-bottom:11px}
+#map .date{display:flex;align-items:center;gap:3px}
+#map .date button,#map #clock{color:var(--ink);font-weight:730;border-radius:12px;min-height:38px}
+#map .date #prev,#map .date #after{background:#eaf3f8;width:38px;color:#205878}
+#map .date #date{font-size:17px;letter-spacing:-.04em;padding-inline:9px}
+#map .clockInput{display:flex;align-items:center}
+#map #clock{border:1px solid #d6e6ef;background:white;padding:5px 8px;font-variant-numeric:tabular-nums}
+#map .limits{font-size:0}
+#map .limits span{font-size:12px;display:block;text-align:right;font-weight:700;line-height:1.6}
+#map #high{color:#0d65ba}
+#map #low{color:#0c807f}
+#map #presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 13px}
+#map #presets button{--wash:#fff1d6;--accent:#b55c12;display:grid;grid-template-columns:25px max-content;grid-template-rows:20px 16px;align-items:center;justify-content:center;gap:0 8px;min-height:58px;border:1px solid #102c4810;background:linear-gradient(145deg,var(--wash),#ffffffba),var(--wash);color:var(--ink);padding:6px 2px;font-size:14px;border-radius:14px;transition:box-shadow .15s,transform .15s}
+#map #presets #gold{--wash:#ffe8cc;--accent:#c45a09}
+#map #presets #set{--wash:#ffdfd3;--accent:#be442a}
+#map #presets #dusk{--wash:#ece2ff;--accent:#7450ae}
+#map #presets #night{--wash:#dae8ff;--accent:#3452a1}
+#map #presets svg{width:24px;height:24px;grid-row:1/3;color:var(--accent)}
+#map #presets small{font-size:12px;color:#435975;font-variant-numeric:tabular-nums;font-weight:620}
+#map #presets button:is(:hover,[aria-pressed=true],:focus-visible){box-shadow:inset 0 0 0 1.7px var(--accent);transform:translateY(-1px)}
+#map #presets button[aria-pressed=true]{background:var(--wash)}
+#map .date :is(#prev,#after,#date):hover{background:#d3e9f5}
+#map #plot{height:132px;margin:0 16px 3px;background:linear-gradient(#e5eff633,#daecf857);border-radius:12px}
+#map #cursor b,#map #play{background:#07688c}
+#map #cursor b{box-shadow:0 3px 9px #092f4e24}
+#map #expand{background:#e1eff8;color:#10587b;font-weight:740}
+#map #now{background:#d9f2eb;color:#176852}
+#map #summary{padding-block:2px}
+#map #play{box-shadow:0 3px 9px #0c608730}
+#map #summary #live time{font-variant-numeric:tabular-nums}
+#map :is(#tools button,#menuToggle,#camera .glass,#select){box-shadow:0 3px 13px #082e4626;border:1px solid #ffffffa6}
+#map :is(#tools button,#menuToggle,#camera .glass,#select):hover{background:#effaff}
+@media(max-width:680px){
+ #map #panel:has(#details:not([hidden])){padding:10px 9px 8px;width:calc(100% - 16px)}
+ #map .date{position:static;transform:none;gap:0}
+ #map .date #date{padding-inline:5px;font-size:14px}
+ #map .date #prev,#map .date #after{width:32px}
+ #map .limits{display:none}
+ #map #clock{font-size:13px;padding-inline:4px}
+ #map .topline{gap:3px;min-height:36px;margin:0 0 8px}
+ #map #presets{gap:4px;margin-bottom:8px}
+ #map #presets button{grid-template-columns:1fr;grid-template-rows:22px 18px 16px;justify-items:center;font-size:13px;border-radius:11px;gap:0}
+ #map #presets svg{width:19px;height:19px;grid-row:auto}
+ #map #presets small{font-size:11px}
+ #map #plot{height:114px;margin-inline:12px}
+ #map #details{padding:0 0 7px}
+ #map #panel{border-radius:18px}
+}
+@media(max-height:540px){
+ #map #panel:has(#details:not([hidden])){width:min(680px,calc(100% - 84px));padding:7px 10px}
+ #map #presets button{min-height:38px;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:0 5px;padding:3px}
+ #map #presets svg{grid-row:1/3;width:17px}
+ #map #plot{height:90px}
+ #map .topline,#map #presets{margin-bottom:4px}
+}
+#map #marks .event{background:#f7fbffed;padding:1px 3px;border-radius:5px;font-variant-numeric:tabular-nums}
+#map #marks .event.low{color:#126e78}
+#map #panel:has(#details:not([hidden])) #tideGuide{white-space:normal;line-height:1.4}
+@media(max-width:360px){
+ #map #clock{width:101px;font-size:12px;padding:3px}
+ #map .date #date{font-size:12.5px;letter-spacing:-.06em;padding-inline:3px}
+ #map .date #prev,#map .date #after{width:29px;min-width:29px}
+ #map .topline{gap:1px}
+ #map #marks .event{font-size:10px}
+}
+@media(max-width:440px){
+ body #map #panel #mgRotate{height:39px}
+ body #map #panel #mgRotate :is(#tideGuide,#mgFlat,#mgSeason),body #map #panel #tideGuide{display:flex!important;justify-content:center;align-items:center;white-space:normal!important;line-height:1.38!important;font-size:12px!important;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+}
+/* Keep camera shortcuts clear of the recommendation card. */
+#mapShortcuts:not([hidden]){position:absolute;left:var(--pad);top:45%;transform:translateY(-50%);display:grid;gap:9px;z-index:23;pointer-events:auto}
+#mapShortcuts #resetCoast,#mapShortcuts #webcamBtn{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-width:48px;height:56px;padding:4px 5px;background:#fffffffa;border-radius:16px;border:1px solid #deedf4;color:#133953;font-weight:750;font-size:11px;line-height:1.1;box-shadow:0 3px 14px #092f4930;cursor:pointer}
+#mapShortcuts button span{font-size:11px;font-weight:760;line-height:1.2}
+#mapShortcuts #resetCoast:hover,#mapShortcuts #webcamBtn:hover{background:#eaf7ff}
+#mapShortcuts button:active{transform:scale(.95)}
+#map:has(#details:not([hidden])) #mapShortcuts{top:24%}
+body:is(.mgPopupOpen,.mgScroll,.mgCruising) #mapShortcuts{display:none}
+@media(max-height:520px){#mapShortcuts:not([hidden]){top:48%;gap:4px}#mapShortcuts #resetCoast,#mapShortcuts #webcamBtn{height:43px;min-width:41px;border-radius:12px}#mapShortcuts button svg{height:18px}}

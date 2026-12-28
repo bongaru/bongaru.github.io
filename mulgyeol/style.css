@@ -721,3 +721,7 @@ canvas#view{display:block}
 /* 우측 버튼 열을 아래로 내려 우측 상단 추천카드에 가려지지 않게 */
 #camera{top:56%}
 @media(max-height:540px){#camera{top:54%}}
+
+/* 앱 광고 카드 폭을 숙소 카드와 동일하게 (PC 272 / 모바일 248) */
+#nolCard.nolAd{width:min(272px,calc(100vw - 24px))}
+@media(max-width:670px){#nolCard.nolAd{width:min(248px,calc(100vw - 24px))}#nolCard.nolAd .nolGo{padding:6px 8px;font-size:11px}}

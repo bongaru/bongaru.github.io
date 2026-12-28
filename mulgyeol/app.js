@@ -6782,6 +6782,7 @@ Promise.all([
   c.innerHTML='<button class="x" aria-label="닫기">✕</button><h3>마시안 갯벌체험장</h3>'+(closed?'<p style="background:#eaf2fb;border:1.5px solid #9cc3e8;border-radius:12px;padding:10px 12px;color:#14406e"><b>❄️ 동절기 휴장 중이에요</b><br>2026년 11월 4일~2027년 2월 28일 휴장<br>2027년 3월 1일 다시 개장 예정이에요.</p>':'')+'<p>동죽·골뱅이·소라를 직접 캐는 모래갯벌 체험이에요.</p><p><b>이용료</b> 대인 10,000원 · 초등 5,000원 · 미취학 3,000원</p><p><b>대여</b> 장화 2,000원 · 갈고리 1,000원 · 갯벌마차 들어갈 때 2,000원/나올 때 1,000원</p><p>체험 시간은 물때마다 달라요. 가기 전 홈페이지 체험시간표를 확인하세요.</p><p>인천 영종구 마시란로 107-8 · 032-746-3093</p><a href="http://www.masian.co.kr/" target="_blank" rel="noopener">공식 홈페이지에서 확인 →</a>';
   document.body.appendChild(c);
   c.querySelector(".x").onclick=function(){c.remove()};
+  c.querySelectorAll("[data-vr]").forEach(function(btn){btn.onclick=function(){openVr(+btn.dataset.vr)}});
  };
 }catch(e){}})();
 
@@ -7223,7 +7224,7 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
 
 /* 팝업 뒤로가기: 팝업이 열려 있으면 이전 페이지로 가지 않고 팝업만 닫음. UI로 닫을 때 history.back()을 부르면 지역 이동(location.assign)이 취소되므로 dummy 항목을 남기고 다음 뒤로가기에서 건너뜀 */
 (()=>{try{
- const IDS=["mgPinCard","facCard","masianCard","sokchoCard","mgCardDlg"];
+ const IDS=["mgPinCard","facCard","masianCard","sokchoCard","mgCardDlg","mgMuseumCard","mgVrCard"];
  let pushed=false,dummy=false;const stack=[];
  const openSet=()=>{const set=IDS.map(id=>document.getElementById(id)).filter(e=>e&&!e.hidden);const d=document.querySelector("dialog[open]");if(d)set.push(d);return set};
  function closeOne(el){
@@ -7263,7 +7264,23 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
  +"#mgMuseumCard .vr{display:block;background:#0a6ebd;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:12px;padding:11px 13px;margin:8px 0 0}#mgMuseumCard .vrt{margin:16px 0 2px;font-size:14px;font-weight:800}"
  +"#mgMuseumCard .note{font-size:11.5px;color:#789;line-height:1.5;margin:6px 0 0}#mgMuseumCard .info{font-size:13px;line-height:1.6;background:#f2f8fb;border-radius:12px;padding:10px 12px;margin-top:12px}";
  document.head.appendChild(style);
- var b=document.createElement("button");b.id="mgMuseumBtn";b.textContent="🏛️ 해양박물관";
+ var b=document.createElement("button");b.id="mgMuseumBtn";b.innerHTML='🏛️ 해양박물관 <span style="background:#ffcf3f;color:#5a3b00;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:900;vertical-align:1px">VR</span>';
+ function openVr(idx){
+  var old=document.getElementById("mgVrCard");if(old)old.remove();
+  var v=VR[idx];
+  var c=document.createElement("div");c.id="mgVrCard";
+  c.style.cssText="position:fixed;inset:8px;z-index:80;background:#0b1c2c;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:Pretendard,sans-serif";
+  var tabs=VR.map(function(t,i){return '<button data-tab="'+i+'" style="flex:1;border:0;padding:9px 4px;font:700 11.5px Pretendard,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:'+(i===idx?"#0a6ebd":"#14344d")+';color:#fff">'+t[0].split(" ").slice(0,2).join(" ")+'</button>'}).join("");
+  c.innerHTML='<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff"><b style="flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🥽 '+v[0]+'</b>'
+  +'<a href="'+v[1]+'" target="_blank" rel="noopener" style="color:#9fd3f5;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">새 창에서 열기 ↗</a>'
+  +'<button class="x" aria-label="닫기" style="border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 2px">✕</button></div>'
+  +'<div style="display:flex">'+tabs+'</div>'
+  +'<iframe src="'+v[1]+'" style="flex:1;width:100%;border:0;background:#000" allowfullscreen allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" title="'+v[0]+' VR 전시"></iframe>'
+  +'<p style="margin:0;padding:7px 12px;color:#8fb3cc;font-size:11px">화면이 안 뜨면 위의 \'새 창에서 열기\'를 눌러주세요. 국립인천해양박물관 공식 VR 전시예요.</p>';
+  document.body.appendChild(c);
+  c.querySelector(".x").onclick=function(){c.remove()};
+  c.querySelectorAll("[data-tab]").forEach(function(t){t.onclick=function(){openVr(+t.dataset.tab)}});
+ }
  function open(){
   if(document.getElementById("mgMuseumCard"))return;
   var c=document.createElement("div");c.id="mgMuseumCard";
@@ -7273,11 +7290,12 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
   +'<div class="hall"><span>🧒</span><div><b>어린이박물관</b><p>아이들이 배를 몰아보며 노는 체험 공간 (예약제)</p></div></div>'
   +'<div class="hall"><span>🎬</span><div><b>디지털 실감영상실</b><p>270° 대형 화면으로 보는 바다 이야기</p></div></div>'
   +'<p class="vrt">🥽 공식 VR 전시 체험</p>'
-  +VR.map(function(v){return '<a class="vr" href="'+v[1]+'" target="_blank" rel="noopener">'+v[0]+' →</a>'}).join('')
-  +'<p class="note">박물관 공식 VR 전시로 바로 연결돼요.</p>'
+  +VR.map(function(v,i){return '<button class="vr" data-vr="'+i+'" style="width:100%;border:0;text-align:left;cursor:pointer;font-family:inherit">🥽 '+v[0]+'</button>'}).join('')
+  +'<p class="note">누르면 이 화면 안에서 바로 VR 전시가 열려요.</p>'
   +'<div class="info">관람료 <b>무료</b> · 화~일 10:00~18:00 (입장 마감 17:30)<br>휴관 매주 월요일 · 1월 1일 · 설·추석 당일</div>';
   document.body.appendChild(c);
   c.querySelector(".x").onclick=function(){c.remove()};
+  c.querySelectorAll("[data-vr]").forEach(function(btn){btn.onclick=function(){openVr(+btn.dataset.vr)}});
  }
  b.onclick=open;document.body.appendChild(b);
  /* 버튼을 박물관 건물(지붕 위)에 3D 고정: 카메라 이동·회전·줌을 따라가고 화면 밖이면 숨김 */
@@ -7301,14 +7319,14 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
   if(panel){var r=b.getBoundingClientRect(),pr2=panel.getBoundingClientRect();
    if(r.left<pr2.right&&r.right>pr2.left&&r.top<pr2.bottom&&r.bottom>pr2.top)b.style.visibility="hidden";}
  })();
- if(new URLSearchParams(location.search).get("museum")==="1")setTimeout(open,800);
+ var q=new URLSearchParams(location.search);if(q.get("museum")==="1")setTimeout(open,800);if(q.get("vr")!==null)setTimeout(function(){openVr(Math.min(3,Math.max(0,+q.get("vr")||0)))},900);
 }catch(e){}})();
 
 /* 팝업 열리면 다른 메뉴 숨김: 명소·시설·다이얼로그·가상체험관 등 모든 팝업 공통, 닫으면 복귀 */
 (()=>{try{
- const IDS=["mgPinCard","facCard","masianCard","sokchoCard","mgCardDlg","mgMuseumCard"];
+ const IDS=["mgPinCard","facCard","masianCard","sokchoCard","mgCardDlg","mgMuseumCard","mgVrCard"];
  const style=document.createElement("style");
- style.textContent="body.mgPopupOpen :is(#menus,#menuToggle,#nolCard,#mgMuseumBtn,#mgShare,#spotList,#mgPinLayer,#mgPinsBtn,#facBtn,#shoutBubble,#speech,.mgPin){visibility:hidden!important}";
+ style.textContent="body.mgPopupOpen :is(#menus,#menuToggle,#nolCard,#mgMuseumBtn,#mgCruiseBadge,#mgShare,#spotList,#mgPinLayer,#mgPinsBtn,#facBtn,#shoutBubble,#speech,.mgPin){visibility:hidden!important}";
  document.head.appendChild(style);
  function sync(){
   const open=IDS.some(id=>{const e=document.getElementById(id);return e&&!e.hidden})||!!document.querySelector("dialog[open]");
@@ -7316,4 +7334,45 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
  }
  new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
  sync();
+}catch(e){}})();
+
+/* 행복크루즈 탑승하기 배지: 배 위에 붙어 카메라 따라가고, 누르면 바로 항해 시작 */
+(function(){try{
+ var coast=(document.querySelector("[data-coast]")||{}).dataset?.coast;
+ if(coast!=="incheon")return;
+ var b=document.createElement("button");b.id="mgCruiseBadge";
+ b.innerHTML='🚢 탑승하기';
+ b.style.cssText="position:fixed;left:0;top:0;transform:translate(-50%,-100%);visibility:hidden;white-space:nowrap;z-index:25;border:0;border-radius:999px;padding:8px 13px;background:#d7263d;color:#fff;font:800 13px Pretendard,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer";
+ document.body.appendChild(b);
+ b.onclick=function(){
+  if(window.__mgCruiseStart)return;
+  var off=document.createElement("button");off.id="mgCruiseOff";off.textContent="⛴️ 항해 중 · 내리기";
+  document.body.appendChild(off);
+  var done=function(){off.remove();window.__mgCruiseStart=null;window.__mgResetView&&window.__mgResetView()};
+  off.onclick=done;
+  window.__mgCruiseDone=function(){off.textContent="⚓ 선착장 도착 · 내리기";setTimeout(function(){if(off.isConnected)done()},6000)};
+  window.__mgCruiseStart=Date.now();
+  if(window.__mgFollow)window.__mgFollow("wolmi-cruise");
+ };
+ var A={x:-27,y:9.5,z:35};
+ (function frame(){
+  requestAnimationFrame(frame);
+  if(window.__mgCruiseStart||document.body.classList.contains("mgPopupOpen")){b.style.visibility="hidden";return}
+  var cam=window.__mgCam;if(!cam){b.style.visibility="hidden";return}
+  cam.updateMatrixWorld();
+  var e=cam.matrixWorldInverse.elements,pr=cam.projectionMatrix.elements;
+  var vx=e[0]*A.x+e[4]*A.y+e[8]*A.z+e[12],vy=e[1]*A.x+e[5]*A.y+e[9]*A.z+e[13],
+      vz=e[2]*A.x+e[6]*A.y+e[10]*A.z+e[14],vw=e[3]*A.x+e[7]*A.y+e[11]*A.z+e[15];
+  var cx=pr[0]*vx+pr[4]*vy+pr[8]*vz+pr[12]*vw,cy=pr[1]*vx+pr[5]*vy+pr[9]*vz+pr[13]*vw,
+      cw=pr[3]*vx+pr[7]*vy+pr[11]*vz+pr[15]*vw;
+  if(!cw||vz>0){b.style.visibility="hidden";return}
+  var nx=cx/cw,ny=cy/cw;
+  if(Math.abs(nx)>.97||ny>.95||ny<-.97){b.style.visibility="hidden";return}
+  b.style.left=((nx+1)/2*innerWidth)+"px";
+  b.style.top=((1-ny)/2*innerHeight)+"px";
+  b.style.visibility="visible";
+  var panel=document.querySelector("#panel");
+  if(panel){var r=b.getBoundingClientRect(),pr2=panel.getBoundingClientRect();
+   if(r.left<pr2.right&&r.right>pr2.left&&r.top<pr2.bottom&&r.bottom>pr2.top)b.style.visibility="hidden";}
+ })();
 }catch(e){}})();

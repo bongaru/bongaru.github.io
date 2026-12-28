@@ -4550,18 +4550,27 @@ It(isl,()=>{
  W(0xdfe9ea,-8,1.4,240,44,1,3.6);
  for(let k=0;k<9;k++)W(0xe8f0f0,-44+k*9,2.2+(k%3)*.5,242,4.4,2.4+(k%3),3.6);
  pa("영종도",-38,7.6,232,15,3.4,"#eaf6f3","#176b5e",Math.PI);
- /* 영종대교: 섬 동쪽에서 북서쪽(장면 동쪽)으로 이어지는 사장교 */
- W(0xe9f1f2,85,4.2,150,104,1,4.2,0,.785,0);
- W(0xc7d6d8,85,3.4,150,104,.6,3.2,0,.785,0);
+ /* 영종대교: 영종도(북서쪽 끝)에서 육지 쪽 해안(남동쪽 끝)까지 끊기지 않게 이어지는 사장교 */
+ ae(We,0x6f9c8e,-6,.4,243,30,7.5,19);
+ W(0x7aa79b,205,-1.6,38,95,2.6,78);
+ for(let [hx,hy,hz,sx,sy] of [[185,1.2,58,44,6.5],[215,1.6,30,52,8],[198,1,8,40,5.5]])
+  ae(We,0x6f9c8e,hx,hy,hz,sx,sy,26);
+ W(0xe9f1f2,95,4.2,140,272,1.35,5,0,.785,0);
+ W(0xc7d6d8,95,3.3,140,272,.7,3.8,0,.785,0);
+ for(let px=14;px<=182;px+=24){
+  if(Math.abs(px-63)<8||Math.abs(px-107)<8)continue;
+  W(0xdfe9ea,px,1.7,235-px,1.7,4.6,1.7);
+ }
  for(let [tx,tz] of [[63,172],[107,128]]){
-  W(0xf4f8f8,tx,7.5,tz,1.6,12,1.6);
-  W(0xf4f8f8,tx,11.5,tz,5,1,1.3,0,.785,0);
+  W(0xf4f8f8,tx,7.5,tz,1.9,12.5,1.9);
+  W(0xf4f8f8,tx,11.5,tz,5.6,1.1,1.5,0,.785,0);
   for(let s of[-1,1])for(let k=1;k<=4;k++){
    let dx=s*k*7.8,dz=-s*k*7.8;
-   it(0xffffff,tx,13-k*.8,tz,tx+dx,4.6,tz+dz,.09);
+   it(0xffffff,tx,13-k*.8,tz,tx+dx,4.7,tz+dz,.15);
   }
  }
 });
+isl.traverse(o=>{o.frustumCulled=false});
 const DOCK=[-27,35],PTS=[DOCK,[-42,48],[-52,68],[-30,86],[8,92],[42,84],[58,60],[52,38],[18,28],DOCK];
 function cat(p){let n=PTS.length-1,f=Math.min(.9999,Math.max(0,p))*n,k=Math.floor(f),u=f-k;
  let p0=PTS[Math.max(0,k-1)],p1=PTS[k],p2=PTS[k+1],p3=PTS[Math.min(n,k+2)],out=[0,0];
@@ -5921,12 +5930,26 @@ function shoreLife(root,frames,id,weather){
    W(0xe8be82,x,y,-1.42,1.14,.14,.05)
   }
  });
+ const diggers=[],digBed=west?regionalFlat(id):null;
  if(west){
-  const bed=regionalFlat(id);
-  It(low,()=>{for(let x of [-12,-10,-7]){
-   const z=20+Math.sin(x)*2,y=bed(x,z);
-   const visitor=new ft;visitor.position.set(x,y,z);low.add(visitor);It(visitor,()=>vn(0,0,0,1,.4));De(0xe39342,x+.58,y+.25,z,.31,.45)
-  }});
+  const bed=digBed;
+  It(low,()=>{
+   const skin=0xe3a87b,cols=[0x2b6cb0,0xf2f2f2,0xe8e3d8];
+   [-12,-10,-7].forEach((x,j)=>{
+    const z=20+Math.sin(x)*2,y=bed(x,z);
+    const visitor=new ft;visitor.position.set(x,y,z);visitor.rotation.y=.6+j*.7;low.add(visitor);
+    const body=new ft;visitor.add(body);
+    It(visitor,()=>{for(let d of[-1,1]){De(0x33485b,d*.15,.44,0,.125,.73);W(0xfff4d8,d*.15,.09,.06,.26,.18,.44)}});
+    It(body,()=>{ae(We,cols[j],0,1.06,0,.39,.49,.32);ae(We,skin,0,1.72,0,.32,.34,.32);ae(We,0x45322d,0,1.86,-.06,.34,.26,.32);if(j===2){De(0xf2c14e,0,2,0,.42,.14);W(0xf2c14e,0,1.97,.28,.55,.07,.5)}});
+    const arms=[];
+    for(let d of[-1,1]){const arm=new ft;body.add(arm);arm.position.set(.35*d,1.32,0);
+     It(arm,()=>{De(cols[j],0,-.2,0,.119,.43);De(skin,0,-.53,0,.09,.31);ae(We,skin,0,-.72,0,.112,.123,.11);
+      if(d===1){it(0x967252,0,-.68,0,0,-1.16,.29,.045);W(0x899099,0,-1.16,.33,.23,.05,.18)}});
+     arms.push(arm)}
+    De(0xe39342,x+.58,y+.25,z,.31,.45);
+    diggers.push({visitor,body,arms,x,z,phase:j*2.3});
+   });
+  });
   low.userData.threshold=Math.max(-7,Math.min(...[-12,-10,-7].map(x=>bed(x,20+Math.sin(x)*2))))
  }
  const tx=id==='daebudo'?72:0;
@@ -5976,6 +5999,15 @@ function shoreLife(root,frames,id,weather){
   const cam=window.__mgCam;
   near.visible=!!cam&&innerWidth*cam.zoom/(cam.right-cam.left)>6.5;
   low.visible=west&&h<low.userData.threshold-.04;
+  if(low.visible)for(const d of diggers){
+   const dig=.5+.5*Math.sin(t*1.7+d.phase),lean=.18+.5*dig*dig;
+   d.body.rotation.x=lean;d.body.position.z=-.55*lean;d.body.position.y=.18*lean;
+   d.arms[1].rotation.x=-lean-.55-.45*Math.sin(t*3.4+d.phase);
+   d.arms[0].rotation.x=-lean-.3-.2*Math.sin(t*3.4+d.phase+.6);
+   const wx=d.x+1.1*Math.sin(t*.11+d.phase),wz=d.z+.8*Math.sin(t*.083+d.phase*1.7);
+   d.visitor.position.set(wx,digBed(wx,wz)+.025*Math.abs(Math.sin(t*2.6+d.phase)),wz);
+   d.visitor.rotation.y=.6+d.phase*.3+.35*Math.sin(t*.11+d.phase);
+  }
   if(id==='daebudo')wind.rotation.z=t*(.49+breeze*.8);
   else wind.rotation.y=Math.sin(t*3)*(.24+.34*breeze)+Math.sin(t*6)*.09
  });
@@ -6208,7 +6240,24 @@ function rainShelter(parent,frames,people){
  })
 }
 
-function S2(i,e,rg){let t=Nl;Nl=[];if(rg==="incheon")t=t.filter(f=>!(f.x<-35&&f.x>-68&&f.z<-15));if(rg==="jebudo")t=t.filter(f=>!(f.x>3.5&&f.x<12.5&&f.z>-7));let n=new ft;n.name="coastal-crowd",i.add(n);let r=new Map;It(n,()=>{for(let f of t){vn(0,0,0,1,0,f.s);for(let[d,h]of Oi){r.has(d)||r.set(d,[]);let x=r.get(d);for(let g=0;x.length<h.length;g++)x.push([f,g])}}});let s=new et,a=new Ht,o=new _t,c=new _t,l=new _t(0,0,1),u=[];for(let f of n.children)f.frustumCulled=!1,f.instanceMatrix.setUsage(pi),r.get(f.geometry).forEach(([d,h],x)=>{f.getMatrixAt(x,s),s.decompose(o,a,c);let g=f.geometry===Ol?1:f.geometry===Gt&&h<6?[0,2,3][h%3]:4;u.push({person:d,mesh:f,index:x,limb:g,side:(g===1?h:h>=3)?1:-1,base:o.clone(),size:c.clone()})});window.__mgCrowd=t;t.forEach((f,d)=>{f.period=13+d%11,f.role=(d+rg.length)%6,f.pose=new et,f.range=f.z===20?0:f.z>0?.62:f.z<-19&&f.z>=-20?.24:f.z<-15?2.4:3.5+d%4,f.speed=.64+.085*(d%6)}),e.push(f=>{for(let d of t)setGesture(d,f);for(let{person:d,mesh:h,index:x,limb:g,side:m,base:p,size:S}of u){o.copy(p);let _=m*(g<2?d.step:-d.arm);g<4&&(o.x+=d.s*_*[.13,.26,.09,.205][g]),g===1&&(o.y+=Math.max(0,d.lift*m)*.09),g===4&&p.y>1.4&&(o.x+=.04*d.arm),a.setFromAxisAngle(l,(g===1||g===4?0:_*.36)+gestureLimb(d,g,m,p,o,f)),window.__wxRain&&m>0&&(g===2||g===3)&&rainGrip(o,a,l,g,d.s,1),h.setMatrixAt(x,s.compose(o,a,S).premultiply(d.pose))}for(let d of n.children)d.instanceMatrix.needsUpdate=!0});rainShelter(i,e,t)}function b2(i,e,rg){coastDetails(i,e,rg);littleStories(i,e,rg);S2(i,e,rg);const walkers=[],axis=new _t(0,0,1);for(let t=0;t<10;t++){let n=t%2?1:-1,r=.91+J()*.16,s=n>0?-2.98:-2.33,a=t*13-62,o=.72+J()*.38,c=new ft;i.add(c),(window.__mgWalkers=window.__mgWalkers||[]).push(c),walkers.push({walker:c,dir:n,s:r,pose:new et}),It(c,()=>vn(0,0,0,n,0,r));let l=c.children.find(m=>m.geometry===Gt),u=c.children.find(m=>m.geometry===Ol),f=new _t,d=new Ht,h=new _t,x=new et,g=[];for(let[m,p,S,_]of[[l,0,-1,0],[l,3,1,0],[u,0,-1,1],[u,1,1,1],[l,1,1,2],[l,4,-1,2],[l,2,1,3],[l,5,-1,3]])m.getMatrixAt(p,x),x.decompose(f,d,h),g.push({obj:m,index:p,k:S,move:_,base:f.clone(),size:h.clone()});e.push(m=>{let p=m*o*5.7+t,wx=n*((a+75+m*o)%150-75);if(rg==="jebudo"){let lo=t%2?13:-75,hi=t%2?75:3.2,len=hi-lo,q=((a+m*o)%len+len)%len;wx=n>0?lo+q:hi-q}c.position.set(wx,Math.abs(Math.cos(p))*.045,s);for(let{obj:S,index:_,k:y,move:T,base:A,size:E}of g){let R=Math.sin(p)*y*n;f.copy(A),f.x+=R*[.13,.265,.089,.211][T]*r,T===1&&(f.y+=Math.max(0,Math.cos(p)*y)*.097),d.setFromAxisAngle(axis,T===1?0:R*.365),window.__wxRain&&y>0&&T>=2&&rainGrip(f,d,axis,T,r,n),S.setMatrixAt(_,x.compose(f,d,E)),S.instanceMatrix.needsUpdate=!0}})}rainShelter(i,e,walkers)}function Ph(i,e,t,n){let r=t.id==="sokcho",s=["busan","haeundae"].includes(t.id),a=r?-23:-10.8;W(6449777,0,-.056,a,170,.12,8.65);for(let h=-78;h<79;h+=5)W(Ct,h,.021,a,2.94,.026,.123);for(let h of[-1,1]){W(ie,0,.022,a+h*3.86,168,.025,.1),W(15592157,0,.036,a+h*4.35,168,.17,.3);let x=h*73;W(3160131,x+h*5,2,a,12,4.9,10),W(1122089,x-1.35*h,1.98,a,.22,4.02,8.5);for(let g of[-1,1])W(12171690,x-1.56*h,2,a+g*4.73,.95,4.55,.91);W(12171690,x-h*1.59,4.44,a,1.12,1.04,10.48);for(let g=0;g<13;g++)ae(sn,xt(SZ==="winter"?[0xcfd8cc,0xbccabd,0xdde6da]:[5470790,6787659,7641422]),x+h*(9+J()*15),0,a+J()*21-10,10,7+J()*12,12,J()*.3,J());for(let g=0;g<15;g++)Rn(x+h*(3+J()*14),6+J()*5,a+J()*16-8,2.45,!0)}for(let h=-60;h<68;h+=31){for(let x=0;x<10;x++)W(ie,h,.033,a-3.74+x*.83,3.14,.019,.42);for(let x of[-1,1])W(ie,h+x*2.64,.026,a+x*2.2,.29,.024,3.6)}let o=32,c=156,l=c/o,u=h=>((h+78)%c+c)%c-78;
+function S2(i,e,rg){let t=Nl;Nl=[];if(rg==="incheon")t=t.filter(f=>!(f.x<-35&&f.x>-68&&f.z<-15));if(rg==="jebudo")t=t.filter(f=>!(f.x>3.5&&f.x<12.5&&f.z>-7));
+// Keep crowd paths clear of ride/building footprints (wheel base, carousel, viking platform, museum, Sokcho Eye platform/sign, LCT base).
+// A person whose walking segment crosses a footprint steps seaward to the clear lane in front of it instead of standing embedded in it.
+const zones={incheon:[[-11,-21.9,6.9],[28,-23,6.7],[11,-23,9.8,5.3],[-52,-21,16.5,7]],sokcho:[[0,-8,14.7,5.7],[0,-2.79,9.4,.8],[-45,19,5.2]],haeundae:[[20,-20,16.2,4.2]]}[rg]||[];
+if(zones.length)t=t.filter(f=>{
+ const range=f.z===20?0:f.z>0?.62:f.z<-19&&f.z>=-20?.24:f.z<-15?2.4:6.5;
+ for(let k=0;k<6;k++){
+  const hit=zones.find(([cx,cz,w,d])=>{
+   const x1=f.x-range,x2=f.x+range;
+   return d===undefined?Math.hypot(Math.max(x1,Math.min(x2,cx))-cx,f.z-cz)<w+.45:Math.abs(f.z-cz)<d+.45&&x2>cx-w-.45&&x1<cx+w+.45;
+  });
+  if(!hit)return true;
+  if(range<1)return false;
+  f.z=hit[1]+(hit[3]===undefined?hit[2]:hit[3])+.95;
+  if(f.z>2)return false;
+ }
+ return true;
+});let n=new ft;n.name="coastal-crowd",i.add(n);let r=new Map;It(n,()=>{for(let f of t){vn(0,0,0,1,0,f.s);for(let[d,h]of Oi){r.has(d)||r.set(d,[]);let x=r.get(d);for(let g=0;x.length<h.length;g++)x.push([f,g])}}});let s=new et,a=new Ht,o=new _t,c=new _t,l=new _t(0,0,1),u=[];for(let f of n.children)f.frustumCulled=!1,f.instanceMatrix.setUsage(pi),r.get(f.geometry).forEach(([d,h],x)=>{f.getMatrixAt(x,s),s.decompose(o,a,c);let g=f.geometry===Ol?1:f.geometry===Gt&&h<6?[0,2,3][h%3]:4;u.push({person:d,mesh:f,index:x,limb:g,side:(g===1?h:h>=3)?1:-1,base:o.clone(),size:c.clone()})});window.__mgCrowd=t;t.forEach((f,d)=>{f.period=13+d%11,f.role=(d+rg.length)%6,f.pose=new et,f.range=f.z===20?0:f.z>0?.62:f.z<-19&&f.z>=-20?.24:f.z<-15?2.4:3.5+d%4,f.speed=.64+.085*(d%6)}),e.push(f=>{for(let d of t)setGesture(d,f);for(let{person:d,mesh:h,index:x,limb:g,side:m,base:p,size:S}of u){o.copy(p);let _=m*(g<2?d.step:-d.arm);g<4&&(o.x+=d.s*_*[.13,.26,.09,.205][g]),g===1&&(o.y+=Math.max(0,d.lift*m)*.09),g===4&&p.y>1.4&&(o.x+=.04*d.arm),a.setFromAxisAngle(l,(g===1||g===4?0:_*.36)+gestureLimb(d,g,m,p,o,f)),window.__wxRain&&m>0&&(g===2||g===3)&&rainGrip(o,a,l,g,d.s,1),h.setMatrixAt(x,s.compose(o,a,S).premultiply(d.pose))}for(let d of n.children)d.instanceMatrix.needsUpdate=!0});rainShelter(i,e,t)}function b2(i,e,rg){coastDetails(i,e,rg);littleStories(i,e,rg);S2(i,e,rg);const walkers=[],axis=new _t(0,0,1);for(let t=0;t<10;t++){let n=t%2?1:-1,r=.91+J()*.16,s=n>0?-2.98:-2.33,a=t*13-62,o=.72+J()*.38,c=new ft;i.add(c),(window.__mgWalkers=window.__mgWalkers||[]).push(c),walkers.push({walker:c,dir:n,s:r,pose:new et}),It(c,()=>vn(0,0,0,n,0,r));let l=c.children.find(m=>m.geometry===Gt),u=c.children.find(m=>m.geometry===Ol),f=new _t,d=new Ht,h=new _t,x=new et,g=[];for(let[m,p,S,_]of[[l,0,-1,0],[l,3,1,0],[u,0,-1,1],[u,1,1,1],[l,1,1,2],[l,4,-1,2],[l,2,1,3],[l,5,-1,3]])m.getMatrixAt(p,x),x.decompose(f,d,h),g.push({obj:m,index:p,k:S,move:_,base:f.clone(),size:h.clone()});e.push(m=>{let p=m*o*5.7+t,wx=n*((a+75+m*o)%150-75);if(rg==="jebudo"){let lo=t%2?13:-75,hi=t%2?75:3.2,len=hi-lo,q=((a+m*o)%len+len)%len;wx=n>0?lo+q:hi-q}let wz=s;if(rg==="sokcho"&&s<-2.6)wz=s+1.25*Math.max(0,1-Math.abs(wx)/11);c.position.set(wx,Math.abs(Math.cos(p))*.045,wz);for(let{obj:S,index:_,k:y,move:T,base:A,size:E}of g){let R=Math.sin(p)*y*n;f.copy(A),f.x+=R*[.13,.265,.089,.211][T]*r,T===1&&(f.y+=Math.max(0,Math.cos(p)*y)*.097),d.setFromAxisAngle(axis,T===1?0:R*.365),window.__wxRain&&y>0&&T>=2&&rainGrip(f,d,axis,T,r,n),S.setMatrixAt(_,x.compose(f,d,E)),S.instanceMatrix.needsUpdate=!0}})}rainShelter(i,e,walkers)}function Ph(i,e,t,n){let r=t.id==="sokcho",s=["busan","haeundae"].includes(t.id),a=r?-23:-10.8;W(6449777,0,-.056,a,170,.12,8.65);for(let h=-78;h<79;h+=5)W(Ct,h,.021,a,2.94,.026,.123);for(let h of[-1,1]){W(ie,0,.022,a+h*3.86,168,.025,.1),W(15592157,0,.036,a+h*4.35,168,.17,.3);let x=h*73;W(3160131,x+h*5,2,a,12,4.9,10),W(1122089,x-1.35*h,1.98,a,.22,4.02,8.5);for(let g of[-1,1])W(12171690,x-1.56*h,2,a+g*4.73,.95,4.55,.91);W(12171690,x-h*1.59,4.44,a,1.12,1.04,10.48);for(let g=0;g<13;g++)ae(sn,xt(SZ==="winter"?[0xcfd8cc,0xbccabd,0xdde6da]:[5470790,6787659,7641422]),x+h*(9+J()*15),0,a+J()*21-10,10,7+J()*12,12,J()*.3,J());for(let g=0;g<15;g++)Rn(x+h*(3+J()*14),6+J()*5,a+J()*16-8,2.45,!0)}for(let h=-60;h<68;h+=31){for(let x=0;x<10;x++)W(ie,h,.033,a-3.74+x*.83,3.14,.019,.42);for(let x of[-1,1])W(ie,h+x*2.64,.026,a+x*2.2,.29,.024,3.6)}let o=32,c=156,l=c/o,u=h=>((h+78)%c+c)%c-78;
 if(t.id==="jebudo"){
 // 제부도: 바닷길 입구 횡단보도 보행 신호(20초 주기 중 7초) 동안 차량 정지 + 앞차 간격 유지 + 바닷길 합류 차량 양보
 globalThis.__jb={west:[],east:[],ped:false,merging:false,turnEast:[],turnWest:[],turnCs:[null,null]};
@@ -6817,14 +6866,14 @@ ground=position;`),l.fragmentShader=`varying vec3 ground;uniform float waterLeve
     float edge=ground.y-waterLevel;
     float wet=1.-smoothstep(.02,1.7,edge);
     outgoingLight*=.52+.48*smoothstep(.02,1.7,edge);
-    float pud=sin(ground.x*.55+sin(ground.z*.8)*2.1)*sin(ground.z*.62+sin(ground.x*.34)*1.7);
+    float pud=sin(ground.x*.17+sin(ground.z*.23)*2.6)*sin(ground.z*.21+sin(ground.x*.13)*2.2);
     ${nm==="sihwa"?`
-    float strand=sin(ground.z*6.3+sin(ground.x*.52+ground.z*.21)*1.53);
-    outgoingLight*=.99+.041*pud+.038*strand;
-    `:`if(edge<.6&&pud>.55)outgoingLight=mix(outgoingLight,vec3(.35,.62,.72),.55*(1.-edge/.6));`}
+    float strand=sin(ground.z*2.1+sin(ground.x*.21+ground.z*.09)*1.8);
+    outgoingLight*=.995+.02*pud+.013*strand;
+    `:`float pool=smoothstep(.18,.78,pud)*(1.-smoothstep(.05,.85,edge));outgoingLight=mix(outgoingLight,vec3(.42,.63,.70),pool*.34);`}
     float creek=abs(sin(.142*ground.x+.54*sin(.21*ground.z)+.23*sin(.36*ground.z+.06*ground.x)));
-    float runnel=(1.-smoothstep(.018,.12,creek))*smoothstep(4.,12.,ground.z);
-    outgoingLight=mix(outgoingLight,vec3(.116,.213,.222),runnel*(.26+.36*wet));
+    float runnel=(1.-smoothstep(.02,.45,creek))*smoothstep(4.,12.,ground.z);
+    outgoingLight=mix(outgoingLight,vec3(.19,.28,.29),runnel*(.08+.12*wet));
     outgoingLight+=vec3(.14,.19,.21)*runnel*wet*max(0.,pud);
     if(edge<.072)outgoingLight=mix(outgoingLight,vec3(.86,.79,.59),.55);
     #include <opaque_fragment>`)};let c=new Et(n,o);c.name="masian-bed",c.receiveShadow=!0,i.add(c),ts.push(c),e.push((l,u)=>{t.value=u});for(let l=0;l<360;l++){let u=J()*132-66,f=1+J()*47;ae(sn,xt([5460042,8416084,13942431]),u,s(u,f),f,.09+J()*.39,.12+J()*.26,.23+J()*.34)}if(nm==="sihwa")return;
@@ -7040,7 +7089,7 @@ function follow(){if(bubble.hidden||!anchor)return;const cam=window.__mgCam;if(!
 function show(text){if(!msgs.length&&!text){bubble.hidden=true;return}bubble.textContent=text||msgs[Math.floor(Math.random()*msgs.length)];anchor=pickPerson();bubble.hidden=false;bubble.style.visibility=anchor?"visible":"hidden";bubble.classList.remove("pop");void bubble.offsetWidth;bubble.classList.add("pop");cancelAnimationFrame(raf);follow();clearTimeout(hideT);hideT=setTimeout(()=>{bubble.hidden=true;cancelAnimationFrame(raf)},4000)}
 load().then(()=>{show();setInterval(show,20000)});
 const dlg=document.createElement("div");dlg.id="shoutDlg";dlg.hidden=true;
-dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p id="shoutDesc">10자 내외로 적어주세요. '+REGION_NAMES[REGION]+'에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow" id="shoutRow"><input id="shoutInput" maxlength="12" placeholder="예: 물 빠진다!"><span id="shoutCount">0/12</span></div><div id="shoutDone" hidden><div class="shoutDoneBubble" id="shoutDoneText"></div></div><p id="shoutErr"></p><p id="shoutDoneNote" hidden>✅ 오늘은 이미 등록했어요. 내일 다시 와주세요.</p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
+dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p id="shoutDesc">12자까지 적어주세요. '+REGION_NAMES[REGION]+'에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow" id="shoutRow"><input id="shoutInput" maxlength="12" placeholder="예: 물 빠진다!"><span id="shoutCount">0/12</span></div><div id="shoutDone" hidden><div class="shoutDoneBubble" id="shoutDoneText"></div></div><p id="shoutErr"></p><p id="shoutDoneNote" hidden>✅ 오늘은 이미 등록했어요. 내일 다시 와주세요.</p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
 document.body.append(dlg);
 const input=dlg.querySelector("#shoutInput"),err=dlg.querySelector("#shoutErr"),cnt=dlg.querySelector("#shoutCount");
 const row=dlg.querySelector("#shoutRow"),doneBox=dlg.querySelector("#shoutDone"),doneText=dlg.querySelector("#shoutDoneText"),doneNote=dlg.querySelector("#shoutDoneNote"),desc=dlg.querySelector("#shoutDesc"),cancelBtn=dlg.querySelector("#shoutCancel"),okBtn=dlg.querySelector("#shoutOk");
@@ -7055,7 +7104,7 @@ function refreshShoutDlg(){let done=false,text="",reg="";try{done=!DEMO&&localSt
 row.hidden=done;okBtn.hidden=done;doneBox.hidden=!done;doneNote.hidden=!done;err.textContent="";
 cancelBtn.textContent=done?"닫기":"취소";
 if(done){doneText.textContent=text||"불러오는 중…";desc.textContent=(reg&&REGION_NAMES[reg]?REGION_NAMES[reg]+"에 ":"")+"오늘 등록한 한마디예요. 일주일간 말풍선으로 랜덤하게 떠요.";if(!text)fetchMine()}
-else{desc.textContent="10자 내외로 적어주세요. "+REGION_NAMES[REGION]+"에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요."}
+else{desc.textContent="12자까지 적어주세요. "+REGION_NAMES[REGION]+"에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요."}
 return done}
 input.oninput=()=>{cnt.textContent=input.value.length+"/12";err.textContent=""};
 btn.onclick=async()=>{let done=refreshShoutDlg();dlg.hidden=false;if(done)return;

@@ -459,6 +459,8 @@ body:has(#demoBanner .adsbygoogle[data-ad-status="filled"]) #demoBanner{display:
 @media(max-width:670px){#nolCard{width:min(248px,calc(100vw - 24px))}#nolCard.nolAd{width:min(272px,calc(100vw - 24px))}}
 html,body{overflow:hidden}
 body.mgScroll{overflow:auto}
+/* 주간 물때표(가이드) 스크롤 상태에서는 지도 위 고정 버튼(해양박물관 VR·승선하기 배지)을 숨김 */
+body.mgScroll :is(#mgMuseumBtn,#mgCruiseBadge){visibility:hidden!important;pointer-events:none!important}
 
 /* Hakwonkok ad card: warm coral icon, emerald button (no blue-on-blue) */
 #nolCard:has(#nolImg[src*="hakwonkok"]){background:rgba(255,250,244,.96);box-shadow:0 10px 28px rgba(120,45,20,.20)}
@@ -640,8 +642,8 @@ body:has(#mudHelp[open],#places[open]) #mgPinLayer,
 body:has(#mudHelp[open],#places[open]) #mgPushWrap,
 body:has(#mudHelp[open],#places[open]) #speech{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 
-/* 명소 핀(주요시설 표시)이 메뉴 버튼에 가려지지 않게 메뉴보다 위에 (숙소 카드·LED 간판과 겹치면 JS가 핀을 숨김) */
-#mgPinLayer{z-index:62}
+/* 명소 핀(주요시설 표시)이 메뉴 버튼에 가려지지 않게 메뉴·카드·LED 간판보다 위에 (숙소 카드·LED 간판과 겹치면 JS가 핀을 숨김) */
+#mgPinLayer{z-index:45}
 /* Keep the map visible behind the active information dialog. */
 body:has(dialog[open]) :is(#menus,#menuToggle,#panel,#mgPinLayer,#mgPinList,#mgPinCard,#nolCard,#mgPinsBtn,#facBtn,.tcCard,.downGuide,#mgShare,.mgCalBar,#droneUi,#demoBanner):not(:has(dialog[open])){visibility:hidden!important;pointer-events:none!important}
 body:has(dialog[open]) button:not(dialog button){visibility:hidden!important}
@@ -700,8 +702,8 @@ body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#
 /* 명소·맛집 배지는 내용 너비만큼만 (flex 팝업에서 가로로 늘어나지 않게) */
 #mgPinCard .mgPinChip{align-self:flex-start}
 
-/* 사람들 말풍선(사람 대사·한마디)은 LED 전광판(z-index:20)보다 앞에, 추천카드(z-index:30)·팝업(z-index:60+)보다는 뒤에 */
-#speech,#shoutBubble{z-index:25}
+/* 사람들 말풍선(사람 대사·한마디)은 명소 핀(45)·LED 전광판(20)·추천카드(30) 등 지도 위 표시보다 최상위에, 팝업(z-index:60+)보다는 아래에 */
+#speech,#shoutBubble{z-index:58}
 /* 팝업이 열리면 한마디 말풍선도 사람 대사 말풍선처럼 숨김 */
 body:has(#facCard:not([hidden]),#masianCard:not([hidden]),#sokchoCard:not([hidden]),#mgPinCard:not([hidden]),#weatherInfo[open],#about[open],dialog[open]) #shoutBubble{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 

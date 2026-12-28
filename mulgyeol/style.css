@@ -132,7 +132,8 @@ main:has(dialog[open],#view:active,#details:not([hidden])) #speech{display:none}
  .date button,#clock{font-size:13px;padding:4px}
  #presets button{display:grid;gap:0;font-size:13px;padding:4px}
  #presets small{font-size:11px}
- #speech,#shoutBubble{font-size:12px}
+ #speech{font-size:12px}
+ #shoutBubble{font-size:11px}
 }
 @media(max-width:510px){
  .brand{font-size:0;gap:2px}.brand:after{display:none}
@@ -459,8 +460,8 @@ body:has(#demoBanner .adsbygoogle[data-ad-status="filled"]) #demoBanner{display:
 @media(max-width:670px){#nolCard{width:min(248px,calc(100vw - 24px))}#nolCard.nolAd{width:min(272px,calc(100vw - 24px))}}
 html,body{overflow:hidden}
 body.mgScroll{overflow:auto}
-/* 주간 물때표(가이드) 스크롤 상태에서는 지도 위 고정 버튼(해양박물관 VR·승선하기 배지)과 사람들 말풍선(사람 대사·한마디)을 숨김 */
-body.mgScroll :is(#mgMuseumBtn,#mgCruiseBadge,#speech,#shoutBubble){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* 주간 물때표(가이드) 스크롤 상태에서는 지도 위 고정 버튼(해양박물관 VR 버튼)과 사람들 말풍선(사람 대사·한마디)을 숨김 */
+body.mgScroll :is(#mgMuseumBtn,#speech,#shoutBubble){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 
 /* Hakwonkok ad card: warm coral icon, emerald button (no blue-on-blue) */
 #nolCard:has(#nolImg[src*="hakwonkok"]){background:rgba(255,250,244,.96);box-shadow:0 10px 28px rgba(120,45,20,.20)}
@@ -485,7 +486,7 @@ body.mgScroll :is(#mgMuseumBtn,#mgCruiseBadge,#speech,#shoutBubble){visibility:h
 #mgShout svg{width:24px;height:24px;filter:drop-shadow(0 1px 2px #e8439355)}
 #mgShout:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 9px 24px #e8439355,0 3px 8px #0a36442e}#mgShout:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){#mgShout{transition:none}}
 @media(max-width:670px),(max-height:540px){#mgShout{width:38px;height:38px}#mgShout svg{width:21px;height:21px}}
-#shoutBubble{position:fixed;left:50%;top:40%;transform:translate(-50%,-118%);white-space:nowrap;z-index:40;background:white;color:#19334e;padding:5px 9px;border-radius:11px;font-size:13px;font-weight:680;box-shadow:0 3px 8px #00273c32;pointer-events:none}
+#shoutBubble{position:fixed;left:50%;top:40%;transform:translate(-50%,-118%);white-space:nowrap;z-index:40;background:white;color:#19334e;padding:5px 9px;border-radius:11px;font-size:12px;font-weight:680;box-shadow:0 3px 8px #00273c32;pointer-events:none}
 #shoutBubble:after{content:"";position:absolute;bottom:-5px;left:calc(50% - 5px);border-width:6px 5px 0;border-color:white transparent transparent;border-style:solid}
 #shoutBubble.pop{animation:shoutPop .35s ease}
 @keyframes shoutPop{from{transform:translate(-50%,-118%) scale(.7);opacity:0}to{transform:translate(-50%,-118%) scale(1);opacity:1}}

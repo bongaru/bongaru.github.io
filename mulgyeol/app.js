@@ -4959,7 +4959,7 @@ function performanceView(root,frames,kind,render){
  const nightSky=new ze(0x020618);
  const ui=document.createElement('div');
  ui.className='coast-show';
- ui.innerHTML='<style>body.showtime :is(#menus,#panel,#guide,#mgShare,.mgCalBar,#mgPinLayer,#nolCard,#mgPinsBtn,#mgPinCard,#mgPinList,#facBtn,#menuToggle,.tcCard,#mgLoading,#spotList,.mgPin,#droneUi,#speech,#shoutBubble,#mgShout,#mgMuseumBtn,#mgCruiseBadge,#mgDanger,#notice,#flatKey,#camera,#tools,#mgCardDlg,#mgMuseumCard,#mgVrCard,dialog){visibility:hidden!important}body.showtime #menus *{display:none!important}body.showtime #view{touch-action:none;background:#020618}body.showtime,body.showtime #map{background:#020618!important;overflow:hidden!important}body.showtime #map main{height:100dvh!important;bottom:0!important}body.showtime .downGuide{display:none!important}body.showtime .coast-show:before{content:"";position:fixed;inset:0;z-index:59;pointer-events:none;background:linear-gradient(to top,#020719bf,transparent 12%)}@media (max-aspect-ratio: 3/4){body.showtime .coast-show:before{background:linear-gradient(to top,#02071988,transparent 15%)}}.coast-show button{position:fixed;z-index:109;display:flex;align-items:center;gap:10px;color:white;font:700 15px Pretendard,sans-serif;background:#071c38df;border:1px solid #b8e8ff69;padding:12px 18px;border-radius:28px;box-shadow:0 5px 22px #02173544;cursor:pointer}.coast-show [hidden]{display:none!important}.coast-show .watch{left:50%;bottom:calc(163px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap}.coast-show .exit{top:calc(14px + env(safe-area-inset-top,0px));right:14px;padding:10px 14px;font-size:13px}.coast-show .dismiss{bottom:calc(191px + env(safe-area-inset-bottom,0px));left:calc(50% + 58px);padding:5px 9px}.coast-show .clock{pointer-events:none;position:fixed;bottom:calc(163px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#06162fcb;color:white;border-radius:30px;font:600 14px Pretendard,sans-serif;padding:9px 15px;z-index:61;white-space:nowrap}</style><button hidden class="watch" id="'+kind+'Btn">✦ '+label+' 보기</button><button hidden class="dismiss" aria-label="오늘은 안내 닫기">×</button><button hidden class="exit">✕　지도 보기</button><span class="clock" hidden></span>';
+ ui.innerHTML='<style>body.showtime :is(#menus,#panel,#guide,#mgShare,.mgCalBar,#mgPinLayer,#nolCard,#mgPinsBtn,#mgPinCard,#mgPinList,#facBtn,#menuToggle,.tcCard,#mgLoading,#spotList,.mgPin,#droneUi,#speech,#shoutBubble,#mgShout,#mgMuseumBtn,#mgDanger,#notice,#flatKey,#camera,#tools,#mgCardDlg,#mgMuseumCard,#mgVrCard,dialog){visibility:hidden!important}body.showtime #menus *{display:none!important}body.showtime #view{touch-action:none;background:#020618}body.showtime,body.showtime #map{background:#020618!important;overflow:hidden!important}body.showtime #map main{height:100dvh!important;bottom:0!important}body.showtime .downGuide{display:none!important}body.showtime .coast-show:before{content:"";position:fixed;inset:0;z-index:59;pointer-events:none;background:linear-gradient(to top,#020719bf,transparent 12%)}@media (max-aspect-ratio: 3/4){body.showtime .coast-show:before{background:linear-gradient(to top,#02071988,transparent 15%)}}.coast-show button{position:fixed;z-index:109;display:flex;align-items:center;gap:10px;color:white;font:700 15px Pretendard,sans-serif;background:#071c38df;border:1px solid #b8e8ff69;padding:12px 18px;border-radius:28px;box-shadow:0 5px 22px #02173544;cursor:pointer}.coast-show [hidden]{display:none!important}.coast-show .watch{left:50%;bottom:calc(163px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);white-space:nowrap}.coast-show .exit{top:calc(14px + env(safe-area-inset-top,0px));right:14px;padding:10px 14px;font-size:13px}.coast-show .dismiss{bottom:calc(191px + env(safe-area-inset-bottom,0px));left:calc(50% + 58px);padding:5px 9px}.coast-show .clock{pointer-events:none;position:fixed;bottom:calc(163px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#06162fcb;color:white;border-radius:30px;font:600 14px Pretendard,sans-serif;padding:9px 15px;z-index:61;white-space:nowrap}</style><button hidden class="watch" id="'+kind+'Btn">✦ '+label+' 보기</button><button hidden class="dismiss" aria-label="오늘은 안내 닫기">×</button><button hidden class="exit">✕　지도 보기</button><span class="clock" hidden></span>';
  document.body.appendChild(ui);
  const nav=document.createElement('nav');
  nav.hidden=true;nav.setAttribute('aria-label','드론쇼 장면 이동');
@@ -7803,7 +7803,7 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
 (()=>{try{
  const IDS=["mgPinCard","facCard","masianCard","sokchoCard","mgCardDlg","mgMuseumCard","mgVrCard"];
  const style=document.createElement("style");
- style.textContent="body.mgPopupOpen :is(#menus,#menuToggle,#nolCard,#mgMuseumBtn,#mgCruiseBadge,#mgShare,#mgPinLayer,#mgPinsBtn,#facBtn,#shoutBubble,#speech,.mgPin){visibility:hidden!important}";
+ style.textContent="body.mgPopupOpen :is(#menus,#menuToggle,#nolCard,#mgMuseumBtn,#mgShare,#mgPinLayer,#mgPinsBtn,#facBtn,#shoutBubble,#speech,.mgPin){visibility:hidden!important}";
  document.head.appendChild(style);
  function sync(){
   const open=IDS.some(id=>{const e=document.getElementById(id);return e&&!e.hidden})||!!document.querySelector("dialog[open]");
@@ -7811,47 +7811,6 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
  }
  new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
  sync();
-}catch(e){}})();
-
-/* 행복크루즈 승선하기 배지: 배 위에 붙어 카메라 따라가고, 누르면 바로 항해 시작 */
-(function(){try{
- var coast=(document.querySelector("[data-coast]")||{}).dataset?.coast;
- if(coast!=="incheon")return;
- var b=document.createElement("button");b.id="mgCruiseBadge";
- b.innerHTML='🚢 승선하기';
- b.style.cssText="position:fixed;left:0;top:0;transform:translate(-50%,-100%);visibility:hidden;white-space:nowrap;z-index:25;border:0;border-radius:999px;padding:8px 13px;background:#d7263d;color:#fff;font:800 13px Pretendard,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer";
- document.body.appendChild(b);
- b.onclick=function(){
-  if(window.__mgCruiseStart)return;
-  var off=document.createElement("button");off.id="mgCruiseOff";off.textContent="⛴️ 항해 중 · 내리기";
-  document.body.appendChild(off);
-  var done=function(){off.remove();window.__mgCruiseStart=null;window.__mgResetView&&window.__mgResetView()};
-  off.onclick=done;
-  window.__mgCruiseDone=function(){off.textContent="⚓ 선착장 도착 · 내리기";setTimeout(function(){if(off.isConnected)done()},6000)};
-  window.__mgCruiseStart=Date.now();
-  if(window.__mgFollow)window.__mgFollow("wolmi-cruise");
- };
- var A={x:-27,y:9.5,z:35};
- (function frame(){
-  requestAnimationFrame(frame);
-  if(window.__mgCruiseStart||document.body.classList.contains("mgPopupOpen")){b.style.visibility="hidden";return}
-  var cam=window.__mgCam;if(!cam){b.style.visibility="hidden";return}
-  cam.updateMatrixWorld();
-  var e=cam.matrixWorldInverse.elements,pr=cam.projectionMatrix.elements;
-  var vx=e[0]*A.x+e[4]*A.y+e[8]*A.z+e[12],vy=e[1]*A.x+e[5]*A.y+e[9]*A.z+e[13],
-      vz=e[2]*A.x+e[6]*A.y+e[10]*A.z+e[14],vw=e[3]*A.x+e[7]*A.y+e[11]*A.z+e[15];
-  var cx=pr[0]*vx+pr[4]*vy+pr[8]*vz+pr[12]*vw,cy=pr[1]*vx+pr[5]*vy+pr[9]*vz+pr[13]*vw,
-      cw=pr[3]*vx+pr[7]*vy+pr[11]*vz+pr[15]*vw;
-  if(!cw||vz>0){b.style.visibility="hidden";return}
-  var nx=cx/cw,ny=cy/cw;
-  if(Math.abs(nx)>.97||ny>.95||ny<-.97){b.style.visibility="hidden";return}
-  b.style.left=((nx+1)/2*innerWidth)+"px";
-  b.style.top=((1-ny)/2*innerHeight)+"px";
-  b.style.visibility="visible";
-  var panel=document.querySelector("#panel");
-  if(panel){var r=b.getBoundingClientRect(),pr2=panel.getBoundingClientRect();
-   if(r.left<pr2.right&&r.right>pr2.left&&r.top<pr2.bottom&&r.bottom>pr2.top)b.style.visibility="hidden";}
- })();
 }catch(e){}})();
 
 /* 행복크루즈 탑승 시점: 드래그로 둘러보기 */

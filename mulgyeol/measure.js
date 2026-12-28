@@ -13,7 +13,7 @@
      event/card_next_product/<위치>/<종류>/<지역>/<상품명>
 
    위치: main(지도 위 추천카드), carousel(주간 물때표 아래 캐러셀)
-   종류: nol-stay(놀 숙소), trip-hotel(트립 호텔), trip-leisure(트립 레저),
+   종류: naver-stay(네이버 호텔), nol-stay(놀 숙소, 교체 전), trip-hotel(트립 호텔), trip-leisure(트립 레저),
          trip-promo(트립 할인특가), app-ad(앱 광고)
    그 밖의 이벤트: facility_open, facility_buy_click, pin_open,
                    pin_directions_click, share_open, push_subscribe
@@ -99,6 +99,7 @@
     if (go.includes("Play 스토어")) type = "app-ad";
     else if (head.includes("할인 특가")) type = "trip-promo";
     else if (go.includes("트립닷컴")) type = head.includes("레저") ? "trip-leisure" : "trip-hotel";
+    else if (go.includes("네이버")) type = "naver-stay";
     else if (go.includes("NOL")) type = "nol-stay";
     const priceText = document.querySelector("#nolPrice")?.textContent || "";
     const price = Number((priceText.match(/[\d,]+/) || ["0"])[0].replace(/,/g, ""));

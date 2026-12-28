@@ -709,3 +709,6 @@ body:has(#facCard:not([hidden]),#masianCard:not([hidden]),#sokchoCard:not([hidde
 @media(min-width:671px){#nolCard{top:calc(max(var(--pad),env(safe-area-inset-top)) + 52px)!important}}
 /* 명소 핀: 전역 button:active 축소가 핀 위치 transform을 덮어 클릭 지점이 튀지 않게 */
 .mgPin:active{transform:translate(-50%,-100%)}
+
+/* 네이버 여행 커넥트 카드: 버튼 네이버 초록 */
+#nolCard.nolNaver .nolGo{background:#03c75a;color:#fff}

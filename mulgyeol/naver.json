@@ -1,0 +1,1198 @@
+{
+ "incheon": [
+  {
+   "name": "베니키아더블리스호텔",
+   "price": 86714,
+   "rating": 8.7,
+   "stars": null,
+   "area": "인천 월미도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_34347214",
+   "img": "https://ldb-phinf.pstatic.net/20260703_85/1783020564972nr4Ec_JPEG/onda_me-2184380-364fdc-515155.jpg"
+  },
+  {
+   "name": "호텔월미도",
+   "price": 88048,
+   "rating": 6.8,
+   "stars": null,
+   "area": "인천 월미도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1470920647",
+   "img": null
+  },
+  {
+   "name": "호텔더시스타",
+   "price": 69371,
+   "rating": 8.0,
+   "stars": null,
+   "area": "인천 월미도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1050462449",
+   "img": "https://ldb-phinf.pstatic.net/20251025_53/1761334264608oYpxU_JPEG/expedia_group-2682334-22840102-892412.jpg"
+  },
+  {
+   "name": "하버파크호텔",
+   "price": 89382,
+   "rating": 8.8,
+   "stars": null,
+   "area": "인천 월미도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_13140461",
+   "img": "https://ldb-phinf.pstatic.net/20260703_185/1783019109981NsrnM_JPEG/onda_me-338323-e4f55c-043854.jpg"
+  },
+  {
+   "name": "블루옐로마린호텔",
+   "price": 44024,
+   "rating": 7.8,
+   "stars": null,
+   "area": "인천 월미도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1861292624",
+   "img": null
+  },
+  {
+   "name": "풀문호텔",
+   "price": 36020,
+   "rating": 7.8,
+   "stars": null,
+   "area": "인천 월미도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1761752073",
+   "img": "https://ldb-phinf.pstatic.net/20260703_84/1783020379172ClN3K_JPEG/onda_me-3653978-30dd55-262304.jpg"
+  },
+  {
+   "name": "월미도 해월관광호텔",
+   "price": 53363,
+   "rating": 8.2,
+   "stars": null,
+   "area": "인천 월미도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1011357106",
+   "img": "https://ldb-phinf.pstatic.net/20261219_235/1797618112753tRhXb_JPEG/onda_me-3656799-b8be77-721921.jpg"
+  },
+  {
+   "name": "MK 프리미어스호텔",
+   "price": 58699,
+   "rating": 8.0,
+   "stars": null,
+   "area": "인천 월미도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_36883666",
+   "img": "https://ldb-phinf.pstatic.net/20260630_69/1782766086351Av6vL_JPEG/expedia_group-2294755-30802631-011481.jpg"
+  },
+  {
+   "name": "W호텔",
+   "price": 40022,
+   "rating": 5.5,
+   "stars": 2,
+   "area": "인천 제물포구",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_33907179",
+   "img": null
+  },
+  {
+   "name": "갤럭시호텔",
+   "price": 32018,
+   "rating": 8.4,
+   "stars": 2,
+   "area": "인천 제물포구",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2010656778",
+   "img": null
+  }
+ ],
+ "masian": [
+  {
+   "name": "네스트호텔",
+   "price": 134740,
+   "rating": 9.1,
+   "stars": null,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_32622112",
+   "img": "https://ldb-phinf.pstatic.net/20260303_61/177247903717937bvo_JPEG/leonardo-2184434-2300431-996899.jpg"
+  },
+  {
+   "name": "파라다이스시티",
+   "price": 304166,
+   "rating": 9.3,
+   "stars": null,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_304210835",
+   "img": "https://ldb-phinf.pstatic.net/20260403_246/1775157760305bLrYh_JPEG/onda_me-2781917-f41f90-461142.jpg"
+  },
+  {
+   "name": "인스파이어 엔터테인먼트 리조트",
+   "price": 252138,
+   "rating": 8.5,
+   "stars": 5,
+   "area": "인천 영종구",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1351366993",
+   "img": "https://ldb-phinf.pstatic.net/20251113_136/1762976337367DuGoE_JPEG/ice-1070771537-3dfba4-703988.jpg"
+  },
+  {
+   "name": "더위크앤 리조트",
+   "price": 80044,
+   "rating": 8.5,
+   "stars": 4,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1944703857",
+   "img": "https://ldb-phinf.pstatic.net/20261223_277/1797963674384U0nwq_JPEG/onda_me-6754840-6c66c0-508018.jpg"
+  },
+  {
+   "name": "제이앤파크호텔",
+   "price": 88048,
+   "rating": 9.0,
+   "stars": 3,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1911886358",
+   "img": "https://ldb-phinf.pstatic.net/20260620_64/17818977697015nsXs_JPEG/expedia_group-8249768-161278382-566762.jpg"
+  },
+  {
+   "name": "에어스카이 호텔 인천",
+   "price": 46692,
+   "rating": 8.7,
+   "stars": 4,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1127742372",
+   "img": "https://ldb-phinf.pstatic.net/20250812_212/1754941860702V4LAC_JPEG/expedia_group-4740221-336166-598023.jpg"
+  },
+  {
+   "name": "오션솔레뷰 호텔",
+   "price": 36020,
+   "rating": 8.2,
+   "stars": 2,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1847020804",
+   "img": "https://ldb-phinf.pstatic.net/20240813_233/1723520276906Ufid9_JPEG/expedia_group-6682658-176479-120473.jpg"
+  },
+  {
+   "name": "호텔ORA",
+   "price": 101389,
+   "rating": 8.6,
+   "stars": 3,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_37627298",
+   "img": "https://ldb-phinf.pstatic.net/20250815_22/1755199790861W2hop_JPEG/bab4941b9e821a9a.jpg"
+  },
+  {
+   "name": "골든튤립 인천공항 호텔",
+   "price": 76042,
+   "rating": 8.3,
+   "stars": 4,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_160165502",
+   "img": "https://ldb-phinf.pstatic.net/20240719_21/1721373110298yXvIn_JPEG/expedia_group-2951497-a3cec2-783259.jpg"
+  },
+  {
+   "name": "오션파크나인 호텔",
+   "price": 33352,
+   "rating": 8.4,
+   "stars": 3,
+   "area": "인천 영종도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1239289196",
+   "img": "https://ldb-phinf.pstatic.net/20251128_36/1764271634582jVecc_JPEG/expedia_group-8002054-266031782-672522.jpg"
+  }
+ ],
+ "busan": [
+  {
+   "name": "호메르스 호텔",
+   "price": 90000,
+   "rating": 8.8,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11620088",
+   "img": "https://ldb-phinf.pstatic.net/20260718_55/1784316879627oHpWx_JPEG/expedia_group-301270-85737662-482376.jpg"
+  },
+  {
+   "name": "호텔아쿠아펠리스",
+   "price": 86714,
+   "rating": 8.2,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_12014049",
+   "img": "https://ldb-phinf.pstatic.net/20250805_225/17543351351445lnVf_JPEG/expedia_group-607859-178824699-939241.jpg"
+  },
+  {
+   "name": "켄트호텔 광안리 바이 켄싱턴",
+   "price": 92050,
+   "rating": 8.6,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_37750119",
+   "img": "https://ldb-phinf.pstatic.net/20260703_219/1783020791754Ijj39_JPEG/onda_me-2599696-a44d05-895458.jpg"
+  },
+  {
+   "name": "호텔1",
+   "price": 58699,
+   "rating": 9.0,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_897879759",
+   "img": null
+  },
+  {
+   "name": "호텔센트럴베이",
+   "price": 101389,
+   "rating": 8.9,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1479586940",
+   "img": null
+  },
+  {
+   "name": "애프터챕터호텔",
+   "price": 78710,
+   "rating": 8.4,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1758812577",
+   "img": "https://ldb-phinf.pstatic.net/20261027_233/1793039538364mgX6y_JPEG/expedia_group-1071616743-141282895-407447.jpg"
+  },
+  {
+   "name": "오션 더 포인트 호텔",
+   "price": 45358,
+   "rating": 8.3,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1036986032",
+   "img": "https://ldb-phinf.pstatic.net/20250829_145/1756461535654eqyqI_JPEG/onda_me-5560368-55077c-286337.jpg"
+  },
+  {
+   "name": "호텔 게스후 광안",
+   "price": 133406,
+   "rating": null,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2068374653",
+   "img": "https://ldb-phinf.pstatic.net/20251125_242/1764012703259w77gL_JPEG/d576ebbd73d11aeb.jpg"
+  },
+  {
+   "name": "샌드스테이",
+   "price": 93384,
+   "rating": 7.7,
+   "stars": null,
+   "area": "부산 수영구",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1128178183",
+   "img": null
+  },
+  {
+   "name": "하운드호텔 부산 광안",
+   "price": 85380,
+   "rating": 8.6,
+   "stars": null,
+   "area": "부산 광안리",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_13276047",
+   "img": null
+  }
+ ],
+ "haeundae": [
+  {
+   "name": "그랜드 조선 부산",
+   "price": 210782,
+   "rating": 9.3,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1016404332",
+   "img": "https://ldb-phinf.pstatic.net/20260127_256/1769454347952KAvmQ_JPEG/expedia_group-1070194613-160578846-709047.jpg"
+  },
+  {
+   "name": "파라다이스 호텔 부산",
+   "price": 256140,
+   "rating": 9.3,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11576700",
+   "img": "https://ldb-phinf.pstatic.net/20250715_124/175252114889355XEL_JPEG/c6094d2d82f9a650.jpg"
+  },
+  {
+   "name": "시그니엘 부산",
+   "price": 297496,
+   "rating": 9.4,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1857519376",
+   "img": null
+  },
+  {
+   "name": "한화리조트 해운대",
+   "price": 105391,
+   "rating": 8.9,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11627525",
+   "img": "https://ldb-phinf.pstatic.net/20240719_221/1721360285284pUEW1_JPEG/expediav2-404032-1ebf46-227455.jpg"
+  },
+  {
+   "name": "신라스테이 해운대",
+   "price": 130738,
+   "rating": 8.6,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_791821570",
+   "img": "https://ldb-phinf.pstatic.net/20240830_229/1724963508092Aee5C_JPEG/ice-171593036-63371332_3XL-444558.jpg"
+  },
+  {
+   "name": "팔레드시즈",
+   "price": 84046,
+   "rating": 8.9,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_12936086",
+   "img": "https://ldb-phinf.pstatic.net/20240719_45/1721368624643qHTDS_JPEG/expediav2-659614-dbcae1-717195.jpg"
+  },
+  {
+   "name": "코오롱 씨클라우드 호텔",
+   "price": 85380,
+   "rating": 8.4,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_12373560",
+   "img": "https://ldb-phinf.pstatic.net/20241214_209/1734123569913xaoaF_JPEG/expedia_group-2976711-e41726-584064.jpg"
+  },
+  {
+   "name": "선셋호텔",
+   "price": 53363,
+   "rating": 8.5,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1583269730",
+   "img": "https://ldb-phinf.pstatic.net/20250429_247/17458692007183btvB_JPEG/5413027f8d54afae.jpg"
+  },
+  {
+   "name": "토요코인 부산해운대2",
+   "price": 70705,
+   "rating": 8.8,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_37491667",
+   "img": "https://ldb-phinf.pstatic.net/20260926_11/1790364380870dkCV0_JPEG/expedia_group-2976716-55126607-070229.jpg"
+  },
+  {
+   "name": "L7 해운대 바이 롯데",
+   "price": 128070,
+   "rating": 8.9,
+   "stars": null,
+   "area": "부산 해운대",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1930623608",
+   "img": "https://ldb-phinf.pstatic.net/20260303_279/1772479110735Hy3PT_JPEG/leonardo-1071165194-2527571-845908.jpg"
+  }
+ ],
+ "sokcho": [
+  {
+   "name": "롯데리조트 속초",
+   "price": 209448,
+   "rating": 9.0,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_512038700",
+   "img": "https://ldb-phinf.pstatic.net/20260703_11/1783020837873sVlCK_JPEG/onda_me-2932705-4074f2-648460.jpg"
+  },
+  {
+   "name": "카시아속초",
+   "price": 188103,
+   "rating": 8.2,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1904120106",
+   "img": "https://ldb-phinf.pstatic.net/20260506_79/1778009925316asJut_JPEG/c92f63a17fbd4092.jpg"
+  },
+  {
+   "name": "한화리조트 설악 쏘라노",
+   "price": 133406,
+   "rating": 8.2,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11627373",
+   "img": "https://ldb-phinf.pstatic.net/20260703_151/17830193579286YN6a_JPEG/onda_me-686171-b4db93-513015.jpg"
+  },
+  {
+   "name": "체스터톤스속초",
+   "price": 66703,
+   "rating": 8.6,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1616363964",
+   "img": "https://ldb-phinf.pstatic.net/20250415_16/1744658058514urjjR_JPEG/68e161710bf5f295.jpg"
+  },
+  {
+   "name": "속초아이파크 스위트호텔",
+   "price": 54697,
+   "rating": 8.7,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1314016805",
+   "img": "https://ldb-phinf.pstatic.net/20250531_26/1748634078113qCFEp_JPEG/10ae0785b3c717ec.jpg"
+  },
+  {
+   "name": "라마다 속초",
+   "price": 82712,
+   "rating": 8.8,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_37942683",
+   "img": "https://ldb-phinf.pstatic.net/20250614_191/1749843765140Nemtm_JPEG/f3a6a2dace985a1e.jpg"
+  },
+  {
+   "name": "속초 마리 비스타",
+   "price": 40022,
+   "rating": 8.4,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1855324608",
+   "img": "https://ldb-phinf.pstatic.net/20250920_31/1758310529860Wc6Gy_JPEG/expedia_group-10545190-156875158-892342.jpg"
+  },
+  {
+   "name": "홈 마리나 속초",
+   "price": 146747,
+   "rating": 8.9,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1719674953",
+   "img": "https://ldb-phinf.pstatic.net/20240820_101/1724124400792MWMF9_JPEG/7f7734cc815ae5e8.jpg"
+  },
+  {
+   "name": "씨크루즈호텔속초",
+   "price": 56031,
+   "rating": 9.0,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1586994430",
+   "img": "https://ldb-phinf.pstatic.net/20260404_158/1775244350897lw3XX_JPEG/expedia_group-3721996-124895894-754382.jpg"
+  },
+  {
+   "name": "켄싱턴호텔 설악",
+   "price": 93384,
+   "rating": 8.7,
+   "stars": null,
+   "area": "속초",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11555552",
+   "img": "https://ldb-phinf.pstatic.net/20240719_74/1721358477242TCwx8_JPEG/expediav2-119520-16a340-816392.jpg"
+  }
+ ],
+ "mokpo": [
+  {
+   "name": "호텔현대 바이 라한 목포",
+   "price": 88048,
+   "rating": 8.4,
+   "stars": null,
+   "area": "전남 영암군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11821660",
+   "img": "https://ldb-phinf.pstatic.net/20261218_258/1797531615102YffRd_JPEG/onda_me-408070-c16196-351226.jpg"
+  },
+  {
+   "name": "아야나호텔",
+   "price": 40022,
+   "rating": 8.8,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1488479479",
+   "img": "https://ldb-phinf.pstatic.net/20250523_167/1747942465253UmUif_JPEG/ce2d2f1910ddd878.jpg"
+  },
+  {
+   "name": "호텔에디션스(오시모)",
+   "price": 88048,
+   "rating": 8.6,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1273280109",
+   "img": "https://ldb-phinf.pstatic.net/20250907_91/17571872547950jNHt_JPEG/f23c7fd37b6609da.jpg"
+  },
+  {
+   "name": "목포오션호텔",
+   "price": 62701,
+   "rating": 7.8,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1581472896",
+   "img": "https://ldb-phinf.pstatic.net/20251108_227/1762543160434IFzIo_JPEG/expedia_group-1070825319-14461046-129064.jpg"
+  },
+  {
+   "name": "샹그리아비치관광호텔",
+   "price": 86714,
+   "rating": 8.6,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11558083",
+   "img": "https://ldb-phinf.pstatic.net/20240719_250/1721361533779yrCHk_JPEG/expedia_group-657180-fa6000-833403.jpg"
+  },
+  {
+   "name": "신안비치호텔",
+   "price": 69371,
+   "rating": null,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11555606",
+   "img": null
+  },
+  {
+   "name": "호텔 이음 목포",
+   "price": 58699,
+   "rating": 9.2,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2086836313",
+   "img": "https://ldb-phinf.pstatic.net/20260915_62/1789414685379mkcde_JPEG/expedia_group-11699162-252204121-495546.jpg"
+  },
+  {
+   "name": "프롬에이치 헤리티지 호텔 목포 평화광장점",
+   "price": 50694,
+   "rating": 8.8,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1383250384",
+   "img": "https://ldb-phinf.pstatic.net/20260703_176/1783021397890BoMuX_JPEG/onda_me-1071256098-8154cd-208840.jpg"
+  },
+  {
+   "name": "브라운도트호텔 목포평화광장점",
+   "price": 54697,
+   "rating": 8.3,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1274037469",
+   "img": "https://ldb-phinf.pstatic.net/20261222_215/1797877385980yaqt5_JPEG/onda_me-9049974-b99860-212958.jpg"
+  },
+  {
+   "name": "VIP호텔",
+   "price": 29349,
+   "rating": 8.4,
+   "stars": null,
+   "area": "목포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_545359631",
+   "img": "https://ldb-phinf.pstatic.net/20241203_103/1733173764608f0M7x_JPEG/4fd7e95717acc219.jpg"
+  }
+ ],
+ "yeosu": [
+  {
+   "name": "소노캄 여수",
+   "price": 188103,
+   "rating": 9.1,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1906617930",
+   "img": "https://ldb-phinf.pstatic.net/20261027_155/17930391784492AUNa_JPEG/expedia_group-500461-6272c1-215897.jpg"
+  },
+  {
+   "name": "신라스테이 여수",
+   "price": 82712,
+   "rating": 9.1,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1865301607",
+   "img": "https://ldb-phinf.pstatic.net/20250904_63/175692801603354Whg_JPEG/expedia_group-1070528015-150589677-294830.jpg"
+  },
+  {
+   "name": "히든베이호텔",
+   "price": 90716,
+   "rating": 8.9,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_21436375",
+   "img": "https://ldb-phinf.pstatic.net/20260703_239/17830193344709UIfL_JPEG/onda_me-500422-2b8d75-376413.jpg"
+  },
+  {
+   "name": "여수 베네치아 호텔",
+   "price": 68037,
+   "rating": 9.1,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1458535515",
+   "img": "https://ldb-phinf.pstatic.net/20261027_44/1793039686533JB5vx_JPEG/onda_me-4206806-3277f4-061708.jpg"
+  },
+  {
+   "name": "유탑 마리나 호텔",
+   "price": 73373,
+   "rating": 8.8,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1562265281",
+   "img": "https://ldb-phinf.pstatic.net/20260403_57/1775158095428mo1zp_JPEG/onda_me-5269182-64ed6f-182864.jpg"
+  },
+  {
+   "name": "라마다 프라자 바이 윈덤 여수",
+   "price": 58699,
+   "rating": 8.7,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1061917732",
+   "img": "https://ldb-phinf.pstatic.net/20251216_76/1765825589222EVT6k_JPEG/2ed0c62f20698b4e.jpg"
+  },
+  {
+   "name": "호텔 헤이븐",
+   "price": 48026,
+   "rating": 8.8,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1485326857",
+   "img": "https://ldb-phinf.pstatic.net/20260127_232/1769454243574oiTDv_JPEG/expedia_group-3843796-2021e1-500333.jpg"
+  },
+  {
+   "name": "한화호텔앤드리조트 여수 벨메르",
+   "price": 132072,
+   "rating": 9.0,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1572103329",
+   "img": "https://ldb-phinf.pstatic.net/20260228_192/1772220503419JmQbE_JPEG/expedia_group-6889907-148053884-951007.jpg"
+  },
+  {
+   "name": "호텔 JCS 여수",
+   "price": 112061,
+   "rating": 8.6,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_977919307",
+   "img": "https://ldb-phinf.pstatic.net/20250617_199/1750102918440s1sSi_JPEG/9de169f9f62938c1.jpg"
+  },
+  {
+   "name": "더호텔수",
+   "price": 40022,
+   "rating": 8.7,
+   "stars": null,
+   "area": "여수",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_38473752",
+   "img": "https://ldb-phinf.pstatic.net/20251018_181/1760730875955zP6vG_JPEG/12a4440982d64d26.jpg"
+  }
+ ],
+ "jeju": [
+  {
+   "name": "제주신라호텔",
+   "price": 273483,
+   "rating": 9.5,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11583210",
+   "img": "https://ldb-phinf.pstatic.net/20260303_215/1772479107112KYxtC_JPEG/leonardo-86274-2497418-642075.jpg"
+  },
+  {
+   "name": "파르나스 호텔 제주",
+   "price": 265478,
+   "rating": 9.4,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1995490141",
+   "img": "https://ldb-phinf.pstatic.net/20250904_260/1756928023781xomkO_JPEG/expedia_group-1070436092-256378380-523186.jpg"
+  },
+  {
+   "name": "그랜드 하얏트 제주",
+   "price": 286823,
+   "rating": 9.1,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1919264399",
+   "img": "https://ldb-phinf.pstatic.net/20250211_10/1739222089333dWGvP_JPEG/3e1f17ccac14e962.jpg"
+  },
+  {
+   "name": "신화관 제주신화월드",
+   "price": 128070,
+   "rating": 8.9,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1101198197",
+   "img": "https://ldb-phinf.pstatic.net/20260403_211/1775157990175owLyR_JPEG/onda_me-5330166-c9ccec-905648.jpg"
+  },
+  {
+   "name": "제주부영호텔",
+   "price": 89382,
+   "rating": 9.2,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_36951477",
+   "img": "https://ldb-phinf.pstatic.net/20260703_5/17830199019443ipTx_JPEG/onda_me-2421025-f11a2d-512364.jpg"
+  },
+  {
+   "name": "메종 글래드 제주",
+   "price": 114729,
+   "rating": 8.8,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11659012",
+   "img": "https://ldb-phinf.pstatic.net/20260403_175/1775157688001qci5K_JPEG/onda_me-76533-c62b31-088299.jpg"
+  },
+  {
+   "name": "신라스테이 제주",
+   "price": 113395,
+   "rating": 8.9,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_36183644",
+   "img": "https://ldb-phinf.pstatic.net/20260703_29/1783019846360Q0V1l_JPEG/onda_me-2259231-7fce54-724667.jpg"
+  },
+  {
+   "name": "호텔골든데이지 서귀포오션",
+   "price": 40022,
+   "rating": 8.5,
+   "stars": null,
+   "area": "제주 서귀포",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_38507899",
+   "img": "https://ldb-phinf.pstatic.net/20260926_195/17903643499788VlqO_JPEG/expedia_group-880380-143830106-918671.jpg"
+  },
+  {
+   "name": "호텔 더본 제주",
+   "price": 90716,
+   "rating": 9.2,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_37899283",
+   "img": "https://ldb-phinf.pstatic.net/20260703_170/17830209086892487B_JPEG/onda_me-2976714-f23260-537328.jpg"
+  },
+  {
+   "name": "호텔 휘슬락 제주",
+   "price": 69371,
+   "rating": 8.5,
+   "stars": null,
+   "area": "제주",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_205877782",
+   "img": "https://ldb-phinf.pstatic.net/20260703_51/1783019831356xhcyp_JPEG/onda_me-2733832-a670de-862006.jpg"
+  }
+ ],
+ "daebudo": [
+  {
+   "name": "더헤븐 리조트",
+   "price": 448245,
+   "rating": 8.6,
+   "stars": 5,
+   "area": "안산 대부도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1045284999",
+   "img": "https://ldb-phinf.pstatic.net/20250129_36/1738098447039SbmdT_JPEG/expediav2-1070648309-ce4874-617153.jpg"
+  },
+  {
+   "name": "어반아일랜드",
+   "price": 94718,
+   "rating": 8.7,
+   "stars": 2,
+   "area": "안산",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2005006273",
+   "img": "https://ldb-phinf.pstatic.net/20261218_91/1797531678368qiUCH_JPEG/onda_me-1070710102-23ac60-298898.jpg"
+  },
+  {
+   "name": "대부도관광호텔마리나",
+   "price": 80044,
+   "rating": 8.0,
+   "stars": 2,
+   "area": "안산 대부도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_20129886",
+   "img": "https://ldb-phinf.pstatic.net/20240719_134/1721368377415Pukzt_JPEG/expedia_group-3500520-e4f54d-218685.jpg"
+  },
+  {
+   "name": "골든선셋빌리지",
+   "price": 88048,
+   "rating": null,
+   "stars": 2,
+   "area": "안산",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2080633551",
+   "img": null
+  },
+  {
+   "name": "어스20",
+   "price": 78710,
+   "rating": 9.5,
+   "stars": null,
+   "area": "안산",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1158697349",
+   "img": null
+  },
+  {
+   "name": "대부도 화이트아일랜드",
+   "price": 110727,
+   "rating": null,
+   "stars": 3,
+   "area": "안산 대부도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11590980",
+   "img": "https://ldb-phinf.pstatic.net/20260721_297/1784575952283afAqP_JPEG/expedia_group-4744442-63175116-572857.jpg"
+  },
+  {
+   "name": "호텔 스퀘어 안산",
+   "price": 86714,
+   "rating": 8.5,
+   "stars": 4,
+   "area": "안산",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_38448581",
+   "img": "https://ldb-phinf.pstatic.net/20250402_263/1743539505701JGxrk_JPEG/expedia_group-808544-196948800-125156.jpg"
+  },
+  {
+   "name": "하운드 호텔 반달섬",
+   "price": 90716,
+   "rating": 9.0,
+   "stars": null,
+   "area": "안산",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1132998041",
+   "img": "https://ldb-phinf.pstatic.net/20250205_120/1738703845172RinaX_JPEG/expedia_group-1071867063-88766593-041259.jpg"
+  },
+  {
+   "name": "엠블던호텔",
+   "price": 98721,
+   "rating": 8.9,
+   "stars": 3,
+   "area": "안산",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1778523658",
+   "img": "https://ldb-phinf.pstatic.net/20240719_34/1721366736635bRvDV_JPEG/expedia_group-2870663-ccdebb-556011.jpg"
+  },
+  {
+   "name": "브라운도트호텔 안산고잔점",
+   "price": 56031,
+   "rating": 8.1,
+   "stars": 3,
+   "area": "경기 안산시",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1761330792",
+   "img": null
+  }
+ ],
+ "sihwa": [
+  {
+   "name": "웨이브엠호텔 이스트",
+   "price": 116063,
+   "rating": 8.4,
+   "stars": 4,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1801642640",
+   "img": "https://ldb-phinf.pstatic.net/20241217_61/1734383089171eDi3l_PNG/eb85478a2c57c291.png"
+  },
+  {
+   "name": "웨이브엠호텔 웨스트",
+   "price": 113395,
+   "rating": 7.8,
+   "stars": 4,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1344120142",
+   "img": "https://ldb-phinf.pstatic.net/20240719_218/1721388279600Pfec0_JPEG/expedia_group-1071139327-ed51a6-699572.jpg"
+  },
+  {
+   "name": "르컬렉티브 시흥웨이브파크",
+   "price": 60033,
+   "rating": 7.7,
+   "stars": 4,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1067024963",
+   "img": "https://ldb-phinf.pstatic.net/20250829_99/1756461577571NDHRB_JPEG/expedia_group-9915425-47b550-297290.jpg"
+  },
+  {
+   "name": "호텔 코스타 거북섬",
+   "price": 56031,
+   "rating": 9.0,
+   "stars": 4,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2034356408",
+   "img": "https://ldb-phinf.pstatic.net/20260701_90/1782847624326Gy6mX_JPEG/f35e3454833e8d48.jpg"
+  },
+  {
+   "name": "호텔 시엘로",
+   "price": 48026,
+   "rating": 7.7,
+   "stars": 3,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1098241039",
+   "img": "https://ldb-phinf.pstatic.net/20260703_19/1783021820807fBJoT_JPEG/onda_me-9076797-a85490-886866.jpg"
+  },
+  {
+   "name": "하운드호텔 거북섬",
+   "price": 45358,
+   "rating": null,
+   "stars": 2,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1287159685",
+   "img": null
+  },
+  {
+   "name": "씨하이호텔",
+   "price": 58699,
+   "rating": 9.2,
+   "stars": 2,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1634639105",
+   "img": null
+  },
+  {
+   "name": "호텔지뜨 시흥점",
+   "price": 41356,
+   "rating": 8.6,
+   "stars": 3,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1004139185",
+   "img": "https://ldb-phinf.pstatic.net/20240719_96/1721370410935BH3NE_JPEG/expediav2-1070751845-715e52-640519.jpg"
+  },
+  {
+   "name": "어반스테이 시흥거북섬",
+   "price": 61367,
+   "rating": 8.4,
+   "stars": null,
+   "area": "경기 시흥시",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1614680810",
+   "img": "https://ldb-phinf.pstatic.net/20241015_67/1728940721929bfWBW_JPEG/expedia_group-10374769-148277541-284773.jpg"
+  },
+  {
+   "name": "브라운도트호텔 거북섬점",
+   "price": 49360,
+   "rating": null,
+   "stars": 3,
+   "area": "시흥",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1976321970",
+   "img": "https://ldb-phinf.pstatic.net/20261027_43/17930395395317IHtv_JPEG/expedia_group-9181801-17795352-441404.jpg"
+  }
+ ],
+ "jebudo": [
+  {
+   "name": "호텔제부도",
+   "price": 42690,
+   "rating": null,
+   "stars": 3,
+   "area": "화성 제부도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1857657397",
+   "img": null
+  },
+  {
+   "name": "롤링힐스 호텔",
+   "price": 158753,
+   "rating": 9.0,
+   "stars": 4,
+   "area": "화성",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_13334947",
+   "img": "https://ldb-phinf.pstatic.net/20251212_76/1765481277992M1aLx_JPEG/ba931a6fe76f64be.jpg"
+  },
+  {
+   "name": "라비돌 호텔",
+   "price": 104057,
+   "rating": 7.9,
+   "stars": null,
+   "area": "화성",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11615408",
+   "img": "https://ldb-phinf.pstatic.net/20260207_188/1770405705795344XD_PNG/85148c8433f6d0dc.png"
+  },
+  {
+   "name": "신라스테이 동탄",
+   "price": 105391,
+   "rating": 9.0,
+   "stars": 3,
+   "area": "화성",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_33636753",
+   "img": "https://ldb-phinf.pstatic.net/20240830_184/1724963434227HLWAD_JPEG/ice-137409-70307036_3XL-652570.jpg"
+  },
+  {
+   "name": "스타즈호텔프리미어",
+   "price": 77376,
+   "rating": 8.8,
+   "stars": 4,
+   "area": "화성",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_690939672",
+   "img": "https://ldb-phinf.pstatic.net/20260703_228/1783021597017k564i_JPEG/onda_me-6600337-843ce1-655656.jpg"
+  },
+  {
+   "name": "호텔 푸르미르",
+   "price": 85380,
+   "rating": 8.7,
+   "stars": 4,
+   "area": "화성",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_37452344",
+   "img": "https://ldb-phinf.pstatic.net/20240719_250/17213713996244AAvB_JPEG/expedia_group-2502693-2bffab-328900.jpg"
+  },
+  {
+   "name": "프로방스 율암",
+   "price": 60033,
+   "rating": 8.6,
+   "stars": 2,
+   "area": "화성",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1117515151",
+   "img": null
+  },
+  {
+   "name": "호텔보니또",
+   "price": 38688,
+   "rating": 7.0,
+   "stars": 3,
+   "area": "화성",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1131688964",
+   "img": null
+  },
+  {
+   "name": "라마다동탄호텔",
+   "price": 85380,
+   "rating": 8.5,
+   "stars": 4,
+   "area": "화성 동탄",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_12976461",
+   "img": "https://ldb-phinf.pstatic.net/20240719_281/1721358267843MSLUp_JPEG/expedia_group-207297-2d131c34-940125.jpg"
+  },
+  {
+   "name": "스테이 모어 레지던스 동탄",
+   "price": 94718,
+   "rating": null,
+   "stars": 4,
+   "area": "화성 동탄",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2082815772",
+   "img": "https://ldb-phinf.pstatic.net/20260721_245/1784576106825xa6v1_JPEG/expedia_group-11329432-181609655-087523.jpg"
+  }
+ ],
+ "anmyeondo": [
+  {
+   "name": "아일랜드 리솜",
+   "price": 230793,
+   "rating": 8.0,
+   "stars": 4,
+   "area": "충남 태안군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11628387",
+   "img": "https://ldb-phinf.pstatic.net/20260703_126/1783021466709LT0XX_JPEG/onda_me-3853400-7a6758-294306.jpg"
+  },
+  {
+   "name": "복고바다",
+   "price": 169426,
+   "rating": null,
+   "stars": 2,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1320248483",
+   "img": "https://ldb-phinf.pstatic.net/20261022_43/1792607324749Cd6YP_JPEG/onda_me-1073274832-1ef074-574897.jpg"
+  },
+  {
+   "name": "안면도 두바다찬솔",
+   "price": 53363,
+   "rating": 9.2,
+   "stars": 3,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11820847",
+   "img": null
+  },
+  {
+   "name": "378빌리지",
+   "price": 108059,
+   "rating": null,
+   "stars": 3,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1026143608",
+   "img": null
+  },
+  {
+   "name": "오아텐풀빌라",
+   "price": 165424,
+   "rating": null,
+   "stars": 2,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1242991144",
+   "img": "https://ldb-phinf.pstatic.net/20260804_243/17857856504594lSte_JPEG/onda_me-1071416062-dda6fd-154607.jpg"
+  },
+  {
+   "name": "마리모",
+   "price": 40022,
+   "rating": 8.9,
+   "stars": 2,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1685052664",
+   "img": "https://ldb-phinf.pstatic.net/20251003_44/1759435338991G0K42_JPEG/onda_me-3413855-ad717d-502089.jpg"
+  },
+  {
+   "name": "호텔 오션비치",
+   "price": 40022,
+   "rating": 7.8,
+   "stars": 2,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_11723701",
+   "img": null
+  },
+  {
+   "name": "아일라리조트",
+   "price": 74708,
+   "rating": null,
+   "stars": 2,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1615169239",
+   "img": null
+  },
+  {
+   "name": "해림원 솔스케이프",
+   "price": 142745,
+   "rating": null,
+   "stars": 2,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1115645011",
+   "img": null
+  },
+  {
+   "name": "스테이가경주",
+   "price": 53363,
+   "rating": null,
+   "stars": 2,
+   "area": "태안 안면도",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1617446705",
+   "img": null
+  }
+ ],
+ "ganghwa": [
+  {
+   "name": "유니아일랜드 더 스파빌",
+   "price": 166758,
+   "rating": 10.0,
+   "stars": 3,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2025264934",
+   "img": "https://ldb-phinf.pstatic.net/20251021_181/1760990420027uqQKd_JPEG/d8049aaad075d3cb.jpg"
+  },
+  {
+   "name": "라르고빌",
+   "price": 124068,
+   "rating": null,
+   "stars": 2,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_13400889",
+   "img": null
+  },
+  {
+   "name": "호텔 에버리치",
+   "price": 97387,
+   "rating": 7.5,
+   "stars": 3,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_34578133",
+   "img": "https://ldb-phinf.pstatic.net/20260703_237/1783019960260jlQQs_JPEG/onda_me-2096337-59de06-915031.jpg"
+  },
+  {
+   "name": "프레시아 관광호텔",
+   "price": 72039,
+   "rating": 7.9,
+   "stars": 2,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_16560410",
+   "img": "https://ldb-phinf.pstatic.net/20260408_182/1775590056749N3IVe_JPEG/expedia_group-7589089-263048084-055059.jpg"
+  },
+  {
+   "name": "엘리야 리조트",
+   "price": 132072,
+   "rating": 8.4,
+   "stars": 3,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1159498087",
+   "img": "https://ldb-phinf.pstatic.net/20261107_250/17939895174334DqSL_JPEG/expedia_group-7339749-128790598-842140.jpg"
+  },
+  {
+   "name": "호텔무무",
+   "price": 162756,
+   "rating": null,
+   "stars": 3,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_66811906",
+   "img": "https://ldb-phinf.pstatic.net/20240824_131/1724445699415Y9AF9_JPEG/onda_me-2734079-1213a6-837417.jpg"
+  },
+  {
+   "name": "가이아",
+   "price": 381542,
+   "rating": 10.0,
+   "stars": 2,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_1241153419",
+   "img": "https://ldb-phinf.pstatic.net/20261027_237/1793039732099iz5FQ_JPEG/onda_me-1072353224-6e7c5c-578619.jpg"
+  },
+  {
+   "name": "호텔더블랙",
+   "price": 60033,
+   "rating": null,
+   "stars": 2,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_2005331978",
+   "img": null
+  },
+  {
+   "name": "천사의아침",
+   "price": 66703,
+   "rating": 8.7,
+   "stars": 3,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_13221939",
+   "img": null
+  },
+  {
+   "name": "917호텔",
+   "price": 32018,
+   "rating": 9.3,
+   "stars": 3,
+   "area": "인천 강화군",
+   "url": "https://hotels.naver.com/accommodation/affiliates/brandconnect?product=1_16565186",
+   "img": null
+  }
+ ]
+}

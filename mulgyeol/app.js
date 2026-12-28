@@ -4712,6 +4712,12 @@ It(isl,()=>{
 });
 bridgeLights(isl,e,'yeongjong',line=>lamps.forEach(args=>line(...args)));
 isl.traverse(o=>{o.frustumCulled=false});
+// 영종대교 상판 차량 양방향 통행 (우측통행, 승선 중에도 보임)
+{const bp=(u,d)=>[85+(u+d)*Math.SQRT1_2,6.33,150+(d-u)*Math.SQRT1_2];
+for(let k=0;k<16;k++){let dir=k%2?1:-1,car=new ft;isl.add(car);It(car,()=>Zf(0,0,.8));car.rotation.y=dir>0?Math.PI/4:-3*Math.PI/4;car.traverse(o=>{o.frustumCulled=false});
+let off=k*16.3+(k%3)*4,sp=11+(k%4)*1.8;
+e.push(t=>{let u=((off+t*sp*dir)%264+264)%264-126;car.position.set(...bp(u,dir*1.15))})}}
+
 const DOCK=[-27,35],PTS=[DOCK,[-42,48],[-52,68],[-30,86],[8,92],[42,84],[58,60],[52,38],[18,28],DOCK];
 function cat(p){let n=PTS.length-1,f=Math.min(.9999,Math.max(0,p))*n,k=Math.floor(f),u=f-k;
  let p0=PTS[Math.max(0,k-1)],p1=PTS[k],p2=PTS[k+1],p3=PTS[Math.min(n,k+2)],out=[0,0];

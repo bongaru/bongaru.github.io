@@ -132,7 +132,7 @@ main:has(dialog[open],#view:active,#details:not([hidden])) #speech{display:none}
  .date button,#clock{font-size:13px;padding:4px}
  #presets button{display:grid;gap:0;font-size:13px;padding:4px}
  #presets small{font-size:11px}
- #speech{font-size:12px}
+ #speech,#shoutBubble{font-size:12px}
 }
 @media(max-width:510px){
  .brand{font-size:0;gap:2px}.brand:after{display:none}
@@ -485,8 +485,8 @@ body.mgScroll :is(#mgMuseumBtn,#mgCruiseBadge,#speech,#shoutBubble){visibility:h
 #mgShout svg{width:24px;height:24px;filter:drop-shadow(0 1px 2px #e8439355)}
 #mgShout:hover{transform:translateY(-1px) scale(1.05);box-shadow:0 9px 24px #e8439355,0 3px 8px #0a36442e}#mgShout:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){#mgShout{transition:none}}
 @media(max-width:670px),(max-height:540px){#mgShout{width:38px;height:38px}#mgShout svg{width:21px;height:21px}}
-#shoutBubble{position:fixed;left:50%;top:40%;transform:translate(-50%,-118%);white-space:nowrap;z-index:40;background:#fff;color:#19334e;padding:6px 10px;border-radius:13px;font-size:12.5px;font-weight:700;box-shadow:0 6px 20px #00273c33;pointer-events:none}
-#shoutBubble:after{content:"";position:absolute;bottom:-6px;left:50%;margin-left:-6px;border-width:7px 6px 0;border-color:#fff transparent transparent;border-style:solid}
+#shoutBubble{position:fixed;left:50%;top:40%;transform:translate(-50%,-118%);white-space:nowrap;z-index:40;background:white;color:#19334e;padding:5px 9px;border-radius:11px;font-size:13px;font-weight:680;box-shadow:0 3px 8px #00273c32;pointer-events:none}
+#shoutBubble:after{content:"";position:absolute;bottom:-5px;left:calc(50% - 5px);border-width:6px 5px 0;border-color:white transparent transparent;border-style:solid}
 #shoutBubble.pop{animation:shoutPop .35s ease}
 @keyframes shoutPop{from{transform:translate(-50%,-118%) scale(.7);opacity:0}to{transform:translate(-50%,-118%) scale(1);opacity:1}}
 #shoutDlg{position:fixed;inset:0;z-index:60;background:rgba(10,35,55,.45);display:grid;place-items:end center}

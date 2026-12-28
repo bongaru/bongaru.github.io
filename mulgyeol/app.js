@@ -7253,14 +7253,14 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
 (function(){try{
  var coast=(document.querySelector("[data-coast]")||{}).dataset?.coast;
  if(coast!=="incheon")return;
- var VR="https://www.inmm.or.kr/page/ko/selectPage.do?menuSeq=3594&pageSeq=3709";
+ var VR=[["그리스, 바다가 빚은 위대한 문명","https://my.matterport.com/show/?m=1LDuGCPy944"],["개관기념 기증특별전 순항","https://my.matterport.com/show/?m=7B814SwJMca"],["바다 너머 세상을 본 조선 상인 표류인 문순득","https://my.matterport.com/show/?m=vDKV6aAHUC3"],["고래와 인간","https://my.matterport.com/show/?m=RzbmSCy2RWN"]];
  var style=document.createElement("style");
- style.textContent="#mgMuseumBtn{position:fixed;left:10px;top:34%;z-index:25;border:0;border-radius:999px;padding:8px 12px;background:rgba(10,47,71,.88);color:#fff;font:700 13px Pretendard,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}"
+ style.textContent="#mgMuseumBtn{position:fixed;left:0;top:0;transform:translate(-50%,-100%);visibility:hidden;white-space:nowrap;z-index:25;border:0;border-radius:999px;padding:8px 12px;background:rgba(10,47,71,.88);color:#fff;font:700 13px Pretendard,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}"
  +"#mgMuseumCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow:auto;background:#fff;border-radius:20px;padding:20px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:Pretendard,sans-serif;color:#123}"
  +"#mgMuseumCard h2{margin:0 28px 4px 0;font-size:20px}#mgMuseumCard .sub{margin:0 0 14px;color:#567;font-size:13px}"
  +"#mgMuseumCard .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:20px;cursor:pointer;color:#678}"
  +"#mgMuseumCard .hall{display:flex;gap:10px;padding:10px 0;border-top:1px solid #e6eef3}#mgMuseumCard .hall b{font-size:14px}#mgMuseumCard .hall p{margin:2px 0 0;font-size:12.5px;color:#567;line-height:1.45}"
- +"#mgMuseumCard .vr{display:block;text-align:center;background:#0a6ebd;color:#fff;text-decoration:none;font-weight:800;font-size:15px;border-radius:14px;padding:14px;margin:14px 0 6px}"
+ +"#mgMuseumCard .vr{display:block;background:#0a6ebd;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:12px;padding:11px 13px;margin:8px 0 0}#mgMuseumCard .vrt{margin:16px 0 2px;font-size:14px;font-weight:800}"
  +"#mgMuseumCard .note{font-size:11.5px;color:#789;line-height:1.5;margin:6px 0 0}#mgMuseumCard .info{font-size:13px;line-height:1.6;background:#f2f8fb;border-radius:12px;padding:10px 12px;margin-top:12px}";
  document.head.appendChild(style);
  var b=document.createElement("button");b.id="mgMuseumBtn";b.textContent="🏛️ 해양박물관";
@@ -7272,13 +7272,35 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
   +'<div class="hall"><span>⚓</span><div><b>상설전시 3실</b><p>해양교류사 · 해양·항만 · 해양문화 전시실</p></div></div>'
   +'<div class="hall"><span>🧒</span><div><b>어린이박물관</b><p>아이들이 배를 몰아보며 노는 체험 공간 (예약제)</p></div></div>'
   +'<div class="hall"><span>🎬</span><div><b>디지털 실감영상실</b><p>270° 대형 화면으로 보는 바다 이야기</p></div></div>'
-  +'<a class="vr" href="'+VR+'" target="_blank" rel="noopener">🥽 공식 VR 전시 체험하기</a>'
-  +'<p class="note">실제 전시 VR은 박물관 공식 홈페이지에서 열려요. 디지털박물관 메뉴에서 VR·온라인 전시를 골라보세요.</p>'
+  +'<p class="vrt">🥽 공식 VR 전시 체험</p>'
+  +VR.map(function(v){return '<a class="vr" href="'+v[1]+'" target="_blank" rel="noopener">'+v[0]+' →</a>'}).join('')
+  +'<p class="note">박물관 공식 VR 전시로 바로 연결돼요.</p>'
   +'<div class="info">관람료 <b>무료</b> · 화~일 10:00~18:00 (입장 마감 17:30)<br>휴관 매주 월요일 · 1월 1일 · 설·추석 당일</div>';
   document.body.appendChild(c);
   c.querySelector(".x").onclick=function(){c.remove()};
  }
  b.onclick=open;document.body.appendChild(b);
+ /* 버튼을 박물관 건물(지붕 위)에 3D 고정: 카메라 이동·회전·줌을 따라가고 화면 밖이면 숨김 */
+ var A={x:-52,y:14.6,z:-21};
+ (function frame(){
+  requestAnimationFrame(frame);
+  var cam=window.__mgCam;if(!cam){b.style.visibility="hidden";return}
+  cam.updateMatrixWorld();
+  var e=cam.matrixWorldInverse.elements,pr=cam.projectionMatrix.elements;
+  var vx=e[0]*A.x+e[4]*A.y+e[8]*A.z+e[12],vy=e[1]*A.x+e[5]*A.y+e[9]*A.z+e[13],
+      vz=e[2]*A.x+e[6]*A.y+e[10]*A.z+e[14],vw=e[3]*A.x+e[7]*A.y+e[11]*A.z+e[15];
+  var cx=pr[0]*vx+pr[4]*vy+pr[8]*vz+pr[12]*vw,cy=pr[1]*vx+pr[5]*vy+pr[9]*vz+pr[13]*vw,
+      cw=pr[3]*vx+pr[7]*vy+pr[11]*vz+pr[15]*vw;
+  if(!cw||vz>0){b.style.visibility="hidden";return}
+  var nx=cx/cw,ny=cy/cw;
+  if(Math.abs(nx)>.97||ny>.95||ny<-.97){b.style.visibility="hidden";return}
+  b.style.left=((nx+1)/2*innerWidth)+"px";
+  b.style.top=((1-ny)/2*innerHeight)+"px";
+  b.style.visibility="visible";
+  var panel=document.querySelector("#panel");
+  if(panel){var r=b.getBoundingClientRect(),pr2=panel.getBoundingClientRect();
+   if(r.left<pr2.right&&r.right>pr2.left&&r.top<pr2.bottom&&r.bottom>pr2.top)b.style.visibility="hidden";}
+ })();
  if(new URLSearchParams(location.search).get("museum")==="1")setTimeout(open,800);
 }catch(e){}})();
 

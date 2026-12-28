@@ -6065,11 +6065,11 @@ Me(),window.addEventListener("resize",Me),typeof ResizeObserver<"u"&&new ResizeO
  const dock=document.createElement("div");
  dock.id="mapShortcuts";
  const home=document.createElement("button");
- home.id="resetCoast";home.type="button";home.className="glass";
+ home.id="resetCoast";home.type="button";home.className="icon glass";
  home.title="처음 시점으로 돌아가기";home.setAttribute("aria-label",home.title);
- home.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/><circle cx="12.4" cy="12.7" r="2.7" fill="#2da6aa" stroke="none"/></svg><span>원점</span>';
+ home.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/><circle cx="12.4" cy="12.7" r="2.7" fill="#2da6aa" stroke="none"/></svg>';
  home.onclick=()=>{if(window.__mgCruiseStart||window.__coastWatch||park?.playing)return;_();_i(false)};
- dock.appendChild(home);
+ document.getElementById("spots").after(home);
  const webcam=document.getElementById("webcamBtn");
  if(webcam)dock.appendChild(webcam);
  document.getElementById("menus").appendChild(dock);
@@ -6108,7 +6108,7 @@ function K(z){requestAnimationFrame(K);let se=Math.min(.12,(z-Ae)/1e3);if(se<.01
  const phi=o.getPolarAngle();
  const manual=!x&&!E.active&&!window.__coastWatch&&phi>1.12;
  const open=manual&&phi>1.29;
- dock.hidden=!!(riding||window.__coastWatch||park?.playing);
+ home.hidden=dock.hidden=!!(riding||window.__coastWatch||park?.playing);
  if(open!==skyActive){
   skyActive=open;document.body.classList.toggle('skyOrbit',open);
   skyBar.hidden=!open;
@@ -7935,7 +7935,7 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
    el.style.top=Math.round(area.top+(1-ny)/2*area.height)+"px";
   }
   /* LED 전광판(시설 간판)과 겹치는 명소 핀은 숨기고, 숙소 카드 아래로도 들어가지 않게 숨김 */
-  const blockers=["#spots","#facBtn","#masianBtn","#sokchoBtn","#nolCard","#panel"].map(q=>document.querySelector(q)).filter(e=>e&&!e.hidden&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
+  const blockers=["#spots","#resetCoast","#facBtn","#masianBtn","#sokchoBtn","#nolCard","#panel"].map(q=>document.querySelector(q)).filter(e=>e&&!e.hidden&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
   let used=0;
   const limit=Math.max(3,Math.floor(innerWidth/175*Math.min(2,cam.zoom)));
   for(const{el,p}of [...pinEls].sort((a,b)=>Number(b.p===selected)-Number(a.p===selected))){

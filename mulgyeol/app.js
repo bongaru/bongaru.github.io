@@ -4436,7 +4436,7 @@ function littleStories(root,updates,key){
  // Pairs share a clock so that a pose, the shutter and a wave happen in sequence.
  const tidal=['ganghwa','daebudo','masian','anmyeondo','jebudo'].includes(key);
  const pier=key==='incheon',ball=['busan','haeundae','sokcho'].includes(key);
- const [x,y,z]=pier?[22,.14,6.85]:ball?[-14,.04,3.4]:tidal?[-19,.02,-1.85]:[4,0,-1.46];
+ const [x,y,z]=pier?[22,.14,6.85]:ball?[-14,.04,3.4]:tidal?[-15,regionalFlat(key)(-15,12),12]:[4,0,-1.46];
  const party=new ft;root.add(party);party.position.set(x,y,z);if(pier)party.rotation.y=1.57;
  const people=[],skin=0xe3a87b;
  for(let j=0;j<2;j++){
@@ -4465,7 +4465,8 @@ function littleStories(root,updates,key){
  else if(tidal){ha(0xff6232,0,.31,0,.43,.32,.61);jn(0xfff9d6,0,.63,0,.44,.05,st/2);ae(We,0x724332,0,.62,0,.34,.07,.34)}
  else ae(We,0xfffce5,-1.4,1.95,-.18,.21,.21,.21)
  });
- updates.push(t=>{
+ updates.push((t,sea)=>{
+ if(tidal)party.visible=sea===undefined||sea<y+.3;
  let q=(t+key.length)%19;
  let ease=(a,b)=>{let v=Math.min(1,Math.max(0,(q-a)/(b-a)));return v*v*(3-2*v)};
  let hold=ease(1,3)-ease(8,10),greet=ease(11,12)-ease(15,16);
@@ -6927,6 +6928,7 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
    el.setAttribute("aria-label","월미짱랜드 입장하기");
    el.querySelector(".mgPinLabel").innerHTML="월미짱랜드 <b>입장하기</b>";
   }
+  el.addEventListener("pointerdown",()=>{pinPressed=true});
   el.addEventListener("click",()=>select(p));
   layer.append(el);return{el,p};
  });
@@ -6977,10 +6979,12 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
  }));
  document.body.append(layer,btn,list,card);
  /* 3D 좌표 -> 화면 좌표 투영 (한마디 말풍선과 같은 방식) */
- let lastCamKey="";
+ let lastCamKey="",pinPressed=false;
+ addEventListener("pointerup",()=>{pinPressed=false},true);
+ addEventListener("pointercancel",()=>{pinPressed=false},true);
  function frame(){
   requestAnimationFrame(frame);
-  if(!visible)return;
+  if(!visible||pinPressed)return;
   const cam=window.__mgCam;if(!cam)return;
   cam.updateMatrixWorld();
   const camKey=cam.matrixWorldInverse.elements.join(",")+innerWidth+"x"+innerHeight;
@@ -6998,8 +7002,8 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
    if(Math.abs(nx)>.97||ny>.93||ny<-.97){el.style.visibility="hidden";continue}
    el.style.visibility="visible";
    const area=document.getElementById('view').getBoundingClientRect();
-   el.style.left=(area.left+(nx+1)/2*area.width)+"px";
-   el.style.top=(area.top+(1-ny)/2*area.height)+"px";
+   el.style.left=Math.round(area.left+(nx+1)/2*area.width)+"px";
+   el.style.top=Math.round(area.top+(1-ny)/2*area.height)+"px";
   }
   /* LED 전광판(시설 간판)과 겹치는 명소 핀은 숨기고, 숙소 카드 아래로도 들어가지 않게 숨김 */
   const blockers=["#spots","#facBtn","#masianBtn","#sokchoBtn","#nolCard","#panel"].map(q=>document.querySelector(q)).filter(e=>e&&!e.hidden&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
@@ -7008,12 +7012,19 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
    el.style.removeProperty('--lift');
    const r=el.getBoundingClientRect();
    const fits=t=>t.left>=4&&t.right<=innerWidth-4&&t.top>=4&&t.bottom<=innerHeight-4&&!blockers.some(b=>t.left<b.right&&t.right>b.left&&t.top<b.bottom&&t.bottom>b.top);
-   if(fits(r)){blockers.push(r);continue}
+   const cur=el._lift||0,now=performance.now();
+   if(cur&&fits(new DOMRect(r.x,r.y-cur,r.width,r.height))&&!(fits(r)&&now-(el._liftAt||0)>1500)){
+    el.style.setProperty('--lift',cur+'px');
+    blockers.push(new DOMRect(r.x,r.y-cur,r.width,r.height));continue
+   }
+   if(fits(r)){el._lift=0;blockers.push(r);continue}
    const lift=[24,44,64,84].find(d=>fits(new DOMRect(r.x,r.y-d,r.width,r.height)));
    if(lift){
+    if(lift!==cur)el._liftAt=now;
+    el._lift=lift;
     el.style.setProperty('--lift',lift+'px');
     blockers.push(new DOMRect(r.x,r.y-lift,r.width,r.height))
-   }else el.style.visibility="hidden";
+   }else{el._lift=0;el.style.visibility="hidden"}
   }
  }
  frame();

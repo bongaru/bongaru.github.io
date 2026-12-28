@@ -704,3 +704,8 @@ body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#
 #speech,#shoutBubble{z-index:25}
 /* 팝업이 열리면 한마디 말풍선도 사람 대사 말풍선처럼 숨김 */
 body:has(#facCard:not([hidden]),#masianCard:not([hidden]),#sokchoCard:not([hidden]),#mgPinCard:not([hidden]),#weatherInfo[open],#about[open],dialog[open]) #shoutBubble{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+
+/* PC(넓은 화면): 추천카드를 상단 버튼(날씨·벨·정보·전체화면·숨김) 아래로 내려 겹치지 않게. 모바일 top:56px 유지 */
+@media(min-width:671px){#nolCard{top:calc(max(var(--pad),env(safe-area-inset-top)) + 52px)!important}}
+/* 명소 핀: 전역 button:active 축소가 핀 위치 transform을 덮어 클릭 지점이 튀지 않게 */
+.mgPin:active{transform:translate(-50%,-100%)}

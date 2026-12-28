@@ -4396,10 +4396,10 @@ function wolmiCraneStage(){
   }
   geo.setAttribute('position',new dt(p,3));geo.computeVertexNormals();return geo;
  });
- ae(lightShape(folded,6),0xfafcff,x,0,z,1,1,1);
+ ae(lightShape(folded,6),0xfafcff,x,0,z,1,1,1,0,st,0);
  for(let side of [-1,1]){
-  it(0xbcc2c8,x+.5*side,10.79,z-3.93,x+6.66*side,8.05,z,.019);
-  it(0xbcc2c8,x+.52*side,10.82,z+4.29,x+6.66*side,8.05,z,.019);
+  it(0xbcc2c8,x+.5*side,10.79,z+3.93,x+6.66*side,8.05,z,.019);
+  it(0xbcc2c8,x+.52*side,10.82,z-4.29,x+6.66*side,8.05,z,.019);
  }
 }
 function divers(root,updates){
@@ -4668,7 +4668,7 @@ for(let sd of[-1,1])it(0x3c454e,30+sd*1.6,13.2,-16,54+sd*1.6,13.2,36,.05);
 sb("해상케이블카",30,8.6,-13.2,8,"#205693");
 }});
 if(n==="anmyeondo"){let sun=new ft;sun.position.set(-29,2.6,44);i.add(sun);It(sun,()=>{ae(We,0xffb03a,0,0,0,3.2,3.2,3.2)});e.push(()=>{let h=new Date().getHours()+new Date().getMinutes()/60;sun.visible=h>16&&h<18.6;sun.position.y=4.6-(h-16)*1.1})}
-else if(n==="ganghwa"){let boat=new ft;i.add(boat);It(boat,()=>{W(0x2e6f8e,0,.6,0,2.2,1,5.4);W(0xffffff,0,1.6,-.6,1.7,1.1,2);De(0x8a97a5,0,3.4,.8,.09,4)});e.push(t=>{let p=((t*.014)%1+1)%1,q=p<.5?p*2:2-p*2;boat.position.set(-14+40*q,-2.9,34);boat.rotation.y=p<.5?Math.PI/2:-Math.PI/2})}
+else if(n==="ganghwa"){let boat=new ft;i.add(boat);It(boat,()=>{W(0x2e6f8e,0,.6,0,2.2,1,5.4);W(0xffffff,0,1.6,-.6,1.7,1.1,2);De(0x8a97a5,0,3.4,.8,.09,4)});e.push((t,h)=>{let p=((t*.014)%1+1)%1,q=p<.5?p*2:2-p*2,bx=-14+40*q;boat.visible=h>regionalFlat('ganghwa')(bx,58)+.35;boat.position.set(bx,h-.15,58);boat.rotation.y=p<.5?Math.PI/2:-Math.PI/2})}
 else if(n==="daebudo"){for(let k=0;k<3;k++){let b=new ft;b.position.set(42+k*11,9.1,10.75);i.add(b);It(b,()=>{for(let a=0;a<3;a++)it(0xffffff,0,0,0,5.8*Math.cos(a*Yt/3),5.8*Math.sin(a*Yt/3),0,.18)});e.push(t=>b.rotation.z=t*1.15+k*2.1)}}
 else if(n==="jebudo"){for(let k=0;k<3;k++){let c=new ft;i.add(c);It(c,()=>{W(0x2c4a63,0,1.05,0,.16,2.1,.16);W(k%2?0xf5bd27:0xde4232,0,-.5,0,2.1,2,2.1);litBox(1,0xbfd9ea,0,-.15,1.08,1.8,1,.08);litBox(1,0xbfd9ea,0,-.15,-1.08,1.8,1,.08);W(0xffffff,0,.62,0,2.3,.28,2.3)});e.push(t=>{let p=((t*.016+k/3)%1+1)%1,q=p<.5?p*2:2-p*2;c.position.set(30+24*q+(p<.5?-1.6:1.6),11.6,-16+52*q)})}
 // 큰 도로에서 바닷길로 회전 진입하는 차량 (닫히면 큰 도로로 직진)
@@ -6429,10 +6429,10 @@ ground=position;`),l.fragmentShader=`varying vec3 ground;uniform float waterLeve
   const x=-99+(j*77.363)%198,z=14+(j*37.171)%77,y=s(x,z);
   ae(We,j%3===0?0x978673:0xd2b795,x,y+.038,z,.086+j%5*.04,.076,.114)
  }
- for(let l of[-1,1]){W(mi,l*23,-.09,7,2.77,.53,14.5);for(let u=0;u<14;u++)if(W(14922617,l*23,.21,u+.21,2.8,.14,.89),u%2===0)for(let f of[-1,1])De(mi,l*23+f*1.2,-3,u,.12,8)}ki(nm==="masian"?"MASIAN":nm.toUpperCase(),-8,.21,-.55,1.42,ie)}function sihwaBurrows(root,frames,homes,crabs){
+ for(let l of[-1,1]){W(mi,l*23,-.09,7,2.77,.53,14.5);for(let u=0;u<14;u++)if(W(14922617,l*23,.21,u+.21,2.8,.14,.89),u%2===0)for(let f of[-1,1])De(mi,l*23+f*1.2,-3,u,.12,8)}ki(nm==="masian"?"MASIAN":nm.toUpperCase(),-8,.21,-.55,1.42,ie)}function sihwaBurrows(root,frames,homes,crabs,bed=sihwaBed){
  const hides=homes.map(()=>-100);
  for(const [x,z] of homes){
-  const y=sihwaBed(x,z);
+  const y=bed(x,z);
   ae(We,0x987554,x,y+.027,z,.86,.127,.68);
   ae(We,0x493329,x,y+.098,z,.59,.083,.46)
  }
@@ -6449,9 +6449,9 @@ ground=position;`),l.fragmentShader=`varying vec3 ground;uniform float waterLeve
   for(let j=0;j<7;j++){
    const d=(y-a.y)/b.y;x=a.x+d*b.x;z=a.z+d*b.z;
    if(z<0||z>96)return;
-   y=sihwaBed(x,z)
+   y=bed(x,z)
   }
-  if(y<water||z<30*Math.sqrt(Math.max(0,1-((x+14)/44)**2)))return;
+  if(y<water||(bed===sihwaBed&&z<30*Math.sqrt(Math.max(0,1-((x+14)/44)**2))))return;
   homes.forEach(([hx,hz],j)=>{
    const dist=Math.hypot(hx-x,hz-z);
    if(dist<26&&crabs[j].visible&&time-hides[j]>4)hides[j]=time+dist*.012
@@ -6498,7 +6498,7 @@ function sihwaClams(group,frames,ball){
  }
 }
 
-function D2(i,e,t){let n=new ft;n.name="intertidal-crabs",i.add(n);let r=[[-5,11],[1,9],[-11,13],[-8,8],[9,12],[17,14],[-17,17],[14,21],[1,26],[17,32],[-6,36],[3,18],[-15,22],[-27,11],[23,29],[33,18],[-9,28],[26,9]],s=[],a=[],o=[];if(t===sihwaBed)for(let x of [-78,-51,53,79])for(let k=0;k<4;k++)r.push([x+k*3,6+k*6]);for(let[g,m]of r){if(t===sihwaBed)m+=29;let p=new ft,S=.55+J()*.47,_=xt([13518881,14113830,10241584,11617563]);n.add(p),p.scale.setScalar(S),s.push(p),o.push([g,m]),It(p,()=>{ae(We,_,0,.45,0,.63,.33,.48),ae(We,15963475,0,.36,.09,.54,.23,.46);for(let T of[-1,1])it(_,.17*T,.54,.26,.22*T,.82,.32,.058),ae(We,2433305,.22*T,.82,.32,.096,.109,.097),ae(We,ie,.22*T,.85,.4,.031,.039,.032),it(_,T*.42,.39,.17,T*.75,.49,.57,.092),ae(We,16020528,.77*T,.54,.62,.21,.15,.19),ae(We,_,.72*T,.58,.79,.072,.087,.19,0,-T*.42),ae(We,_,.91*T,.59,.79,.078,.086,.2,0,T*.28)});let y=new er(Gt,Jf,16);y.castShadow=!0,y.frustumCulled=!1,p.add(y),a.push(y);for(let T=0;T<16;T++)y.setColorAt(T,new ze(_))}const hides=t===sihwaBed?sihwaBurrows(i,e,o,s):null;
+function D2(i,e,t){let n=new ft;n.name="intertidal-crabs",i.add(n);let r=[[-5,11],[1,9],[-11,13],[-8,8],[9,12],[17,14],[-17,17],[14,21],[1,26],[17,32],[-6,36],[3,18],[-15,22],[-27,11],[23,29],[33,18],[-9,28],[26,9]],s=[],a=[],o=[];if(t===sihwaBed)for(let x of [-78,-51,53,79])for(let k=0;k<4;k++)r.push([x+k*3,6+k*6]);for(let[g,m]of r){if(t===sihwaBed)m+=29;let p=new ft,S=.55+J()*.47,_=xt([13518881,14113830,10241584,11617563]);n.add(p),p.scale.setScalar(S),s.push(p),o.push([g,m]),It(p,()=>{ae(We,_,0,.45,0,.63,.33,.48),ae(We,15963475,0,.36,.09,.54,.23,.46);for(let T of[-1,1])it(_,.17*T,.54,.26,.22*T,.82,.32,.058),ae(We,2433305,.22*T,.82,.32,.096,.109,.097),ae(We,ie,.22*T,.85,.4,.031,.039,.032),it(_,T*.42,.39,.17,T*.75,.49,.57,.092),ae(We,16020528,.77*T,.54,.62,.21,.15,.19),ae(We,_,.72*T,.58,.79,.072,.087,.19,0,-T*.42),ae(We,_,.91*T,.59,.79,.078,.086,.2,0,T*.28)});let y=new er(Gt,Jf,16);y.castShadow=!0,y.frustumCulled=!1,p.add(y),a.push(y);for(let T=0;T<16;T++)y.setColorAt(T,new ze(_))}const hides=sihwaBurrows(i,e,o,s,t);
 let c=new _t(0,1,0),l=new et,u=new Ht,f=new _t,d=new _t,h=new _t;function x(g,m,p,S){f.subVectors(S,p),h.set(.061,f.length(),.061),u.setFromUnitVectors(c,f.normalize()),d.addVectors(p,S).multiplyScalar(.5),g.setMatrixAt(m,l.compose(d,u,h))}e.push((g,m)=>{s.forEach((p,S)=>{let[_,y]=o[S],T=g*(.7+S*.032)+S*5,A=_+2.1*Math.sin(T),E=y+.73*Math.sin(T*.8),R=t(A,E);if(p.visible=R>m+.16,!p.visible)return;if(hides){
  const age=g-hides[S],run=age<0?0:Math.min(1,age/.43,Math.max(0,(4-age)/.66));
  const sink=age<0?0:Math.max(0,Math.min(1,(age-.35)/.23,(3.54-age)/.22));

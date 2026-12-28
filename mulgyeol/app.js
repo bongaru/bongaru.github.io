@@ -7248,3 +7248,50 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
  new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
  sync();
 }catch(e){}})();
+
+/* 국립인천해양박물관 가상체험관 — 박물관 자료 복사 없이 공식 VR 링크 연결만 */
+(function(){try{
+ var coast=(document.querySelector("[data-coast]")||{}).dataset?.coast;
+ if(coast!=="incheon")return;
+ var VR="https://www.inmm.or.kr/page/ko/selectPage.do?menuSeq=3594&pageSeq=3709";
+ var style=document.createElement("style");
+ style.textContent="#mgMuseumBtn{position:fixed;left:10px;top:34%;z-index:25;border:0;border-radius:999px;padding:8px 12px;background:rgba(10,47,71,.88);color:#fff;font:700 13px Pretendard,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}"
+ +"#mgMuseumCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:70;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow:auto;background:#fff;border-radius:20px;padding:20px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:Pretendard,sans-serif;color:#123}"
+ +"#mgMuseumCard h2{margin:0 28px 4px 0;font-size:20px}#mgMuseumCard .sub{margin:0 0 14px;color:#567;font-size:13px}"
+ +"#mgMuseumCard .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:20px;cursor:pointer;color:#678}"
+ +"#mgMuseumCard .hall{display:flex;gap:10px;padding:10px 0;border-top:1px solid #e6eef3}#mgMuseumCard .hall b{font-size:14px}#mgMuseumCard .hall p{margin:2px 0 0;font-size:12.5px;color:#567;line-height:1.45}"
+ +"#mgMuseumCard .vr{display:block;text-align:center;background:#0a6ebd;color:#fff;text-decoration:none;font-weight:800;font-size:15px;border-radius:14px;padding:14px;margin:14px 0 6px}"
+ +"#mgMuseumCard .note{font-size:11.5px;color:#789;line-height:1.5;margin:6px 0 0}#mgMuseumCard .info{font-size:13px;line-height:1.6;background:#f2f8fb;border-radius:12px;padding:10px 12px;margin-top:12px}";
+ document.head.appendChild(style);
+ var b=document.createElement("button");b.id="mgMuseumBtn";b.textContent="🏛️ 해양박물관";
+ function open(){
+  if(document.getElementById("mgMuseumCard"))return;
+  var c=document.createElement("div");c.id="mgMuseumCard";
+  c.innerHTML='<button class="x" aria-label="닫기">✕</button>'
+  +'<h2>국립인천해양박물관</h2><p class="sub">가상체험관 · 월미도</p>'
+  +'<div class="hall"><span>⚓</span><div><b>상설전시 3실</b><p>해양교류사 · 해양·항만 · 해양문화 전시실</p></div></div>'
+  +'<div class="hall"><span>🧒</span><div><b>어린이박물관</b><p>아이들이 배를 몰아보며 노는 체험 공간 (예약제)</p></div></div>'
+  +'<div class="hall"><span>🎬</span><div><b>디지털 실감영상실</b><p>270° 대형 화면으로 보는 바다 이야기</p></div></div>'
+  +'<a class="vr" href="'+VR+'" target="_blank" rel="noopener">🥽 공식 VR 전시 체험하기</a>'
+  +'<p class="note">실제 전시 VR은 박물관 공식 홈페이지에서 열려요. 디지털박물관 메뉴에서 VR·온라인 전시를 골라보세요.</p>'
+  +'<div class="info">관람료 <b>무료</b> · 화~일 10:00~18:00 (입장 마감 17:30)<br>휴관 매주 월요일 · 1월 1일 · 설·추석 당일</div>';
+  document.body.appendChild(c);
+  c.querySelector(".x").onclick=function(){c.remove()};
+ }
+ b.onclick=open;document.body.appendChild(b);
+ if(new URLSearchParams(location.search).get("museum")==="1")setTimeout(open,800);
+}catch(e){}})();
+
+/* 팝업 열리면 다른 메뉴 숨김: 명소·시설·다이얼로그·가상체험관 등 모든 팝업 공통, 닫으면 복귀 */
+(()=>{try{
+ const IDS=["mgPinCard","facCard","masianCard","sokchoCard","mgCardDlg","mgMuseumCard"];
+ const style=document.createElement("style");
+ style.textContent="body.mgPopupOpen :is(#menus,#menuToggle,#nolCard,#mgMuseumBtn,#mgShare,#spotList,#mgPinLayer,#mgPinsBtn,#facBtn,#shoutBubble,#speech,.mgPin){visibility:hidden!important}";
+ document.head.appendChild(style);
+ function sync(){
+  const open=IDS.some(id=>{const e=document.getElementById(id);return e&&!e.hidden})||!!document.querySelector("dialog[open]");
+  document.body.classList.toggle("mgPopupOpen",open);
+ }
+ new MutationObserver(sync).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","open"]});
+ sync();
+}catch(e){}})();

@@ -3965,11 +3965,12 @@ wPos=(modelMatrix*vec4(position,1.)).xyz;`),h.fragmentShader=`
  if(a==="drone-sea"){
   const tan=Math.tan(t.fov*Math.PI/360),angle=Math.atan(.57*tan);
   const height=Math.max(110,102/t.aspect),dist=height/(2*tan);
-  t.position.set(-6,5.6,43);t.lookAt(-6,5.6+Math.tan(angle),44);
+  const shoreZ=o==="haeundae"?85:43;
+  t.position.set(-6,5.6,shoreZ);t.lookAt(-6,5.6+Math.tan(angle),shoreZ+1);
   const fleet=window.__droneGrp;
   if(fleet){
    const y=.092*height,cs=Math.cos(angle),sn=Math.sin(angle);
-   fleet.position.set(-6,5.6+dist*sn+y*cs,43+dist*cs-y*sn);
+   fleet.position.set(-6,5.6+dist*sn+y*cs,shoreZ+dist*cs-y*sn);
    fleet.rotation.set(angle,Math.PI,0,"YXZ");
   }
   n.value=h+(t.position.y-f)/600;r.value=d;s.position.copy(t.position);t.updateMatrixWorld();return t
@@ -4539,37 +4540,57 @@ It(o,()=>{
  /* 구명보트 */
  for(let c of[-1,1]){W(0xff8c42,-.6,4.18,2.14*c,2.6,.42,.5);W(ie,-.6,4.44,2.14*c,2.3,.14,.42)}
 });
-/* 바다 건너 영종도 실루엣 + 영종대교 (실제 방향: 바다 건너편, 다리는 북서쪽으로 이어짐) */
-let isl=new ft;i.add(isl);isl.name="yeongjong";
+// 영종도 해안과 영종대교
+const isl=new ft;i.add(isl);isl.name="yeongjong";
+const lamps=[];
 It(isl,()=>{
- W(0x7aa79b,-30,-1.8,248,240,2.4,30);
- for(let [hx,hy,hz,sx,sy] of [[-120,1,252,46,6],[-80,1.5,247,54,8],[-38,1.2,254,58,7],[5,1.5,248,50,8],[40,1,253,38,5.5]])
-  ae(We,0x6f9c8e,hx,hy,hz,sx,sy,15);
- for(let [hx,hy,hz,sx,sy] of [[-100,2,244,34,5],[-20,2.2,245,40,5.5],[24,1.8,244,32,4.5]])
-  ae(We,0x7fae9c,hx,hy,hz,sx,sy,13);
- W(0xdfe9ea,-8,1.4,240,44,1,3.6);
- for(let k=0;k<9;k++)W(0xe8f0f0,-44+k*9,2.2+(k%3)*.5,242,4.4,2.4+(k%3),3.6);
- pa("영종도",-38,7.6,232,15,3.4,"#eaf6f3","#176b5e",Math.PI);
- /* 영종대교: 영종도(북서쪽 끝)에서 육지 쪽 해안(남동쪽 끝)까지 끊기지 않게 이어지는 사장교 */
  ae(We,0x6f9c8e,-6,.4,243,30,7.5,19);
  W(0x7aa79b,205,-1.6,38,95,2.6,78);
  for(let [hx,hy,hz,sx,sy] of [[185,1.2,58,44,6.5],[215,1.6,30,52,8],[198,1,8,40,5.5]])
   ae(We,0x6f9c8e,hx,hy,hz,sx,sy,26);
- W(0xe9f1f2,95,4.2,140,272,1.35,5,0,.785,0);
- W(0xc7d6d8,95,3.3,140,272,.7,3.8,0,.785,0);
- for(let px=14;px<=182;px+=24){
-  if(Math.abs(px-63)<8||Math.abs(px-107)<8)continue;
-  W(0xdfe9ea,px,1.7,235-px,1.7,4.6,1.7);
+ const glow=(a,b,w,m=1,gap=0)=>lamps.push([a,b,w,m,gap]);
+ for(let j=0;j<13;j++){
+  const x=-144+17*j;
+  ae(We,0x537e81,x,0,259,32,10+7*Math.sin(j*1.4)**2,21);
+  ae(We,0x669883,x,0,246,24,5+4*Math.cos(j)**2,14);
  }
- for(let [tx,tz] of [[63,172],[107,128]]){
-  W(0xf4f8f8,tx,7.5,tz,1.9,12.5,1.9);
-  W(0xf4f8f8,tx,11.5,tz,5.6,1.1,1.5,0,.785,0);
-  for(let s of[-1,1])for(let k=1;k<=4;k++){
-   let dx=s*k*7.8,dz=-s*k*7.8;
-   it(0xffffff,tx,13-k*.8,tz,tx+dx,4.7,tz+dz,.15);
+ W(0x98ada7,-40,-1,237,222,5,12);
+ W(0xe5d3ae,-40,1.62,231,222,.34,2);
+ for(let j=0;j<40;j++){
+  const x=-139+j*5,h=3+((j*13)%7)+8*Math.pow(Math.cos(j*.25),8),z=235+j%3;
+  W([0xcadce1,0xffecd3,0x8eb3c8][j%3],x,1.6+h/2,z,3.8,h,4);
+  W(0x607f91,x,1.8+h,z,2.6,.42,3);
+  for(let y=2.6;y<h+1;y+=1.6){
+   W(0x577993,x,y,z-2,3,.65,.12);
+   for(let c=-1;c<=1;c++)if(Math.sin(j*43+y*9+c*4)>.12)
+    glow([x+c-.32,y,z-2.1],[x+c+.32,y,z-2.1],.18,(j+c)%4?1:2);
+  }
+ }
+ pa("영종도",-38,21,232,18,4,"#eaf6f3","#176b5e",Math.PI);
+ glow([-150,1.96,230],[69,1.96,230],.09,1,4);
+ // Local longitudinal axis follows the shipping channel.
+ const p=(u,y,d=0)=>[85+(u+d)*Math.SQRT1_2,y,150+(d-u)*Math.SQRT1_2];
+ for(const y of [4,6])W(0xb7ccda,...p(8,y),256,.65,5,0,Math.PI/4);
+ for(let u=-118;u<=136;u+=14)W(0x90a9ba,...p(u,.5),1.6,7,4,0,Math.PI/4);
+ for(const side of [-1,1]){
+  const d=side*2.4;
+  glow(p(-120,6.4,d),p(136,6.4,d),.12,1,4);
+  glow(p(-120,4,d),p(136,4,d),.16,0);
+  for(let u=-120;u<136;u+=3)it(0x839eb4,...p(u,4,d),...p(u+3,6,d),.13);
+  for(const u of [-32,32]){
+   W(0xddeaf1,...p(u,10,d),1.7,24,1.35,0,Math.PI/4);
+   W(0xe2eef0,...p(u,20),1.7,1,6,0,Math.PI/4);
+   glow(p(u,4,d+side*.72),p(u,22,d+side*.72),.27,2,3);
+  }
+  const cable=u=>p(u,Math.abs(u)<=32?9+13*(u/32)**2:6.5+15.5*((72-Math.abs(u))/40)**2,d);
+  for(let u=-72;u<72;u+=2){
+   it(0xf6f4ec,...cable(u),...cable(u+2),.18);
+   glow(cable(u),cable(u+2),.21,2,2);
+   if(u%4===0)it(0xe7eff4,...cable(u),...p(u,6,d),.085);
   }
  }
 });
+bridgeLights(isl,e,'yeongjong',line=>lamps.forEach(args=>line(...args)));
 isl.traverse(o=>{o.frustumCulled=false});
 const DOCK=[-27,35],PTS=[DOCK,[-42,48],[-52,68],[-30,86],[8,92],[42,84],[58,60],[52,38],[18,28],DOCK];
 function cat(p){let n=PTS.length-1,f=Math.min(.9999,Math.max(0,p))*n,k=Math.floor(f),u=f-k;
@@ -4872,7 +4893,7 @@ function bridgeLights(parent,frames,region,draw){
  const tint=new ze;
  beams.forEach(([pose],j)=>{tubes.setMatrixAt(j,pose);tubes.setColorAt(j,tint)});
  parent.add(tubes);
- const colors=region==='yeosu'?[0xff8862,0xffda84,0xff6977,0xf5b9ff]:region==='anmyeondo'?[0xd087ff,0x679bff,0x78edff,0xff83d3]:[0x52dfff,0x668aff,0xce85ff,0xff98bf,0xffd887,0x63ffdf];
+ const colors=region==='yeongjong'?[0x53caff,0x798aff,0xb596ff,0x65eced]:region==='yeosu'?[0xff8862,0xffda84,0xff6977,0xf5b9ff]:region==='anmyeondo'?[0xd087ff,0x679bff,0x78edff,0xff83d3]:[0x52dfff,0x668aff,0xce85ff,0xff98bf,0xffd887,0x63ffdf];
  const stops=colors.map(v=>new ze(v)),gold=new ze(0xffcf80),ice=new ze(0xc1eaff);
  function tone(p,m,t){
   if(m===1)return gold;
@@ -4927,8 +4948,9 @@ function dolsanLights(g,e){
 }
 // Same clock for scheduled and replay sessions. Restore the map when the show ends.
 function performanceView(root,frames,kind,render){
+ const beach=root.name==="regional-haeundae";
  const drone=kind==='drone',params=new URLSearchParams(location.search),label=drone?'드론쇼':'불꽃쇼';
- const start=drone?72000:75600;let forced=drone?params.has(kind):params.get(kind)==='1';
+ const start=drone?72000:75600;let forced=drone?params.has(kind):Number(params.get(kind))>=1;
  const offset=Number(params.get(kind)),jump=Number.isFinite(offset)&&offset>1?offset%600:0;
  const startTime=performance.now()/1000;
  let viewing=false,replay=null,auto=false,hidden=false,ratio='',live=false;
@@ -4951,7 +4973,7 @@ function performanceView(root,frames,kind,render){
  nav.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>seek(i?1:-1));
  const [open,dismiss,exit]=ui.querySelectorAll('button'),count=ui.querySelector('.clock');
  const today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
- const key=drone?'mgDroneBtnHidden':'mgFireworksHidden';
+ const key=drone?(beach?"haeundaeDroneHidden":"mgDroneBtnHidden"):'mgFireworksHidden';
  try{hidden=localStorage.getItem(key)===today()}catch{}
  const saved=()=>{try{localStorage.setItem(key,today())}catch{}};
  dismiss.onclick=()=>{hidden=true;saved()};
@@ -4961,7 +4983,7 @@ function performanceView(root,frames,kind,render){
   const cam=window.__mgCam;if(!cam||!Ot)return;
   const w=cam.right-cam.left,h=cam.top-cam.bottom;
   const zoom=drone?Math.min(w/104,h/92):Math.min(w/(innerWidth<600?118:166),h/97);
-  if(drone)Ot.scenic("drone-sea","incheon");
+  if(drone)Ot.scenic("drone-sea",beach?"haeundae":"incheon");
   else Ot.view([0,30,44],[8,53,177],zoom);
  }
  function enter(manual=false){
@@ -4993,9 +5015,9 @@ function performanceView(root,frames,kind,render){
   if(viewing&&ratio!==frameSize()){ratio=frameSize();focus()}
   const sec=replay!==null?now-replay:forced?(jump+now-startTime)%600:live?elapsed:null;
   root.userData.inShow=sec!==null;
-  open.hidden=dismiss.hidden=sec===null||viewing||hidden;
-  count.hidden=!(!viewing&&!hidden&&sec===null&&(params.has(drone?"droneCd":"fireworksCd")||(elapsed>=-3600&&elapsed<0)));
-  if(!count.hidden){let r=Math.max(0,Math.ceil(-elapsed));count.textContent=(drone?'월미도 드론쇼까지 ':'부산 불꽃쇼까지 ')+String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0')}
+  open.hidden=dismiss.hidden=!!window.__mgCruiseStart||sec===null||viewing||hidden;
+  count.hidden=!(!window.__mgCruiseStart&&!viewing&&!hidden&&sec===null&&(params.has(drone?"droneCd":"fireworksCd")||(elapsed>=-3600&&elapsed<0)));
+  if(!count.hidden){let r=Math.max(0,Math.ceil(-elapsed));count.textContent=(drone?(beach?'해운대 드론쇼까지 ':'월미도 드론쇼까지 '):'부산 불꽃쇼까지 ')+String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0')}
   nav.hidden=!(viewing&&drone&&(forced||replay!==null));
   if(!nav.hidden){
    const index=Math.max(0,Math.min(35,Math.floor((sec-10)/16)));
@@ -5038,22 +5060,59 @@ function gwanganFestival(g,e){
    if(type===1&&!inner){x0=Math.cos(a);y=Math.sin(a);z=tilt*y}
    if(type===2){x0=Math.cos(a);z=.63*Math.sin(a);y=.18+rand()*.83}
    if(type===3){x0=Math.cos(a)*(.52+rand()*.68);y=.18+rand()*.81;z=Math.sin(a)*.31}
-   const s=(inner?.49:1)*r*(.88+rand()*.19);
-   parts.push([s*x0,s*y,s*z,inner?alt:(type===2?gold:main),rand()*6.28,(type===2?3.55:2.38)*(.71+.43*rand())]);
+   // Palm, Saturn, heart, star and delayed splitting stars.
+   const theta=2*Math.PI*j/n;
+   if(type===4){
+    const ray=(j%9-4)*.35;
+    x0=Math.sin(ray)+.045*(rand()-.5);y=Math.cos(ray)+.045*(rand()-.5);z=.18*Math.sin(3*ray)
+   }
+   if(type===5&&j<n*.56){
+    x0=1.25*Math.cos(theta/.56);y=.32*Math.sin(theta/.56)+.32*x0;z=Math.sin(theta/.56)
+   }
+   if(type===6){
+    x0=Math.sin(theta)**3;
+    y=(13*Math.cos(theta)-5*Math.cos(2*theta)-2*Math.cos(3*theta)-Math.cos(4*theta)+2)/16;z=0
+   }
+   if(type===7){
+    const u=10*j/n,k=Math.floor(u),a=k*Math.PI/5,f=u-k;
+    x0=0;y=0;z=0;
+    for(let m=0;m<2;m++){
+     const v=(m?f:1-f)*((k+m)%2?.45:1);
+     x0+=v*Math.sin(a+m*Math.PI/5);y+=v*Math.cos(a+m*Math.PI/5)
+    }
+   }
+   if(type===8){x0=Math.cos(j%12*Math.PI/6);y=Math.sin(j%12*Math.PI/6);z=.2*Math.sin(j)}
+   const s=r*(type===5?(j<n*.56?1:.54):type>=6?1:type===4?.75+.32*rand():(inner?.49:1)*(.88+rand()*.19));
+   parts.push([s*x0,s*y,s*z,(type===5?j<n*.56:type===6||type===7?false:inner)?alt:main,rand()*6.28,(type===2?3.55:2.38)*(.71+.43*rand())]);
   }
   shells.push({at,x,h,r,depth,parts,main,alt,type,base:x+rand()*10-5});
  }
  // Timed pairs, rings, trailing willows, a travelling fan and a layered finale.
  for(let k=0;k<6;k++){
   let q=k*10;
-  shell(q+1.1,0,45,23,k%3,k);
+  shell(q+1.1,0,43,23,[0,5,6,7,8,4][k],k);
   for(let side of [-1,1])shell(q+1.96+side*.11,side*32,29,10,3,k+2);
-  for(let s of [-1,1])shell(q+3.7+s*.21,s*30,40,17,(k+1)%3,k+2);
-  shell(q+5.4,0,45,22,2,k+1);
+  for(let s of [-1,1])shell(q+3.7+s*.21,s*30,40,17,[1,4,8,0,5,2][k],k+2);
+  shell(q+5.4,0,43,22,[2,7,5,6,2,8][k],k+1);
   for(let j=0;j<5;j++)shell(q+6.7+j*.32,(j-2)*19,22+5*Math.abs(j-2),8,3,k+j);
   for(let j=-1;j<=1;j++)shell(q+8.58+.18*Math.abs(j),j*36,48-Math.abs(j)*8,17,Math.abs(j)*(k%2),k+3);
   if(k===5)for(let j=-2;j<=2;j++)shell(q+9.56,j*23,29,11,0,0);
  }
+ // The last 24 seconds replace the regular one-minute loop.
+ const regular=shells.splice(0);
+ for(let row=0;row<5;row++){
+  const time=576.3+row*3.5;
+  for(let j=-3;j<=3;j++)shell(time+.22*(3-Math.abs(j)),j*17,21+Math.abs(j)*3,10+row,3,row+2);
+  for(const side of [-1,1])shell(time+1.11,side*33,42,19+row,[5,4,1,8,0][row],row+1);
+  shell(time+1.86,0,43,24+row,[6,7,8,0,2][row],row);
+ }
+ for(let j=-4;j<=4;j++)shell(593.9+.22*(4-Math.abs(j)),j*14,22,16,4,0);
+ for(let j=-2;j<=2;j++)shell(595.2+.16*(2-Math.abs(j)),j*23,42,24,0,2+Math.abs(j));
+ for(let j=-3;j<=3;j++)shell(596.1,j*17,25,16,2,0);
+ for(let j=-2;j<=2;j++)shell(596.65,j*22,37,24,8,1);
+ for(let j=-1;j<=1;j++)shell(597.05,j*36,39,29,0,0);
+ shell(597.32,0,40,37,0,0);
+ const finale=shells;
  performanceView(g,e,'fireworks',(sec,sea,watching)=>{
   world.visible=sec!==null;if(sec===null)return;
   sky.visible=watching;
@@ -5061,11 +5120,13 @@ function gwanganFestival(g,e){
   const phone=watching&&innerWidth<600,spread=phone?.77:1;
   const cycle=Math.floor(sec/60);
 
-  for(const b of shells){
-   const age=(sec-b.at+121)%60-1;
+  const closing=sec>=575,peak=sec>=593;
+  for(const b of closing?regular.concat(finale):regular){
+   if(closing&&b.at<576&&b.at>=36)continue;
+   const age=b.at>=576?sec-b.at:(sec-b.at+121)%60-1;if(age< -1)continue;
    if(age>4||age>sec)continue;
    let x=(cycle%2?-1:1)*b.x*spread,base=x+(b.base-b.x),h=b.h+3*Math.sin(cycle*2.14+b.at);
-   let palette=palettes[(palettes.findIndex(k=>k[0]===b.main)+cycle)%palettes.length];
+   let palette=b.at>=576?palettes.find(p=>p[0]===b.main):palettes[(palettes.findIndex(k=>k[0]===b.main)+cycle)%palettes.length];
    if(age<0){
     for(let j=0;j<34;j++){
      let f=1+age-j*.009;if(f<0)break;
@@ -5078,20 +5139,22 @@ function gwanganFestival(g,e){
    for(const [vx,vy,vz,c,phase,life] of b.parts){
     if(age>life)continue;
     const u=age/life,fade=(1-u*u)*(.8+.2*Math.sin(phase+age*18));
-    const count=b.type===2?24:19;
+    const outline=b.type===6||b.type===7||b.type===5;
+    const count=peak?7:outline?5:b.type===2?24:19;
     const tone=b.type===2?gold:(age<.19?ivory:c===b.main?palette[0]:palette[1]);
     for(let j=0;j<count;j++){
      let t=age-j*(b.type===2?.048:.032);if(t<0)break;
      const drag=1-Math.exp(-1.54*t),fall=(b.type===2?2.55:2.35)*t*t;
-     let y=h+vy*drag-fall;
+     const split=b.type===8?b.r*.27*(1-Math.exp(-4*Math.max(0,t-.68))):0;
+      let y=h+vy*drag-fall+split*Math.sin(phase);
      if(y<3)continue;
-     sparks.put(x+vx*drag+drift*t+.09*Math.sin(phase+t*17),y,b.depth+vz*drag,
-       tone,(j?1.54:3.14)*(1-.22*u),fade*Math.min(1,.24+age*1.48)*(j?.88*(1-j/count)**1.25:1.54))
+     sparks.put(x+vx*drag*spread+split*Math.cos(phase)+drift*t+.09*Math.sin(phase+t*17),y,b.depth+vz*drag,
+       tone,(peak?1.32:1)*(j?1.54:3.14)*(1-.22*u),fade*Math.min(1,.24+age*1.48)*(j?.88*(1-j/count)**1.25:1.54))
     }
-    if(u>.55&&Math.sin(phase+age*20)>.43)sparks.put(x+vx+drift*age,h+vy-2.68*age*age,b.depth+vz,ivory,1.8,fade);
+    if(!outline&&b.type!==8&&u>.55&&Math.sin(phase+age*20)>.43)sparks.put(x+vx*spread+drift*age,h+vy-2.68*age*age,b.depth+vz,ivory,1.8,fade);
    }
   }
-  sparks.flush()
+  sparks.flush((peak?1.55:1)*Math.min(1,(600-sec)/.7))
  });
 }
 // Choreography is sampled by arc length. Keep each path's colour and joint for motion.
@@ -5367,7 +5430,13 @@ sb("짜장면",47,4.4,-20,6,"#7a1f16");
 // 패루 문
 for(let sd of[-1,1])De(0xb03a2e,57+sd*4.6,3.4,-11,.55,6.8,12);
 W(0x8a2a20,57,7.1,-11,11.6,1,1.4);ha(0x1e7a5a,57,8.9,-11,.3,7.4,2.2,4);sb("인천 차이나타운",57,7.1,-10.2,8,"#a93d25");
-// 월미도 드론쇼 · 20:00 KST · 650 lights
+}else if(n==="masian"){
+W(0xf2ead8,54,2.6,-20,14,5.2,8);W(0x2e8e6e,54,5.6,-20,14.8,.8,8.8);sb("갯벌체험장",54,4,-15.7,10,"#126760");
+for(let k=0;k<4;k++){let x=46+k*5.4;$f(x,-11.5);W(0xff8c1a,x+.9,.55,-10.6,.5,1.1,.5)}
+sb("장화·호미 대여",54,2.2,-13.4,8,"#126760");
+}
+if(n==="incheon"||n==="haeundae"){
+const beach=n==="haeundae";
 {const ND=650;
 let seed=1;let rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
 let E=(x,y,cx,cy,rx,ry)=>{let a=(x-cx)/rx,b=(y-cy)/ry;return a*a+b*b<1};
@@ -5551,16 +5620,25 @@ let sampleShape=(fn,cfn)=>{let edge=[],inner=[];
 for(let gy=0;gy<176;gy++)for(let gx=0;gx<296;gx++){let x=-1.86+gx/295*3.72,y=-1.14+gy/175*2.28;
 if(fn(x,y)){let e=!fn(x+.038,y)||!fn(x-.038,y)||!fn(x,y+.038)||!fn(x,y-.038);(e?edge:inner).push([x,y,e?1:0,cfn?cfn(x,y):0])}}
 return pickPts(edge,inner)};
-let textShape=(txt,cfn)=>{let cv=document.createElement("canvas");cv.width=480;cv.height=200;let ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.font="900 156px Pretendard, 'Malgun Gothic', sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,240,104);
+let textShape=(txt,cfn)=>{let cv=document.createElement("canvas");cv.width=480;cv.height=200;let ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.font="900 156px Pretendard, 'Malgun Gothic', sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,240,104,450);
 let d=ctx.getImageData(0,0,480,200).data,edge=[],inner=[],al=(x,y)=>x<0||y<0||x>=480||y>=200?0:d[(y*480+x)*4+3];
 for(let y=0;y<200;y++)for(let x=0;x<480;x++)if(al(x,y)>120){let e=al(x+4,y)<=120||al(x-4,y)<=120||al(x,y+4)<=120||al(x,y-4)<=120;let px=(x-240)/160,py=(100-y)/160;(e?edge:inner).push([px,py,e?1:0,cfn?cfn(px,py):0])}
 return pickPts(edge,inner)};
 const today=new Date(Date.now()+324e5),mon=today.getUTCMonth()+1;
 const season=SEASON[mon===12||mon<=2?'winter':mon<=5?'spring':mon<=8?'summer':'autumn'];
-const sequence=['인천','고래의 인사','빛의 대관람차','월미빛등대','바다 위 종이학','바다열차','별빛 요트','파도 타는 돌고래','바다의 친구','해파리','조개와진주','해마','바다거북','불가사리','게','펭귄','갈매기','파도','닻','바이킹','유람선','인천대교','패루','짜장면','꽃','나비','무지개','달과별','토성 여행','달을 향한 비행','별','두근두근','월미도'];
+const sequence=beach?['부산','갈매기','파도','파도 타는 돌고래','별빛 요트','해운대','조개와진주','불가사리','해마','해파리','바다거북','바다의 친구','게','고래의 인사','닻','유람선','바다 위 종이학','무지개','꽃','나비','동백꽃','달과별','토성 여행','달을 향한 비행','별','달맞이','밤바다','두근두근','부산아','사랑해','또 보자','BUSAN','해운대']: ['인천','고래의 인사','빛의 대관람차','월미빛등대','바다 위 종이학','바다열차','별빛 요트','파도 타는 돌고래','바다의 친구','해파리','조개와진주','해마','바다거북','불가사리','게','펭귄','갈매기','파도','닻','바이킹','유람선','인천대교','패루','짜장면','꽃','나비','무지개','달과별','토성 여행','달을 향한 비행','별','두근두근','월미도'];
 const seasonIndex=mon===12&&today.getUTCDate()>=20&&today.getUTCDate()<=26?0:today.getUTCDate()%season.length;
 sequence.splice(5,0,...Array.from({length:season.length},(_,j)=>season[(seasonIndex+j)%season.length][0]).filter(n=>!sequence.includes(n)).slice(0,3));
 const lookup=new Map([...SHAPES,...WOLMI,...season].map(s=>[s[0],s]));
+if(beach){
+ lookup.set("동백꽃",["동백꽃",(x,y)=>{
+   const a=Math.atan2(y,x),r=Math.hypot(x,y);
+   return r<.32||r<.88+.13*Math.cos(7*a)&&r>.37&&Math.cos(7*a)>-.96
+ }]);
+ CF["동백꽃"]=[[0xff4367,0xffd455,0xff98ad],(x,y)=>Math.hypot(x,y)<.34?1:Math.hypot(x,y)>.76?2:0];
+ for(const word of ["부산","해운대","달맞이","밤바다","부산아","사랑해","또 보자","BUSAN"])
+  CF[word]=[word==="사랑해"?[0xff6392,0xffdfac]:[0x60dbff,0xffe6ac],(x,y)=>y>0?1:0];
+}
 const cache=new Map();
 function spatialOrder(arr,axis=0){
  if(arr.length<=1)return arr;
@@ -5570,7 +5648,7 @@ function spatialOrder(arr,axis=0){
 }
 function formation(idx){
  if(cache.has(idx))return cache.get(idx);
- const name=sequence[idx],raw=wolmiDraw(name,ND);
+ const name=sequence[idx],raw=name==="동백꽃"?null:wolmiDraw(name,ND);
  let array=raw;
  if(!raw){
   const s=lookup.get(name),cf=CF[name];
@@ -5621,17 +5699,14 @@ performanceView(g,e,'drone',(sec,sea,watching)=>{
 });
 
 }
-}else if(n==="masian"){
-W(0xf2ead8,54,2.6,-20,14,5.2,8);W(0x2e8e6e,54,5.6,-20,14.8,.8,8.8);sb("갯벌체험장",54,4,-15.7,10,"#126760");
-for(let k=0;k<4;k++){let x=46+k*5.4;$f(x,-11.5);W(0xff8c1a,x+.9,.55,-10.6,.5,1.1,.5)}
-sb("장화·호미 대여",54,2.2,-13.4,8,"#126760");
+
 }})}
 function seasonFx(i,e){snowGames(i,e);let g=new ft;g.name="season-"+SZ;i.add(g);
 if(SZ==="summer")It(g,()=>{for(let k=0;k<9;k++)$f(-52+k*13+J()*5,-1.5+J()*2.5);for(let k=0;k<7;k++)jn(xt([0xff6b6b,0xffd93d,0x4ecdc4,0xff8fab]),-48+k*15+J()*6,.25,3.5+J()*3,.85,.3,st/2)});
 let cols=SZ==="spring"?[0xffb7d5,0xffc9de,0xff9ec7]:SZ==="autumn"?[0xe67e22,0xd35400,0xf1c40f,0xc0392b]:[0xffffff,0xf4f9ff,0xe8f2fb];
 for(let layer=0;layer<2;layer++){let p=new ft;i.add(p);It(p,()=>{for(let k=0;k<170;k++)ae(We,xt(cols),-78+J()*156,J()*27,-34+J()*72,SZ==="winter"?.17:.3,SZ==="winter"?.17:.09,SZ==="winter"?.17:.24,J()*3,J()*3)});let sp=SZ==="winter"?1.5:2.1;e.push(t=>{p.visible=!window.__coastWatch&&!window.__wxRain&&!window.__wxSnow&&(SZ==="spring"||SZ==="autumn");p.position.y=-((t*sp+layer*13.5)%27);p.position.x=Math.sin(t*.5+layer*2)*2.2})}
 
-}function _2(i,e,t,n){htl(i,n);seasonFx(i,e);(n==="daebudo"||n==="jebudo"||n==="anmyeondo"||n==="ganghwa")&&sp(i,e,n);rb(i,e,n);n==="masian"||n==="daebudo"||n==="jebudo"||n==="anmyeondo"||n==="ganghwa"?zn(i,e,24,109,-.4,1.14,Bi):n==="mokpo"?(zn(i,e,-27,34,1.53,1.31,yt),msc(i,e,n)):n==="yeosu"?(zn(i,e,-15,19,-.12,1.36,Bi),msc(i,e,n)):n==="jeju"?msc(i,e,n):n==="busan"?(Ll(i,e,n,1.02,!0,694192),Ll(i,e,n,1.14,!1,1456237),zn(i,e,43,28,2.1,.73,yt),msc(i,e,n)):n==="haeundae"?(Ll(i,e,n,1.21,!1,1526902),Ll(i,e,n,.97,!0,15755064),zn(i,e,41,38,-.67,.7,Bi)):t?(zn(i,e,-7,26,-.69,.93,15684643),zn(i,e,51,42,2.1,.92,625559)):(wc(i,e),zn(i,e,-39,21,.17,.82,15881266),zn(i,e,44,13,2.69,.91,1609612));let r=new ft;i.add(r),It(r,()=>{for(let s=0;s<15;s++){let a=J()*130-65,o=23+J()*15;(n==="busan"||n==="haeundae")&&Math.abs(a)<34||ae(We,s%2?16756004:15487527,a,.09,o,.35,.41,.35)}for(let s=0;s<420;s++){let a=J()*165-81,o=1+J()*72;Math.abs(a-22)<4&&o<23||ae(We,14023926,a,.025,o,.19+J()*.81,.016,.028+J()*.032,0,-.44+J()*.24)}}),r.children.forEach(s=>s.castShadow=!1),e.push((s,a)=>r.position.y=a);for(let s=0;s<8;s++){let a=new ft;i.add(a),It(a,()=>{ae(We,ie,0,0,0,.51,.14,.17),ae(We,ie,.36,.075,0,.18,.176,.16),ae(We,Ct,.55,.07,0,.16,.06,.073);for(let o of[-1,1])ae(We,ie,-.018,.135,.48*o,.26,.07,.64,-o*.27),ae(We,ie,-.14,.22,1.24*o,.176,.064,.49,o*.2,-.35*o),ae(We,ht,-.29,.14,1.64*o,.13,.059,.19,o*.2,-.35*o)}),e.push(o=>{let c=s*5.5+o*.088;a.position.set(-12+Math.sin(c)*(25+s),5+s*.77+Math.sin(o+s)*.31,16+14*Math.cos(c)),a.rotation.y=c,a.rotation.x=.21*Math.sin(o*.88+s)})}}function Rh(i){let e=new Al({canvas:i,antialias:!0,alpha:!0,powerPreference:"high-performance"});window.__mgRenderer=e,e.setPixelRatio(Math.min(1.65,devicePixelRatio)),e.shadowMap.enabled=!0,e.shadowMap.type=Co,e.shadowMap.autoUpdate=!0;let t=new Ls,n=wh(t),r={};function s(z){if(r=z,n.set(z),B>=0){let se=B;B=-1,he(se)}}let a=new fi(-65,65,36,-36,.5,650);window.__mgCam=a;window.__mgSurface=i;let o=new Il(a,i);o.enableDamping=!0,o.dampingFactor=.12,o.minPolarAngle=.45,o.maxPolarAngle=1.29,o.enablePan=!0,o.screenSpacePanning=!1,o.minZoom=.5,o.maxZoom=4.5,o.zoomToCursor=!0;;(()=>{let pts=new Map(),last=null;i.addEventListener("pointerdown",e=>{e.pointerType==="touch"&&(pts.set(e.pointerId,[e.clientX,e.clientY]),last=null)});i.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size!==2){last=null;return}let p=[...pts.values()],ang=Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0]);if(last!==null){let d=ang-last;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;if(Math.abs(d)>.002){let off=a.position.clone().sub(o.target);off.applyAxisAngle(new _t(0,1,0),d);a.position.copy(o.target).add(off);o.update()}}last=ang});let end=e=>{pts.delete(e.pointerId);last=null};i.addEventListener("pointerup",end);i.addEventListener("pointercancel",end)})();let c=new _t(0,0,6),l=new _t(78,109,146),u=document.querySelector("#speech"),nc=document.querySelector("#nolCard"),f=new _t;function d(z,se){if(!z||E.active){u.hidden=!0;return}if(f.copy(se),f.y+=2.9,f.project(a),Math.abs(f.x)>.85||Math.abs(f.y)>.81){u.hidden=!0;return}u.textContent!==z&&(u.textContent=z),u.hidden=!1,u.style.left=(f.x+1)*50+"%",u.style.top=(1-f.y)*50+"%"}let h=0,x=null,g=new _t;function m(){if(x.name==="wolmi-cruise"){x.visible=!1;let dx=-x.position.x,dz=8-x.position.z,pr=window.__mgCruiseStart?Math.min(1,Math.max(0,(Date.now()-window.__mgCruiseStart)/96000)):0,KF=[[0,1.35],[.22,1.35],[.42,4.2],[.55,4.71],[.7,5.5],[.84,6.6],[.94,7.85],[1,7.85]],ay=0;for(let k=0;k<KF.length-1;k++){let a=KF[k],b=KF[k+1];if(pr>=a[0]&&pr<=b[0]){let u=(pr-a[0])/(b[0]-a[0]);u=u*u*(3-2*u);ay=a[1]+(b[1]-a[1])*u;break}}let ry=ay+(window.__mgCruiseLookYaw||0),hx=Math.cos(ry),hz=-Math.sin(ry),pitch=window.__mgCruiseLookPitch||0,eye=new _t(x.position.x,x.position.y+7.4,x.position.z);let sea=Math.max(0,-Math.sin(ry));o.target.set(eye.x+hx*42,eye.y-8+sea*4+pitch*30,eye.z+hz*42);a.position.copy(eye);a.lookAt(o.target);let ye=Math.max(.2,i.clientWidth/Math.max(1,i.clientHeight)),ve=Math.max(56,Math.min(178,Math.max(114,ye*76),ye*91)),tp=ve/ye/2,sh=((innerWidth<600?6:9.5)-sea*2)*a.zoom;a.top=tp+sh+(ye<.78?4:0),a.bottom=-tp+sh+(ye<.78?4:0),a.updateProjectionMatrix();return}g.copy(x.position),g.y+=x.name==="sailing-yacht"?4:1.7,a.position.add(g).sub(o.target),o.target.copy(g)}function p(z){let se=v?.getObjectByName(z);if(!se)return;_(),x=se,m();let ye=v.name==="busan"&&z==="sailing-yacht";z!=="wolmi-cruise"&&a.position.copy(o.target).add(new _t(43,126,ye?-137:137)),a.zoom=z==="wolmi-cruise"?(innerWidth<600?2:2.2):a.right<40?1.78:2.75,a.updateProjectionMatrix(),z!=="wolmi-cruise"&&o.update()}i.addEventListener("pointerdown",z=>{(z.button===2||z.shiftKey||z.ctrlKey||z.metaKey||z.isPrimary===!1)&&(x=null)});function S(z,se=2.18){x=null,E.set();let sc=v?.getObjectByName("wolmi-cruise");sc&&(sc.visible=!0);o.target.set(...z),a.position.copy(o.target).add(new _t(41,88,161)),a.zoom=se,Me(),o.update()}function _(){x=null,E.set();try{let sc=v?.getObjectByName("wolmi-cruise");sc&&(sc.visible=!0)}catch(e){}o.target.copy(c),a.position.copy(c).add(l),a.zoom=document.body.dataset.coast==="sihwa"?(innerWidth<580?.352:.619):innerWidth<580?.45:.49,Me(),o.update()}let y=new Qs(16775665,12771071,1.62),T=new ea(16773589,2.17);T.position.set(-47,85,46),T.castShadow=!0,Object.assign(T.shadow.camera,{left:-85,right:85,top:75,bottom:-75,near:2,far:235}),T.shadow.mapSize.set(2048,2048),T.shadow.bias=-12e-5,T.shadow.normalBias=.033,T.shadow.radius=2,t.add(T,y);let A=Mh();t.add(A.mesh);let E=Sh(t,A.cycle);_();function R(){E.active&&_()}i.addEventListener("pointerdown",R,!0),i.addEventListener("wheel",R,!0);let b=document.querySelector("#tint"),park=null,v,P=[],U=-1,O=-1,B=-1;function X(z){park?.dispose();park=null;v&&(v.traverse(qe=>{qe.userData.disposePerformance?.();if(qe.userData.showResource){qe.geometry.dispose();qe.material.map?.dispose();qe.material.dispose()}qe.isInstancedMesh&&qe.dispose()}),ts.forEach(qe=>{qe.geometry.dispose(),qe.material.map?.dispose(),qe.material.dispose()}),t.remove(v)),ts=[],Fl=[],P=[],Dl=z.seed,h=0,u.hidden=!0;let se=z.id,ve={busan:[-28,0,21,-72,119,151],haeundae:[-14,0,18,61,123,159],sokcho:[-25,0,18,-55,118,153],yeosu:[-10,0,16,58,119,151],mokpo:[-25,0,11,-81,133,139],jeju:[-16,0,12,48,118,157],masian:[0,0,23,27,158,144],sihwa:[1,0,12,24,138,171],daebudo:[0,0,23,27,158,144],jebudo:[0,0,23,27,158,144],anmyeondo:[0,0,23,27,158,144],ganghwa:[0,0,23,27,158,144],incheon:[-6,0,13,64,119,148]}[se];c.fromArray(ve),l.fromArray(ve,3),v=new ft,v.name=se,t.add(v),It(v,()=>{let qe=["busan","sokcho","haeundae"].includes(se);A.beach.value=qe?(se==="busan"?1:se==="haeundae"?2:3):se==="incheon"?0:-1;if(se==="sihwa"){sihwaScene(v,P);coastLandmarks(se);return}se==="mokpo"||se==="yeosu"?C2(z,v,P,d):w2(z,v,P,d),qe?y2(z):se==="incheon"&&x2(z),_2(v,P,qe,se),b2(v,P,se),regionalRim(se),coastLandmarks(se)}),shoreLife(v,P,se,()=>r),weatherLamps(v),p2(v),e.shadowMap.needsUpdate=!0,_();
+}function _2(i,e,t,n){htl(i,n);seasonFx(i,e);(n==="daebudo"||n==="jebudo"||n==="anmyeondo"||n==="ganghwa")&&sp(i,e,n);rb(i,e,n);n==="masian"||n==="daebudo"||n==="jebudo"||n==="anmyeondo"||n==="ganghwa"?zn(i,e,24,109,-.4,1.14,Bi):n==="mokpo"?(zn(i,e,-27,34,1.53,1.31,yt),msc(i,e,n)):n==="yeosu"?(zn(i,e,-15,19,-.12,1.36,Bi),msc(i,e,n)):n==="jeju"?msc(i,e,n):n==="busan"?(Ll(i,e,n,1.02,!0,694192),Ll(i,e,n,1.14,!1,1456237),zn(i,e,43,28,2.1,.73,yt),msc(i,e,n)):n==="haeundae"?(Ll(i,e,n,1.21,!1,1526902),Ll(i,e,n,.97,!0,15755064),zn(i,e,41,38,-.67,.7,Bi)):t?(zn(i,e,-7,26,-.69,.93,15684643),zn(i,e,51,42,2.1,.92,625559)):(wc(i,e),zn(i,e,-39,21,.17,.82,15881266),zn(i,e,44,13,2.69,.91,1609612));let r=new ft;i.add(r),It(r,()=>{for(let s=0;s<15;s++){let a=J()*130-65,o=23+J()*15;(n==="busan"||n==="haeundae")&&Math.abs(a)<34||ae(We,s%2?16756004:15487527,a,.09,o,.35,.41,.35)}for(let s=0;s<420;s++){let a=J()*165-81,o=1+J()*72;Math.abs(a-22)<4&&o<23||ae(We,14023926,a,.025,o,.19+J()*.81,.016,.028+J()*.032,0,-.44+J()*.24)}}),r.children.forEach(s=>s.castShadow=!1),e.push((s,a)=>r.position.y=a);for(let s=0;s<8;s++){let a=new ft;i.add(a),It(a,()=>{ae(We,ie,0,0,0,.51,.14,.17),ae(We,ie,.36,.075,0,.18,.176,.16),ae(We,Ct,.55,.07,0,.16,.06,.073);for(let o of[-1,1])ae(We,ie,-.018,.135,.48*o,.26,.07,.64,-o*.27),ae(We,ie,-.14,.22,1.24*o,.176,.064,.49,o*.2,-.35*o),ae(We,ht,-.29,.14,1.64*o,.13,.059,.19,o*.2,-.35*o)}),e.push(o=>{let c=s*5.5+o*.088;a.position.set(-12+Math.sin(c)*(25+s),5+s*.77+Math.sin(o+s)*.31,16+14*Math.cos(c)),a.rotation.y=c,a.rotation.x=.21*Math.sin(o*.88+s)})}}function Rh(i){let e=new Al({canvas:i,antialias:!0,alpha:!0,powerPreference:"high-performance"});window.__mgRenderer=e,e.setPixelRatio(Math.min(1.65,devicePixelRatio)),e.shadowMap.enabled=!0,e.shadowMap.type=Co,e.shadowMap.autoUpdate=!0;let t=new Ls,n=wh(t),r={};function s(z){if(r=z,n.set(z),B>=0){let se=B;B=-1,he(se)}}let a=new fi(-65,65,36,-36,.5,650);window.__mgCam=a;window.__mgSurface=i;let o=new Il(a,i);o.enableDamping=!0,o.dampingFactor=.12,o.minPolarAngle=.45,o.maxPolarAngle=1.29,o.enablePan=!0,o.screenSpacePanning=!1,o.minZoom=.5,o.maxZoom=4.5,o.zoomToCursor=!0;;(()=>{let pts=new Map(),last=null;i.addEventListener("pointerdown",e=>{e.pointerType==="touch"&&(pts.set(e.pointerId,[e.clientX,e.clientY]),last=null)});i.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size!==2){last=null;return}let p=[...pts.values()],ang=Math.atan2(p[1][1]-p[0][1],p[1][0]-p[0][0]);if(last!==null){let d=ang-last;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;if(Math.abs(d)>.002){let off=a.position.clone().sub(o.target);off.applyAxisAngle(new _t(0,1,0),d);a.position.copy(o.target).add(off);o.update()}}last=ang});let end=e=>{pts.delete(e.pointerId);last=null};i.addEventListener("pointerup",end);i.addEventListener("pointercancel",end)})();let c=new _t(0,0,6),l=new _t(78,109,146),u=document.querySelector("#speech"),nc=document.querySelector("#nolCard"),f=new _t;function d(z,se){if(!z||E.active){u.hidden=!0;return}if(f.copy(se),f.y+=2.9,f.project(a),Math.abs(f.x)>.85||Math.abs(f.y)>.81){u.hidden=!0;return}u.textContent!==z&&(u.textContent=z),u.hidden=!1,u.style.left=(f.x+1)*50+"%",u.style.top=(1-f.y)*50+"%"}const cruiseSky=new ze(0x07142e);let priorSky;let h=0,x=null,g=new _t;function m(){if(x.name==="wolmi-cruise"){if(t.background!==cruiseSky)priorSky=t.background;t.background=cruiseSky.setHex(Kf.value>.45?0x07142e:0x99dcee);x.visible=!1;let dx=-x.position.x,dz=8-x.position.z,pr=window.__mgCruiseStart?Math.min(1,Math.max(0,(Date.now()-window.__mgCruiseStart)/96000)):0,KF=[[0,1.35],[.15,1.35],[.33,4.58],[.48,4.68],[.61,5.26],[.7,5.5],[.84,6.6],[.94,7.85],[1,7.85]],ay=0;for(let k=0;k<KF.length-1;k++){let a=KF[k],b=KF[k+1];if(pr>=a[0]&&pr<=b[0]){let u=(pr-a[0])/(b[0]-a[0]);u=u*u*(3-2*u);ay=a[1]+(b[1]-a[1])*u;break}}let ry=ay+(window.__mgCruiseLookYaw||0),hx=Math.cos(ry),hz=-Math.sin(ry),pitch=window.__mgCruiseLookPitch||0,eye=new _t(x.position.x,x.position.y+7.4,x.position.z);let sea=Math.max(0,-Math.sin(ry));o.target.set(eye.x+hx*42,eye.y-8+sea*5.3+pitch*30,eye.z+hz*42);a.position.copy(eye);a.lookAt(o.target);let ye=Math.max(.2,i.clientWidth/Math.max(1,i.clientHeight)),ve=Math.max(56,Math.min(178,Math.max(114,ye*76),ye*91)),tp=ve/ye/2,sh=((innerWidth<600?6:9.5)-sea*2)*a.zoom;a.top=tp+sh+(ye<.78?4:0),a.bottom=-tp+sh+(ye<.78?4:0),a.updateProjectionMatrix();return}g.copy(x.position),g.y+=x.name==="sailing-yacht"?4:1.7,a.position.add(g).sub(o.target),o.target.copy(g)}function p(z){let se=v?.getObjectByName(z);if(!se)return;_(),x=se,m();let ye=v.name==="busan"&&z==="sailing-yacht";z!=="wolmi-cruise"&&a.position.copy(o.target).add(new _t(43,126,ye?-137:137)),a.zoom=z==="wolmi-cruise"?(innerWidth<600?1.6:1.65):a.right<40?1.78:2.75,a.updateProjectionMatrix(),z!=="wolmi-cruise"&&o.update()}i.addEventListener("pointerdown",z=>{(z.button===2||z.shiftKey||z.ctrlKey||z.metaKey||z.isPrimary===!1)&&(x=null)});function S(z,se=2.18){x=null,E.set();let sc=v?.getObjectByName("wolmi-cruise");sc&&(sc.visible=!0);o.target.set(...z),a.position.copy(o.target).add(new _t(41,88,161)),a.zoom=se,Me(),o.update()}function _(){if(t.background===cruiseSky)t.background=priorSky;x=null,E.set();try{let sc=v?.getObjectByName("wolmi-cruise");sc&&(sc.visible=!0)}catch(e){}o.target.copy(c),a.position.copy(c).add(l),a.zoom=document.body.dataset.coast==="sihwa"?(innerWidth<580?.352:.619):innerWidth<580?.45:.49,Me(),o.update()}let y=new Qs(16775665,12771071,1.62),T=new ea(16773589,2.17);T.position.set(-47,85,46),T.castShadow=!0,Object.assign(T.shadow.camera,{left:-85,right:85,top:75,bottom:-75,near:2,far:235}),T.shadow.mapSize.set(2048,2048),T.shadow.bias=-12e-5,T.shadow.normalBias=.033,T.shadow.radius=2,t.add(T,y);let A=Mh();t.add(A.mesh);let E=Sh(t,A.cycle);_();function R(){E.active&&_()}i.addEventListener("pointerdown",R,!0),i.addEventListener("wheel",R,!0);let b=document.querySelector("#tint"),park=null,v,P=[],U=-1,O=-1,B=-1;function X(z){park?.dispose();park=null;v&&(v.traverse(qe=>{qe.userData.disposePerformance?.();if(qe.userData.showResource){qe.geometry.dispose();qe.material.map?.dispose();qe.material.dispose()}qe.isInstancedMesh&&qe.dispose()}),ts.forEach(qe=>{qe.geometry.dispose(),qe.material.map?.dispose(),qe.material.dispose()}),t.remove(v)),ts=[],Fl=[],P=[],Dl=z.seed,h=0,u.hidden=!0;let se=z.id,ve={busan:[-28,0,21,-72,119,151],haeundae:[-14,0,18,61,123,159],sokcho:[-25,0,18,-55,118,153],yeosu:[-10,0,16,58,119,151],mokpo:[-25,0,11,-81,133,139],jeju:[-16,0,12,48,118,157],masian:[0,0,23,27,158,144],sihwa:[1,0,12,24,138,171],daebudo:[0,0,23,27,158,144],jebudo:[0,0,23,27,158,144],anmyeondo:[0,0,23,27,158,144],ganghwa:[0,0,23,27,158,144],incheon:[-6,0,13,64,119,148]}[se];c.fromArray(ve),l.fromArray(ve,3),v=new ft,v.name=se,t.add(v),It(v,()=>{let qe=["busan","sokcho","haeundae"].includes(se);A.beach.value=qe?(se==="busan"?1:se==="haeundae"?2:3):se==="incheon"?0:-1;if(se==="sihwa"){sihwaScene(v,P);coastLandmarks(se);return}se==="mokpo"||se==="yeosu"?C2(z,v,P,d):w2(z,v,P,d),qe?y2(z):se==="incheon"&&x2(z),_2(v,P,qe,se),b2(v,P,se),regionalRim(se),coastLandmarks(se)}),shoreLife(v,P,se,()=>r),weatherLamps(v),p2(v),e.shadowMap.needsUpdate=!0,_();
  if(se==="incheon"&&window.WolmiPark)park=window.WolmiPark.mount(i,a,v.getObjectByName("wolmi-wheel"),{
    start:()=>{x=null;E.set("gondola",se);Me()},stop:()=>{E.set();Me()},busy:()=>E.active,
    point:(x,y,z)=>new _t(x,y,z).project(a)
@@ -6964,7 +7039,7 @@ p.position.set(A,R+.044*Math.cos(12*g+S),E),p.rotation.set(Math.atan2(t(A,E-.35)
  const [x,z]=p.scene,h=p.height||4;
  Ot?.view([x,h*.42,z],[22,64,130],(innerWidth<560?1.85:2.7)*Math.min(1,17/h))
 };
-var N2={sihwa:[["비눗방울 광장",-35,10,3],["가족 캠핑",-12,14,3],["갈매기와 새우깡",-36,24,3],["시화나래휴게소",-38,-10,3],["조력공원",-4,-15,2],["조력발전소",50,-12,2],["달전망대",14,-13.7,2],["달과 토끼",-5,-10,4],["방조제 낚시 풍경","cast"],["간조 갯벌 전경","flat"],["맛조개와 꽃게",-6,42,3]],incheon:[["월미짱랜드 인형뽑기","claw"],["관람차 탑승","ride"],["월미빛등대",22,16,3.8],["국립인천해양박물관",-52,-22,2.8],["종이학 · 학공연장",-40,7.4,2.5],["\uC6D4\uBBF8 \uB180\uC774\uACF5\uC6D0",2,-21,1.53],["\uBC14\uC774\uD0B9\uACFC \uD68C\uC804\uBAA9\uB9C8",19,-20,2.44],["\uC778\uCC9C\uC0C1\uB959\uC791\uC804 \uAE30\uB150 \uC870\uD615\uBB3C",-21,3,3.8],["\uBC29\uD30C\uC81C \uACC4\uB2E8",-2,10,2.8]],busan:[["\uAD11\uC548\uB300\uAD50",5,42,1.38],["\uC138\uC77C\uB9C1 \uC694\uD2B8 \uB530\uB77C\uAC00\uAE30","sailing-yacht"],["\uBAA8\uD130\uC694\uD2B8 \uB530\uB77C\uAC00\uAE30","motor-yacht"],["\uAD11\uC548\uB9AC \uD574\uBCC0",0,6,2.3],["\uD574\uC548\uB3C4\uB85C",0,-10,2.6]],haeundae:[["\uC5D8\uC2DC\uD2F0",19,-23,1.47],["\uB204\uB9AC\uB9C8\uB8E8",-27,12,2.5],["\uC138\uC77C\uB9C1 \uC694\uD2B8 \uB530\uB77C\uAC00\uAE30","sailing-yacht"],["\uBAA8\uD130\uC694\uD2B8 \uB530\uB77C\uAC00\uAE30","motor-yacht"],["\uD574\uC6B4\uB300 \uD574\uBCC0",0,6,2.5],["\uD574\uC548\uB3C4\uB85C",0,-10,2.6]],masian:[["\uAC2F\uBC8C \uC0DD\uBB3C",-6,11,4.45],["\uAC2F\uBC8C\uACFC \uAC2F\uACE8 \uBAA8\uD615",8,24,1.66],["\uD574\uBCC0 \uC0B0\uCC45\uB85C",-19,6,2.73]],daebudo:[["\uAD6C\uBD09\uB3C4 \uB099\uC870\uC804\uB9DD\uB300",-40,21,2.2],["\uD0C4\uB3C4\uD56D \uD48D\uB825\uBC1C\uC804\uAE30",52,10,2.2],["\uBC29\uC544\uBA38\uB9AC \uD574\uBCC0",20,-3,2.6],["\uB300\uBD80\uD3EC\uB3C4 \uC870\uD615\uBB3C",-24,-24,2.6]],jebudo:[["\uC81C\uBD80\uB3C4 \uBC14\uB2F7\uAE38",8,24,2.2],["\uB9E4\uBC14\uC704",-40,22,2.2],["\uC81C\uBD80\uB3C4 \uB4F1\uB300",40,16,2.2],["\uD574\uC0C1\uCF00\uC774\uBE14\uCE74",42,10,2.4]],anmyeondo:[["\uD560\uBBF8\xb7\uD560\uC544\uBE44\uBC14\uC704",-29,26,2.4],["\uAF43\uC9C0\uD574\uBCC0",24,-3,2.6],["\uBC29\uD3EC\uD56D",52,12,2.4]],ganghwa:[["\uBD84\uC624\uB9AC\uB3C8\uB300",-38,14,2.4],["\uB3D9\uB9C9 \uAC2F\uBC8C\uCCB4\uD5D8\uC7A5",44,-12,2.6],["\uAC15\uD654 \uC778\uC0BC\xb7\uC21C\uBB34",60,-6,2.6]],sokcho:[["영금정",-45,19,2.55],["\uC18D\uCD08\uC544\uC774",0,-10,1.61],["\uD574\uBCC0 \uB4F1\uB300",24,17,2.38]],mokpo:[["\uC720\uB2EC\uC0B0",-8,-38,1.43],["\uC694\uD2B8 \uC120\uCC29\uC7A5",1,15,1.93],["\uB300\uAC8C",13,35,2.2]],yeosu:[["\uB3CC\uC0B0\uB300\uAD50",0,33,1.49],["\uD574\uC0C1 \uCF00\uC774\uBE14\uCE74",0,11,1.69],["\uB3CC\uBB38\uC5B4",26,46,2.2]],jeju:[["해녀와 테왁",0,27,3.5],["용두암",-41,13,3],["\uB3CC\uD558\uB974\uBC29",0,2,2.86],["\uD604\uBB34\uC554 \uC544\uCE58",-22,13,2.59],["\uD558\uC580 \uB4F1\uB300",25,26,2.34]]};function Vl(i=!1){if(Zt?.id==="sihwa")return sihwaJump(0);if(!["masian","jebudo","daebudo","ganghwa","anmyeondo"].includes(Zt?.id))return;let e=Nt.events.filter(t=>!t[2]).sort((t,n)=>t[1]-n[1])[0];e&&(zl(e[0]),_i(!1),i?Ot?.focus([-6,0,11],4.45):Ot?.reset())}Bt("#toFlat",async()=>{me("#places").close(),!Hh(rs[1],!0)&&await Hl(rs.find(i=>i.id==="masian"))&&Vl()});Bt("#safety",()=>os(me("#mudHelp")));Bt("#spots",()=>{Zt&&(me("#spotList").replaceChildren(...[["\uBC14\uB2E4 \uC804\uACBD"],...(window.__wxSnow?[["눈싸움과 눈사람","snowplay"]]:[]),...N2[Zt.id],...(Zt.id==="busan"?[["광안대교 불꽃쇼 다시보기","replay"]]:Zt.id==="incheon"?[["월미도 드론쇼 다시보기","replay"]]:[]),...([Zt.id==="sihwa"?['해루질 풍경','dig']:['busan','haeundae','sokcho'].includes(Zt.id)?['해변 공놀이',-14,3.4,4.5]:Zt.id==='incheon'?['등대길 기념사진',22,6,4.5]:['ganghwa','daebudo','masian','anmyeondo','jebudo'].includes(Zt.id)?['호미와 양동이',-19,-1.85,4.5]:['바닷가 기념사진',4,-1.46,4.5]])].map(([i,e,t,n])=>{let r=document.createElement("button");if(Zt.id==="sihwa"&&(e==="cast"||e==="dig"))r.dataset.activity=e;return r.textContent=i==="\uAC2F\uBC8C \uC0DD\uBB3C"?"\uAC2F\uBC8C \uC0DD\uBB3C \xB7 \uAC04\uC870 \uC2DC\uAC01\uC73C\uB85C \uC774\uB3D9":i,r.onclick=()=>{if(me("#landmarks").close(),i==="\uAC2F\uBC8C \uC0DD\uBB3C")return Vl(!0);if(Zt.id==="sihwa"){if(e==="cast")return sihwaJump(1,"fish");if(e==="flat"||e==="dig")return sihwaJump(0,e);if(i==="맛조개와 꽃게"){return Ot?.view([-6,-3,42],[21,69,82],4.44)}}if(e==="snowplay"){let [sx,sy,sz]=winterSpot(Zt.id);return Ot?.view([sx,sy+1.21,sz],[9,41,126],innerWidth<560?3.4:4.45)}if(e==="claw"||e==="ride")return window.WolmiPark?.open(e);if(e==="replay")return window.__coastReplay?.();if(typeof e=="string")return Ot?.follow(e);
+var N2={sihwa:[["비눗방울 광장",-35,10,3],["가족 캠핑",-12,14,3],["갈매기와 새우깡",-36,24,3],["시화나래휴게소",-38,-10,3],["조력공원",-4,-15,2],["조력발전소",50,-12,2],["달전망대",14,-13.7,2],["달과 토끼",-5,-10,4],["방조제 낚시 풍경","cast"],["간조 갯벌 전경","flat"],["맛조개와 꽃게",-6,42,3]],incheon:[["월미짱랜드 인형뽑기","claw"],["관람차 탑승","ride"],["월미빛등대",22,16,3.8],["국립인천해양박물관",-52,-22,2.8],["종이학 · 학공연장",-40,7.4,2.5],["\uC6D4\uBBF8 \uB180\uC774\uACF5\uC6D0",2,-21,1.53],["\uBC14\uC774\uD0B9\uACFC \uD68C\uC804\uBAA9\uB9C8",19,-20,2.44],["\uC778\uCC9C\uC0C1\uB959\uC791\uC804 \uAE30\uB150 \uC870\uD615\uBB3C",-21,3,3.8],["\uBC29\uD30C\uC81C \uACC4\uB2E8",-2,10,2.8]],busan:[["\uAD11\uC548\uB300\uAD50",5,42,1.38],["\uC138\uC77C\uB9C1 \uC694\uD2B8 \uB530\uB77C\uAC00\uAE30","sailing-yacht"],["\uBAA8\uD130\uC694\uD2B8 \uB530\uB77C\uAC00\uAE30","motor-yacht"],["\uAD11\uC548\uB9AC \uD574\uBCC0",0,6,2.3],["\uD574\uC548\uB3C4\uB85C",0,-10,2.6]],haeundae:[["\uC5D8\uC2DC\uD2F0",19,-23,1.47],["\uB204\uB9AC\uB9C8\uB8E8",-27,12,2.5],["\uC138\uC77C\uB9C1 \uC694\uD2B8 \uB530\uB77C\uAC00\uAE30","sailing-yacht"],["\uBAA8\uD130\uC694\uD2B8 \uB530\uB77C\uAC00\uAE30","motor-yacht"],["\uD574\uC6B4\uB300 \uD574\uBCC0",0,6,2.5],["\uD574\uC548\uB3C4\uB85C",0,-10,2.6]],masian:[["\uAC2F\uBC8C \uC0DD\uBB3C",-6,11,4.45],["\uAC2F\uBC8C\uACFC \uAC2F\uACE8 \uBAA8\uD615",8,24,1.66],["\uD574\uBCC0 \uC0B0\uCC45\uB85C",-19,6,2.73]],daebudo:[["\uAD6C\uBD09\uB3C4 \uB099\uC870\uC804\uB9DD\uB300",-40,21,2.2],["\uD0C4\uB3C4\uD56D \uD48D\uB825\uBC1C\uC804\uAE30",52,10,2.2],["\uBC29\uC544\uBA38\uB9AC \uD574\uBCC0",20,-3,2.6],["\uB300\uBD80\uD3EC\uB3C4 \uC870\uD615\uBB3C",-24,-24,2.6]],jebudo:[["\uC81C\uBD80\uB3C4 \uBC14\uB2F7\uAE38",8,24,2.2],["\uB9E4\uBC14\uC704",-40,22,2.2],["\uC81C\uBD80\uB3C4 \uB4F1\uB300",40,16,2.2],["\uD574\uC0C1\uCF00\uC774\uBE14\uCE74",42,10,2.4]],anmyeondo:[["\uD560\uBBF8\xb7\uD560\uC544\uBE44\uBC14\uC704",-29,26,2.4],["\uAF43\uC9C0\uD574\uBCC0",24,-3,2.6],["\uBC29\uD3EC\uD56D",52,12,2.4]],ganghwa:[["\uBD84\uC624\uB9AC\uB3C8\uB300",-38,14,2.4],["\uB3D9\uB9C9 \uAC2F\uBC8C\uCCB4\uD5D8\uC7A5",44,-12,2.6],["\uAC15\uD654 \uC778\uC0BC\xb7\uC21C\uBB34",60,-6,2.6]],sokcho:[["영금정",-45,19,2.55],["\uC18D\uCD08\uC544\uC774",0,-10,1.61],["\uD574\uBCC0 \uB4F1\uB300",24,17,2.38]],mokpo:[["\uC720\uB2EC\uC0B0",-8,-38,1.43],["\uC694\uD2B8 \uC120\uCC29\uC7A5",1,15,1.93],["\uB300\uAC8C",13,35,2.2]],yeosu:[["\uB3CC\uC0B0\uB300\uAD50",0,33,1.49],["\uD574\uC0C1 \uCF00\uC774\uBE14\uCE74",0,11,1.69],["\uB3CC\uBB38\uC5B4",26,46,2.2]],jeju:[["해녀와 테왁",0,27,3.5],["용두암",-41,13,3],["\uB3CC\uD558\uB974\uBC29",0,2,2.86],["\uD604\uBB34\uC554 \uC544\uCE58",-22,13,2.59],["\uD558\uC580 \uB4F1\uB300",25,26,2.34]]};function Vl(i=!1){if(Zt?.id==="sihwa")return sihwaJump(0);if(!["masian","jebudo","daebudo","ganghwa","anmyeondo"].includes(Zt?.id))return;let e=Nt.events.filter(t=>!t[2]).sort((t,n)=>t[1]-n[1])[0];e&&(zl(e[0]),_i(!1),i?Ot?.focus([-6,0,11],4.45):Ot?.reset())}Bt("#toFlat",async()=>{me("#places").close(),!Hh(rs[1],!0)&&await Hl(rs.find(i=>i.id==="masian"))&&Vl()});Bt("#safety",()=>os(me("#mudHelp")));Bt("#spots",()=>{Zt&&(me("#spotList").replaceChildren(...[["\uBC14\uB2E4 \uC804\uACBD"],...(window.__wxSnow?[["눈싸움과 눈사람","snowplay"]]:[]),...N2[Zt.id],...(Zt.id==="busan"?[["광안대교 불꽃쇼 다시보기","replay"]]:Zt.id==="haeundae"?[["해운대 드론쇼 다시보기","replay"]]:Zt.id==="incheon"?[["월미도 드론쇼 다시보기","replay"]]:[]),...([Zt.id==="sihwa"?['해루질 풍경','dig']:['busan','haeundae','sokcho'].includes(Zt.id)?['해변 공놀이',-14,3.4,4.5]:Zt.id==='incheon'?['등대길 기념사진',22,6,4.5]:['ganghwa','daebudo','masian','anmyeondo','jebudo'].includes(Zt.id)?['호미와 양동이',-19,-1.85,4.5]:['바닷가 기념사진',4,-1.46,4.5]])].map(([i,e,t,n])=>{let r=document.createElement("button");if(Zt.id==="sihwa"&&(e==="cast"||e==="dig"))r.dataset.activity=e;return r.textContent=i==="\uAC2F\uBC8C \uC0DD\uBB3C"?"\uAC2F\uBC8C \uC0DD\uBB3C \xB7 \uAC04\uC870 \uC2DC\uAC01\uC73C\uB85C \uC774\uB3D9":i,r.onclick=()=>{if(me("#landmarks").close(),i==="\uAC2F\uBC8C \uC0DD\uBB3C")return Vl(!0);if(Zt.id==="sihwa"){if(e==="cast")return sihwaJump(1,"fish");if(e==="flat"||e==="dig")return sihwaJump(0,e);if(i==="맛조개와 꽃게"){return Ot?.view([-6,-3,42],[21,69,82],4.44)}}if(e==="snowplay"){let [sx,sy,sz]=winterSpot(Zt.id);return Ot?.view([sx,sy+1.21,sz],[9,41,126],innerWidth<560?3.4:4.45)}if(e==="claw"||e==="ride")return window.WolmiPark?.open(e);if(e==="replay")return window.__coastReplay?.();if(typeof e=="string")return Ot?.follow(e);
  const views={"비눗방울 광장":[2,[15,66,133],3.95],"가족 캠핑":[1,[18,62,131],3.42],"갈매기와 새우깡":[2,[36,48,115],4.45],"시화나래휴게소":[4,[28,58,134],2.28],"조력공원":[2,[29,121,141],1.86],"달전망대":[13,[54,44,132],1.86],"달과 토끼":[3,[16,33,117],4.19],"조력발전소":[6,[42,79,154],1.69],"영금정":[3,[-132,74,84],2.12],"월미빛등대":[5.5,[62,45,140],2.64],"국립인천해양박물관":[5.4,[29,45,160],1.97],"등대길 기념사진":[1.24,[132,58,30],4.55],"종이학 · 학공연장":[6.15,[91,121,-146],2.82],"해녀와 테왁":[-1,[40,66,145],2.65],"돌문어":[-1,[40,72,152],2.89]};
  if(views[i]){let [y,off,zoom]=views[i];return Ot?.view([e,y,t],off,zoom*(innerWidth<560?.69:1))}n?Ot?.focus([e,0,t],n):Ot?.reset()},r})),os(me("#landmarks")))});var ga=me("#menus"),ns=me("#menuToggle");function kh(){let i=ga.inert;!i&&ga.contains(document.activeElement)&&ns.focus({preventScroll:!0}),ga.inert=!i;let e=i?"\uBA54\uB274 \uC228\uAE30\uAE30":"\uBA54\uB274 \uD45C\uC2DC";ns.setAttribute("aria-expanded",String(i)),ns.setAttribute("aria-label",e),ns.title=e+" (H)",ns.replaceChildren(Vi(i?"EyeOff":"Eye"))}ns.onclick=kh;document.addEventListener("keydown",i=>{i.repeat||i.ctrlKey||i.altKey||i.metaKey||i.isComposing||me("dialog[open]")||(i.key==="Escape"&&!ga.inert&&_i(!1),(i.code==="KeyH"||i.key==="Escape"&&ga.inert)&&kh())});for(let i of document.querySelectorAll("dialog"))i.querySelector(".close").onclick=()=>i.close(),i.addEventListener("click",e=>{let t=i.getBoundingClientRect();e.target===i&&(e.clientX<t.left||e.clientY<t.top||e.clientX>t.right||e.clientY>t.bottom)&&i.close()});Bt("#date",()=>{me("#pick").value=an,os(me("#dates"))});Bt("#apply",()=>{me("#pick").value&&me("#pick").reportValidity()&&(gi(me("#pick").value,lt),me("#dates").close())});Bt("#prev",()=>gi(yi(an,-1),lt));Bt("#after",()=>gi(yi(an,1),lt));Bt("#now",()=>{_i(!1);let[i,e]=Gn();i>=Hn&&i<=Qn?gi(i,e,!0):(Wt=!0,Hl(Zt||rs[0]))});Bt("#play",()=>{if(!Nt)return;if(Ot?.leaveVista(),mr){as();return}let i=Wt;Wt=!1,mr=!0,me("#play").replaceChildren(Vi("Pause")),me("#play").setAttribute("aria-label","\uC77C\uC2DC \uC815\uC9C0"),me("#play").title="\uC77C\uC2DC \uC815\uC9C0";let e=performance.now(),t=lt>=1438?0:lt;ss(t);function n(r){if(!mr)return;let s=t+Math.floor((r-e)*.03);s!==lt&&ss(s),me("#live time").textContent=ln(s)+":"+va(Math.floor(((r-e)*.03%1)*60)),s>=1439?as():Qf=requestAnimationFrame(n)}Qf=requestAnimationFrame(n)});function zh(i){if(!Nt)return;Ot?.leaveVista(),as(),Wt=!1;let e=Math.round((i.clientX-In.getBoundingClientRect().left)*1440/Hi);for(let[t]of Nt.events)Math.abs(e-t)*Hi/1440<5&&(e=t);ss(e)}In.onpointerdown=i=>{In.setPointerCapture(i.pointerId),zh(i)};In.onpointermove=i=>{In.hasPointerCapture(i.pointerId)&&zh(i)};In.onkeydown=i=>{let e={ArrowRight:10,ArrowLeft:-10,Home:-1440,End:1440}[i.key];e&&(i.preventDefault(),zl(lt+e))};Bt("#plus",()=>Ot?.zoom(1.26));Bt("#minus",()=>Ot?.zoom(1/1.26));Bt("#screen",()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen());document.fullscreenEnabled||(me("#screen").style.display="none");document.onfullscreenchange=()=>me("#screen").replaceChildren(Vi(document.fullscreenElement?"Minimize":"Maximize"));function Gl(){let[i,e,t]=Gn();Wt&&pr&&i>=Hn&&i<=Qn&&(an!==i?gi(i,e,!0):lt!==e?ss(e):Bh(t))}Gl();setInterval(Gl,1e3);document.addEventListener("visibilitychange",()=>{document.hidden||Gl()});window.addEventListener("pageshow",Gl);new ResizeObserver(tu).observe(In);try{Ot=Rh(me("#view"))}catch(i){console.error(i)}var eu=document.body?.dataset?.coast;function Hh(i,e=!1){if((!eu&&i.id!=="sihwa")||i===Zt)return!1;let t=new URL("/mulgyeol/"+i.id+"/",location.origin);return!Wt&&an&&(t.searchParams.set("day",an),t.searchParams.set("minute",lt)),e&&t.searchParams.set("ebb","1"),location.assign(t),!0}Hl(rs.find(i=>i.id===eu)||rs[0]).then(i=>{if(eu&&i){let t=function(){let a=Gn()[0];me("#weekDate").textContent!==a&&(me("#weekDate").textContent=a,e.innerHTML=uu(pr,ba[Zt.id],a))},e=me("#weekRows");t(),setInterval(t,3e4),e.onclick=a=>{let o=a.target.closest("button[data-minute]");o&&document.dispatchEvent(new CustomEvent("coast-time",{detail:[o.dataset.date,+o.dataset.minute]}))};let n=new URLSearchParams(location.search),r=n.get("day"),s=Number(n.get("minute"));r>=Hn&&r<=Qn&&pr[r]&&Number.isInteger(s)&&s>=0&&s<1440&&gi(r,s),n.has("ebb")&&Vl(),(n.has("day")||n.has("ebb"))&&history.replaceState(null,"",location.pathname),document.addEventListener("coast-time",a=>{let[o,c]=a.detail;pr[o]&&o>=Hn&&o<=Qn&&(Ot?.reset(),gi(o,c),_i(!1),window.scrollTo(0,0))})}window.__mgReady?.();Ot||(me("#notice").hidden=!1,me("#notice").textContent="3D \uD654\uBA74\uC744 \uBCF4\uB824\uBA74 Chrome\uC758 \uADF8\uB798\uD53D \uAC00\uC18D\uC744 \uCF1C\uACE0 \uC0C8\uB85C\uACE0\uCE68\uD574 \uC8FC\uC138\uC694. \uBB3C\uB54C \uADF8\uB798\uD504\uB294 \uACC4\uC18D \uC0AC\uC6A9\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4.")});})();
 /*! Bundled license information:
@@ -7229,7 +7304,7 @@ function heroSource(id){try{
 let q=new URLSearchParams(location.search),now=new Date(),
 kst=new Date(now.getTime()+(now.getTimezoneOffset()+540)*60000),
 mins=kst.getHours()*60+kst.getMinutes();
-if(id==="incheon"&&(q.has("drone")||(window.__droneGrp&&window.__droneGrp.visible)))return null;
+if((id==="incheon"||id==="haeundae")&&(q.has("drone")||(window.__droneGrp&&window.__droneGrp.visible)))return null;
 if(id==="busan"&&(q.get("fireworks")==="1"||(mins>=1260&&mins<1270)))return null;
 let v=document.querySelector("#view");
 if(v&&v.width>50){let t=document.createElement("canvas");t.width=64;t.height=64;

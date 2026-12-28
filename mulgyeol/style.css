@@ -699,3 +699,8 @@ body:has(#mgPinCard:not([hidden])) :is(#nolCard,#mgPinLayer,#mgPinsBtn,#facBtn,#
 
 /* 명소·맛집 배지는 내용 너비만큼만 (flex 팝업에서 가로로 늘어나지 않게) */
 #mgPinCard .mgPinChip{align-self:flex-start}
+
+/* 사람들 말풍선(사람 대사·한마디)은 LED 전광판(z-index:20)보다 앞에, 추천카드(z-index:30)·팝업(z-index:60+)보다는 뒤에 */
+#speech,#shoutBubble{z-index:25}
+/* 팝업이 열리면 한마디 말풍선도 사람 대사 말풍선처럼 숨김 */
+body:has(#facCard:not([hidden]),#masianCard:not([hidden]),#sokchoCard:not([hidden]),#mgPinCard:not([hidden]),#weatherInfo[open],#about[open],dialog[open]) #shoutBubble{visibility:hidden!important;opacity:0!important;pointer-events:none!important}

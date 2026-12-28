@@ -716,3 +716,7 @@ body:has(#facCard:not([hidden]),#masianCard:not([hidden]),#sokchoCard:not([hidde
 #nolCard.nolNaver .nolGo{background:#03c75a;color:#fff}
 
 canvas#view{display:block}
+
+/* 우측 버튼 열을 아래로 내려 우측 상단 추천카드에 가려지지 않게 */
+#camera{top:56%}
+@media(max-height:540px){#camera{top:54%}}

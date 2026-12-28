@@ -4396,10 +4396,10 @@ function wolmiCraneStage(){
   }
   geo.setAttribute('position',new dt(p,3));geo.computeVertexNormals();return geo;
  });
- ae(lightShape(folded,6),0xfafcff,x,0,z,1,1,1,0,st,0);
+ ae(lightShape(folded,6),0xfafcff,x,0,z,1,1,1);
  for(let side of [-1,1]){
-  it(0xbcc2c8,x+.5*side,10.79,z+3.93,x+6.66*side,8.05,z,.019);
-  it(0xbcc2c8,x+.52*side,10.82,z-4.29,x+6.66*side,8.05,z,.019);
+  it(0xbcc2c8,x+.5*side,10.79,z-3.93,x+6.66*side,8.05,z,.019);
+  it(0xbcc2c8,x+.52*side,10.82,z+4.29,x+6.66*side,8.05,z,.019);
  }
 }
 function divers(root,updates){

@@ -827,3 +827,7 @@ body:has(#seaZone .panel:not([hidden])) #nolCard{display:none!important}
 #mgShoutEntry[hidden]{display:none!important}
 #camera #mgShout{background:linear-gradient(150deg,#fff,#e1fbff);box-shadow:0 3px 12px #00396045;padding:0}
 #camera #mgShout svg{width:74%;height:74%;filter:none}
+
+#seaZone .panel .feedbackSwitch{display:block;width:100%;text-align:left;margin:10px 0;padding:14px;border-radius:16px;background:#edf2f6;color:#45586c}
+#seaZone .panel .feedbackSwitch[aria-pressed=true]{color:#006358;background:#daf8f0}
+@media(max-width:395px){#seaZone .helmMenu .line h2 small{display:none}}

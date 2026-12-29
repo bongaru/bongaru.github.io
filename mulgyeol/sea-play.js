@@ -1281,85 +1281,33 @@ function hideBottle(id){
 window.addEventListener('storage',e=>{
  if(e.key?.startsWith(hidePrefix)&&e.newValue)hideBottle(e.key.slice(hidePrefix.length))
 });
+window.showSeaBottle=()=>{
+ if(!root||mode||!menu.hidden||D.hidden||$('#driftingMail')||!navigator.userAgent.includes('MulgyeolAndroid/'))return;
+ const b=button(root,'',()=>{b.remove();location.assign('/mulgyeol/mailbox?found')});
+ b.id='driftingMail';b.setAttribute('aria-label','떠내려온 유리병 열기');
+ b.style.cssText='position:absolute;pointer-events:auto;left:'+(26+rand()*30)+'%;top:55%;width:62px;height:66px;border:0;background:none;padding:0;filter:drop-shadow(0 3px 4px #00375388)';
+ b.innerHTML='<svg viewBox="0 0 70 72"><ellipse cx="34" cy="55" rx="28" ry="5" fill="#0f799644" stroke="#defcff"/><g transform="rotate(34 35 36)"><rect x="29" y="5" width="12" height="13" rx="3" fill="#d99954" stroke="#76421a"/><path d="M28 13H42V26Q50 30 50 36V56Q50 61 45 61H25Q20 61 20 56V36Q20 30 28 26Z" fill="#21b9ae" stroke="#bcfff9" stroke-width="2"/><rect x="25" y="34" width="20" height="19" rx="4" fill="#fff1c9"/><path d="M25 37L35 44L45 37" fill="none" stroke="#be915f"/><circle cx="35" cy="44" r="3" fill="#d55e41"/><path d="M24 34L30 27V17M26 16H44" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></g><path d="M9 55Q34 65 61 55" stroke="#efffff" stroke-width="2" fill="none"/></svg>';
+ b.animate([{transform:'translate(-10px,4px) rotate(-6deg)'},{transform:'translate(12px,-5px) rotate(5deg)'}],{duration:2400,iterations:10,direction:'alternate',easing:'ease-in-out'});
+ const check=setInterval(()=>{if(!b.isConnected||mode||!menu.hidden){b.remove();clearInterval(check)}},400);
+ setTimeout(()=>b.remove(),23000)
+};
 function letters(){
- if(navigator.userAgent.includes('MulgyeolAndroid/')){
-  feature('유리병 편지',9,'바다에서 만나는 안부');
-  text('유리병 대화는 성인 확인과 계정 보호 기능을 준비하고 있어요. 지금은 편지를 보내거나 받을 수 없습니다.');
-  return
- }
  feature('유리병 편지',9,'파도에 실어 보내는 안부');
- text(api?'공개 편지는 1분 뒤 선택한 해안에 도착해 7일간 누구나 읽을 수 있어요. 답장도 공개됩니다. 이름과 연락처는 적지 마세요.':'링크를 가진 누구나 읽을 수 있으니 개인정보는 빼주세요.');
- const select=el('select',menu,'');for(let [k,v] of Object.entries(regions))if(k!==region)select.add(new Option(v,k));
- select.setAttribute('aria-label','받을 해안');
- const itinerary=el('div',menu,'route');
- select.onchange=()=>itinerary.textContent=route(region,select.value,Date.now()).split(' · ').slice(0,2).join(' · ');
- select.onchange();
- const input=el('input',menu,'');input.maxLength=90;input.placeholder='90자 이내의 짧은 안부';
- const share=button(menu,'편지 링크 만들기',async()=>{
- if(!safe(input.value))return note('연락처나 부적절한 표현을 확인해 주세요');
- const msg={from:region,to:select.value,t:Math.floor(now()),body:input.value};
- const url=location.origin+'/mulgyeol/'+msg.to+'/#bottle='+encodeURIComponent(JSON.stringify(msg));
- book.letters.unshift(msg);book.letters=book.letters.slice(0,30);save();
- try{await navigator.clipboard.writeText(url);note('편지 링크를 복사했어요')}catch{const field=el('input',menu,'');field.value=url;field.select()}
- },'primary');
- if(api){
- share.classList.remove('primary');
- const send=button(menu,'공개 유리병 띄우기',async()=>{
- if(!safe(input.value)||/\d/.test(input.value))return note('연락처와 숫자를 빼고 작성해 주세요');
- const dst=select.value;
- send.disabled=true;
- try{
- await remote('/bottles',{from:region,to:dst,body:input.value});
- input.value='';note('1분 뒤 '+regions[dst]+'에 공개돼요')
- }catch(e){note(e.message==='rate'?'잠시 후 다시 보내주세요.':'보내지 못했어요. 내용을 확인해 주세요.')}
- finally{send.disabled=false}
- },'primary');
- share.before(send);
- const heading=el('h3',menu,'');heading.textContent=regions[region]+'에 도착한 편지';
- try{
-  for(const key of Object.keys(localStorage))if(key.startsWith(hidePrefix)){
-   if(Number(localStorage.getItem(key))>Date.now())hiddenBottles.add(key.slice(hidePrefix.length));
-   else localStorage.removeItem(key)
-  }
- }catch{}
- const list=el('div',menu,'');
- async function reportBottle(id){
-  try{
-   await remote('/report',{id});
-   if(list.isConnected)note('편지를 숨기고 관리자에게 신고했어요')
-  }catch{
-   if(!list.isConnected)return;
-   const retry=el('div',menu,'');
-   text('편지는 숨겼지만 신고가 접수되지 않았어요.',retry);
-   button(retry,'다시 신고',()=>{retry.remove();reportBottle(id)});
-   list.before(retry)
-  }
+ text('성인 인증을 마친 Google 계정으로 Android 앱에서만 이용할 수 있어요. 새 병은 최대 세 명에게 도착하고 첫 답장 이후에는 두 사람만 대화해요. 운영자는 안전 관리를 위해 메시지를 확인할 수 있어요.');
+ if(navigator.userAgent.includes('MulgyeolAndroid/')){
+  button(menu,'유리병 보관함 열기',()=>location.assign('/mulgyeol/mailbox'));
+ }else{
+  const hint=el('p',menu,'');hint.textContent='앱 출시를 준비하고 있어요.';
+  if(api)fetch(api+'/account/config').then(r=>r.json()).then(c=>{
+   if(!c.released)return;
+   hint.remove();
+   const store='https://play.google.com/store/apps/details?id=com.mulgyeolmap.android';
+   button(menu,'앱 열기 · Google Play',()=>location.assign(/Android/i.test(navigator.userAgent)?'intent://mailbox#Intent;scheme=mulgyeol;package=com.mulgyeolmap.android;S.browser_fallback_url='+encodeURIComponent(store)+';end':store))
+  }).catch(()=>{})
  }
- async function refresh(){
- if(!list.isConnected||D.hidden)return;
- try{
- const rows=(await remote('/bottles?to='+region)).filter(m=>!hiddenBottles.has(m.id));
- if(!list.isConnected||list.contains(D.activeElement))return;
- list.replaceChildren();
- if(!rows.length)text('아직 떠내려온 편지가 없어요.',list);
- for(const m of rows){
- const card=el('section',list,'');card.dataset.bottle=m.id;text(route(m.src,m.dst,m.created),card);text(m.message,card);
- button(card,'답장',()=>{select.value=m.src;select.onchange();input.focus()});
- button(card,'신고',()=>{
- hideBottle(m.id);
- try{localStorage.setItem(hidePrefix+m.id,String(Date.now()+7*86400000))}catch{}
- reportBottle(m.id)
- })
- }
- }catch{if(!list.childElementCount)text('공개 편지를 불러오지 못했어요',list)}
- }
- refresh();poll=setInterval(refresh,30000)
- }
- if(book.letters.length)el('h3',menu,'').textContent='이 기기의 링크 편지';
- for(let msg of book.letters){
- const card=el('section',menu,'');text(route(msg.from,msg.to,msg.t*1000),card);text(msg.body,card);
- if(msg.to===region)button(card,'답장',()=>{select.value=msg.from;select.onchange();input.focus()});
- button(card,'숨기기',()=>{book.letters=book.letters.filter(m=>m!==msg);save();letters()})
+ for(const msg of book.letters){
+  const card=el('section',menu,'');text('이 기기에 저장한 링크 편지',card);text(msg.body,card);
+  button(card,'숨기기',()=>{book.letters=book.letters.filter(m=>m!==msg);save();letters()})
  }
 }
 function receive(){

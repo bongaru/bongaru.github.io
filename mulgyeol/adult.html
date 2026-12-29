@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>물결지도 · 성인 확인</title>
+<style>body{background:#edf6f8;color:#173955;font:16px/1.65 system-ui;margin:12vh auto;padding:22px;max-width:400px}main{border-radius:24px;padding:24px;background:white}button{padding:16px;border:none;border-radius:14px;background:#007875;color:white;width:100%;font:inherit}small{color:#007875}</style>
+<main><small>물결지도　 /　 유리병</small><h1>성인 확인</h1><p id="msg">앱에서 시작한 요청을 확인하고 있어요.</p><button hidden>휴대폰으로 본인 인증</button></main>
+<script>
+(async()=>{
+const id=location.hash.slice(1),msg=document.querySelector('#msg'),button=document.querySelector('button');
+const back=location.origin+location.pathname+'?return=1';
+history.replaceState(null,'',location.pathname+location.search);
+if(new URLSearchParams(location.search).has('return')){msg.textContent='앱으로 돌아가 인증 결과를 확인해 주세요.';return}
+try{
+ if(!/^adult-[0-9a-f-]{36}$/.test(id))throw Error();
+ const res=await fetch('https://mulgyeol-sea.bongarus.workers.dev/account/verification?id='+id);
+ if(!res.ok)throw Error();
+ const data=await res.json();
+ await new Promise((resolve,reject)=>{const sdk=document.createElement('script');sdk.onload=resolve;sdk.onerror=reject;sdk.src='https://cdn.portone.io/v2/browser-sdk.js';document.head.append(sdk)});
+ msg.textContent='만 19세 이상만 대화할 수 있어요. 본인 인증 후 물결지도 앱으로 돌아가 주세요.';button.hidden=false;
+ button.onclick=async()=>{button.disabled=true;try{
+ const result=await PortOne.requestIdentityVerification({...data,redirectUrl:back});
+ if(result?.code)throw Error();msg.textContent='앱으로 돌아가 인증 결과를 확인해 주세요.';
+ }catch{button.disabled=false;msg.textContent='인증을 마치지 못했습니다. 다시 시도해 주세요.'}};
+}catch{msg.textContent='물결지도 앱에서 인증을 다시 시작해 주세요.'}
+})();
+</script></html>

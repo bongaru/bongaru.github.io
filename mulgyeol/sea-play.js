@@ -80,6 +80,57 @@ function soundSettings(){
  text('진동은 지원하는 기기에서만 작동해요. 힐링 모드의 자연음은 별도로 선택할 수 있어요.')
 }
 
+function arrangeRail(mail){
+ const rail=$('#camera'),zoom=$('#plus').parentElement;
+ zoom.classList.add('mapZoom');
+ const reset=$('#resetCoast');if(reset)zoom.append(reset);
+ const more=button(rail,'',()=>expand(!rail.classList.contains('expanded')),'icon glass mapMore');
+ more.type='button';more.title='지도 도구';more.setAttribute('aria-label','지도 도구 더보기');
+ more.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+ const tools=el('section',rail,'mapOptions');tools.setAttribute('aria-label','지도 도구');
+ function regroup(){
+  for(const item of Array.from(rail.children)){
+   if([mail,launch,more,zoom,tools].includes(item)||item.id==='mgShoutEntry')continue;
+   if(item.id==='resetCoast'){zoom.append(item);continue}
+   if(item.tagName!=='BUTTON')continue;
+   item.dataset.label=item.id==='mgShare'?'공유하기':item.id==='spots'?'명소 보기':item.title||item.getAttribute('aria-label')||'도구';
+   tools.append(item)
+  }
+ }
+ regroup();new MutationObserver(regroup).observe(rail,{childList:true});
+ function expand(open){
+  tools.hidden=!open;rail.classList.toggle('expanded',open);more.setAttribute('aria-expanded',String(open));
+  if(open)hideHint()
+ }
+ expand(false);
+ D.addEventListener('pointerdown',e=>{if(!tools.hidden&&!rail.contains(e.target))expand(false)},true);
+ D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tools.hidden){expand(false);more.focus()}});
+ rail.addEventListener('click',e=>{if(!more.contains(e.target))expand(false)});
+ let hint;
+ function hideHint(){hint?.remove();hint=null}
+ const seen=()=>{try{return Number(localStorage.bottlePromptUntil)>Date.now()}catch{return true}};
+ const snooze=days=>{try{localStorage.bottlePromptUntil=Date.now()+days*864e5}catch{}hideHint()};
+ mail.addEventListener('click',()=>snooze(30));
+ setTimeout(async()=>{
+  if(seen()||!navigator.userAgent.includes('MulgyeolAndroid/')||!api)return;
+  const cfg=await fetch(api+'/account/config').then(res=>res.json()).catch(()=>null);
+  if(!cfg?.enabled||seen()||D.hidden||mode||!menu.hidden||!tools.hidden||!mail.getClientRects().length||D.querySelector('dialog[open]'))return;
+  hint=el('span',mail,'bottleHint');hint.textContent='다른 해안에 편지를 띄워보세요';
+  hint.setAttribute('aria-hidden','true');try{localStorage.bottlePromptUntil=Date.now()+3*864e5}catch{}
+  setTimeout(hideHint,7200)
+ },6500);
+ const panel=$('#panel');
+ function space(){
+  const map=$('#map').getBoundingClientRect(),p=panel.getBoundingClientRect();
+  if(!map.height||!p.height||!panel.contains($('#expand')))return;
+  const base=rail.offsetParent?.getBoundingClientRect()||map;
+  const gap=Math.max(10,Math.round(base.bottom-p.top+12));
+  rail.style.setProperty('--rail-bottom',gap+'px');
+  rail.classList.toggle('shortRail',p.top-map.top<410)
+ }
+ const observer=new ResizeObserver(space);observer.observe(panel);observer.observe($('#map'));if(rail.offsetParent)observer.observe(rail.offsetParent);space()
+}
+
 function mount(){
  source=$('#view');
  const host=source.parentElement;
@@ -89,6 +140,7 @@ function mount(){
  mail.id='mgShout';mail.title='유리병 메시지 보내기';mail.setAttribute('aria-label',mail.title);
  mail.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(36 16 16)" stroke-linejoin="round"><rect x="13" y="1.6" width="6" height="6" rx="1.5" fill="#eeae61" stroke="#9b5838" stroke-width="1.4"/><path d="M12 6H20V13Q24 15 24 18V27Q24 30 21 30H11Q8 30 8 27V18Q8 15 12 13Z" fill="#5ce0cf" stroke="#055d75" stroke-width="1.9"/><path d="M11 6H21M10 16L14 13V9" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="10.5" y="17" width="11" height="9" rx="1.5" fill="#fffde5"/><path d="M11 18L16 22L21 18" stroke="#d99547" fill="none"/><circle cx="16" cy="22" r="1.9" fill="#eb5b41"/></g></svg>';
  launch=button($('#camera'),'',home,'icon glass launch');
+ arrangeRail(mail);
  launch.title='바다에서 놀기';launch.setAttribute('aria-label',launch.title);launch.insertAdjacentHTML('afterbegin',helm('Launch'));
  veil=el('div',root,'veil');veil.hidden=true;veil.onclick=stop;
  menu=el('section',root,'panel');menu.setAttribute('role','dialog');bar=el('div',root,'bar');toast=el('div',root,'toast');

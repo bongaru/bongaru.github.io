@@ -7969,7 +7969,7 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
    el.style.top=Math.round(area.top+(1-ny)/2*area.height)+"px";
   }
   /* LED 전광판(시설 간판)과 겹치는 명소 핀은 숨기고, 숙소 카드 아래로도 들어가지 않게 숨김 */
-  const blockers=["#spots","#resetCoast","#facBtn","#masianBtn","#sokchoBtn","#nolCard","#panel"].map(q=>document.querySelector(q)).filter(e=>e&&!e.hidden&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
+  const blockers=["#camera","#camera .mapZoom","#camera .mapOptions","#camera .bottleHint","#mapShortcuts","#spots","#resetCoast","#facBtn","#masianBtn","#sokchoBtn","#nolCard","#panel"].map(q=>document.querySelector(q)).filter(e=>e&&!e.hidden&&getComputedStyle(e).visibility!=="hidden"&&getComputedStyle(e).display!=="none").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
   let used=0;
   const limit=Math.max(3,Math.floor(innerWidth/175*Math.min(2,cam.zoom)));
   for(const{el,p}of [...pinEls].sort((a,b)=>Number(b.p===selected)-Number(a.p===selected))){
@@ -8110,7 +8110,15 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
   /* 물때표 패널과 겹치면 LED 전광판 숨김 (패널 위로 보이지 않게) */
   const panel=document.querySelector("#panel");
   if(panel){const r=btn.getBoundingClientRect(),pr2=panel.getBoundingClientRect();
-   if(r.left<pr2.right&&r.right>pr2.left&&r.top<pr2.bottom&&r.bottom>pr2.top)btn.style.visibility="hidden";}
+   if(r.left<pr2.right&&r.right>pr2.left&&r.top<pr2.bottom&&r.bottom>pr2.top)btn.style.visibility="hidden";
+   for(const overlay of document.querySelectorAll("#camera,#camera .mapZoom,#camera.expanded .mapOptions,#nolCard:not([hidden]),#mapShortcuts:not([hidden])")){
+    const bounds=overlay.getBoundingClientRect();
+    if(!bounds.width||getComputedStyle(overlay).visibility==="hidden"||r.right<=bounds.left||r.left>=bounds.right||r.bottom<=bounds.top||r.top>=bounds.bottom)continue;
+    if(overlay.id==="nolCard"&&bounds.bottom-r.top<48&&bounds.bottom+r.height+24<pr2.top){
+     btn.style.top=(bounds.bottom+r.height+8)+"px";
+    }else{btn.style.visibility="hidden";break}
+   }
+  }
  }
  requestAnimationFrame(frame);
 }catch(e){}})();

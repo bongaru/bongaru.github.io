@@ -22,6 +22,9 @@ function mount(){
  const host=source.parentElement;
  root=el('div',host,'');root.id='seaZone';
  layer=el('canvas',root,'');c=layer.getContext('2d');
+ const mail=button($('#camera'),'',()=>navigator.userAgent.includes('MulgyeolAndroid/')?location.assign('/mulgyeol/mailbox?write'):letters(),'icon glass');
+ mail.id='mgShout';mail.title='유리병 메시지 보내기';mail.setAttribute('aria-label',mail.title);
+ mail.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(36 16 16)" stroke-linejoin="round"><rect x="13" y="1.6" width="6" height="6" rx="1.5" fill="#eeae61" stroke="#9b5838" stroke-width="1.4"/><path d="M12 6H20V13Q24 15 24 18V27Q24 30 21 30H11Q8 30 8 27V18Q8 15 12 13Z" fill="#5ce0cf" stroke="#055d75" stroke-width="1.9"/><path d="M11 6H21M10 16L14 13V9" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="10.5" y="17" width="11" height="9" rx="1.5" fill="#fffde5"/><path d="M11 18L16 22L21 18" stroke="#d99547" fill="none"/><circle cx="16" cy="22" r="1.9" fill="#eb5b41"/></g></svg>';
  launch=button($('#camera'),'',home,'icon glass launch');
  launch.title='바다에서 놀기';launch.setAttribute('aria-label',launch.title);launch.insertAdjacentHTML('afterbegin',helm('Launch'));
  veil=el('div',root,'veil');veil.hidden=true;veil.onclick=stop;
@@ -113,7 +116,7 @@ function home(){
 
  const sets=[
  ['바다 탐험',0,[['바다낚시',fish],['보물 찾기',dig],['생물 관찰',watch],['사진 찍기',photo],['망원경',()=>ride('scope')],['먹이 주기',feed],['불꽃놀이',()=>fire(false)]]],
- ['나의 항해',7,[['여행 여권',passport],['수집 도감',album],['유리병 편지',letters],['별똥별 소원',wish],['힐링 모드',rest],['풍선 터뜨리기',balloons]]]
+ ['나의 항해',7,[['여행 여권',passport],['수집 도감',album],['한마디',()=>{stop();const shout=$('#mgShoutEntry');if(shout)shout.click();else location.assign('/mulgyeol/public-shout?'+region)}],['별똥별 소원',wish],['힐링 모드',rest],['풍선 터뜨리기',balloons]]]
  ];
  if(region==='incheon')sets.push(['월미도',13,[['바다열차',()=>ride('rail')],['영종도행',()=>ride('ferry')],['관람차',()=>{stop();window.WolmiPark?.open('ride');if($('#wm-park')?.open)add('stamps','월미도 관람차')}],['디스코팡팡',()=>ride('disco')],['바이킹',()=>ride('swing')]]]);
  const tabs=el('div',menu,'tabs'),deck=el('div',menu,'wheelDeck');
@@ -125,7 +128,7 @@ function home(){
 
  items.forEach(([title,fn],i)=>{
  const angle=i*pi*2/n,b=button(deck,'',fn);
- b.innerHTML=miniature(index+i+(index===13?1:0))+'<span>'+title+'</span>';
+ b.innerHTML=(title==='한마디'?'<svg viewBox="0 0 48 48" width="40" height="40"><path fill="#ec6860" d="M5 21Q5 7 24 7T43 21Q43 35 23 35L12 42 14 33Q5 31 5 21"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M15 21h.1M24 21h.1M33 21h.1"/></svg>':miniature(index+i+(index===13?1:0)))+'<span>'+title+'</span>';
  if(title.length>=7)b.lastChild.className='wide';
  b.style.left=50+36.6*sin(angle)+'%';b.style.top=50-36.6*cos(angle)+'%';
  });

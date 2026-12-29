@@ -823,3 +823,7 @@ body:is(.mgPopupOpen,.mgScroll,.mgCruising) :is(#mapShortcuts,#resetCoast),#rese
 
 body:has(#expand[aria-expanded="true"]) :is(#nolCard,#camera),
 body:has(#seaZone .panel:not([hidden])) #nolCard{display:none!important}
+
+#mgShoutEntry[hidden]{display:none!important}
+#camera #mgShout{background:linear-gradient(150deg,#fff,#e1fbff);box-shadow:0 3px 12px #00396045;padding:0}
+#camera #mgShout svg{width:74%;height:74%;filter:none}

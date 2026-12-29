@@ -7555,9 +7555,10 @@ const BAD=["하지마","하지말","그만해","없애","폐지","항의","민�
 const SAMPLE=["물 빠진다!","조개 캐러 왔어요","노을 예쁘다","해루질 가즈아","바람 시원해요","오늘 만조 몇시?","갯벌 최고!"];
 function bad(t){const s=t.replace(/\s/g,"").toLowerCase();return BAD.some(w=>s.includes(w))||/\d{3,}/.test(s)||/(.)\1{4,}/.test(s)||/[@#<>:\/\\`]/.test(t)}
 const cam=document.querySelector("#camera");if(!cam)return;
-const btn=document.createElement("button");btn.id="mgShout";btn.type="button";btn.setAttribute("aria-label","한마디 남기기");btn.title="한마디 남기기";
+const btn=document.createElement("button");btn.id="mgShoutEntry";btn.type="button";btn.setAttribute("aria-label","한마디 남기기");btn.title="한마디 남기기";
 btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="mgShoutG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb03a"/><stop offset=".55" stop-color="#ff6b6b"/><stop offset="1" stop-color="#e84393"/></linearGradient></defs><path d="M3.5 10.2v3.6c0 .6.4 1 1 1h1.7l8.3 4.6c.7.4 1.5-.1 1.5-.9v-13c0-.8-.8-1.3-1.5-.9L6.2 9.2H4.5c-.6 0-1 .4-1 1z" fill="url(#mgShoutG)"/><path d="M8.2 15.2l1.1 4.1c.2.7.9 1.1 1.6.9.6-.2 1-.8.8-1.4l-.9-3.1z" fill="#ff8a5c"/><path d="M18.6 9.2a4.2 4.2 0 0 1 0 5.6" fill="none" stroke="#0fb3c2" stroke-width="1.9" stroke-linecap="round"/><path d="M20.6 6.8a7.6 7.6 0 0 1 0 10.4" fill="none" stroke="#0876ed" stroke-width="1.9" stroke-linecap="round" opacity=".65"/></svg>';
-cam.append(btn);
+btn.hidden=true;cam.append(btn);
+if(location.hash==='#shout')setTimeout(()=>btn.click(),400);
 const bubble=document.createElement("div");bubble.id="shoutBubble";bubble.hidden=true;document.body.append(bubble);
 let msgs=DEMO?SAMPLE.slice():[];
 // Public messages only. Empty lists are valid cache hits too.

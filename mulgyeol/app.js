@@ -4938,6 +4938,66 @@ for(let k=0;k<16;k++){let dir=k%2?1:-1,car=new ft;isl.add(car);It(car,()=>Zf(0,0
 let off=k*16.3+(k%3)*4,sp=11+(k%4)*1.8;
 e.push(t=>{let u=((off+t*sp*dir)%264+264)%264-126;car.position.set(...bp(u,dir*1.15))})}}
 
+
+// 영종도 인천공항 대한항공 여객기 (가끔씩 크게 가로질러 비행)
+{const plane=new ft;plane.name="korean-air-plane";isl.add(plane);
+const sky=0x74bfe6,navy=0x0b2a5b,white=0xf7fafc,dark=0x14283c;
+It(plane,()=>{
+ ae(Gt,sky,0,0,0,2.65,43,2.65,0,0,Math.PI/2);                 // 동체 상부 하늘색
+ ae(Gt,white,-.5,-1.05,0,2.42,41,2.42,0,0,Math.PI/2);        // 동체 하부 흰색
+ ae(We,sky,21.2,.1,0,4.6,2.62,2.62);                          // 기수
+ ae(We,white,20.6,-1.05,0,4.2,2.35,2.35);
+ ae(We,sky,-21.6,.75,0,4.8,2.0,2.0);                          // 꼬리 동체
+ W(dark,23.4,1.15,0,2.6,.85,3.4,0,0,-.28);                    // 조종석 창
+ for(const sd of[-1,1]){
+  W(dark,1,.78,sd*2.58,34,.52,.14);                           // 창문 띠
+  W(navy,1,-.05,sd*2.62,34,.28,.12);                          // 치트라인
+  pa("KOREAN AIR",9.5,1.9,sd*2.66,17,1.9,"#74bfe6","#0b2a5b",sd>0?0:Math.PI);
+  // 주날개 (뒤로 젖힌 후퇴익) + 윙릿
+  W(0xd9e6ee,-1.5,-1.35,sd*11.5,7.5,.42,23,0,-sd*.40,sd*.045);
+  W(sky,-6.2,.1,sd*21.6,3.2,3.0,.35,0,-sd*.40,sd*.18);
+  // 엔진
+  ae(Gt,white,2.6,-3.35,sd*10.5,1.75,6.4,1.75,0,0,Math.PI/2);
+  ae(Gt,sky,2.6,-2.75,sd*10.5,1.62,6.0,1.62,0,0,Math.PI/2);
+  ae(Gt,dark,5.85,-3.35,sd*10.5,1.48,.35,1.48,0,0,Math.PI/2);
+  W(0xd9e6ee,.5,-2.0,sd*10.5,4.5,1.6,.4);
+  // 수평꼬리날개
+  W(0xd9e6ee,-21.5,1.1,sd*6.2,4.2,.34,12.5,0,-sd*.42,sd*.04);
+ }
+ // 수직꼬리날개 (하늘색)
+ W(sky,-20.6,5.2,0,7.2,8.6,.55,0,0,.34);
+ W(navy,-23.4,8.9,0,3.4,.7,.6,0,0,.34);
+ // 꼬리 태극 로고 (양면)
+ for(const sd of[-1,1]){
+  const cv=document.createElement("canvas");cv.width=cv.height=256;
+  const g=cv.getContext("2d");
+  g.beginPath();g.arc(128,128,112,0,Math.PI*2);g.clip();
+  g.fillStyle="#d22630";g.fillRect(0,0,256,128);
+  g.fillStyle="#0b3d91";g.fillRect(0,128,256,128);
+  g.fillStyle="#d22630";g.beginPath();g.arc(72,128,56,0,Math.PI*2);g.fill();
+  g.fillStyle="#0b3d91";g.beginPath();g.arc(184,128,56,0,Math.PI*2);g.fill();
+  const tx=new kr(cv);tx.colorSpace=tn;tx.anisotropy=8;
+  const logo=new Et(new On(4.6,4.6),new Zn({map:tx,transparent:true,polygonOffset:true,polygonOffsetFactor:-1}));
+  logo.position.set(-21.3,5.6,sd*.34);logo.rotation.y=sd>0?0:Math.PI;logo.rotation.z=.1;
+  plane.add(logo);ts.push(logo);
+ }
+ // 항행등 (좌 빨강·우 초록·꼬리 흰색)
+ ae(We,0xff2a2a,-6.2,.2,21.8,.55,.55,.55);
+ ae(We,0x22dd66,-6.2,.2,-21.8,.55,.55,.55);
+ ae(We,0xffffff,-25.8,1.2,0,.5,.5,.5);
+});
+plane.traverse(o=>{o.frustumCulled=false});
+const planePreview=new URLSearchParams(location.search).has("plane");
+e.push(t=>{
+ const cycle=Math.floor((t+55)/62),ph=(t+55)%62;   // 첫 비행은 약 7초 뒤, 이후 62초 간격
+ if(planePreview){plane.visible=true;plane.position.set(18,72,188);plane.rotation.set(0,0,.03);return}
+ if(ph>=17){plane.visible=false;return}
+ plane.visible=true;
+ const p=ph/17,dir=cycle%2? -1:1;
+ plane.position.set(dir*(-252+504*p),68+Math.sin(p*Math.PI)*7,182+(cycle%3)*10);
+ plane.rotation.set(Math.sin(p*Math.PI*2)*.035,dir>0?0:Math.PI,.028);
+});}
+
 const DOCK=[-27,35],PTS=[DOCK,[-42,48],[-52,68],[-30,86],[8,92],[42,84],[58,60],[52,38],[18,28],DOCK];
 function cat(p){let n=PTS.length-1,f=Math.min(.9999,Math.max(0,p))*n,k=Math.floor(f),u=f-k;
  let p0=PTS[Math.max(0,k-1)],p1=PTS[k],p2=PTS[k+1],p3=PTS[Math.min(n,k+2)],out=[0,0];

@@ -33,13 +33,14 @@ function mount(){
  menu=el('section',root,'panel');menu.setAttribute('role','dialog');bar=el('div',root,'bar');toast=el('div',root,'toast');
  close=button(root,'',()=>stop(),'exit');close.innerHTML=cross;close.setAttribute('aria-label','체험 종료');close.title='체험 종료';
  for(let n of [menu,bar,toast,close])n.hidden=true;
- D.addEventListener('keydown',e=>{if(e.key==='Escape'&&(mode||!menu.hidden)){
+ D.addEventListener('keydown',e=>{if(e.key==='Escape'&&result){e.preventDefault();return}
+ if(e.key==='Escape'&&(mode||!menu.hidden)){
   if(!menu.hidden&&menu.querySelector('.detail'))menu.querySelector('.back').click();else stop()
  }});
  D.addEventListener('fullscreenchange',()=>{if(!D.fullscreenElement&&mode==='rest')stop()});
 }
 function stop(){
- veil.hidden=true;result?.remove();result=null;bend=0;aimX=.5;menu.classList.remove('helmMenu','journal');bar.classList.remove('bridge');mode='';loop=()=>{};clearInterval(poll);clearTimeout(timer);audio?.close();audio=null;
+ veil.hidden=true;result?.remove();result=null;bend=0;aimX=.5;menu.classList.remove('helmMenu','journal');bar.classList.remove('bridge','angler');delete bar.dataset.step;mode='';loop=()=>{};clearInterval(poll);clearTimeout(timer);audio?.close();audio=null;
  if(boat)boat.visible=false;
  root.querySelector('.pyroTools')?.remove();layer.onpointermove=layer.onlostpointercapture=layer.onpointerdown=layer.onpointerup=layer.onpointercancel=null;layer.style.pointerEvents='none';
  D.body.classList.remove('seaPlaying','seaMenu');shot=false;menu.hidden=close.hidden=bar.hidden=toast.hidden=true;
@@ -408,7 +409,11 @@ function measure(parent,f){
  }
 }
 function landed(f,first,record){
- result=el('div',root,'catch');bar.hidden=true;toast.hidden=true;
+ result=el('dialog',root,'catch');bar.hidden=toast.hidden=close.hidden=true;
+ const dialog=result;
+ dialog.oncancel=e=>e.preventDefault();
+ dialog.setAttribute('closedby','none');
+ layer.style.pointerEvents='none';
  result.setAttribute('role','dialog');result.setAttribute('aria-label','낚시 결과');
  const top=el('div',result,'exhibit');
  el('small',top,'').textContent=first?'도감에 첫 등록':record?'개인 최고 기록':'낚시 성공';
@@ -416,23 +421,40 @@ function landed(f,first,record){
  el('h2',result,'').textContent=f.name;
  el('p',result,'').textContent=f.place+' · '+(rare.includes(f.name)?'희귀 어종':'바다낚시');
  measure(result,f);
- const actions=el('div',result,'grid');
- button(actions,'도감 보기',album);
- button(actions,'다시 던지기',fish,'primary')
+ // Only an intentional new press on Close can dismiss the catch.
+ const dismiss=button(dialog,'닫기',null,'primary dismiss');
+ let armed=false;
+ dismiss.onpointerdown=e=>{armed=e.isPrimary&&e.button===0};
+ dismiss.onpointercancel=()=>armed=false;
+ dismiss.onclick=e=>{
+  if(dialog!==result||(!armed&&e.detail!==0))return;
+  dialog.close();fish()
+ };
+ dialog.showModal();dismiss.focus({preventScroll:true})
 }
-function floatAt(x,y,t,hit){
+function floatAt(x,y,t,hit,dip){
  const a=clamp((now()-castAt)/.56,0,1);
  x=x*a+w*(1+tip.x)*.5*(1-a);y=y*a+h*(1-tip.y)*.5*(1-a)-sin(a*pi)*h*.19;
  if(a===1){
  for(let j=0;j<3;j++){
- const u=(t*(hit?1.45:.64)+j/3)%1;
+ const u=(t*(hit?1.45:.46)+j/3)%1;
  c.beginPath();c.ellipse(x,y+6,9+36*u,3+11*u,0,0,pi*2);c.strokeStyle='rgba(190,245,255,'+(.7*(1-u))+')';c.lineWidth=1.5;c.stroke()
  }
  }
  const X=w*(1+tip.x)/2,Y=h*(1-tip.y)/2;
- c.beginPath();c.moveTo(X,Y);c.quadraticCurveTo((X+x)/2,(Y+y)/2+28*(1-bend),x,y-10);c.strokeStyle='#eefffbcc';c.lineWidth=1.1;c.stroke();
+ c.save();
+ c.beginPath();c.moveTo(X,Y);c.quadraticCurveTo((X+x)/2,(Y+y)/2+28*(1-bend),x,y-10+dip*16);c.strokeStyle='#eefffbcc';c.lineWidth=1.1;c.stroke();
+ if(hit||dip>0){
+  for(let i=0;i<12;i++){
+   const q=(t*2.3+i*.618)%1,spread=hit?1:dip;
+   c.globalAlpha=(1-q)*spread;
+   dot(x+cos(i*4)*q*45,y-42*q*(1-q)*spread*(1+i%3)+4,1+i%2,'#ddfbff')
+  }
+ }
+ c.globalAlpha=1-dip*.86;
+ c.beginPath();c.rect(x-15,y-30,30,37);c.clip();y+=dip*26;
  line(x,y-24,x,y+9,'#183149',3);line(x,y-24,x,y-15,'#ff6235',4);
- dot(x,y,8,'#f1ffef');dot(x,y-4,7,'#ee512d');dot(x-2,y-6,2,'#ffdeab')
+ dot(x,y,8,'#f1ffef');dot(x,y-4,7,'#ee512d');dot(x-2,y-6,2,'#ffdeab');c.restore()
 }
 let w,h,coords,gate;
 function point(e){const r=layer.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
@@ -445,47 +467,157 @@ const species={
 };
 function fish(){
  loadArt();
- start('fish','바다를 눌러 찌를 던지세요');
+ start('fish');
  const pool=species[region].split(' ');
- const phase=$('#phase')?.textContent.trim()||'';
- const dark=hour<6||hour>=19;
- const info=el('span',bar,'');bar.hidden=false;info.textContent=phase+' · '+(dark?'밤':'낮')+'  |  '+pool.join(' · ');
- let candidate,pos,bite,pull=false,tension=45,progress=0,held=false,last=now();
- const reset=msg=>{bend=0;if(msg)note(msg);pos=null;pull=held=false;tension=45;progress=0};
+ const phase=()=>$('#phase')?.textContent.trim()||'';
+ bar.classList.add('angler');bar.hidden=false;
+ const caption=el('div',bar,'fishingTitle'),status=el('strong',caption,''),reading=el('span',caption,'');
+ status.setAttribute('aria-live','polite');
+ const gauge=el('div',bar,'tension'),pin=el('i',gauge,'');
+ const hint=el('div',bar,'fishingHint');
+ const assign=(node,value)=>{if(node.textContent!==value)node.textContent=value};
+ function display(title,sub,value=''){
+  assign(status,title);assign(hint,sub);assign(reading,value);
+  gauge.hidden=bar.dataset.step!=='fight'
+ }
+ let cast,activePointer,lastClick=0,noise;
+ const clock=()=>performance.now()/1000;
+ function ready(msg){
+  cast=null;activePointer=null;bend=0;aimX=.5;bar.dataset.step='ready';
+  display(phase()+' · '+regions[region],'바다를 눌러 던지세요 · 입질까지 약 1~2분','바다낚시');
+  if(msg)note(msg)
+ }
+ ready();
+ // A splash at the float, a short drag click when line runs off the spool.
+ function cue(kind){
+  if(book.muted||!window.AudioContext)return;
+  try{
+   if(!audio){
+    audio=new AudioContext();
+    noise=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);
+    const samples=noise.getChannelData(0);
+    for(let i=0;i<samples.length;i++)samples[i]=rand()*2-1
+   }
+   const click=kind==='click',nibble=kind==='nibble',castSound=kind==='cast';
+   const at=audio.currentTime+(castSound?.56:0),len=click?.041:nibble?.16:.48;
+   const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();
+   src.buffer=noise;f.type='bandpass';f.frequency.setValueAtTime(click?3000:1800,at);
+   f.frequency.exponentialRampToValueAtTime(click?1200:300,at+len);
+   g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(click?.055:nibble?.075:.32,at+.008);
+   g.gain.exponentialRampToValueAtTime(.0001,at+len);
+   src.connect(f).connect(g).connect(audio.destination);src.start(at,rand()*.3);src.stop(at+len)
+  }catch{}
+ }
+ function throwLine(x,y){
+  const n=rand(),preferred=/밀물|만조/.test(phase())?0:1,dark=hour<6||hour>=19;
+  const name=n<(weather.rain?.055:.035)?'황금참돔':n<(dark?.46:.22)?pool[2]:n<.85?pool[preferred]:pool[1-preferred];
+  const cm=Math.round(12+rand()**2*64),kg=+(cm**3*.000015).toFixed(2);
+  const power=clamp((cm-12)/74+(name==='황금참돔'?.49:['농어','삼치','돌돔','감성돔'].includes(name)?.14:0),0,1);
+  const wait=60+rand()*60;
+  const nibbles=Array.from({length:2+Math.floor(rand()*3)},(_,i)=>10+(i+rand()*.7)*(wait-19)/4);
+  nibbles.push(wait-3-rand()*2);
+  const start=clock(),length=12+11*(1-y)+power*8;
+  cast={x,y,start,bite:start+wait,nibbles,window:2.55-power*.91,name,cm,kg,power,
+   length,left:length,current:preferred?1:-1,tension:43,held:false,phase:rand()*pi*2};
+  aimX=x;castAt=now();toast.hidden=true;bar.dataset.step='wait';cue('cast');
+  display('입질 기다리는 중','찌가 깊이 잠길 때 한 번 누르세요','0:00')
+ }
+ function hook(t){
+  const f=cast;
+  f.hooked=t;f.last=t;f.change=t+1.55;f.sprinting=false;
+  f.force=0;f.held=true;f.heading=rand()<.5?-1:1;f.sway=0;
+  bar.dataset.step='fight';toast.hidden=true;
+  cue('strike')
+ }
+ function release(e){
+  if(activePointer!==e.pointerId)return;
+  activePointer=null;if(cast)cast.held=false
+ }
  layer.onpointerdown=e=>{
-  if(result)return;
-  if(!pos){const target=point(e);if(target[1]<h*.42)return note("수면 가까이에 던져 주세요");pos=[target[0]/w,target[1]/h];   const n=rand(),preferred=/밀물|만조/.test(phase)?0:1;
-   candidate=n<(weather.rain?.055:.035)?'황금참돔':n<(dark?.46:.22)?pool[2]:n<.85?pool[preferred]:pool[1-preferred];
-   aimX=pos[0];castAt=now();toast.hidden=true;bite=now()+2+rand()*4;return}
-  if(now()<bite)return reset('너무 빨라요! 다시 던져 보세요');
-  if(now()>bite+2&&!pull)return reset('놓쳤어요. 다시 던져 보세요');
-  pull=held=true;layer.setPointerCapture(e.pointerId)
+  if(result||!e.isPrimary||e.button!==0||activePointer!=null)return;
+  const t=clock();
+  if(!cast){
+   const [x,y]=point(e);
+   if(y<h*.40)return note('바다 쪽을 눌러 던지세요');
+   throwLine(clamp(x/w,.08,.92),clamp(y/h,.43,.71));return
+  }
+  if(!cast.hooked){
+   if(t<cast.bite){note('아직이에요. 찌가 쑥 잠길 때까지 기다리세요');return}
+   if(t>cast.bite+cast.window)return ready('챔질이 늦었어요. 다시 던져 보세요');
+   hook(t)
+  }
+  activePointer=e.pointerId;layer.setPointerCapture(e.pointerId);cast.held=true
  };
- layer.onpointerup=layer.onpointercancel=()=>held=false;
- loop=t=>{
-  const dt=clamp(now()-last,0,.2);last=now();
-  if(!pos)return;
-  const hit=now()>bite;
-  bend=pull?tension/100:hit?.24+.1*sin(16*t):.05;
-  const x=clamp(pos[0]*w+(pull?sin(t*3)*w*.087:0),16,w-16),y=clamp(pos[1]*h+sin(t*5)*3+(hit?sin(24*t)*6:0),h*.4,h-32);
-  if(hit||now()>bite-1.6){
-   c.save();c.translate(x+sin(4*t)*35,y+14);c.rotate(.18*sin(5*t));c.globalAlpha=pull?.52:.26;
-   const silhouette=plate(candidate),k=Math.min(94/silhouette.width,62/silhouette.height);c.drawImage(silhouette,-silhouette.width*k/2,-silhouette.height*k/2,silhouette.width*k,silhouette.height*k);c.restore()
+ layer.onpointerup=layer.onpointercancel=layer.onlostpointercapture=release;
+ function land(f){
+  const record={month:month(),name:f.name,cm:f.cm,kg:f.kg,place:regions[region]};
+  const same=book.fish.filter(item=>item.name===f.name);
+  book.fish.unshift(record);save();add('stamps','낚시 성공');
+  cast=null;activePointer=null;bend=0;
+  landed(record,!same.length,same.every(item=>item.cm<f.cm));
+  const landedDialog=result;
+  if(api)remote('/scores',{from:region,name:f.name,cm:f.cm}).catch(()=>{
+   if(result===landedDialog)el('p',result,'').textContent='전국 순위 연결 실패 · 개인 기록에 저장했어요'
+  });
+ }
+ function fight(f,t){
+  const dt=clamp(t-f.last,0,.25);f.last=t;
+  const stamina=Math.max(.18,1-(t-f.hooked)/(16+f.power*15));
+  if(t>=f.change){
+   f.sprinting=!f.sprinting;
+   if(f.sprinting)f.heading*=-1;
+   f.change=t+(f.sprinting?.9+rand()*.75+f.power*.5:1.65+rand()*1.55)
   }
-  floatAt(x,y,t,hit);
-  if(!pull){if(now()>bite+2)return reset('놓쳤어요. 다시 던져 보세요');if(now()>bite)label('입질! 지금 누르세요',w/2,h*.28);return}
-  tension+=dt*((held?42:-33)+13*sin(t*4));
-  if(tension<0||tension>100)return reset('줄이 풀리거나 끊겼어요. 다시 도전!');
-  if(tension>23&&tension<78)progress+=dt;
-  label('누르고 떼며 초록 구간 유지',w/2,h*.26);
-  c.fillStyle='#183949';c.fillRect(w/2-110,h*.28,220,16);c.fillStyle='#40bf8d';c.fillRect(w/2-59,h*.28,121,16);
-  dot(w/2-110+tension*2.2,h*.28+8,8,'white');line(w/2-110,h*.28+25,w/2-110+progress*73,h*.28+25,'white',4);
-  if(progress>=3){
-   const name=candidate,cm=Math.round(12+rand()**2*64),kg=+(cm**3*.000015).toFixed(2);
-   if(api)remote("/scores",{from:region,name,cm}).catch(()=>note("이 기기에만 기록했어요"));const f={month:month(),name,cm,kg,place:regions[region]};
-   const same=book.fish.filter(s=>s.name===name);
-   book.fish.unshift(f);save();add('stamps','낚시 성공');reset();landed(f,!same.length,same.every(s=>s.cm<cm))
+  f.force+=((f.sprinting?1:0)-f.force)*(1-Math.exp(-dt*5));
+  f.sway+=(f.heading*(.25+.75*f.force)-f.sway)*(1-Math.exp(-dt*1.9));
+  const pull=f.force*(11+stamina*21+f.power*9);
+  f.tension+=dt*((f.held?24+8*f.power:-29)+pull+5*sin(5*t+f.phase));
+  if(f.tension>=100)return ready('줄이 끊어졌어요. 강하게 당길 때는 손을 떼세요');
+  if(f.tension<=0)return ready('줄이 느슨해져 놓쳤어요. 조금 더 일찍 감아 주세요');
+  const safe=f.tension>=22&&f.tension<=78;
+  const reel=f.held&&safe?(3.8-f.power*.42+.5*(1-stamina))*(1-.58*f.force):0;
+  const run=f.force*(.45+stamina*.77+f.power*.18);
+  f.left=Math.min(f.length*1.2,f.left+dt*(run-reel));
+  if(f.left<=0)return land(f);
+  bend=clamp(.07+f.tension/118+.035*sin(12*t),0,.98);
+  pin.style.left=f.tension+'%';
+  const danger=f.tension>78||f.tension<22;
+  gauge.classList.toggle('danger',danger);
+  const state=f.tension>78?'손을 떼세요':f.tension<22?'지금 감으세요':f.sprinting?'버티는 중':f.held?'줄 감는 중':'힘이 빠졌어요';
+  const advice=danger?(f.tension>78?'줄이 끊어지기 직전이에요':'줄이 느슨해졌어요'):
+   f.sprinting?'강하게 당겨요 · 잠시 풀어 주세요':'누르면 감기 · 떼면 풀기 · 초록 구간 유지';
+  display(state,advice,Math.max(.1,f.left).toFixed(1)+' m');
+  if((f.held||f.sprinting)&&t-lastClick>(f.sprinting?.11:.18)){cue('click');lastClick=t}
+ }
+ loop=()=>{
+  if(!cast||result)return;
+  const f=cast,t=clock(),age=t-f.start,hit=t>=f.bite;
+  let dip=0;
+  if(f.hooked){
+   fight(f,t);if(!cast)return
+  }else if(hit){
+   if(t>f.bite+f.window)return ready('입질을 놓쳤어요. 바다를 눌러 다시 던지세요');
+   if(!f.signalled){
+    f.signalled=true;toast.hidden=true;cue('strike');bar.dataset.step='strike';
+    display('지금 챔질하세요!','화면을 한 번 누르세요','입질')
+   }
+   dip=Math.min(1,(t-f.bite)*6);bend=.22+.08*sin(20*t)
+  }else{
+   const bite=f.nibbles.find(b=>age>=b&&age-b<1.55);
+   if(bite!==undefined){
+    if(bite!==f.lastNibble){f.lastNibble=bite;cue('nibble')}
+    dip=.38*sin((age-bite)*pi*1.9)**4;
+   }
+   bend=.05+dip*.26;
+   const sec=Math.floor(age);
+   display(bite!==undefined?'잔입질 · 기다리세요':'입질 기다리는 중','찌가 깊이 잠길 때 한 번 누르세요',Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'))
   }
+  const drift=f.current*.044*sin(age*.095)+.008*sin(age*.74);
+  const near=f.hooked?clamp(1-f.left/f.length,0,1):0;
+  const x=clamp(w*(f.x+drift+near*(.53-f.x)+(f.hooked?.155*f.sway+.024*sin(t*4):0)),22,w-22);
+  const y=clamp(h*(f.y+near*(.73-f.y))+sin(age*2.9)*2.6+sin(age*1.4)*2+(f.hooked?sin(t*7)*4:0),h*.39,h*.75);
+  if(f.hooked)aimX=x/w;
+  floatAt(x,y,age,hit,dip)
  }
 }
 function dig(){
@@ -584,7 +716,7 @@ function wildlife(t){
  if(demo)active='돌고래 · 연습';
  if(region==='jeju'&&kind===2&&!demo&&mode==='watch')add('stamps','제주 돌고래');
  model.forEach((g,i)=>{
-  g.visible=kind>=0&&(kind===i||kind===2&&i===3||kind===4&&i>=5);
+  g.visible=mode!=='fish'&&kind>=0&&(kind===i||kind===2&&i===3||kind===4&&i>=5);
   const spray=sprays[i];spray.visible=false;
   if(!g.visible)return;
   const q=u*5-(i-kind)*.37,ang=2*pi*q;

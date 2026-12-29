@@ -196,3 +196,20 @@ body.wm-active #seaZone,body.showtime #seaZone{display:none!important}
 #seaZone .pyroTools i.connected{background:#6bffcf;box-shadow:0 0 9px #3deab2aa}
 #seaZone .panel section button+button{margin-left:8px}
 #seaZone .panel button:disabled{opacity:.65;cursor:wait}
+#seaZone dialog.catch{position:fixed;inset:50% auto auto 50%;margin:0;border:0;color:var(--ink);max-height:calc(100dvh - 24px);user-select:none}
+#seaZone dialog.catch::backdrop{background:#051c3c4f;backdrop-filter:blur(3px)}
+#seaZone .catch .dismiss{display:block;width:100%}
+#seaZone .bar.angler{width:min(338px,92%);bottom:4%;padding:12px 18px;display:grid;grid-template-columns:1fr;gap:4px;border-radius:20px;background:#09243ee6;color:white;pointer-events:none;border-color:#ffffff38;user-select:none}
+#seaZone .fishingTitle{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+#seaZone .fishingTitle span{font-size:13px;color:#a7e5ff;font-weight:700;font-variant-numeric:tabular-nums}
+#seaZone .fishingHint{font-weight:500;font-size:13px;color:#deedf7}
+#seaZone .tension{position:relative;height:9px;margin:5px 0;border-radius:8px;background:linear-gradient(90deg,#708ba6 22%,#52dcb6 22% 78%,#ee865e 78%)}
+#seaZone .tension i{position:absolute;top:50%;width:8px;height:18px;translate:-50% -50%;border-radius:8px;background:white;box-shadow:0 1px 5px #05192daa}
+#seaZone .tension.danger i{box-shadow:0 0 8px #ff8c64}
+#seaZone .bar.angler[data-step=strike]{background:#00635df5;border-color:#6bfde0}
+#seaZone .bar.angler[data-step=strike] .fishingTitle{font-size:18px}
+#seaZone .bar.angler[data-step=strike] span{color:#b2ffdc}
+@media(max-height:450px){
+ #seaZone .bar.angler{bottom:8px;padding:7px 13px;gap:1px}
+ #seaZone .fishingHint{font-size:12px}
+}

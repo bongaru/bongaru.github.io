@@ -44,6 +44,7 @@ button{cursor:pointer;border:0;font-family:inherit}
 </section>
 
 <section id="panel" hidden>
+<details class="card" id="allLetters"><summary>유리병 전체 메시지</summary><div id="allRows"></div><button id="older">이전 메시지</button></details>
 <details id="reports" class="card" open><summary>유리병 편지 신고 <span id="pending"></span></summary><div id="queue"></div></details>
 <div class="bar"><b>등록 문구 <span id="count"></span></b><button id="refresh" class="refresh">↻ 새로고침</button></div>
 <div class="chips" id="chips"></div>
@@ -95,7 +96,31 @@ function render(){
   row.append(main,x);$("list").append(row);
  }
 }
+let archivePage=0;
+async function archive(reset=false){
+ const root=$('allRows');
+ if(reset){root.replaceChildren();archivePage=0}
+ if(DEMO){root.textContent='예시 유리병 목록';return}
+ const more=$('older');more.disabled=true;
+ try{
+ const res=await fetch('https://mulgyeol-sea.bongarus.workers.dev/admin/archive?page='+archivePage,{headers:{Authorization:'Bearer '+token}});
+ if(!res.ok)throw Error();
+ const rows=await res.json();archivePage++;
+ for(const m of rows){
+  const item=document.createElement('article'),meta=document.createElement('div'),msg=document.createElement('p');
+  meta.className='when';meta.textContent=fmt(m.created)+' · '+REGIONS[m.src]+' → '+REGIONS[m.dst]+' · '+m.person+' · '+m.id.slice(0,8);
+  msg.textContent=m.message;item.append(meta,msg);root.append(item)
+ }
+ if(!root.childElementCount)root.textContent='보관 중인 편지가 없습니다.';
+ more.hidden=rows.length<100
+ }catch{if(reset)root.textContent='목록을 불러오지 못했습니다.'}
+ finally{more.disabled=false}
+}
+$('allLetters').ontoggle=()=>{if($('allLetters').open)archive(true);else $('allRows').replaceChildren()};
+$('older').onclick=()=>archive();
 async function reports(){
+ if($('allLetters').open)archive(true);
+
  const api='https://mulgyeol-sea.bongarus.workers.dev/admin/reports';
  const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'};
  const queue=$('queue');

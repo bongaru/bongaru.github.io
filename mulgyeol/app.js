@@ -7548,7 +7548,7 @@ if(Zt.id==="sihwa")cur={text:Zt.title+' '+an+' · 안산 예보 '+Nt.events.map(
 }catch(e){}}})();
 
 /* ===== 한마디 말풍선 ===== */
-(()=>{const API="https://mulgyeol-shout.bongarus.workers.dev";const DEMO=new URLSearchParams(location.search).has("shout");
+(()=>{if(navigator.userAgent.includes("MulgyeolAndroid/"))return;const API="https://mulgyeol-shout.bongarus.workers.dev";const DEMO=new URLSearchParams(location.search).has("shout");
 const REGION_NAMES={incheon:"인천 월미도",masian:"마시안",busan:"부산 광안리",haeundae:"해운대",sokcho:"속초",mokpo:"목포",yeosu:"여수",jeju:"제주",sihwa:"시화방조제",daebudo:"대부도",jebudo:"제부도",anmyeondo:"안면도",ganghwa:"강화 동막"};
 const REGION=(()=>{const c=document.body?.dataset?.coast;if(REGION_NAMES[c])return c;const seg=location.pathname.split("/").filter(Boolean).pop();return REGION_NAMES[seg]?seg:"incheon"})();
 const BAD=["하지마","하지말","그만해","없애","폐지","항의","민원","신고","대통령","국회","선거","투표","정당","좌파","우파","빨갱이","수구","탄핵","시위","집회","여론","조작","가짜뉴스","논란","사건사고","씨발","시발","병신","개새끼","좆","fuck","shit","카톡주세요","텔레그램","대출","코인","주식리딩","http","www.",".com",".kr","010","주민번호","계좌","바보","멍청","죽어","혐오"];

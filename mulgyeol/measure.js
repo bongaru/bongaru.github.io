@@ -46,6 +46,11 @@
   const region = () => document.body?.dataset?.coast || location.pathname.split("/").filter(Boolean)[1] || "main";
   const device = () => (innerWidth < 670 ? "mobile" : "desktop");
   const queue = [];
+  function aggregate(action,place,kind){
+    if(!['click','impression'].includes(action)||!['mulgyeolmap.com','www.mulgyeolmap.com'].includes(location.hostname))return;
+    const body=JSON.stringify({action,place,kind,from:region(),platform:navigator.userAgent.includes('MulgyeolAndroid/')?'app':device()});
+    fetch('https://mulgyeol-sea.bongarus.workers.dev/performance',{method:'POST',body,keepalive:true,credentials:'omit'}).catch(()=>{});
+  }
   let timer = null;
   function flush() {
     if (window.goatcounter && typeof window.goatcounter.count === "function") {
@@ -57,6 +62,7 @@
     }
   }
   function send(name, detail, pathSuffix) {
+    if(navigator.userAgent.includes('MulgyeolAndroid/'))return;
     const parts = [region(), device(), ...(detail || [])].filter(Boolean).join(" · ");
     queue.push({
       path: "event/" + name + (pathSuffix ? "/" + pathSuffix : ""),
@@ -83,6 +89,7 @@
   }
   function sendCard(action, info) {
     if (!info || !info.name) return;
+    aggregate(action,info.placement,info.type);
     const base = [info.placement, info.type, region()].join("/");
     const detail = [info.placement, info.type, info.name, info.bucket];
     send("card_" + action, detail, base + "/" + device());
@@ -168,6 +175,7 @@
     if (t.closest("#nolCard")) { sendCard("click", cardInfo()); return; }
     const buy = t.closest("#facCard a.buy");
     if (buy) {
+      aggregate('click','facility','ticket');
       const facility = document.querySelector("#facCard h2,#facCard h3")?.textContent?.trim() || "unknown";
       send("facility_buy_click", [facility], region() + "/" + productSlug(facility));
       return;

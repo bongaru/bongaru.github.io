@@ -1282,6 +1282,11 @@ window.addEventListener('storage',e=>{
  if(e.key?.startsWith(hidePrefix)&&e.newValue)hideBottle(e.key.slice(hidePrefix.length))
 });
 function letters(){
+ if(navigator.userAgent.includes('MulgyeolAndroid/')){
+  feature('유리병 편지',9,'바다에서 만나는 안부');
+  text('유리병 대화는 성인 확인과 계정 보호 기능을 준비하고 있어요. 지금은 편지를 보내거나 받을 수 없습니다.');
+  return
+ }
  feature('유리병 편지',9,'파도에 실어 보내는 안부');
  text(api?'공개 편지는 1분 뒤 선택한 해안에 도착해 7일간 누구나 읽을 수 있어요. 답장도 공개됩니다. 이름과 연락처는 적지 마세요.':'링크를 가진 누구나 읽을 수 있으니 개인정보는 빼주세요.');
  const select=el('select',menu,'');for(let [k,v] of Object.entries(regions))if(k!==region)select.add(new Option(v,k));

@@ -820,3 +820,6 @@ body:is(.mgPopupOpen,.mgScroll,.mgCruising) :is(#mapShortcuts,#resetCoast),#rese
  #places #list{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:4px;margin:4px 0}
  #places #list button{font-size:12px;min-height:32px}
 }
+
+body:has(#expand[aria-expanded="true"]) :is(#nolCard,#camera),
+body:has(#seaZone .panel:not([hidden])) #nolCard{display:none!important}

@@ -4947,13 +4947,15 @@ const stabGeo=Pn("ke2-stab",()=>{let h=new Wn;h.moveTo(2.2,0);h.quadraticCurveTo
 const tailGeo=Pn("ke2-vtail",()=>{let h=new Wn;h.moveTo(-14.6,.8);h.quadraticCurveTo(-17.6,4.6,-19.9,9.6);h.quadraticCurveTo(-20.3,10.4,-21.4,10.4);h.lineTo(-24.2,10.4);h.quadraticCurveTo(-24.5,5.2,-23.9,.8);h.closePath();return new Ii(h,{depth:.40,bevelEnabled:true,bevelThickness:.06,bevelSize:.07,bevelSegments:1})});
 const wingletGeo=Pn("ke2-winglet",()=>{let h=new Wn;h.moveTo(1.0,0);h.quadraticCurveTo(-.1,1.8,-1.0,3.1);h.lineTo(-1.9,3.1);h.quadraticCurveTo(-1.6,1.5,-1.5,0);h.closePath();return new Ii(h,{depth:.20,bevelEnabled:true,bevelThickness:.04,bevelSize:.05,bevelSegments:1})});
 let strobes=[],beacons=[];
+const hull=Pn("ke-hull",()=>new nr(1,32,20));
+const barrel=Pn("ke-barrel",()=>new ci(1,1,1,40));
 It(plane,()=>{
  // 동체: 원통 몸통 + 둥근 기수 + 위로 젖힌 꼬리 (실제 여객기 비율)
- ae(Gt,sky,1.5,0,0,2.85,31,2.85,0,0,Math.PI/2);          // 몸통 원통 x -14..17
- ae(We,sky,17.2,.15,0,5.4,2.72,2.72);                     // 기수
- ae(We,white,16.8,-1.05,0,5.0,1.95,2.45);                 // 기수 흰 하부
- ae(We,white,.8,-1.55,0,16.5,1.75,2.62);                  // 흰 배
- ae(We,sky,-17.6,1.05,0,6.4,2.05,2.05,0,0,.24);           // 꼬리 동체 (위로 젖힘)
+ ae(barrel,sky,1.5,0,0,2.85,31,2.85,0,0,Math.PI/2);          // 몸통 원통 x -14..17
+ ae(hull,sky,17.2,.15,0,5.4,2.72,2.72);                     // 기수
+ ae(hull,white,16.8,-1.05,0,5.0,1.95,2.45);                 // 기수 흰 하부
+ ae(hull,white,.8,-1.55,0,16.5,1.75,2.62);                  // 흰 배
+ ae(hull,sky,-17.6,1.05,0,6.4,2.05,2.05,0,0,.24);           // 꼬리 동체 (위로 젖힘)
  ae(We,white,-.4,-2.55,0,8.6,1.0,2.1);                    // 날개 뿌리 페어링
  ae(We,skyDeep,-23.2,2.35,0,1.5,.72,.72,0,0,.35);         // APU 꼬리 끝
  // 조종석 창: 어두운 띠가 기수를 감쌈
@@ -5027,19 +5029,19 @@ e.push(t=>{
  const blink=(t%1.15)<.13||((t+.22)%1.15)<.09;strobes.forEach(st=>st.visible=blink);
  const bc=((t+.58)%1.15)<.34;beacons.forEach(st=>st.visible=bc);
  // 영종도 방향 배경 하늘 높이에서 가로질러 비행 (바다 위에 떠 보이지 않음)
- if(planePreview){
-  const p=(t%16)/16;
-  plane.visible=true;
-  plane.position.set(-118+236*p,102+Math.sin(p*Math.PI)*5,95);
-  plane.rotation.set(Math.sin(p*Math.PI*2)*.04,0,.03+Math.sin(p*Math.PI)*.025);
-  return;
- }
- const cycle=Math.floor((t+55)/62),ph=(t+55)%62;   // 첫 비행은 약 7초 뒤, 이후 62초 간격
- if(ph>=20){plane.visible=false;return}
- plane.visible=true;
- const p=ph/20,dir=cycle%2?-1:1;
- plane.position.set(dir*(-125+250*p),100+Math.sin(p*Math.PI)*6,92+(cycle%3)*8);
- plane.rotation.set(Math.sin(p*Math.PI*2)*.04,dir>0?0:Math.PI,.03+Math.sin(p*Math.PI)*.025);
+ const cycle=planePreview?0:Math.floor((t+55)/62);
+ const p=planePreview?(t%16)/16:((t+55)%62)/30;
+ plane.visible=p>0&&p<1;
+ if(!plane.visible)return;
+ const smooth=x=>x*x*(3-2*x);
+ const dir=cycle%2?-1:1;
+ const away=Math.max(0,(p-.36)/.64);
+ const bank=Math.sin(Math.PI*away);
+ const enter=smooth(Math.min(1,p/.17));
+ plane.scale.setScalar(1.18*enter*(1-smooth(away)));
+ plane.position.set(dir*(-125+350*p-92*away*away),100+6*Math.sin(Math.PI*p),92+cycle%3*8+119*away*away);
+ const turn=Math.atan2(238*away,224-184*away);
+ plane.rotation.set(.13*bank,dir>0?-turn:Math.PI+turn,.03+.02*bank,"YXZ");
 });}
 const DOCK=[-27,35],PTS=[DOCK,[-42,48],[-52,68],[-30,86],[8,92],[42,84],[58,60],[52,38],[18,28],DOCK];
 function cat(p){let n=PTS.length-1,f=Math.min(.9999,Math.max(0,p))*n,k=Math.floor(f),u=f-k;

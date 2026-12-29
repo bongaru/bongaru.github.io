@@ -1523,5 +1523,17 @@ function frame(v,base,U,r,B,Camera,Vector,Group,make,shape,sphere,box,rod,locati
  wildlife(t);
  const rendered=camera(base,t,dt);equipment(rendered,t);return rendered
 }
-window.seaPlay={frame,paint,close:()=>{if(!result)stop()},get fireworks(){return mode==='fire'},get perspective(){return ['fire','watch','scope','boat','rail','ferry','swing','disco','rest','dig','fish','feed'].includes(mode)}}
+function placeSpeech(el){
+ const ts=performance.now();
+ if(el._checkedAt&&ts-el._checkedAt<100)return;
+ el._checkedAt=ts;
+ const rect=el.getBoundingClientRect();
+ const blocked=['#facBtn','#camera','#camera .mapZoom','#camera .mapOptions','#panel','#nolCard','#mapShortcuts'].some(q=>{
+  const item=$(q);if(!item||item.hidden)return false;
+  const b=item.getBoundingClientRect();
+  return b.width&&b.height&&rect.left<b.right+4&&rect.right>b.left-4&&rect.top<b.bottom+4&&rect.bottom>b.top-4&&getComputedStyle(item).visibility!=='hidden'
+ });
+ el.classList.toggle('speechObscured',blocked)
+}
+window.seaPlay={frame,paint,placeSpeech,close:()=>{if(!result)stop()},get fireworks(){return mode==='fire'},get perspective(){return ['fire','watch','scope','boat','rail','ferry','swing','disco','rest','dig','fish','feed'].includes(mode)}}
 })();

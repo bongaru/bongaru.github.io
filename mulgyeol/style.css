@@ -878,3 +878,5 @@ body:has(#camera.expanded) #nolCard{visibility:hidden!important;pointer-events:n
 
 body:has(#camera .bottleHint) #nolCard{visibility:hidden!important;pointer-events:none!important}
 #map #camera .mapOptions button:focus-visible,#map #camera .icon:focus-visible{outline:3px solid #009cba;outline-offset:2px}
+
+#speech.speechObscured,#shoutBubble.speechObscured{visibility:hidden!important}

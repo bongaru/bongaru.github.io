@@ -8,7 +8,7 @@ let book={stamps:[],fish:[],finds:[],letters:[],photos:[]};
 try{Object.assign(book,JSON.parse(localStorage.seaBook||'{}'))}catch{}
 function save(){try{localStorage.seaBook=JSON.stringify(book)}catch{note('저장 공간이 부족해요')}}
 function add(key,item){if(item&&!book[key].includes(item)){book[key].push(item);save()}}
-let liner,poll;let root,layer,c,bar,menu,toast,launch,close,notice,source;
+let liner,poll,boatLights,lighthouseGlow;let root,layer,c,bar,menu,toast,launch,close,notice,source;
 let veil;
 const cross='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function miniature(i){
@@ -64,16 +64,15 @@ function foley(kind){
 }
 D.addEventListener('click',e=>{
  const b=e.target.closest?.('button');
- if(!e.isTrusted||!b||b.disabled||b.closest('.pyroTools')||b.classList.contains('shutter')||performance.now()-lastTap<75)return;
+ if(!e.isTrusted||!b||b.disabled||performance.now()-lastTap<75)return;
  lastTap=performance.now();
- if(book.uiSound!==false&&b.id!=='mgShout')foley('tap');
  haptic(9)
 },true);
 D.addEventListener('visibilitychange',()=>{if(D.hidden){clearTimeout(castTimer);effects?.suspend().catch(()=>{})}});
 function soundSettings(){
  page('소리와 진동');
- for(const [label,key] of [['놀이 효과음','muted'],['버튼 소리','uiSound'],['진동','haptic']]){
-  const btn=button(menu,'',()=>{book[key]=key==='muted'?!book[key]:book[key]===false;save();update();if(key==='haptic')haptic(16);else if(key==='muted'&&!book.muted)foley('tap')},'feedbackSwitch');
+ for(const [label,key] of [['놀이 효과음','muted'],['진동','haptic']]){
+  const btn=button(menu,'',()=>{book[key]=key==='muted'?!book[key]:book[key]===false;save();update();if(key==='haptic')haptic(16)},'feedbackSwitch');
   function update(){const on=key==='muted'?!book[key]:book[key]!==false;btn.textContent=label+'　 '+(on?'켜짐':'꺼짐');btn.setAttribute('aria-pressed',String(on))}
   update()
  }
@@ -162,8 +161,8 @@ function stop(){
  scope.cleanup?.();scope.cleanup=null;
  veil.hidden=true;result?.remove();result=null;bend=0;aimX=.5;menu.classList.remove('helmMenu','journal');bar.className='bar';pullSide=0;root.querySelector('.tidal')?.remove();delete bar.dataset.step;mode='';loop=()=>{};clearInterval(poll);clearTimeout(timer);audio?.close();audio=null;
  if(boat)boat.visible=false;
- root.querySelector('.pyroTools')?.remove();layer.onpointermove=layer.onlostpointercapture=layer.onpointerdown=layer.onpointerup=layer.onpointercancel=null;layer.style.pointerEvents='none';
- D.body.classList.remove('seaPlaying','seaMenu');shot=false;menu.hidden=close.hidden=bar.hidden=toast.hidden=true;
+ root.querySelector('.pyroTools')?.remove();root.querySelector('.rodPicker')?.remove();root.querySelector('.wishMessage')?.remove();layer.onpointermove=layer.onlostpointercapture=layer.onpointerdown=layer.onpointerup=layer.onpointercancel=null;layer.style.pointerEvents='none';
+ D.body.classList.remove('seaPlaying','seaMenu','seaFishing');shot=false;menu.hidden=close.hidden=bar.hidden=toast.hidden=true;
  launch.hidden=false;bar.replaceChildren();if(D.fullscreenElement===root.parentElement&&root.dataset.full){delete root.dataset.full;D.exitFullscreen().catch(()=>{})}
 }
 function pinMap(){
@@ -240,7 +239,7 @@ function home(){
  settings.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>';
  settings.parentNode.insertBefore(settings,settings.previousElementSibling);
  const sets=[
- ['바다 탐험',0,[['바다낚시',fish],['보물 찾기',dig],['생물 관찰',watch],['사진 찍기',photo],['망원경',()=>ride('scope')],['먹이 주기',feed],['불꽃놀이',()=>fire(false)]]],
+ ['바다 탐험',0,[['유람선 운전',()=>ride('boat')],['보물 찾기',dig],['생물 관찰',watch],['사진 찍기',photo],['망원경',()=>ride('scope')],['먹이 주기',feed],['불꽃놀이',()=>fire(false)]]],
  ['나의 항해',7,[['여행 여권',passport],['수집 도감',album],['한마디',()=>{stop();const shout=$('#mgShoutEntry');if(shout)shout.click();else location.assign('/mulgyeol/public-shout?'+region)}],['별똥별 소원',wish],['힐링 모드',rest],['풍선 터뜨리기',balloons]]]
  ];
  if(region==='incheon')sets.push(['월미도',13,[['바다열차',()=>ride('rail')],['영종도행',()=>ride('ferry')],['관람차',()=>{stop();window.WolmiPark?.open('ride');if($('#wm-park')?.open)add('stamps','월미도 관람차')}],['디스코팡팡',()=>ride('disco')],['바이킹',()=>ride('swing')]]]);
@@ -248,16 +247,18 @@ function home(){
  function show(k){
  selected=k;
  Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
- const [,index,items]=sets[k],n=items.length;
+ const [,index,allItems]=sets[k];
+ const hub=k===0?['바다낚시',fish,0]:k===1?['여행 여권',passport,7]:allItems.find(item=>item[0]==='관람차');
+ const items=allItems.filter(item=>item!==hub&&item[0]!==hub[0]),n=items.length;
  deck.innerHTML=helm('Menu',n);
 
  items.forEach(([title,fn],i)=>{
  const angle=i*pi*2/n,b=button(deck,'',fn);
- b.innerHTML=(title==='한마디'?'<svg viewBox="0 0 48 48" width="40" height="40"><path fill="#ec6860" d="M5 21Q5 7 24 7T43 21Q43 35 23 35L12 42 14 33Q5 31 5 21"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M15 21h.1M24 21h.1M33 21h.1"/></svg>':miniature(index+i+(index===13?1:0)))+'<span>'+title+'</span>';
+ b.innerHTML=(title==='유람선 운전'?miniature(19):title==='한마디'?'<svg viewBox="0 0 48 48" width="40" height="40"><path fill="#ec6860" d="M5 21Q5 7 24 7T43 21Q43 35 23 35L12 42 14 33Q5 31 5 21"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M15 21h.1M24 21h.1M33 21h.1"/></svg>':miniature(index+allItems.indexOf(items[i])+(index===13?1:0)))+'<span>'+title+'</span>';
  if(title.length>=7)b.lastChild.className='wide';
  b.style.left=50+36.6*sin(angle)+'%';b.style.top=50-36.6*cos(angle)+'%';
  });
- button(deck,'',()=>ride('boat'),'hub').innerHTML=miniature(19)+'<span>유람선 운전</span>'
+ button(deck,'',hub[1],'hub').innerHTML=miniature(hub[2]??16)+'<span>'+hub[0]+'</span>'
  }
  sets.forEach(([name],k)=>button(tabs,name,()=>show(k)));
  show(selected%sets.length)
@@ -293,14 +294,16 @@ function passport(){
  const grid=el('div',menu,'catalog');
  Object.entries(regions).forEach(([k,v],i)=>{
  const visited=book.stamps.includes(v),a=el('a',grid,'seal'+(visited?' ink':''));
- a.href='/mulgyeol/'+k+'/';a.innerHTML=miniature([16,1,0,4,15,1,5,6,3,8,19,15,2][i])+'<span>'+v+'</span>';a.title=visited?'방문 완료':'아직 방문하지 않은 해안'
+ a.href='/mulgyeol/'+k+'/';a.innerHTML=miniature([16,1,0,4,15,1,5,6,3,8,19,15,2][i])+'<span>'+v+'</span>'+(visited?'<span class="passportSeal" aria-hidden="true"><i>물결지도</i><b>방문 완료</b><i>★ 해안 여행 ★</i></span>':'');a.title=visited?'방문 완료':'아직 방문하지 않은 해안';a.setAttribute('aria-label',v+' · '+a.title)
  });
  const sunrise=Object.values(regions).filter(v=>book.stamps.includes(v+' 일출'));
  text('전국 일출  '+sunrise.length+' / 13 · '+(sunrise.join(' · ')||'해 뜨는 시각에 방문해 보세요'));
  el('h3',menu,'').textContent='체험 스탬프';
  const stamps=el('div',menu,'grid');
  for(const name of ['월미도 관람차','광안리 불꽃쇼','해운대 드론쇼','제부도 바닷길','시화 조개 채집','제주 돌고래','전국 일출','영종도 도착','갈매기 친구','풍선 명사수','낚시 성공','해변 탐험가','소원을 담은 별']){
- const ok=book.stamps.includes(name);el('div',stamps,'stamp'+(ok?' done':'')).textContent=(ok?'✦ ':'○ ')+name
+ const ok=book.stamps.includes(name),stamp=el('div',stamps,'stamp'+(ok?' done':''));
+ stamp.setAttribute('aria-label',name+' · '+(ok?'완료':'미완료'));
+ const mark=el('span',stamp,'missionMark');el('small',mark,'').textContent=ok?'물결지도 · MISSION':'아직 도착 전';el('strong',mark,'').textContent=name;el('small',mark,'').textContent=ok?'★ 완료 ★':'도전해 보세요'
  }
 }
 // Keep development previews isolated from the public community database.
@@ -310,8 +313,9 @@ async function remote(path,data){
  if(!res.ok)throw Error(res.status===429?'rate':'service');
  return res.json()
 }
-const shells=['소라','가리비','조약돌','진주','불가사리','유리구슬','산호 조각'];
-const rare=['황금참돔','진주','유리구슬','황금 돌고래','고래'];
+const shells=['소라','가리비','조약돌','진주','불가사리','유리구슬','산호 조각','꽃게','망둥어'];
+const legendary={jeju:'초대형 참다랑어'};
+const rare=['초대형 참다랑어','황금참돔','진주','유리구슬','황금 돌고래','고래'];
 const pictures=new Map();
 const illustrations='숭어 우럭 광어 고등어 삼치 망둥어 농어 꽃게 돌돔 벵에돔 참돔 전갱이 문어 가자미 오징어 감성돔 황금참돔 가리비 소라 불가사리'.split(' ');
 // Bounds of the painted specimens, in source pixels. Keep their natural proportions.
@@ -336,7 +340,7 @@ function painted(index){
 }
 function plate(name){
  if(pictures.has(name))return pictures.get(name);
- const index=illustrations.indexOf(name);
+ const index=illustrations.indexOf(name==='초대형 참다랑어'?'삼치':name);
  if(index>=0){const img=painted(index);pictures.set(name,img);return img}
  const canvas=D.createElement('canvas');canvas.width=288;canvas.height=176;
  const g=canvas.getContext('2d');g.scale(2,2);
@@ -360,12 +364,12 @@ function illustration(parent,name){
  const canvas=plate(name);
  const img=el('img',parent,'specimen');img.alt=name;
  const show=()=>{img.src=canvas.dataset.url||(canvas.dataset.url=canvas.toDataURL())};
- if(illustrations.includes(name)&&(!atlas.complete||!atlas.naturalWidth))atlas.addEventListener('load',show,{once:true});
+ if((illustrations.includes(name)||name==='초대형 참다랑어')&&(!atlas.complete||!atlas.naturalWidth))atlas.addEventListener('load',show,{once:true});
  else show()
 }
 function rankRow(parent,position,name,place,cm,kg){
  const row=el('div',parent,'rank');el('b',row,'').textContent=position+'위';
- if(illustrations.includes(name))illustration(row,name);
+ if(illustrations.includes(name)||name==='초대형 참다랑어')illustration(row,name);
  const item=el('div',row,'');item.textContent=name;
  el('small',item,'').textContent=place+(kg?' · '+kg+' kg':'');
  el('strong',row,'').textContent=cm+' cm'
@@ -384,7 +388,7 @@ function arrow(parent,dir,title,fn){
  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="'+(dir<0?'m15 6-6 6 6 6':'m9 6 6 6-6 6')+'"/></svg>';return b
 }
 function album(){
- const names=[...new Set(Object.values(species).join(' ').split(' ')),'황금참돔'];
+ const names=[...new Set(Object.values(species).join(' ').split(' ')),'황금참돔',...Object.values(legendary)];
  const best=new Map();
  for(const f of book.fish)if(!best.has(f.name)||best.get(f.name).cm<f.cm)best.set(f.name,f);
  notebook('수집 도감','바다 생물 기록',best.size,names.length);
@@ -395,7 +399,7 @@ function album(){
   const hidden=[tabs,content,menu.querySelector('.cover'),menu.querySelector('progress')];
   hidden.forEach(n=>n.hidden=true);
   const head=el('div',card,'exhibit');
-  el('small',head,'').textContent=(rare.includes(name)?'희귀 · ':'')+(treasure?'해변 보물':'바다 생물')+'　'+String((treasure?shells:illustrations).indexOf(name)+1).padStart(2,'0');
+  el('small',head,'').textContent=(name==='초대형 참다랑어'?'✦ 전설 · 초대형':(rare.includes(name)?'희귀 · ':'')+(treasure?'해변 보물':'바다 생물')+'　'+String((treasure?shells:illustrations).indexOf(name)+1).padStart(2,'0'));
   if(tile.classList.contains('missing')){head.classList.add('locked');lockMark(head)}
   illustration(head,name);
   el('h2',card,'').textContent=name;
@@ -403,7 +407,8 @@ function album(){
    text(book.finds.includes(name)?'해변에서 발견한 보물이에요.':'보물 찾기에서 갯벌 사이로 살짝 드러나는 보물을 찾아보세요.',card);
    button(card,'보물 찾기',dig,'primary go')
   }else{
-   const locations=Object.keys(regions).filter(k=>name==='황금참돔'||species[k].split(' ').includes(name));
+   const locations=Object.keys(regions).filter(k=>name==='황금참돔'||legendary[k]===name||species[k].split(' ').includes(name));
+   if(name==='초대형 참다랑어')text('제주 바다에서 극히 드물게 입질해요. 힘이 매우 강해 줄을 끊고 달아나기 쉬워요.',card);
    if(f){
     text('개인 최고 기록 · '+f.place,card);
     measure(card,f)
@@ -478,20 +483,24 @@ function album(){
  const endemic=n=>Object.values(species).some(row=>row.split(' ')[0]===n);
  const score=n=>Number(local(n))*8+Number(endemic(n))*4+Number(found(n));
  for(const name of [...(index?shells:names)].sort((a,b)=>score(b)-score(a))){
- const tile=button(list,'',()=>detail(name,tile),'tile'+(found(name)?'':' missing'));
+ const tile=button(list,'',()=>detail(name,tile),'tile'+(found(name)?'':' missing')+(name==='초대형 참다랑어'?' legendaryFish':''));
  if(!found(name))lockMark(tile);illustration(tile,name);el('b',tile,'').textContent=(rare.includes(name)?'✦ ':'')+name;
  const f=best.get(name);
- el('small',tile,'').textContent=f?f.cm+' cm · '+f.kg+' kg':index?(found(name)?'채집 완료':rare.includes(name)?'희귀 보물':'미발견'):rare.includes(name)?'전국 · 희귀':local(name)?endemic(name)?'이곳 한정':'이곳에서 출현':regions[Object.keys(species).find(k=>species[k].split(' ').includes(name))]+(endemic(name)?' 한정':' 등')
+ el('small',tile,'').textContent=name==='초대형 참다랑어'?(f?'전설 · '+f.cm+' cm':'전설 · 제주 극희귀'):f?f.cm+' cm · '+f.kg+' kg':index?(found(name)?'채집 완료':rare.includes(name)?'희귀 보물':'미발견'):rare.includes(name)?'전국 · 희귀':local(name)?endemic(name)?'이곳 한정':'이곳에서 출현':regions[Object.keys(species).find(k=>species[k].split(' ').includes(name))]+(endemic(name)?' 한정':' 등')
  }
  }
  ;['어종','보물','사진','순위'].forEach((title,i)=>button(tabs,title,()=>show(i)));show(0)
 }
-let crank,pullSide=0,rig,shaft,tip,castAt=0,bend=0,aimX=.5,result,wake,seat={};
+let crank,pullSide=0,rig,shaft,tip,castAt=0,bend=0,aimX=.5,result,wake,seat={},rodSets=[];
+const rodStyles=[['바다',0x142d3d,0x296475,0xde9955,0xffb853],['노을',0x8c2937,0xe86152,0x472738,0xffd582],['청록',0x075762,0x35bcae,0x255f57,0xc3f5dc],['골드',0x463820,0xb88c37,0x352f2b,0xffdd75],['라벤더',0x4d3979,0x9674c6,0x453c63,0xe8ceff]];
+let rodChoice=0;
 function buildDetails(group,hull,box,rod){
- rig=group('fishing-tackle',()=>{
+ rodSets=[];
+ rodStyles.forEach(([name,dark,light,grip,trim],styleIndex)=>{
+ rig=group('fishing-tackle-'+styleIndex,()=>{
  rod(0x162a39,0,-.6,0,0,.47,0,.044);
- rod(0xde9955,0,-.4,0,0,.21,0,.046);
- for(let y of [-.35,-.29,.16,.22,.44])rod(0xffce75,0,y,0,0,y+.022,0,.05);
+ rod(grip,0,-.4,0,0,.21,0,.046);
+ for(let y of [-.35,-.29,.16,.22,.44])rod(trim,0,y,0,0,y+.022,0,.05);
  rod(0x1e3847,0,.32,0,-.09,.32,.1,.019);
  rod(0x133047,-.09,.19,.1,-.09,.39,.1,.085);
  for(let y of [.22,.34])rod(0xf7b355,-.09,y,.1,-.09,y+.035,.1,.092);
@@ -506,12 +515,15 @@ function buildDetails(group,hull,box,rod){
  for(let j=0;j<7;j++){
  const part=group('rod-section',()=>{
  const r=.028-j*.0028;
- rod(j%2?0x296475:0x142d3d,0,0,0,0,segment,0,r);
- rod(0xffb853,0,segment-.035,0,0,segment,0,r+.004);
+ rod(j%2?light:dark,0,0,0,0,segment,0,r*(styleIndex===3?1.18:styleIndex===4?.86:1));
+ rod(trim,0,segment-.035,0,0,segment,0,r+.004);
  rod(0xabc9ca,0,segment,0,-.045,segment,.01,.008)
  });
  (j?shaft[j-1]:rig).add(part);part.position.y=j?segment:.47;part.visible=true;shaft.push(part)
  }
+ rodSets.push({rig,shaft,crank});
+ });
+ ({rig,shaft,crank}=rodSets[rodChoice]);
  tip=rig.position.clone();
  wake=group('wake',()=>{
  for(let q of [-1,1])for(let j=0;j<44;j++){
@@ -543,12 +555,13 @@ function equipment(camera,t){
  wake.position.set(bx,sea+.12,bz);wake.rotation.y=yaw;
  wake.scale.set(1,1,.45+speed*.085+.05*sin(t*13))
  }
- rig.visible=mode==='fish';
- if(!rig.visible)return;
+ rodSets.forEach((set,i)=>set.rig.visible=mode==='fish'&&i===rodChoice);
+ if(mode!=='fish')return;
+ ({rig,shaft,crank}=rodSets[rodChoice]);
  mountOnCamera(rig);
  const a=clamp((t-castAt)/.65,0,1),s=clamp(camera.aspect,.42,1.6);
  rig.translateX(.54*s);rig.translateY(-.84+.05*sin(2*t));rig.translateZ(-1.34);
- rig.rotateZ(.08*s+(1-aimX)*.27*s);rig.rotateX(-.88+.43*sin(pi*a)+.16*bend);
+ rig.rotateZ(.08*s+(1-aimX)*.27*s);rig.rotateX(result?-.25+.06*sin(t*2):-.88+.43*sin(pi*a)+.16*bend);
  shaft.forEach((part,i)=>{
   const flex=.28+i*.21;
   part.rotation.x=-(.023+.15*bend)*flex;
@@ -572,9 +585,11 @@ function showCatch(f,origin,age){
  const pivot=crab?[.5,.12]:squid?[.92,.08]:[.046,.54];
  const swing=.15*sin(4.2*age)*Math.exp(-age*.42)+.045*sin(age*2.2);
  const twitch=sin(15*age)*(.16*Math.exp(-age*.7)+.038*Math.pow(Math.max(0,sin(age*2.4)),4));
- const x=w*(origin.x*(1-ease)+(.49+swing*.28)*ease);
- const y=h*(origin.y*(1-ease)+(.32-.105*length/Math.max(1,room))*ease)-sin(rise*pi)*h*.045+sin(age*2.8)*3;
  const tx=w*(1+tip.x)/2,ty=h*(1-tip.y)/2;
+ const targetX=clamp(tx+swing*room*.38,w*.12,w*.88);
+ const targetY=clamp(ty+h*.23,h*.18,h*.68);
+ const x=origin.x*w*(1-ease)+targetX*ease;
+ const y=origin.y*h*(1-ease)+targetY*ease-sin(rise*pi)*h*.045+sin(age*2.8)*2;
  c.save();c.lineWidth=1.4;c.strokeStyle='#f2ffffe6';c.shadowColor='#001e38';c.shadowBlur=3;
  c.beginPath();c.moveTo(tx,ty);c.lineTo(x,y);c.stroke();
  c.strokeStyle='#dce5eb';c.lineWidth=2;c.beginPath();c.arc(x+2,y+2,5,-.7,pi*1.45);c.stroke();
@@ -608,7 +623,7 @@ function landed(f,first,record,origin){
  const dialog=result,at=now();
  dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','낚시 결과');
  const data=el('div',dialog,'');
- el('small',data,'').textContent=f.place+'  ·  '+(first?'도감 첫 등록':record?'개인 최고 기록':'낚시 성공');
+ el('small',data,'').textContent=f.place+'  ·  '+(f.name==='초대형 참다랑어'?'✦ 전설의 초대형 어종':first?'도감 첫 등록':record?'개인 최고 기록':'낚시 성공');
  el('strong',data,'').textContent=f.name;
  el('span',data,'').textContent=f.cm+' cm   ·   '+f.kg+' kg';
  const dismiss=button(dialog,'닫기',null,'primary');
@@ -651,8 +666,14 @@ function floatAt(x,y,t,hit,dip){
  }
  c.globalAlpha=1-dip*.86;
  c.beginPath();c.rect(x-15,y-30,30,37);c.clip();y+=dip*26;
- line(x,y-24,x,y+9,'#183149',3);line(x,y-24,x,y-15,'#ff6235',4);
- dot(x,y,8,'#f1ffef');dot(x,y-4,7,'#ee512d');dot(x-2,y-6,2,'#ffdeab');c.restore()
+ const night=hour>=19||hour<6;
+ line(x,y-27,x,y+12,'#243e4b',2);line(x,y-27,x,y-15,night?'#baff8b':'#ff6b39',3.4);
+ c.beginPath();c.ellipse(x,y-3,7.5,11,0,0,2*pi);
+ const body=c.createLinearGradient(x-8,y,x+8,y);body.addColorStop(0,'#a43d28');body.addColorStop(.35,'#ff7650');body.addColorStop(.65,'#f95230');body.addColorStop(1,'#8c2e25');c.fillStyle=body;c.fill();
+ c.beginPath();c.ellipse(x,y+2,7.3,3.2,0,0,2*pi);c.fillStyle='#f5f6dc';c.fill();
+ line(x-5,y-7,x+5,y-7,'#ffdf93',1);dot(x-2.5,y-7,1.6,'#fff8d6');
+ if(night){c.save();c.shadowColor='#9dff70';c.shadowBlur=16;dot(x,y-26,4,'#c7ff89');c.shadowBlur=6;dot(x,y-26,2,'#f3ffe0');c.restore()}
+ else dot(x,y-26,2.2,'#ffeaa2');c.restore()
 }
 let w,h,coords,gate;
 function point(e){const r=layer.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
@@ -667,11 +688,13 @@ const species={
 // Game ranges in cm and weight coefficients. Each coast has one signature species.
 const sizes={숭어:[21,83,11],망둥어:[12,29,16],삼치:[33,108,7],광어:[24,97,12],꽃게:[12,23,51],
  가자미:[16,54,13],우럭:[17,62,22],감성돔:[24,64,23],벵에돔:[16,51,24],오징어:[18,59,5],
- 문어:[24,88,7],참돔:[24,92,18],돌돔:[20,72,24],농어:[27,105,10],전갱이:[14,44,13],고등어:[20,52,13],황금참돔:[55,108,18]};
+ 문어:[24,88,7],참돔:[24,92,18],돌돔:[20,72,24],농어:[27,105,10],전갱이:[14,44,13],고등어:[20,52,13],황금참돔:[55,108,18],'초대형 참다랑어':[130,220,16]};
 function fish(){
  warmDrop();
  loadArt();
- start('fish');
+ start('fish');D.body.classList.add('seaFishing');
+ const picker=el('div',root,'rodPicker');picker.setAttribute('role','group');picker.setAttribute('aria-label','낚싯대 디자인 선택');
+ rodStyles.forEach(([name],i)=>{const b=button(picker,name,()=>{rodChoice=i;picker.querySelectorAll('button').forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)))},'rodOption rodOption'+i);b.setAttribute('aria-pressed',String(i===rodChoice))});
  const pool=species[region].split(' ');
  const phase=()=>$('#phase')?.textContent.trim()||'';
  bar.classList.add('angler');bar.hidden=false;
@@ -685,12 +708,12 @@ function fish(){
   assign(status,title);assign(hint,sub);assign(reading,value);
   dial.hidden=bar.dataset.step!=='fight'
  }
- let cast,activePointer,lastClick=0,noise;
+ let cast,activePointer,castGesture,lastClick=0,noise;
  const clock=()=>performance.now()/1000;
  function ready(msg){
-  cast=null;activePointer=null;bend=0;pullSide=0;aimX=.5;bar.dataset.step='ready';
-  display(regions[region]+' 한정 · '+pool[0],'바다를 눌러 던지세요  ·  입질까지 1~2분',pool.filter(n=>book.fish.some(f=>f.name===n&&f.place===regions[region])).length+' / 3종');
-  if(msg)note(msg)
+  cast=null;activePointer=null;castGesture=null;bend=0;pullSide=0;aimX=.5;picker.hidden=false;bar.dataset.step='ready';
+  display(msg?'아, 놓쳤어요!':regions[region]+' 한정 · '+pool[0],msg?msg+' · 아래에서 위로 밀어 다시 던져요':'화면 아래에서 바다 쪽으로 밀어 던지세요 · 15초~2분',msg?'':pool.filter(n=>book.fish.some(f=>f.name===n&&f.place===regions[region])).length+' / 3종');
+  bar.classList.toggle('fishingFailed',!!msg);toast.hidden=true
  }
  ready();
  // A splash at the float, a short drag click when line runs off the spool.
@@ -726,17 +749,18 @@ function fish(){
  function throwLine(x,y){
   const n=rand(),preferred=/밀물|만조/.test(phase())?0:1,dark=hour<6||hour>=19;
   const prime=(dark?.45:.32)+(preferred===0?.08:0);
-  const name=n<(weather.rain?.04:.018)?'황금참돔':n<prime?pool[0]:pool[n<prime+(1-prime)*(preferred?.36:.65)?1:2];
+  const name=legendary[region]&&n<.005?legendary[region]:n<(weather.rain?.04:.018)?'황금참돔':n<prime?pool[0]:pool[n<prime+(1-prime)*(preferred?.36:.65)?1:2];
   const [min,max,factor]=sizes[name];
   const cm=Math.round(min+rand()**1.45*(max-min)),kg=+(cm**3*factor/1e6).toFixed(2);
   const power=clamp((cm-12)/74+(name==='황금참돔'?.49:['농어','삼치','돌돔','감성돔'].includes(name)?.14:0),0,1);
-  const wait=60+rand()*60;
-  const nibbles=Array.from({length:2+Math.floor(rand()*3)},(_,i)=>10+(i+rand()*.7)*(wait-19)/4);
+  const legendaryCatch=name===legendary[region];
+  const wait=15+rand()*105;
+  const nibbles=Array.from({length:2+Math.floor(rand()*3)},(_,i)=>wait*(.12+(i+rand()*.7)*.16));
   nibbles.push(wait-3-rand()*2);
-  const start=clock(),length=12+11*(1-y)+power*8;
-  cast={x,y,start,bite:start+wait,nibbles,window:2.55-power*.91,name,cm,kg,power,
+  const start=clock(),length=12+11*(1-y)+power*8+(legendaryCatch?9:0);
+  cast={x,y,start,bite:start+wait,nibbles,window:legendaryCatch?.85:2.55-power*.91,name,cm,kg,power,legendaryCatch,
    length,left:length,current:preferred?1:-1,tension:43,held:false,phase:rand()*pi*2};
-  aimX=x;castAt=now();toast.hidden=true;bar.dataset.step='wait';warmDrop();foley('cast');haptic(13);
+  aimX=x;castAt=now();toast.hidden=true;picker.hidden=true;bar.classList.remove('fishingFailed');bar.dataset.step='wait';warmDrop();foley('cast');haptic(13);
   const thrown=cast;clearTimeout(castTimer);
   castTimer=setTimeout(()=>{if(cast===thrown&&!D.hidden){foley('drop');haptic(18)}},560);
   display('입질 기다리는 중','찌가 깊이 잠길 때 한 번 누르세요','0:00')
@@ -749,6 +773,12 @@ function fish(){
   haptic([28,26,42]);cue('strike')
  }
  function release(e){
+  if(castGesture&&castGesture.id===e.pointerId){
+   const start=castGesture;castGesture=null;const [x,y]=point(e);
+   if(start.y-y>=Math.max(40,h*.1))throwLine(clamp(x/w,.08,.92),clamp(y/h,.43,.71));
+   else note('화면 아래에서 바다 쪽으로 밀어 던져 주세요');
+   return
+  }
   if(activePointer!==e.pointerId)return;
   activePointer=null;if(cast)cast.held=false
  }
@@ -757,25 +787,26 @@ function fish(){
   const t=clock();
   if(!cast){
    const [x,y]=point(e);
-   if(y<h*.40)return note('바다 쪽을 눌러 던지세요');
-   throwLine(clamp(x/w,.08,.92),clamp(y/h,.43,.71));return
+   if(y<h*.64)return note('화면 아래에서 위로 밀어 던져 주세요');
+   castGesture={id:e.pointerId,x,y};layer.setPointerCapture(e.pointerId);return
   }
   if(!cast.hooked){
    if(t<cast.bite){note('아직이에요. 찌가 쑥 잠길 때까지 기다리세요');return}
-   if(t>cast.bite+cast.window)return ready('챔질이 늦었어요. 다시 던져 보세요');
+   if(t>cast.bite+cast.window)return ready('챔질이 늦었어요');
    hook(t)
   }
   activePointer=e.pointerId;layer.setPointerCapture(e.pointerId);cast.held=true
  };
- layer.onpointerup=layer.onpointercancel=layer.onlostpointercapture=release;
+ layer.onpointerup=release;
+ layer.onpointercancel=layer.onlostpointercapture=e=>{if(castGesture?.id===e.pointerId)castGesture=null;if(activePointer===e.pointerId){activePointer=null;if(cast)cast.held=false}};
  function land(f){
   const record={month:month(),name:f.name,cm:f.cm,kg:f.kg,place:regions[region]};
   const same=book.fish.filter(item=>item.name===f.name);
   book.fish.unshift(record);save();add('stamps','낚시 성공');
-  cast=null;activePointer=null;bend=0;pullSide=0;
+  cast=null;activePointer=null;castGesture=null;bend=0;pullSide=0;
   haptic([22,40,30]);foley('drop');landed(record,!same.length,same.every(item=>item.cm<f.cm),{x:aimX,y:.73});
   const landedDialog=result;
-  if(api)remote('/scores',{from:region,name:f.name,cm:f.cm}).catch(()=>{
+  if(api&&!f.legendaryCatch)remote('/scores',{from:region,name:f.name,cm:f.cm}).catch(()=>{
    if(result===landedDialog)el('p',result,'').textContent='전국 순위 연결 실패 · 개인 기록에 저장했어요'
   });
  }
@@ -785,17 +816,17 @@ function fish(){
   if(t>=f.change){
    f.sprinting=!f.sprinting;
    if(f.sprinting){f.heading*=-1;haptic([18,34,Math.round(20+f.power*28)])}
-   f.change=t+(f.sprinting?.9+rand()*.75+f.power*.5:1.65+rand()*1.55)
+   f.change=t+(f.sprinting?(f.legendaryCatch?1.5:.9)+rand()*.75+f.power*.5:(f.legendaryCatch?.8:1.65)+rand()*1.55)
   }
   f.force+=((f.sprinting?1:0)-f.force)*(1-Math.exp(-dt*5));
   f.sway+=(f.heading*(.25+.75*f.force)-f.sway)*(1-Math.exp(-dt*1.9));
   pullSide+=(f.sway-pullSide)*(1-Math.exp(-dt*9));
-  const pull=f.force*(11+stamina*21+f.power*9);
+  const pull=f.force*(11+stamina*21+f.power*9+(f.legendaryCatch?12:0));
   f.tension+=dt*((f.held?24+8*f.power:-29)+pull+5*sin(5*t+f.phase));
-  if(f.tension>=100)return ready('줄이 끊어졌어요. 강하게 당길 때는 손을 떼세요');
-  if(f.tension<=0)return ready('줄이 느슨해져 놓쳤어요. 조금 더 일찍 감아 주세요');
+  if(f.tension>=100)return ready('줄이 끊어졌어요');
+  if(f.tension<=0)return ready('줄이 느슨해졌어요');
   const safe=f.tension>=22&&f.tension<=78;
-  const reel=f.held&&safe?(3.8-f.power*.42+.5*(1-stamina))*(1-.58*f.force):0;
+  const reel=f.held&&safe?(3.8-f.power*.42+.5*(1-stamina))*(1-.58*f.force)*(f.legendaryCatch?.78:1):0;
   if(reel>0)crank.rotation.x-=dt*reel*2.4;
   const run=f.force*(.45+stamina*.77+f.power*.18);
   f.left=Math.min(f.length*1.2,f.left+dt*(run-reel));
@@ -824,7 +855,7 @@ function fish(){
   if(f.hooked){
    fight(f,t);if(!cast)return
   }else if(hit){
-   if(t>f.bite+f.window)return ready('입질을 놓쳤어요. 바다를 눌러 다시 던지세요');
+   if(t>f.bite+f.window)return ready('챔질이 늦었어요');
    if(!f.signalled){
     f.signalled=true;haptic([32,55,48]);toast.hidden=true;cue('strike');bar.dataset.step='strike';
     display('지금 챔질하세요!','화면을 한 번 누르세요','입질')
@@ -896,8 +927,16 @@ function dig(cards=false){
  const land=D.createElement('canvas'),W=land.width=1800,H=land.height=1600,g=land.getContext('2d');
  const oval=(x,y,a,b,col,r=0)=>{g.fillStyle=col;g.beginPath();g.ellipse(x,y,a,b,r,0,pi*2);g.fill()};
  const ground=g.createLinearGradient(0,0,0,H);
- ground.addColorStop(0,'#83776b');ground.addColorStop(.52,'#bba384');ground.addColorStop(1,'#806857');
+ ground.addColorStop(0,'#746d60');ground.addColorStop(.38,'#a09079');ground.addColorStop(.7,'#b29b7d');ground.addColorStop(1,'#76675b');
  g.fillStyle=ground;g.fillRect(0,0,W,H);
+ // Shallow channels, damp silt and glints give the flat a layered surface.
+ for(let j=0;j<18;j++){
+  const x=rand()*W,y=rand()*H,len=150+rand()*360;
+  g.save();g.translate(x,y);g.rotate((rand()-.5)*.38);
+  g.beginPath();g.moveTo(-len,0);g.bezierCurveTo(-len*.35,-25,len*.25,28,len,0);
+  g.strokeStyle='rgba(68,103,99,.18)';g.lineWidth=13+rand()*22;g.lineCap='round';g.stroke();
+  g.strokeStyle='rgba(220,239,219,.23)';g.lineWidth=1.5;g.stroke();g.restore()
+ }
  for(let i=0;i<230;i++){
   const x=rand()*W,y=rand()*H,a=20+rand()*145,b=a*(.1+.25*rand()),r=rand()*.45-.25;
   oval(x,y,a,b,'#eee2c838',r);oval(x,y-3,a,b,'#63574635',r);
@@ -912,9 +951,9 @@ function dig(cards=false){
   oval(x,y,r*1.6,r,pick(['#4e3d344d','#f6e4b559','#372b2526','#fff4db45']))
  }
  const holes=[];
- for(let x=45;x<W;x+=94)for(let y=40;y<H;y+=84){
+ for(let x=45;x<W;x+=128)for(let y=40;y<H;y+=116){
   const X=x+rand()*51,Y=y+rand()*42;
-  holes.push({x:X,y:Y});oval(X,Y+2,13,6,'#ead9b370');oval(X,Y,12,6,'#665348aa');oval(X,Y,8,4,'#45352e');
+  holes.push({x:X,y:Y});oval(X,Y+3,15,6,'#e8d7b45c');oval(X,Y,12,5.5,'#6555489c');oval(X,Y,7,3,'#382d27c7');
   for(let j=0;j<10;j++){const a=rand()*pi*2,d=14+rand()*17;oval(X+cos(a)*d,Y+sin(a)*d*.72,3,2,'#72604f88')}
  }
  for(let i=0;i<490;i++){
@@ -963,9 +1002,12 @@ function dig(cards=false){
   const v=found?1:clamp(Math.min(age,2.5-age)*3,0,1);
   visible=v>.25&&!found;
   if(v<=0)return;
-  const x=target.x-X,y=target.y-Y,img=plate(target.name),scale=(found?68:35)/Math.max(img.width,img.height);
-  c.save();c.translate(x,y);c.beginPath();c.rect(-45,-80,90,82);c.clip();
-  c.translate(0,(1-v)*38-(found?27:5));c.rotate(.12*sin(age*6));c.drawImage(img,-img.width*scale/2,-img.height*scale/2,img.width*scale,img.height*scale);c.restore()
+  const x=target.x-X,y=target.y-Y,img=plate(target.name),scale=(found?82:46)/Math.max(img.width,img.height);
+  c.save();c.translate(x,y);c.beginPath();c.ellipse(0,3,20,7,0,0,pi*2);c.fillStyle='#30271e77';c.fill();
+  c.beginPath();c.rect(-55,-100,110,103);c.clip();
+  c.translate(0,(1-v)*44-(found?31:8));c.rotate(.06*sin(age*4));
+  c.shadowColor='#2b211c88';c.shadowBlur=8;c.shadowOffsetY=4;
+  c.drawImage(img,-img.width*scale/2,-img.height*scale/2,img.width*scale,img.height*scale);c.restore()
  }
 }
 function build(v,Group,make,shape,sphere,box,rod,kit){
@@ -987,21 +1029,71 @@ function build(v,Group,make,shape,sphere,box,rod,kit){
   }
   for(let x=-1;x<=1;x++)box(0xf6f6eb,x*.85,1.54,-1.565,.06,.56,.05);
   rod(0xe5f1ee,-1.58,1.34,-3.36,1.58,1.34,-3.36,.032);
-  for(let j=0;j<20;j++)hull(j%5<2?0xfffbee:0xe75931,.73+.31*sin(j*pi/10),1.33+.31*cos(j*pi/10),-1.64,.086,.086,.08)
+  for(let j=0;j<20;j++)hull(j%5<2?0xfffbee:0xe75931,.73+.31*sin(j*pi/10),1.33+.31*cos(j*pi/10),-1.64,.086,.086,.08);
+  // Hull trim, a working deck, roof fittings and small nautical details.
+  for(let side of [-1,1]){
+   box(0xd25b44,side*1.76,.42,-.1,.045,.10,5.8);
+   box(0xf0f3ea,side*1.68,.84,1.94,.10,.16,2.5);
+   for(let z=-3;z<=3;z+=1.5){
+    box(0x284a57,side*1.77,.22,z,.06,.16,.42);
+    box(0xe4f3ef,side*1.59,.96,z,.11,.20,.12)
+   }
+   for(let z=-2.6;z<=2.7;z+=1.3)rod(0xb4c5c4,side*1.59,1.08,z,side*1.59,1.36,z,.018);
+   box(0x375963,side*1.42,1.28,.05,.06,.8,2.9);
+   box(0xeaf2ed,side*1.44,1.89,.05,.08,.07,2.9);
+   for(let j=0;j<14;j++){let a=j*2*pi/14;hull(j%4<2?0xfff6dd:0xe75245,side*1.7,1.18,-1.93+.23*cos(a),.035,.035,.055)}
+  }
+  box(0x8c644a,0,.94,-2.7,1.3,.09,.52);
+  for(let side of [-1,1])rod(0x47616a,side*.54,.94,-2.7,side*.54,.7,-2.7,.035);
+  box(0xe6eeee,0,2.12,-.25,2.25,.11,1.8);
+  rod(0x99abb0,-.75,2.22,-.6,.75,2.22,-.6,.035);
+  hull(0xf4faf3,0,2.27,-.6,.16,.08,.16);
+  box(0x183e51,0,.93,2.55,.82,.12,.44);
+  rod(0xd4e4df,0,1.04,2.55,0,1.37,2.55,.045);
  });
+ boatLights=group('play-boat-night-lights',()=>{
+  for(let side of [-1,1]){
+   for(let z=-1.12;z<=1.13;z+=.55)box(0xffd986,side*1.46,1.53,z,.045,.43,.42);
+   for(let z=-3;z<=3;z+=1.2){
+    hull(0xffdd91,side*1.57,1.39,z,.095,.075,.095);
+    box(0xffc96b,side*1.71,.91,z,.07,.035,.15)
+   }
+   hull(side>0?0xff5d4a:0x6bffc1,side*1.36,2.18,.7,.13,.12,.13)
+  }
+  for(let x of [-.8,0,.8])box(0xffdf9a,x,1.53,-1.59,.55,.42,.035);
+  hull(0xffefbb,0,3.45,0,.12,.12,.12)
+ });
+ boat.add(boatLights);boatLights.position.set(0,0,0);
  liner=group('visiting-liner',()=>{
- hull(0x213c5b,0,0,0,17,2.6,3.9);
- for(let i=0;i<4;i++){
- box(0xf8f9fc,-i,2+i*1.2,0,29-i*3,1.4,6-i*.48);
- for(let k=-11;k<12-i*3;k++)for(let side of [-1,1])box(0x497691,k,2.1+i*1.2,side*(3-i*.24),.66,.44,.1)
- }
- box(0xdc6450,-6,7,0,3,2,3);box(0x213c5b,-6,8,0,3.1,.5,3.1)
+  // Rounded bow and stepped decks give the distant ship a softer silhouette.
+  hull(0x193957,0,.15,0,17,2.2,3.8);hull(0xf1f4f1,1.8,1.45,0,15.1,1.45,3.6);
+  box(0x243f59,-2,1.07,0,23,.28,7.5);
+  for(let i=0;i<4;i++){
+   const x=-1.3-i*.65,y=2.1+i*1.05,len=26-i*3,width=6.9-i*.48;
+   hull(0xf6f8f7,x,y,0,len*.52,.72,width*.5);
+   for(let side of [-1,1]){
+    box(0x63899c,x,y+.04,side*width*.49,len*.88,.42,.06);
+    for(let k=-10;k<=10-i*2;k++)box(0xf8f9f4,x+k*1.05,y+.05,side*width*.5,.07,.54,.07);
+    rod(0xe7efed,x-len*.43,y+.68,side*width*.46,x+len*.43,y+.68,side*width*.46,.035)
+   }
+  }
+  hull(0xf8faf7,-3.4,6.35,0,7.5,.68,2.4);
+  box(0xd65d4a,-6.2,7.05,0,3.1,1.5,2.65);hull(0x213c5b,-6.2,7.87,0,1.8,.3,1.55);
+  rod(0xeaf3f3,4.5,5.5,0,4.5,8.5,0,.07);
+  for(let side of [-1,1])for(let z=-1;z<=1;z++)hull(0xef914d,-8+z*3,3.65,side*3.36,.95,.28,.38)
  });
+ lighthouseGlow=new Group();lighthouseGlow.name='lighthouse-sea-glow';v.add(lighthouseGlow);
+ for(const [x,z] of window.__lighthousePositions||[]){
+  const geom=new kit.Geometry();geom.setAttribute('position',new kit.Attribute(new Float32Array([-70,0,-70,70,0,-70,70,0,70,-70,0,70]),3));geom.setIndex([0,2,1,0,3,2]);
+  const material=new kit.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{clock:{value:0}},vertexShader:'varying vec2 p; void main(){p=position.xz; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 p; uniform float clock; void main(){float r=length(p); float a=atan(p.x,p.y); float sweep=sin(clock*.28)*1.15; float delta=atan(sin(a-sweep),cos(a-sweep)); float beam=exp(-delta*delta*8.)*smoothstep(8.,22.,r)*(1.-smoothstep(28.,70.,r)); gl_FragColor=vec4(1.,.87,.57,beam*.19);}' });
+  const glow=new kit.Mesh(geom,material);glow.position.set(x,0,z);glow.renderOrder=3;glow.userData.showResource=true;lighthouseGlow.add(glow)
+ }
+
  const animals=window.coastalFauna.school(kit,v);
  model=animals;buildDetails(group,hull,box,rod);
  return animals
 }
-let scenic=false,focusX=0,focusKind=-1,bx,bz,yaw,speed,strength,zoom,preview=0;
+let scenic=false,focusX=0,focusKind=-1,bx,bz,yaw,speed,strength,zoom,preview=0,previewAnimal=false,photoFocusTime=0;
 function wildlife(t){
  liner.visible=t%1800<90;
  if(liner.visible){let p=t%1800/90;liner.position.set(-120+240*p,sea,108);liner.scale.setScalar(Math.min(1,p*9,(1-p)*9))}
@@ -1009,7 +1101,9 @@ function wildlife(t){
  let kind=golden?0:whale?1:dolphin?2:fish?4:-1,period=[43200,3600,900,0,240][kind];
  const observing=mode==='watch'||mode==='photo'&&!scenic;
  let demo=false,u=kind<0?.5:((t+[217,401,184,0,67][kind])%period)/[30,32,40,0,18][kind];
- if(observing){
+ if((mode==='watch'||mode==='photo')&&kind<0){
+  const age=Math.max(0,t-preview);demo=true;kind=[2,4,1][Math.floor(age/15)%3];u=(age%15)/15
+ }else if(observing){
   if(kind>=0)preview=t;
   else{
    const age=Math.max(0,t-preview),cycle=age%15;
@@ -1018,9 +1112,12 @@ function wildlife(t){
    }
   }
  }
- focusKind=kind;focusX=(observing?48:80)*(u-.5);
+ focusKind=kind;const nextFocus=(observing?48:80)*(u-.5);
+ if(mode==='photo'&&photoFocusTime){const dt=clamp(t-photoFocusTime,0,.12);focusX+=(nextFocus-focusX)*(1-Math.exp(-dt*1.8))}else focusX=nextFocus;
+ photoFocusTime=mode==='photo'?t:0;
  active=['황금 돌고래','고래','돌고래','','물고기 떼'][kind]||'';
- if(demo)active+=' · 연습';
+ previewAnimal=demo;
+ if(demo&&!observing)active+=' · 연습';
  if(region==='jeju'&&kind===2&&!demo&&mode==='watch')add('stamps','제주 돌고래');
  model.forEach((g,i)=>{
   g.visible=mode!=='fish'&&kind>=0&&(kind===i||kind===2&&i===3||kind===4&&i>=5);
@@ -1030,13 +1127,8 @@ function wildlife(t){
 }
 function watch(){start('watch');preview=now();action('촬영',()=>shot=true)}
 function photo(){
- start('photo');preview=now();scenic=false;
- const toggle=button(bar,'생물 촬영',()=>{
-  scenic=!scenic;preview=now();layer.style.pointerEvents=scenic?'none':'auto';
-  toggle.textContent=scenic?'풍경 촬영':'생물 촬영';toggle.setAttribute('aria-pressed',String(!scenic))
- },'photoMode');
- toggle.setAttribute('aria-label','생물 촬영과 풍경 촬영 전환');toggle.setAttribute('aria-pressed','true');
- action('사진 저장',()=>{foley('shutter');haptic(12);shot=true})
+ start('photo');preview=now();scenic=false;photoFocusTime=0;
+ action('사진 저장',()=>{shot=true})
 }
 function capture(){
  shot=false;const out=D.createElement('canvas');out.width=source.width;out.height=source.height;const ctx=out.getContext('2d');
@@ -1045,7 +1137,7 @@ function capture(){
  const a=D.createElement('a');a.download='물결지도-'+regions[region]+'.jpg';a.href=out.toDataURL('image/jpeg',.94);a.click();
  const ratio=out.height/out.width;const small=D.createElement('canvas');small.width=320;small.height=320*ratio;small.getContext('2d').drawImage(out,0,0,320,small.height);
  book.photos=[small.toDataURL('image/jpeg',.74),...book.photos.slice(0,5)];
- if(active&&!active.includes('연습'))add('finds',active);
+ if(active&&!previewAnimal)add('finds',active);
  if(liner.visible)add('finds','크루즈선');
  if(now()<rainbow)add('finds','무지개');
  if(now()%120<7)add('finds','물고기를 잡는 갈매기');
@@ -1074,10 +1166,10 @@ const sights=[
  ['해안 전경',0,29,79,0,8,-8,48],
  ['해안선',-45,20,55,4,6,2,45]
 ];
-let sight=0;
+let sight=0,scopePose=null,scopeFrom=null,scopeMoveAt=0;
 function scope(){
- sight=0;bar.hidden=false;bar.classList.add('scopeNav');
- const move=d=>{sight=(sight+d+sights.length)%sights.length;zoom=1;title.textContent=region==='incheon'?['영종도','관람차','놀이공원'][sight]:sights[sight][0];pos.textContent=(sight+1)+' / '+sights.length};
+ sight=0;scopePose=null;scopeFrom=null;bar.hidden=false;bar.classList.add('scopeNav');
+ const move=d=>{if(d&&scopePose){scopeFrom=scopePose.slice();scopeMoveAt=performance.now()/1000}sight=(sight+d+sights.length)%sights.length;zoom=1;title.textContent=region==='incheon'?['영종도','관람차','놀이공원'][sight]:sights[sight][0];pos.textContent=(sight+1)+' / '+sights.length};
  arrow(bar,-1,'이전 풍경',()=>move(-1));
  const info=el('div',bar,''),title=el('strong',info,''),pos=el('small',info,'');
  arrow(bar,1,'다음 풍경',()=>move(1));move(0);
@@ -1092,7 +1184,7 @@ function scope(){
 }
 function ride(id){
  start(id);bx=0;bz=58;yaw=0;speed=0;strength=.65;zoom=1;
- if(id==='boat'){bridge();foley('boat')}else if(id==='rail')foley('rail');
+ if(id==='boat')bridge();
  if(id==='rail'){layer.onpointerdown=e=>yaw=clamp(yaw+(point(e)[0]/w-.5)*1.6,-2,2);adjust(true)}
  if(['disco','swing'].includes(id)){adjust(false)}
  if(id==='scope')scope();
@@ -1114,8 +1206,12 @@ function camera(base,t,dt){
  yeosu:[[35,33,40,-8,8,-2,45],[0,29,41,0,8,-8,52],[-32,31,40,9,7,1,46]],
  incheon:[[0,14,32,16,10,104,36],[0,29,79,0,9,-8,48],[-45,20,55,4,6,2,45]]
  };
- const [x,y,z,a,b,d,f]=options[region]?.[sight]||sights[sight].slice(1);
- return look(x,sea+y,z,a,sea+b,d,f)
+ const destination=options[region]?.[sight]||sights[sight].slice(1);
+ const progress=scopeFrom?clamp((performance.now()/1000-scopeMoveAt)/1.15,0,1):1;
+ const ease=progress*progress*(3-2*progress);
+ scopePose=destination.map((value,i)=>scopeFrom?scopeFrom[i]+(value-scopeFrom[i])*ease:value);
+ if(progress===1)scopeFrom=null;
+ const [x,y,z,a,b,d,f]=scopePose;return look(x,sea+y,z,a,sea+b,d,f)
  }
  case 'boat':{
  yaw-=rudder*dt*1.6;meter.textContent=(speed*1.94).toFixed(1);
@@ -1126,7 +1222,7 @@ function camera(base,t,dt){
  if(nz!==bz)yaw=pi-yaw;
  note('운항 구역 안쪽으로 방향을 바꿨어요')
  }
- boat.visible=true;boat.position.set(bx,sea+.28+.16*sin(t*2),bz);boat.rotation.y=yaw;
+ boat.visible=true;boatLights.visible=hour>=18||hour<6;boat.position.set(bx,sea+.28+.16*sin(t*2),bz);boat.rotation.y=yaw;
  return look(bx-17*sin(yaw),sea+10,bz-17*cos(yaw),bx+5*sin(yaw),sea+1,bz+5*cos(yaw))}
  case 'rail':{const x=48*sin(time*.16);return look(x,18,-9,x+60*sin(yaw),6,60*cos(yaw),61/zoom)}
  case 'ferry':{let u=Math.min(1,time/55);if(u===1){add('stamps','영종도 도착');stop();note('영종도에 도착했어요');return base}
@@ -1137,10 +1233,17 @@ function camera(base,t,dt){
  default:return base
  }
 }
-function shrimp(x,y,u){
+function shrimp(x,y,u,type){
  c.save();const a=Math.min(1,u*3);
  c.translate(w*.54+(x-w*.54)*a,h*.88+(y-h*.88)*a-100*sin(pi*a)+sin(u*16)*2);
- c.rotate(.32+pi*2*a);c.scale(1.25-.4*a,1.25-.4*a);
+ c.rotate(.32+pi*2*a);c.scale(.23,.23);
+ if(type==='새우깡'){
+  c.fillStyle='#e9bc77';c.strokeStyle='#b48346';c.lineWidth=1.2;c.beginPath();c.roundRect(-13,-4,26,8,4);c.fill();c.stroke();
+  for(let j=-8;j<=8;j+=4)line(j,-2,j+2,2,'#f8db9e',1);c.restore();return
+ }
+ if(type==='작은 물고기'){
+  c.beginPath();c.ellipse(0,0,12,4,0,0,2*pi);c.fillStyle='#9ac4cf';c.fill();c.beginPath();c.moveTo(-10,0);c.lineTo(-16,-5);c.lineTo(-16,5);c.closePath();c.fillStyle='#6e9dad';c.fill();dot(7,-1,1,'#183748');c.restore();return
+ }
  const shape=(d,color)=>{const path=new Path2D(d);c.fillStyle=color;c.fill(path);c.strokeStyle='#a84f36';c.lineWidth=.85;c.stroke(path)};
  shape('M6 6Q20 7 17 -4Q13 -16 -3 -10L-18 -3L-3 0Q12 -4 6 6Z','#ff9f69');
  shape('M9 4Q-1 1 -4 8L1 9L4 14Z','#ff7250');
@@ -1151,11 +1254,13 @@ function shrimp(x,y,u){
  dot(-8,-6,2,'#341f26');dot(-8.5,-6.6,.65,'white');c.restore()
 }
 function feed(){
- start('feed','바다를 눌러 새우를 던져 주세요');let food=[];
- layer.onpointerdown=e=>{let [x,y]=point(e);if(food.length<6){foley('gull');food.push({x,y,t:now()})}};
+ start('feed','먹이를 고르고 바다를 눌러 던져 주세요');let food=[],chosen='새우';
+ bar.hidden=false;bar.classList.add('feedPicker');
+ for(const type of ['새우','작은 물고기','새우깡']){const b=button(bar,type,()=>{chosen=type;bar.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b))) });b.setAttribute('aria-pressed',String(type===chosen))}
+ layer.onpointerdown=e=>{let [x,y]=point(e);if(food.length<6){foley('gull');food.push({x,y,t:now(),type:chosen})}};
  loop=()=>{food=food.filter(f=>now()-f.t<3.6);for(let f of food){const u=(now()-f.t)/1.8;
- if(u<1)shrimp(f.x,f.y,u);else add('stamps','갈매기 친구');
- gull(f.x+(1-u)*w*.54,f.y-180*(1-u)**2,now())}}
+ if(u<1)shrimp(f.x,f.y,u,f.type);else add('stamps','갈매기 친구');
+ const approach=clamp(1-u,0,1);gull(f.x+approach*w*.54,f.y-180*approach**2,now())}}
 }
 function gull(x,y,t,dir=-1,size=1,bank=0,catchFish=false){
  const beat=t*13,effort=.5+.5*cos(t*2.17),power=Math.min(1,effort*1.45);
@@ -1247,11 +1352,31 @@ function feature(title,id,subtitle){
  header.style.marginBottom='12px';header.style.borderRadius='14px'
 }
 function wish(){
- feature('별똥별 소원',10,'오늘 밤, 별에 담는 한마디');const input=el('input',menu,'');input.placeholder='나만 볼 수 있는 소원';input.maxLength=60;
- button(menu,'별 보내기',()=>{if(!input.value.trim())return;book.wish=input.value;save();fire(true)},'primary');if(book.wish)text(book.wish)
+ feature('별똥별 소원',10,'오늘 밤, 별에 담는 한마디');
+ const card=el('div',menu,'wishCard'),caption=el('small',card,'');caption.textContent='내가 빈 소원은';
+ const words=el('strong',card,'wishWords'),edit=button(card,'',()=>setEditing(true),'wishEdit');edit.setAttribute('aria-label','소원 수정하기');
+ edit.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
+ const input=el('input',card,'wishInput');input.placeholder='별에 전할 소원을 적어주세요';input.maxLength=60;input.setAttribute('aria-label','소원');
+ const send=button(menu,'소원 보내기',()=>{const value=(input.hidden?book.wish:input.value).trim();if(!value){input.focus();return}book.wish=value;save();fire(true)},'primary wishSend');
+ function setEditing(on){words.hidden=on;edit.hidden=on;input.hidden=!on;if(on){input.value=book.wish||'';input.focus()}else words.textContent=(book.wish||'')+'이에요';}
+ setEditing(!book.wish)
+}
+function shootWish(){
+ const message=el('div',root,'wishMessage');message.textContent=book.wish;message.setAttribute('role','status');
+ layer.style.pointerEvents='none';let stamped=false;
+ loop=elapsed=>{
+  const p=clamp(elapsed/2.1,0,1);
+  if(p<1){const x=w*(1.05-.88*p),y=h*(.08+.39*p),tail=Math.min(w,h)*.18;
+   c.save();c.globalAlpha=Math.min(1,p*6,(1-p)*5);c.shadowColor='#ffe4a2';c.shadowBlur=18;
+   const grad=c.createLinearGradient(x,y,x+tail,y-tail*.44);grad.addColorStop(0,'#fffdf2');grad.addColorStop(1,'#ffe4a200');
+   line(x,y,x+tail,y-tail*.44,grad,3);dot(x,y,3.5,'#fffbe5');c.restore()
+  }
+  if(!stamped&&p>=1){stamped=true;add('stamps','소원을 담은 별')}
+ }
 }
 function fire(wishMode){
- start('fire',wishMode?'소원을 별에 실어 보냈어요':'하늘을 톡 눌러 발사 · 꾹 누르면 연발');
+ start('fire',wishMode?'':'하늘을 톡 눌러 발사 · 꾹 누르면 연발');
+ if(wishMode){shootWish();return}
  const shared=api&&!wishMode,seen=new Set(),shells=[],bursts=[],palettes=[
  ['#ffba47','#fff3b8','#ff855e'],['#ff4b8c','#ffaca0','#ffdf66'],
  ['#5ddaff','#af9cff','#f7feff'],['#ffd67c','#ffb155','#fff6c2'],
@@ -1342,7 +1467,7 @@ function fire(wishMode){
  explode(x+cos(a)*spread*Math.min(w,h)/w,y+sin(a)*spread*Math.min(w,h)/h,0,when+(shape?.78:.31)+j*.092,true,colors[j%3])
  }
  }
- if(bursts.length>42)bursts.splice(0,bursts.length-42)
+ if(bursts.length>72)bursts.splice(0,bursts.length-72)
  }
  function launch(){
  if(!held)return;
@@ -1402,7 +1527,7 @@ function fire(wishMode){
  glow(r.startX*w,horizon,38,'#ffc569',.84*(1-p))
  }
  for(let j=bursts.length-1;j>=0;j--){
- const b=bursts[j],age=t-b.t;
+ const b=bursts[j],age=(t-b.t)/1.6;
  if(age<0)continue;
  if(age>b.duration){bursts.splice(j,1);continue}
  if(!b.played){effect(b.x,false,b.small);b.played=true}
@@ -1421,7 +1546,7 @@ function fire(wishMode){
  const u=stretch(age),drop=gravity*age*age;
  for(const p of b.trails){
  if(age>p.life)continue;
- const f=age/p.life,alpha=Math.min(1,3*(1-f))*(.86+.14*sin(age*23+p.phase));
+ const f=age/p.life,alpha=(1-f)**.8*(.86+.14*sin(age*23+p.phase));
  const dx=R*p.dx,dy=R*p.dy;
  const x=X+dx*u,y=Y+dy*u+R*drop;
  const tail=Math.max(0,age-(willow?.45:b.small?.12:.29)*(.82+.22*sin(p.phase)));
@@ -1483,16 +1608,20 @@ window.showSeaBottle=()=>{
 };
 function letters(){
  feature('유리병 편지',9,'파도에 실어 보내는 안부');
+ const intro=el('div',menu,'bottleIntro');
+ intro.innerHTML='<strong>다른 해안에 안부를 띄워요</strong><p>짧은 편지를 보내고, 도착한 편지에 답장하며 이야기를 나눌 수 있어요.</p>';
  if(navigator.userAgent.includes('MulgyeolAndroid/')){
   if(!book.letters.length){stop();location.assign('/mulgyeol/mailbox');return}
-  button(menu,'유리병 보관함 열기',()=>location.assign('/mulgyeol/mailbox'));
+  button(menu,'유리병 보관함 열기',()=>location.assign('/mulgyeol/mailbox'),'bottleOpen');
  }else{
-  const hint=el('p',menu,'');hint.textContent='유리병 대화는 안드로이드 앱에서 열려요. 지금은 출시 준비 중이에요.';
-  if(api)fetch(api+'/account/config').then(r=>r.json()).then(c=>{
-   if(!c.released)return;
-   hint.remove();
+  const availability=el('div',menu,'bottleAvailability');
+  const hint=el('p',availability,'bottleStatus');hint.textContent='유리병 편지는 안드로이드 앱에서 이용할 수 있어요. 현재 출시 준비 중이에요.';
+  if(api)fetch(api+'/account/config').then(r=>r.json()).then(config=>{
+   if(!config.released||!availability.isConnected)return;
+   hint.textContent='물결지도 앱에서 편지를 보내고 답장을 확인해 보세요.';
    const store='https://play.google.com/store/apps/details?id=com.mulgyeolmap.android';
-   button(menu,'앱 열기 · Google Play',()=>location.assign(/Android/i.test(navigator.userAgent)?'intent://mailbox#Intent;scheme=mulgyeol;package=com.mulgyeolmap.android;S.browser_fallback_url='+encodeURIComponent(store)+';end':store))
+   const open=button(availability,'',()=>location.assign(/Android/i.test(navigator.userAgent)?'intent://mailbox#Intent;scheme=mulgyeol;package=com.mulgyeolmap.android;S.browser_fallback_url='+encodeURIComponent(store)+';end':store),'bottlePlay');
+   open.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.2 2.6c-.5.3-.8.9-.8 1.6v15.6c0 .7.3 1.3.8 1.6L13.6 12z"/><path fill="#00f076" d="M4.2 2.6 13.6 12l3.6-3.4L6.4 1.9c-.8-.5-1.6-.2-2.2.7z"/><path fill="#ffce00" d="M17.2 8.6 13.6 12l3.6 3.4 3.1-1.8c1-.6 1-2.2 0-2.8z"/><path fill="#ff3a44" d="M4.2 21.4c.6.9 1.4 1.2 2.2.7l10.8-6.7L13.6 12z"/></svg><span><small>Google Play</small><b>앱에서 유리병 열기</b></span><span class="bottleArrow" aria-hidden="true">→</span>';
   }).catch(()=>{})
  }
  for(const msg of book.letters){
@@ -1575,7 +1704,7 @@ function paint(){
  c.fillStyle='#122738';c.fill('evenodd');c.restore()
  }
  if(mode==='ferry')label('영종도까지 '+Math.ceil(55-u)+'초',w/2,80);
- if((mode==='watch'||mode==='photo'&&!scenic)&&!shot)label(active||'다음 생물까지 '+Math.max(1,Math.ceil(5-(t-preview)%15))+'초',w/2,h*.16);
+ if(mode==='watch'&&!shot&&active)label(active,w/2,h*.16);
  if(['','photo','watch','rest'].includes(mode)){
  if(t<rainbow)for(let j=0;j<7;j++){c.beginPath();c.arc(w*.5,h*.52,w*.31+j*4,pi,2*pi);c.strokeStyle='hsla('+j*44+',90%,68%,.36)';c.lineWidth=4;c.stroke()}
  if((hour>=20||hour<5)&&t%600<40)for(let j=0;j<90;j++)dot((j*123.5)%w,h*(.62+.08*sin(j*71))+4*sin(t+j),1.8,'#49eee5aa');
@@ -1595,6 +1724,7 @@ function frame(v,base,U,r,B,Camera,Vector,Group,make,shape,sphere,box,rod,locati
  model=build(v,Group,make,shape,sphere,box,rod,kit);add('stamps',regions[region]);receive()
  }
  const t=now(),dt=clamp(t-lastTime,0,.12);lastTime=t;sea=U;weather=r;hour=B;
+ if(lighthouseGlow){lighthouseGlow.position.y=sea+.12;lighthouseGlow.visible=(hour>=18||hour<6)&&mode!== 'dig';for(const light of lighthouseGlow.children)light.material.uniforms.clock.value=t}
  if(window.__coastWatch)add('stamps',regions[region]+(window.__coastWatch==='drone'?' 드론쇼':' 불꽃쇼'));
  if($('#wm-park')?.open)add('stamps','월미도 놀이공원');
  if(Math.floor(t)!==root.lastStamp){
@@ -1620,5 +1750,5 @@ function placeSpeech(el){
  });
  el.classList.toggle('speechObscured',blocked)
 }
-window.seaPlay={frame,paint,placeSpeech,close:()=>{if(!result)stop()},get fireworks(){return mode==='fire'},get perspective(){return ['fire','watch','scope','boat','rail','ferry','swing','disco','rest','dig','fish','feed'].includes(mode)}}
+window.seaPlay={frame,paint,placeSpeech,close:()=>{if(!result)stop()},get fireworks(){return mode==='fire'},get perspective(){return ['fire','watch','photo','scope','boat','rail','ferry','swing','disco','rest','dig','fish','feed'].includes(mode)}}
 })();

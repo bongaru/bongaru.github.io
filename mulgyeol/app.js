@@ -7747,7 +7747,7 @@ setTimeout(()=>{
  startMessages();
 },DEMO?0:2500);
 const dlg=document.createElement("div");dlg.id="shoutDlg";dlg.hidden=true;
-dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p id="shoutDesc">12자까지 적어주세요. '+REGION_NAMES[REGION]+'에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow" id="shoutRow"><input id="shoutInput" maxlength="12" placeholder="예: 물 빠진다!"><span id="shoutCount">0/12</span></div><div id="shoutDone" hidden><div class="shoutDoneBubble" id="shoutDoneText"></div></div><p id="shoutErr"></p><p id="shoutDoneNote" hidden>✅ 오늘은 이미 등록했어요. 내일 다시 와주세요.</p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
+dlg.innerHTML='<div class="shoutCard"><h3>📣 한마디 남기기</h3><p id="shoutDesc">12자까지 적어주세요. '+REGION_NAMES[REGION]+'에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요.</p><div class="shoutRow" id="shoutRow"><input id="shoutInput" maxlength="12" placeholder=""><span id="shoutCount">0/12</span></div><div id="shoutDone" hidden><div class="shoutDoneBubble" id="shoutDoneText"></div></div><p id="shoutErr"></p><p id="shoutDoneNote" hidden>✅ 오늘은 이미 등록했어요. 내일 다시 와주세요.</p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">등록</button></div></div>';
 document.body.append(dlg);
 const input=dlg.querySelector("#shoutInput"),err=dlg.querySelector("#shoutErr"),cnt=dlg.querySelector("#shoutCount");
 const row=dlg.querySelector("#shoutRow"),doneBox=dlg.querySelector("#shoutDone"),doneText=dlg.querySelector("#shoutDoneText"),doneNote=dlg.querySelector("#shoutDoneNote"),desc=dlg.querySelector("#shoutDesc"),cancelBtn=dlg.querySelector("#shoutCancel"),okBtn=dlg.querySelector("#shoutOk");
@@ -7765,7 +7765,8 @@ if(done){doneText.textContent=text||"불러오는 중…";desc.textContent=(reg&
 else{desc.textContent="12자까지 적어주세요. "+REGION_NAMES[REGION]+"에서만 일주일간 말풍선으로 랜덤하게 떠요. 하루에 한 번만 등록할 수 있어요."}
 return done}
 input.oninput=()=>{cnt.textContent=input.value.length+"/12";err.textContent=""};
-btn.onclick=async()=>{let done=refreshShoutDlg();dlg.hidden=false;if(done)return;
+const shoutExamples=['바다가 참 예뻐요','오늘도 좋은 하루','파도 소리 좋아요','바람이 시원해요','함께라서 좋아요','노을이 참 곱네요','바다 보며 쉬어요','작은 행복을 만나요','여기 참 평화로워요','좋은 추억 남겨요'];let exampleBag=[];
+btn.onclick=async()=>{if(!exampleBag.length){exampleBag=shoutExamples.slice();for(let i=exampleBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[exampleBag[i],exampleBag[j]]=[exampleBag[j],exampleBag[i]]}}input.placeholder='예: '+exampleBag.pop();let done=refreshShoutDlg();dlg.hidden=false;if(done)return;
 let dev="";try{dev=localStorage.getItem("mgShoutDev")||""}catch(e){}
 if(API&&dev&&!DEMO){try{const r=await fetch(API+"/mine?deviceId="+encodeURIComponent(dev)+"&region="+REGION);const j=await r.json();
 if(j&&j.done){try{localStorage.setItem("mgShoutDay",shoutToday());if(j.text)localStorage.setItem("mgShoutText",j.text);if(j.region)localStorage.setItem("mgShoutRegion",j.region)}catch(e){}refreshShoutDlg();return}}catch(e){}}

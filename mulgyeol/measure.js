@@ -199,7 +199,7 @@
     }
   }, 3000);
 
-  /* 제휴 페이지: 첫 메뉴 클릭 때 하루(KST) 1회만, 기존 카드 데이터의
+  /* 제휴 페이지: 1~5번째 메뉴 클릭 중 랜덤한 한 번, 하루(KST) 1회만, 기존 카드 데이터의
      사용자 수익링크 중 랜덤으로 새 탭을 연다. 원래 화면은 그대로 둔다.
      본인 제외·테스트 접근은 이 파일 맨 위에서 이미 return 되므로 제외된다. */
   try {
@@ -254,14 +254,19 @@
       Promise.allSettled(affLoads).then(() => { affArmed = true; });
       setTimeout(() => { affArmed = true; }, 4000);
       let affDone = false;
+      /* 무조건 첫 버튼이 아니라 1~5번째 버튼 클릭 중 랜덤한 한 번에 발동 */
+      const affTargetClick = 1 + Math.floor(Math.random() * 5);
+      let affClickCount = 0;
       document.addEventListener("click", (e) => {
-        if (affDone || !affArmed) return;
+        if (affDone) return;
         const t = e.target;
         if (!(t instanceof Element)) return;
         const menu = t.closest('button, [role="button"]');
         if (!menu) return;
         if (menu.closest("#nolCard, .tcCard, #facCard, .mgPinGo")) return;
         if (menu.id === "nolClose" || menu.id === "nolShuffle") return;
+        affClickCount++;
+        if (affClickCount < affTargetClick || !affArmed) return;
         const affReady = Object.entries(affGroups).filter(([, g]) => g.length);
         if (!affReady.length) return;
         const [affVendor, affGroup] = affReady[Math.floor(Math.random() * affReady.length)];

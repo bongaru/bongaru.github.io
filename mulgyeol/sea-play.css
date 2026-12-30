@@ -355,3 +355,10 @@ body.seaFishing :is(#shoutBubble,#speech,.mgShoutBubble,.mgSpeechBubble){visibil
 @keyframes castHintCycle{0%,6%,33%,100%{opacity:0}12%,26%{opacity:.86}}
 @keyframes castHintArrow{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#seaZone .castGestureHint{animation:none;opacity:.8}#seaZone .castGestureArrow{animation:none}}
+
+#seaZone #driftingMail{position:absolute;z-index:2;display:grid;place-items:center;width:52px;height:36px;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;transform:translate(-50%,-52%);pointer-events:auto;filter:drop-shadow(0 2px 3px #002a3266)}
+#seaZone #driftingMail svg{width:52px;height:33px;animation:driftRock 4s ease-in-out infinite}
+#seaZone #driftingMail .driftBubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffef4e8;color:#29555d;border-radius:12px;padding:4px 8px;font-size:11px;line-height:1.2;box-shadow:0 2px 7px #062b362a}
+#seaZone #driftingMail .driftBubble:after{content:"";position:absolute;top:100%;left:50%;border:4px solid transparent;border-top-color:#fffef4e8;transform:translateX(-50%)}
+@keyframes driftRock{0%,100%{transform:translateY(1px) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){#seaZone #driftingMail svg{animation:none}}

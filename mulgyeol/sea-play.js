@@ -676,7 +676,7 @@ function floatAt(x,y,t,hit,dip){
  if(night){c.save();c.shadowColor='#9dff70';c.shadowBlur=16;dot(x,y-26,4,'#c7ff89');c.shadowBlur=6;dot(x,y-26,2,'#f3ffe0');c.restore()}
  else dot(x,y-26,2.2,'#ffeaa2');c.restore()
 }
-let w,h,coords,gate;
+let w,h,coords,gate,bottleWorld=null,bottleVector=null;
 function point(e){const r=layer.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 function dot(x,y,r,color){c.beginPath();c.arc(x,y,r,0,2*pi);c.fillStyle=color;c.fill()}
 function line(x,y,X,Y,color,width=2){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=width;c.stroke()}
@@ -1132,7 +1132,7 @@ function wildlife(t){
   g.visible=mode!=='fish'&&kind>=0&&(kind===i||kind===2&&i===3||kind===4&&i>=5);
   if(g.visible)g.swim(t,u,focusX,sea,demo);
  });
- if(previousRain&&!weather.rain&&sin(Math.floor(t/600)*781)>.05)rainbow=t+90;previousRain=!!weather.rain
+ if(previousRain&&!weather.rain&&hour>=6&&hour<18&&sin(Math.floor(t/600)*781)>.05)rainbow=t+90;if(weather.rain||hour<6||hour>=18)rainbow=0;previousRain=!!weather.rain
 }
 function watch(){start('watch');preview=now();action('촬영',()=>shot=true)}
 function photo(){
@@ -1606,14 +1606,20 @@ window.addEventListener('storage',e=>{
 });
 window.showSeaBottle=()=>{
  if(!root||mode||!menu.hidden||D.hidden||$('#driftingMail')||!navigator.userAgent.includes('MulgyeolAndroid/'))return;
- const b=button(root,'',()=>{b.remove();location.assign('/mulgyeol/mailbox?found')});
- b.id='driftingMail';b.setAttribute('aria-label','떠내려온 유리병 열기');
- b.style.cssText='position:absolute;pointer-events:auto;left:'+(26+rand()*30)+'%;top:55%;width:62px;height:66px;border:0;background:none;padding:0;filter:drop-shadow(0 3px 4px #00375388)';
- b.innerHTML='<svg viewBox="0 0 70 72"><ellipse cx="34" cy="55" rx="28" ry="5" fill="#0f799644" stroke="#defcff"/><g transform="rotate(34 35 36)"><rect x="29" y="5" width="12" height="13" rx="3" fill="#d99954" stroke="#76421a"/><path d="M28 13H42V26Q50 30 50 36V56Q50 61 45 61H25Q20 61 20 56V36Q20 30 28 26Z" fill="#21b9ae" stroke="#bcfff9" stroke-width="2"/><rect x="25" y="34" width="20" height="19" rx="4" fill="#fff1c9"/><path d="M25 37L35 44L45 37" fill="none" stroke="#be915f"/><circle cx="35" cy="44" r="3" fill="#d55e41"/><path d="M24 34L30 27V17M26 16H44" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></g><path d="M9 55Q34 65 61 55" stroke="#efffff" stroke-width="2" fill="none"/></svg>';
- b.animate([{transform:'translate(-10px,4px) rotate(-6deg)'},{transform:'translate(12px,-5px) rotate(5deg)'}],{duration:2400,iterations:10,direction:'alternate',easing:'ease-in-out'});
- const check=setInterval(()=>{if(!b.isConnected||mode||!menu.hidden){b.remove();clearInterval(check)}},400);
- setTimeout(()=>b.remove(),23000)
+ const b=button(root,'',()=>{b.remove();bottleWorld=null;location.assign('/mulgyeol/mailbox?found')});
+ b.id='driftingMail';b.setAttribute('aria-label','떠내려온 편지 열기');
+ bottleWorld={x:-16+rand()*32,z:43+rand()*14,phase:rand()*pi*2,region};
+ b.innerHTML='<span class="driftBubble">편지가 떠왔어요</span><svg viewBox="0 0 76 48" aria-hidden="true"><defs><linearGradient id="driftGlass" x2="0" y2="1"><stop stop-color="#d8ffef" stop-opacity=".82"/><stop offset="1" stop-color="#36a996" stop-opacity=".75"/></linearGradient></defs><ellipse cx="39" cy="39" rx="34" ry="5" fill="#73d6ce" fill-opacity=".2"/><path d="M5 39q11-5 24 0t25 0t15 0" fill="none" stroke="#d9fff6" stroke-opacity=".58" stroke-width="1"/><g transform="rotate(-9 39 27)"><path d="M14 22h8l4-5h31q6 0 6 6v9q0 6-6 6H26l-4-5h-8z" fill="url(#driftGlass)" stroke="#d0fff3" stroke-width="1.3"/><path d="M7 23h8v9H7z" fill="#b58758" stroke="#815d3e"/><path d="M29 23h20v10H29z" fill="#fff4d3" opacity=".9"/><path d="M30 23l9 6 9-6" fill="none" stroke="#ba9071" stroke-width=".8"/><path d="M27 19h26" stroke="white" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/></g><path d="M12 41q12 3 23 0m12 1q9 2 17-1" fill="none" stroke="#e8fffd" stroke-opacity=".42" stroke-width="1"/></svg>';
+ const check=setInterval(()=>{if(!b.isConnected||mode||!menu.hidden||region!==bottleWorld?.region){b.remove();bottleWorld=null;clearInterval(check)}},400);
+ setTimeout(()=>{b.remove();bottleWorld=null},23000)
 };
+function positionSeaBottle(rendered,Vector,t){
+ const b=$('#driftingMail');if(!b||!bottleWorld)return;
+ bottleVector??=new Vector();const q=bottleWorld;
+ bottleVector.set(q.x+.8*sin(t*.22+q.phase),sea+.25+.12*sin(t*1.4+q.phase),q.z+.5*cos(t*.18+q.phase)).project(rendered);
+ const inView=bottleVector.z>=-1&&bottleVector.z<=1&&Math.abs(bottleVector.x)<.94&&Math.abs(bottleVector.y)<.92;
+ b.style.visibility=inView?'visible':'hidden';if(inView){b.style.left=((bottleVector.x+1)*50)+'%';b.style.top=((1-bottleVector.y)*50)+'%'}
+}
 function letters(){
  feature('유리병 편지',9,'파도에 실어 보내는 안부');
  const intro=el('div',menu,'bottleIntro');
@@ -1714,7 +1720,13 @@ function paint(){
  if(mode==='ferry')label('영종도까지 '+Math.ceil(55-u)+'초',w/2,80);
  if(mode==='watch'&&!shot&&active)label(active,w/2,h*.16);
  if(['','photo','watch','rest'].includes(mode)){
- if(t<rainbow)for(let j=0;j<7;j++){c.beginPath();c.arc(w*.5,h*.52,w*.31+j*4,pi,2*pi);c.strokeStyle='hsla('+j*44+',90%,68%,.36)';c.lineWidth=4;c.stroke()}
+ if(t<rainbow){
+  const age=90-(rainbow-t),opacity=Math.min(1,age/9,(rainbow-t)/12);
+  const radius=Math.max(w*.55,h*.34),width=Math.max(3,Math.min(w,h)*.012);
+  c.save();c.globalAlpha=.23*opacity;c.filter='blur('+Math.max(3,width*.9)+'px)';
+  for(let j=0;j<7;j++){c.beginPath();c.arc(w*.54,h*.57,radius+j*width*.68,pi,2*pi);c.strokeStyle=['#aa8fe2','#83a9ed','#7bc6d8','#9bd2b0','#f0d895','#f5bd8e','#ed9ba1'][j];c.lineWidth=width;c.stroke()}
+  c.restore()
+ }
  if(t%120<7){
   const p=t%120/7,dir=Math.floor(t/120)%2?1:-1;
   const arc=sin(pi*p),travel=(w+108)*p-54;
@@ -1727,7 +1739,7 @@ function frame(v,base,U,r,B,Camera,Vector,Group,make,shape,sphere,box,rod,locati
  coords=locations;
  if(scene!==v){
  if(!root)mount();else stop();
- scene=v;gate=undefined;region=v.name;cam=new Camera(56,1,.25,1700);
+ scene=v;gate=undefined;previousRain=false;rainbow=0;region=v.name;cam=new Camera(56,1,.25,1700);
  model=build(v,Group,make,shape,sphere,box,rod,kit);add('stamps',regions[region]);receive()
  }
  const t=now(),dt=clamp(t-lastTime,0,.12);lastTime=t;sea=U;weather=r;hour=B;
@@ -1743,7 +1755,7 @@ function frame(v,base,U,r,B,Camera,Vector,Group,make,shape,sphere,box,rod,locati
  }
  if(region==='jebudo'){if(gate===false&&sea< -4.6)add('stamps','제부도 바닷길');gate=sea< -4.6}
  wildlife(t);
- const rendered=camera(base,t,dt);equipment(rendered,t);return rendered
+ const rendered=camera(base,t,dt);equipment(rendered,t);positionSeaBottle(rendered,Vector,t);return rendered
 }
 function placeSpeech(el){
  const ts=performance.now();

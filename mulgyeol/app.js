@@ -7705,7 +7705,7 @@ const SAMPLE=["물 빠진다!","조개 캐러 왔어요","노을 예쁘다","해
 function bad(t){const n=t.normalize("NFKC").toLowerCase();const s=n.replace(/[\s\p{P}\p{S}]/gu,"");const NEG=["구려", "쓰레기", "최악", "별로", "엉망", "허접", "후져", "노잼", "재미없", "쓸모없", "형편없", "사기", "망", "짜증", "비난", "욕", "싫", "별로야", "안좋", "못하", "엉터리", "조잡", "촌스"],SVC=["물결지도", "이사이트", "사이트", "이앱", "서비스", "여기", "이거", "이것"];return BAD.some(w=>s.includes(w))||CHO.some(w=>t.toLowerCase().replace(/[\s\p{P}\p{S}]/gu,"").includes(w))||(SVC.some(w=>s.includes(w))&&NEG.some(w=>s.includes(w)))||/(https?:|hxxps?:|www\.|[a-z0-9-]+\.(com|kr|net|io|co|shop|site|xyz|me|tv|gg|ly|app|dev|org|info|biz|online|store)\b)/.test(n)||/\d{3,}/.test(s)||/(.)\1{4,}/.test(s)||/[@#<>:\/\\`]/.test(t)}
 const cam=document.querySelector("#camera");if(!cam)return;
 const btn=document.createElement("button");btn.id="mgShoutEntry";btn.type="button";btn.setAttribute("aria-label","한마디 남기기");btn.title="한마디 남기기";
-btn.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2h9A3.5 3.5 0 0 1 20 5.5v7a3.5 3.5 0 0 1-3.5 3.5H12l-4.7 3v-3H7.5A3.5 3.5 0 0 1 4 12.5z" fill="#dff5f6" stroke="#087889" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.2" cy="9" r="1.1" fill="#087889"/><circle cx="12" cy="9" r="1.1" fill="#087889"/><circle cx="15.8" cy="9" r="1.1" fill="#087889"/></svg>';
+btn.innerHTML='<span aria-hidden="true" style="font-size:23px;line-height:1">📣</span>';
 btn.hidden=false;btn.className="icon glass shoutShortcut";cam.append(btn);
 if(location.hash==='#shout')setTimeout(()=>btn.click(),400);
 const bubble=document.createElement("div");bubble.id="shoutBubble";bubble.hidden=true;document.body.append(bubble);

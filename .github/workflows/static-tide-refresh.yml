@@ -17,6 +17,6 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add mulgyeol/index.html mulgyeol/*/index.html
+          git add mulgyeol/index.html mulgyeol/*/index.html sitemap.xml
           git diff --cached --quiet || git commit -m "Static tide table refresh"
           git push

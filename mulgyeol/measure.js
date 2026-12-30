@@ -198,4 +198,56 @@
       send("push_subscribe", []);
     }
   }, 3000);
+
+  /* 제휴 페이지: 첫 메뉴 클릭 때 하루(KST) 1회만, 기존 카드 데이터의
+     사용자 수익링크 중 랜덤으로 새 탭을 연다. 원래 화면은 그대로 둔다.
+     본인 제외·테스트 접근은 이 파일 맨 위에서 이미 return 되므로 제외된다. */
+  try {
+    const AFF_KEY = "mgAffiliateOnceDay";
+    let affToday = "";
+    try {
+      affToday = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+    } catch (_) {
+      affToday = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    }
+    if (localStorage.getItem(AFF_KEY) !== affToday) {
+      const affLinks = [];
+      const affCollect = (v) => {
+        if (!v) return;
+        if (typeof v === "string") {
+          if (/^https:\/\//.test(v) &&
+              /(hotels\.naver\.com|kr\.trip\.com|nolmate\.com|coupang\.com|toss\.im|toss\.me)/.test(v)) {
+            affLinks.push(v);
+          }
+        } else if (Array.isArray(v)) {
+          v.forEach(affCollect);
+        } else if (typeof v === "object") {
+          Object.values(v).forEach(affCollect);
+        }
+      };
+      ["naver.json", "trip.json", "nol.json"].forEach((f) => {
+        fetch("/mulgyeol/" + f, { cache: "force-cache" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then(affCollect)
+          .catch(() => {});
+      });
+      let affDone = false;
+      document.addEventListener("click", (e) => {
+        if (affDone) return;
+        const t = e.target;
+        if (!(t instanceof Element)) return;
+        const menu = t.closest('button, [role="button"]');
+        if (!menu) return;
+        if (menu.closest("#nolCard, .tcCard, #facCard, .mgPinGo")) return;
+        if (menu.id === "nolClose" || menu.id === "nolShuffle") return;
+        if (!affLinks.length) return;
+        affDone = true;
+        try { localStorage.setItem(AFF_KEY, affToday); } catch (_) {}
+        const url = affLinks[Math.floor(Math.random() * affLinks.length)];
+        window.open(url, "_blank", "noopener");
+      }, true);
+    }
+  } catch (_) {}
 })();

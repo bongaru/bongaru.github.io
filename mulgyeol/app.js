@@ -8160,7 +8160,7 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
    const key=cam.matrixWorldInverse.elements.map(v=>v.toFixed(4)).join(",");
    if(key!==lastKey){lastKey=key;stableSince=now;return}
    if(now-stableSince<450)return; /* 기본 뷰가 자리 잡은 뒤 고정 */
-   anchor=btn.id==="facBtn"&&document.body.dataset.coast==="incheon"?{x:-6,y:4,z:31}:capture(cam);if(!anchor)return;
+   anchor=btn.id==="facBtn"&&document.body.dataset.coast==="incheon"?{x:-6,y:4,z:31}:btn.id==="facBtn"&&document.body.dataset.coast==="jeju"?{x:50,y:10.8,z:-25}:capture(cam);if(!anchor)return;
    btn.dataset.anchor3d=anchor.x.toFixed(2)+","+anchor.y+","+anchor.z.toFixed(2);
   }
   const e=cam.matrixWorldInverse.elements,pr=cam.projectionMatrix.elements;

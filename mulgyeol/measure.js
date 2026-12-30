@@ -241,28 +241,41 @@
           Object.values(v).forEach(affCollect);
         }
       };
-      ["naver.json", "trip.json", "nol.json"].forEach((f) => {
+      /* 링크 목록이 다 모이기 전에는 발동하지 않는다. 먼저 누른 방문자에게
+         쿠팡·토스만 후보가 되는 쏠림을 막아 업체별 동등 비율을 지킨다.
+         4초 안에 안 모이면 그때까지 모인 업체만으로 발동한다. */
+      let affArmed = false;
+      const affLoads = ["naver.json", "trip.json", "nol.json"].map((f) =>
         fetch("/mulgyeol/" + f, { cache: "force-cache" })
           .then((r) => (r.ok ? r.json() : null))
           .then(affCollect)
-          .catch(() => {});
-      });
+          .catch(() => {})
+      );
+      Promise.allSettled(affLoads).then(() => { affArmed = true; });
+      setTimeout(() => { affArmed = true; }, 4000);
       let affDone = false;
       document.addEventListener("click", (e) => {
-        if (affDone) return;
+        if (affDone || !affArmed) return;
         const t = e.target;
         if (!(t instanceof Element)) return;
         const menu = t.closest('button, [role="button"]');
         if (!menu) return;
         if (menu.closest("#nolCard, .tcCard, #facCard, .mgPinGo")) return;
         if (menu.id === "nolClose" || menu.id === "nolShuffle") return;
-        const affReady = Object.values(affGroups).filter((g) => g.length);
+        const affReady = Object.entries(affGroups).filter(([, g]) => g.length);
         if (!affReady.length) return;
+        const [affVendor, affGroup] = affReady[Math.floor(Math.random() * affReady.length)];
+        const url = affGroup[Math.floor(Math.random() * affGroup.length)];
+        const affWin = window.open(url, "_blank");
+        if (affWin) { try { affWin.opener = null; } catch (_) {} }
+        if (!affWin) {
+          /* 팝업이 막히면 오늘 기회를 소진하지 않고 다음 메뉴 클릭에서 다시 시도한다. */
+          send("affiliate_once_blocked", [affVendor], affVendor + "/" + device());
+          return;
+        }
         affDone = true;
         try { localStorage.setItem(AFF_KEY, affToday); } catch (_) {}
-        const affGroup = affReady[Math.floor(Math.random() * affReady.length)];
-        const url = affGroup[Math.floor(Math.random() * affGroup.length)];
-        window.open(url, "_blank", "noopener");
+        send("affiliate_once", [affVendor], affVendor + "/" + device());
       }, true);
     }
   } catch (_) {}

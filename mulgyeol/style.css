@@ -880,3 +880,6 @@ body:has(#camera .bottleHint) #nolCard{visibility:hidden!important;pointer-event
 #map #camera .mapOptions button:focus-visible,#map #camera .icon:focus-visible{outline:3px solid #009cba;outline-offset:2px}
 
 #speech.speechObscured,#shoutBubble.speechObscured{visibility:hidden!important}
+
+/* 모바일에서는 핀치 줌으로 충분해 +/- 버튼 숨김 (PC 유지) */
+@media(max-width:670px){#camera #plus,#camera #minus{display:none!important}#map #camera .mapZoom #resetCoast{border-top:0}}

@@ -1419,11 +1419,10 @@ window.showSeaBottle=()=>{
 };
 function letters(){
  feature('유리병 편지',9,'파도에 실어 보내는 안부');
- text('Google 로그인 후 만 19세 이상임을 직접 확인하고 Android 앱에서만 이용할 수 있어요. 새 병은 최대 세 명에게 도착하고 첫 답장 이후에는 두 사람만 대화해요. 운영자는 안전 관리를 위해 메시지를 확인할 수 있어요.');
  if(navigator.userAgent.includes('MulgyeolAndroid/')){
   button(menu,'유리병 보관함 열기',()=>location.assign('/mulgyeol/mailbox'));
  }else{
-  const hint=el('p',menu,'');hint.textContent='앱 출시를 준비하고 있어요.';
+  const hint=el('p',menu,'');hint.textContent='준비중';
   if(api)fetch(api+'/account/config').then(r=>r.json()).then(c=>{
    if(!c.released)return;
    hint.remove();

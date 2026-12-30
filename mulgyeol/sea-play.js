@@ -481,7 +481,7 @@ function album(){
  }
  ;['어종','보물','사진','순위'].forEach((title,i)=>button(tabs,title,()=>show(i)));show(0)
 }
-let crank,pullSide=0,rig,shaft,tip,castAt=0,bend=0,aimX=.5,result,sprays=[],wake,seat={};
+let crank,pullSide=0,rig,shaft,tip,castAt=0,bend=0,aimX=.5,result,wake,seat={};
 function buildDetails(group,hull,box,rod){
  rig=group('fishing-tackle',()=>{
  rod(0x162a39,0,-.6,0,0,.47,0,.044);
@@ -508,12 +508,6 @@ function buildDetails(group,hull,box,rod){
  (j?shaft[j-1]:rig).add(part);part.position.y=j?segment:.47;part.visible=true;shaft.push(part)
  }
  tip=rig.position.clone();
- sprays=model.map((_,i)=>group('sea-spray-'+i,()=>{
- for(let j=0;j<32;j++){
- const a=j*2.4,r=.7+sin(j*52)*.38;
- hull(j%3?0xecfffe:0x92dbef,r*cos(a),.15+.85*Math.abs(sin(4*j)),r*sin(a),.035,.068,.035)
- }
- }));
  wake=group('wake',()=>{
  for(let q of [-1,1])for(let j=0;j<44;j++){
  const d=j/44;
@@ -969,7 +963,7 @@ function dig(cards=false){
   c.translate(0,(1-v)*38-(found?27:5));c.rotate(.12*sin(age*6));c.drawImage(img,-img.width*scale/2,-img.height*scale/2,img.width*scale,img.height*scale);c.restore()
  }
 }
-function build(v,Group,make,shape,sphere,box,rod){
+function build(v,Group,make,shape,sphere,box,rod,kit){
  function group(name,draw){const g=new Group();g.name=name;v.add(g);make(g,draw);g.visible=false;return g}
  const hull=(color,x,y,z,a,b,d,r=0)=>shape(sphere,color,x,y,z,a,b,d,0,0,r);
  boat=group('play-boat',()=>{
@@ -998,43 +992,11 @@ function build(v,Group,make,shape,sphere,box,rod){
  }
  box(0xdc6450,-6,7,0,3,2,3);box(0x213c5b,-6,8,0,3.1,.5,3.1)
  });
- const animals=[];
- for(let i=0;i<10;i++){
-  const gold=i===0,whale=i===1,fish=i>=4,col=gold?0xf4af35:whale?0x294d65:fish?0x69b7ac:0x568da9;
-  animals.push(group('sea-life-'+i,()=>{
-   if(fish){
-    const back=[0x1d5475,0x206a7a,0x28607a][i%3],fin=i%2?0x7aa6af:0xd6ae5e;
-    hull(back,.18,.1,0,2,.61,.49);hull(0xbad9df,.11,-.072,0,2.04,.56,.494);
-    hull(0xf8f7df,.24,-.35,0,1.54,.30,.392);
-    hull(back,-1.7,.04,0,.84,.19,.17);
-    for(let side of [-1,1]){
-     hull(fin,-2.58,.39*side,0,.23,.69,.071,.67*side);
-     hull(0xf5d698,1.43,.08,.403*side,.157,.15,.07);
-     hull(0x10243c,1.45,.09,.453*side,.102,.10,.046);
-     hull(0x7c9da0,.78,0,.455*side,.045,.33,.045,.18);
-     hull(fin,.31,-.17,.497*side,.47,.097,.036,.28);
-     for(let k=0;k<7;k++){
-      const x=.58-k*.28;
-      hull(0x28576f,x,.36,.414*side*Math.sqrt(1-((x-.18)/2)**2),.047,.205,.038,.28+.22*sin(k))
-     }
-    }
-    hull(back,.1,.64,0,.21,.47,.075,.63);hull(back,-.82,.52,0,.15,.26,.065,.73);
-    hull(0x3b5363,1.97,-.12,0,.19,.035,.21,.06);
-    return
-   }
-   hull(col,0,0,0,2.1,.68,.65);hull(0xe1f4ec,.25,-.29,0,1.68,.43,.58);
-   hull(col,-1.94,-.07,0,1,.29,.32,.14);
-   for(const side of [-1,1])shape(sphere,col,-2.78,-.17,.57*side,.38,.1,.84,0,-.5*side,0);
-   if(whale)for(let j=0;j<7;j++)hull(0x8bafbd,.6+j*.15,-.4,0,.046,.21,.52);
-   hull(col,-.46,.69,0,.26,.64,.14,.45);
-   if(!whale)hull(col,1.91,-.09,0,.68,.2,.23);
-   for(let q of [-1,1]){hull(0x132133,1.39,.1,.49*q,.09,.09,.09);hull(col,.21,-.22,.7*q,.4,.13,.7)}
-  }))
- }
+ const animals=window.coastalFauna.school(kit,v);
  model=animals;buildDetails(group,hull,box,rod);
  return animals
 }
-let scenic=false,focusX=0,bx,bz,yaw,speed,strength,zoom,preview=0;
+let scenic=false,focusX=0,focusKind=-1,bx,bz,yaw,speed,strength,zoom,preview=0;
 function wildlife(t){
  liner.visible=t%1800<90;
  if(liner.visible){let p=t%1800/90;liner.position.set(-120+240*p,sea,108);liner.scale.setScalar(Math.min(1,p*9,(1-p)*9))}
@@ -1051,24 +1013,13 @@ function wildlife(t){
    }
   }
  }
- focusX=(observing?48:80)*(u-.5);
+ focusKind=kind;focusX=(observing?48:80)*(u-.5);
  active=['황금 돌고래','고래','돌고래','','물고기 떼'][kind]||'';
  if(demo)active+=' · 연습';
  if(region==='jeju'&&kind===2&&!demo&&mode==='watch')add('stamps','제주 돌고래');
  model.forEach((g,i)=>{
   g.visible=mode!=='fish'&&kind>=0&&(kind===i||kind===2&&i===3||kind===4&&i>=5);
-  const spray=sprays[i];spray.visible=false;
-  if(!g.visible)return;
-  const q=u*5-(i-kind)*.37,ang=2*pi*q;
-  g.position.set(focusX-(i-kind)*2,sea+sin(ang)*(i===1?6:2.7)+.4,54+3*(i-kind));
-  const phase=((q*2)%1+1)%1;
-  if(phase<.34){
-   const p=phase/.34,k=i===1?3.5:i>=4?.58:1.45;
-   spray.visible=true;const r=k*(.45+1.8*p);
-   spray.position.set(g.position.x-phase*8,sea+.06,g.position.z);
-   spray.scale.set(r,k*(.12+4*p*(1-p)),r)
-  }
-  g.rotation.z=.66*cos(ang);g.rotation.y=i>=4?.15*sin(ang*4):.055*sin(ang*2);g.scale.setScalar((i===1?2.4:i>=4?.52:1.3)*Math.min(1,u*14,(1-u)*14));
+  if(g.visible)g.swim(t,u,focusX,sea,demo);
  });
  if(previousRain&&!weather.rain&&sin(Math.floor(t/600)*781)>.05)rainbow=t+90;previousRain=!!weather.rain
 }
@@ -1151,7 +1102,7 @@ function camera(base,t,dt){
  case 'dig':case 'fish':case 'feed':return look(0,sea+10,31,0,sea+1,65,64);
  case 'fire':return look(0,sea+6,44,0,sea+28,144,57);
  case 'photo':if(scenic)return base;
- case 'watch':{const x=focusX;return look(x*.74,sea+10,39,x,sea+1,55,67)}
+ case 'watch':{const x=focusX-(focusKind===4||focusKind===2?1.7:0),d=focusKind===1?22:focusKind===4?10:16;return look(x-2,sea+d*.42,54-d,x,sea+(focusKind===1?1.8:.55),54,62)}
  case 'scope':{
  const options={
  busan:[[24,31,37,-10,7,-5,50],[0,26,39,0,7,-12,57],[-25,26,35,12,7,-5,50]],
@@ -1587,12 +1538,12 @@ function paint(){
  }
  loop(u);if(shot)capture()
 }
-function frame(v,base,U,r,B,Camera,Vector,Group,make,shape,sphere,box,rod,locations,sunrise){
+function frame(v,base,U,r,B,Camera,Vector,Group,make,shape,sphere,box,rod,locations,sunrise,kit){
  coords=locations;
  if(scene!==v){
  if(!root)mount();else stop();
  scene=v;gate=undefined;region=v.name;cam=new Camera(56,1,.25,1700);
- model=build(v,Group,make,shape,sphere,box,rod);add('stamps',regions[region]);receive()
+ model=build(v,Group,make,shape,sphere,box,rod,kit);add('stamps',regions[region]);receive()
  }
  const t=now(),dt=clamp(t-lastTime,0,.12);lastTime=t;sea=U;weather=r;hour=B;
  if(window.__coastWatch)add('stamps',regions[region]+(window.__coastWatch==='drone'?' 드론쇼':' 불꽃쇼'));

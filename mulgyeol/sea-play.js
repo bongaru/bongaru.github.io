@@ -1623,20 +1623,16 @@ function positionSeaBottle(rendered,Vector,t){
 function letters(){
  feature('유리병 편지',9,'파도에 실어 보내는 안부');
  const intro=el('div',menu,'bottleIntro');
- intro.innerHTML='<strong>다른 해안에 안부를 띄워요</strong><p>짧은 편지를 보내고, 도착한 편지에 답장하며 이야기를 나눌 수 있어요.</p>';
+ intro.innerHTML='<strong>이 바다에 마음을 띄워보세요</strong><p>편지를 보내고, 답장을 받으며 이야기를 나눌 수 있어요.</p>';
  if(navigator.userAgent.includes('MulgyeolAndroid/')){
   if(!book.letters.length){stop();location.assign('/mulgyeol/mailbox');return}
   button(menu,'유리병 보관함 열기',()=>location.assign('/mulgyeol/mailbox'),'bottleOpen');
  }else{
   const availability=el('div',menu,'bottleAvailability');
-  const hint=el('p',availability,'bottleStatus');hint.textContent='유리병 편지는 안드로이드 앱에서 이용할 수 있어요. 현재 출시 준비 중이에요.';
-  if(api)fetch(api+'/account/config').then(r=>r.json()).then(config=>{
-   if(!config.released||!availability.isConnected)return;
-   hint.textContent='물결지도 앱에서 편지를 보내고 답장을 확인해 보세요.';
+  const hint=el('p',availability,'bottleStatus');hint.textContent='유리병 편지는 안드로이드 앱에서 이용할 수 있어요.';
    const store='https://play.google.com/store/apps/details?id=com.mulgyeolmap.android';
    const open=button(availability,'',()=>location.assign(/Android/i.test(navigator.userAgent)?'intent://mailbox#Intent;scheme=mulgyeol;package=com.mulgyeolmap.android;S.browser_fallback_url='+encodeURIComponent(store)+';end':store),'bottlePlay');
-   open.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.2 2.6c-.5.3-.8.9-.8 1.6v15.6c0 .7.3 1.3.8 1.6L13.6 12z"/><path fill="#00f076" d="M4.2 2.6 13.6 12l3.6-3.4L6.4 1.9c-.8-.5-1.6-.2-2.2.7z"/><path fill="#ffce00" d="M17.2 8.6 13.6 12l3.6 3.4 3.1-1.8c1-.6 1-2.2 0-2.8z"/><path fill="#ff3a44" d="M4.2 21.4c.6.9 1.4 1.2 2.2.7l10.8-6.7L13.6 12z"/></svg><span><small>Google Play</small><b>앱에서 유리병 열기</b></span><span class="bottleArrow" aria-hidden="true">→</span>';
-  }).catch(()=>{})
+   open.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.2 2.6c-.5.3-.8.9-.8 1.6v15.6c0 .7.3 1.3.8 1.6L13.6 12z"/><path fill="#00f076" d="M4.2 2.6 13.6 12l3.6-3.4L6.4 1.9c-.8-.5-1.6-.2-2.2.7z"/><path fill="#ffce00" d="M17.2 8.6 13.6 12l3.6 3.4 3.1-1.8c1-.6 1-2.2 0-2.8z"/><path fill="#ff3a44" d="M4.2 21.4c.6.9 1.4 1.2 2.2.7l10.8-6.7L13.6 12z"/></svg><b>앱에서 하기</b>';
  }
  for(const msg of book.letters){
   const card=el('section',menu,'');text('이 기기에 저장한 링크 편지',card);text(msg.body,card);

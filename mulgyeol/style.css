@@ -940,6 +940,20 @@ html body :is(#facBtn:not(.mgFacPin),#masianBtn,#sokchoBtn)::before,html body :i
 
 #map #camera #mgShoutEntry{order:2;background:#fff;border-radius:50%}
 #map #camera #mgShoutEntry img{width:78%;height:78%;object-fit:contain}
+
+/* 한마디 작성: 지도 위에 가볍게 놓이는 간결한 패널 */
+#shoutDlg{background:rgba(9,25,42,.38)}
+.shoutCard{width:min(440px,calc(100vw - 24px));padding:20px;border-radius:20px;background:#f8f9fb;box-shadow:0 14px 42px #10233838}
+.shoutHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.shoutHead h3{margin:0;font-size:17px;font-weight:700;color:#1f3043}.shoutHead h3 span{margin-right:6px}
+#shoutClose{width:36px;height:36px;border:0;background:transparent;color:#334155;font-size:26px;line-height:1;cursor:pointer}
+#shoutDesc{font-size:13px;line-height:1.55;color:#617184;margin:0 0 16px}
+.shoutRow{min-height:68px;align-items:flex-end;padding:13px;border:1px solid #cad2df;border-radius:12px;background:#fff}
+.shoutRow:focus-within{border-color:#657fa6;box-shadow:0 0 0 2px #657fa61c}
+.shoutRow input{font-size:16px;font-weight:400;color:#25364b}.shoutRow input::placeholder{color:#8a98aa}
+#shoutCount{white-space:nowrap;font-size:12px;color:#718094;font-variant-numeric:tabular-nums}
+#shoutErr:empty{display:none}.shoutBtns{margin-top:16px}.shoutBtns button{min-height:48px;border-radius:12px;font-size:14px;font-weight:700}
+#shoutCancel{flex:0 0 25%;background:#e9edf2;color:#526174}#shoutOk{background:#506b95;color:#fff}
 #map #camera .launch{order:3}
 #map #camera .mapMore{order:4}
 #map #camera .mapZoom{order:5}

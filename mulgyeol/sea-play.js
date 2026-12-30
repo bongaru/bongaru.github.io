@@ -1095,8 +1095,9 @@ function build(v,Group,make,shape,sphere,box,rod,kit){
 }
 let scenic=false,focusX=0,focusKind=-1,bx,bz,yaw,speed,strength,zoom,preview=0,previewAnimal=false,photoFocusTime=0;
 function wildlife(t){
- liner.visible=t%1800<90;
- if(liner.visible){let p=t%1800/90;liner.position.set(-120+240*p,sea,108);liner.scale.setScalar(Math.min(1,p*9,(1-p)*9))}
+ const linerPeriod=region==='jeju'?300:1800,linerDuration=90;
+ liner.visible=t%linerPeriod<linerDuration;
+ if(liner.visible){let p=t%linerPeriod/linerDuration;liner.position.set(-120+240*p,sea,region==='jeju'?88:108);liner.scale.setScalar(Math.min(1,p*9,(1-p)*9))}
  const golden=(t+217)%43200<30,whale=(t+401)%3600<32,dolphin=(t+184)%900<40,fish=(t+67)%240<18;
  let kind=golden?0:whale?1:dolphin?2:fish?4:-1,period=[43200,3600,900,0,240][kind];
  const observing=mode==='watch'||mode==='photo'&&!scenic;

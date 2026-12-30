@@ -38,6 +38,9 @@ body.wm-active #seaZone,body.showtime #seaZone{display:none!important}
 #seaZone>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #seaZone :is(.exit,.toast,.bar){position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffffffed;box-shadow:var(--shadow);border:1px solid #ffffff99;backdrop-filter:blur(14px);border-radius:32px}
 #seaZone .exit{top:14px;right:14px;width:40px;height:40px;padding:0}
+#seaZone .exit.restExit{transition:opacity .15s ease}
+#seaZone .exit.restIdle:not(:focus-visible){opacity:0;pointer-events:none;transition-duration:.6s}
+@media(prefers-reduced-motion:reduce){#seaZone .exit.restExit{transition:none!important}}
 #seaZone .toast,#seaZone .bar{left:50%;transform:translateX(-50%);width:max-content;max-width:92%;font-weight:650}
 #seaZone .toast{top:13%;text-align:center;padding:10px 18px;z-index:5;pointer-events:none;font-size:14px}
 #seaZone .bar{bottom:5%;pointer-events:auto;padding:8px 14px;font-size:13px}

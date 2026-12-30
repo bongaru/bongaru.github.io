@@ -1441,6 +1441,23 @@ function receive(){
  try{const {from,to,t,body}=JSON.parse(decodeURIComponent(location.hash.slice(8))),m={from,to,t,body};if(typeof from!=='string')return;if(m.to!==region||!Object.hasOwn(regions,m.from)||!Number.isFinite(m.t)||!safe(m.body))return;
  if(!book.letters.some(l=>l.t===m.t&&l.body===m.body))book.letters.unshift(m);book.letters.length=Math.min(book.letters.length,30);save();history.replaceState(null,'',location.pathname+location.search);letters()}catch{}
 }
+function restExit(){
+ let idle;
+ const wake=()=>{
+  clearTimeout(idle);
+  close.classList.remove('restIdle');
+  idle=setTimeout(()=>close.classList.add('restIdle'),3000);
+ };
+ close.classList.add('restExit');
+ const events=['pointerdown','pointermove','keydown'],options={capture:true,passive:true};
+ for(const name of events)D.addEventListener(name,wake,options);
+ scope.cleanup=()=>{
+  clearTimeout(idle);
+  for(const name of events)D.removeEventListener(name,wake,options);
+  close.classList.remove('restExit','restIdle');
+ };
+ wake();
+}
 function rest(){
  feature('바다 소리',11,'소리와 감상 시간을 골라보세요');
  const sounds=['파도','갈매기','비','천둥','뱃고동'];
@@ -1453,7 +1470,7 @@ function rest(){
  return b
  });
  group('자동 종료',[30,60,120].map(min=>[min+'분',()=>{
- book.sounds=toggles.map(b=>b.checked);save();start('rest');end=now()+min*60;timer=setTimeout(stop,min*60000);
+ book.sounds=toggles.map(b=>b.checked);save();start('rest');restExit();end=now()+min*60;timer=setTimeout(stop,min*60000);
  if(!D.fullscreenElement&&root.parentElement.requestFullscreen)root.parentElement.requestFullscreen().then(()=>root.dataset.full='yes').catch(()=>{});
  audio=new AudioContext();const a=audio,buf=a.createBuffer(1,a.sampleRate*4,a.sampleRate),data=buf.getChannelData(0);
  for(let j=0;j<data.length;j++)data[j]=rand()*2-1;

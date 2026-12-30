@@ -1141,7 +1141,6 @@ function capture(){
  if(liner.visible)add('finds','크루즈선');
  if(now()<rainbow)add('finds','무지개');
  if(now()%120<7)add('finds','물고기를 잡는 갈매기');
- if((hour>=20||hour<5)&&now()%600<40)add('finds','야광 플랑크톤');
  save();note('사진을 도감에 담았어요')
  }catch{note('사진을 저장할 수 없어요')}
 }
@@ -1707,7 +1706,6 @@ function paint(){
  if(mode==='watch'&&!shot&&active)label(active,w/2,h*.16);
  if(['','photo','watch','rest'].includes(mode)){
  if(t<rainbow)for(let j=0;j<7;j++){c.beginPath();c.arc(w*.5,h*.52,w*.31+j*4,pi,2*pi);c.strokeStyle='hsla('+j*44+',90%,68%,.36)';c.lineWidth=4;c.stroke()}
- if((hour>=20||hour<5)&&t%600<40)for(let j=0;j<90;j++)dot((j*123.5)%w,h*(.62+.08*sin(j*71))+4*sin(t+j),1.8,'#49eee5aa');
  if(t%120<7){
   const p=t%120/7,dir=Math.floor(t/120)%2?1:-1;
   const arc=sin(pi*p),travel=(w+108)*p-54;

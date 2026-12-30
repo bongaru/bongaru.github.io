@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>릴레이온 - 카톡 삭제 메시지 확인, 읽음 처리 없이 보기 | 지랩 G lab</title>
-<meta name="description" content="릴레이온은 문자를 자동 전달하고, 카카오톡 읽음 처리 없이 내용을 확인하고, 삭제된 메시지까지 볼 수 있는 안드로이드 앱입니다. 전달 내용은 서버에 저장되지 않고 개인 단말에만 저장됩니다. 캐치캐치·동물유치원·물결지도도 만나보세요.">
-<meta name="keywords" content="릴레이온,카톡 삭제 메시지,삭제된 메시지 확인,카카오톡 읽음 처리 없이 보기,문자 전달 앱,알림 기록,캐치캐치,동물유치원,물결지도,물때표">
+<title>물결지도 – 오늘 물때표, 간조·만조 시간을 3D 지도로 한눈에 | 지랩 G lab</title>
+<meta name="description" content="물결지도는 전국 13개 해안의 오늘 물때표와 간조·만조 시간을 3D 지도로 보여줍니다. 지금 물이 들어오는지 빠지는지, 몇 시까지인지 바로 확인하세요. 릴레이온·캐치캐치·동물유치원도 만나보세요.">
+<meta name="keywords" content="물결지도,물때표,간조,만조,오늘 물때,갯벌,해루질,릴레이온,캐치캐치,동물유치원">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="google-adsense-account" content="ca-pub-1629094444317889">
-<meta name="theme-color" content="#0c1222">
+<meta name="theme-color" content="#06334d">
 <meta name="naver-site-verification" content="83378196acfb228b19ed65a3afc6d8199d05ad4c">
 <link rel="canonical" href="https://mulgyeolmap.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="지랩 (G lab)">
-<meta property="og:title" content="릴레이온 - 카톡 삭제 메시지 확인, 읽음 처리 없이 보기 | 지랩 G lab">
-<meta property="og:description" content="문자를 자동 전달하고, 읽음 처리 없이 내용을 확인하고, 삭제된 메시지까지 볼 수 있어요. 전달 내용은 서버에 저장되지 않고 개인 단말에만 저장됩니다.">
+<meta property="og:title" content="물결지도 – 오늘 물때표, 간조·만조 시간을 3D 지도로 한눈에 | 지랩 G lab">
+<meta property="og:description" content="전국 13개 해안의 오늘 물때표와 간조·만조 시간을 3D 지도로 한눈에 확인하세요.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="릴레이온 - 카톡 삭제 메시지 확인, 읽음 처리 없이 보기 | 지랩 G lab">
-<meta name="twitter:description" content="문자를 자동 전달하고, 읽음 처리 없이 내용을 확인하고, 삭제된 메시지까지 볼 수 있어요.">
-<meta name="twitter:image" content="https://mulgyeolmap.com/studio/launch-story.jpg">
+<meta name="twitter:title" content="물결지도 – 오늘 물때표, 간조·만조 시간을 3D 지도로 한눈에 | 지랩 G lab">
+<meta name="twitter:description" content="전국 13개 해안의 오늘 물때표와 간조·만조 시간을 3D 지도로 한눈에 확인하세요.">
+<meta name="twitter:image" content="https://mulgyeolmap.com/mulgyeol/share.png">
 <meta property="og:url" content="https://mulgyeolmap.com/">
-<meta property="og:image" content="https://mulgyeolmap.com/studio/launch-story.jpg">
+<meta property="og:image" content="https://mulgyeolmap.com/mulgyeol/share.png">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
@@ -113,7 +113,7 @@ footer a{color:var(--sub);text-decoration:underline;text-underline-offset:3px;ma
 }
 </style>
 </head>
-<body>
+<body data-theme="mulgyeol">
 
 <div class="top">
   <div class="brand-row">
@@ -121,15 +121,15 @@ footer a{color:var(--sub);text-decoration:underline;text-underline-offset:3px;ma
     <span class="brand-sub">일상에 쓸모를, 틈틈이 즐거움을</span>
   </div>
   <nav class="tabs" role="tablist" aria-label="지랩 앱과 서비스">
-    <button class="tab" role="tab" data-tab="relayon" aria-selected="true">릴레이온</button>
+    <button class="tab" role="tab" data-tab="relayon" aria-selected="false">릴레이온</button>
     <button class="tab" role="tab" data-tab="catch" aria-selected="false">캐치캐치</button>
     <button class="tab" role="tab" data-tab="animal" aria-selected="false">동물유치원</button>
-    <button class="tab" role="tab" data-tab="mulgyeol" aria-selected="false">물결지도</button>
+    <button class="tab" role="tab" data-tab="mulgyeol" aria-selected="true">물결지도</button>
   </nav>
 </div>
 
 <!-- 릴레이온 -->
-<div class="panel active" id="panel-relayon">
+<div class="panel" id="panel-relayon">
   <div class="hero">
     <div class="app-head"><img src="data:image/png;base64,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" alt="RelayON 아이콘"><div><p class="name">RelayON</p><p class="cat">문자 · 알림 전달 앱</p></div></div>
     <h1>카톡, <span class="hl">읽음 처리 없이</span><br>먼저 확인하세요</h1>
@@ -197,7 +197,7 @@ footer a{color:var(--sub);text-decoration:underline;text-underline-offset:3px;ma
 </div>
 
 <!-- 물결지도 -->
-<div class="panel" id="panel-mulgyeol">
+<div class="panel active" id="panel-mulgyeol">
   <div class="hero">
     <div class="app-head"><img src="https://mulgyeolmap.com/mulgyeol/share.png" alt="물결지도 3D 바다 화면"><div><p class="name">물결지도</p><p class="cat">3D 물때 지도</p></div></div>
     <h1>지금 물이 들어오는지,<br><span class="hl">몇 시까지인지</span> 바로 봐요</h1>
@@ -223,10 +223,10 @@ footer a{color:var(--sub);text-decoration:underline;text-underline-offset:3px;ma
 </footer>
 
 <div class="action-bar">
-  <a class="action-btn" id="action-btn" href="https://play.google.com/store/apps/details?id=net.relayon.app&referrer=utm_source%3Dmulgyeolmap_home%26utm_medium%3Dinstall_button">
-    <svg id="action-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/><path fill="#ffe900" d="m16.9 8.6-3.9-3.9L3.7 2.2l9.3 9.3 3.9-2.9z" opacity=".95"/><path fill="#ff3a44" d="m16.9 15.4-3.9-2.9-9.3 9.3 9.3-2.5 3.9-3.9z"/><path fill="#00f076" d="M20.8 10.4c.9.5.9 1.3 0 1.9l-3.9 2.2-4.2-3.2 4.2-3.2 3.9 2.3z" transform="translate(-.2 .7)"/></svg>
-    <svg id="action-icon-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-    <span id="action-label">Google Play에서 무료 설치</span>
+  <a class="action-btn" id="action-btn" href="https://mulgyeolmap.com/mulgyeol/">
+    <svg id="action-icon-play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path fill="#00d2ff" d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.7 2.2l-.1.1z"/><path fill="#ffe900" d="m16.9 8.6-3.9-3.9L3.7 2.2l9.3 9.3 3.9-2.9z" opacity=".95"/><path fill="#ff3a44" d="m16.9 15.4-3.9-2.9-9.3 9.3 9.3-2.5 3.9-3.9z"/><path fill="#00f076" d="M20.8 10.4c.9.5.9 1.3 0 1.9l-3.9 2.2-4.2-3.2 4.2-3.2 3.9 2.3z" transform="translate(-.2 .7)"/></svg>
+    <svg id="action-icon-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    <span id="action-label">물결지도 바로 보기</span>
   </a>
 </div>
 
@@ -240,7 +240,7 @@ const ACTIONS={
 const tabs=document.querySelectorAll('.tab');
 const btn=document.getElementById('action-btn');
 function selectTab(key,push=true){
-  if(!ACTIONS[key]) key='relayon';
+  if(!ACTIONS[key]) key='mulgyeol';
   document.body.dataset.theme=key;
   tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===key)));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+key));
@@ -276,7 +276,7 @@ window.__syncCar=function syncCarousels(){document.querySelectorAll('.carousel')
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 function observeReveals(){document.querySelectorAll('.panel.active .reveal:not(.in)').forEach(el=>io.observe(el))}
 const start=(location.hash||'').replace('#','')||new URLSearchParams(location.search).get('tab');
-selectTab(start||'relayon',false);
+selectTab(start||'mulgyeol',false);
 
 // 스크롤 배경 자연 전환 (탭 테마 색으로 물든 옅은 배경)
 const THEME_STOPS={

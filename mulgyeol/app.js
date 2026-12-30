@@ -6550,7 +6550,7 @@ function shoreLife(root,frames,id,weather){
 }
 
 function jejuAirport(root,updates){
- const field=new ft;field.name='jeju-airport';root.add(field);field.position.set(0,.5,-76);
+ const field=new ft;field.name='jeju-airport';root.add(field);field.position.set(0,.7,-85);
  It(field,()=>{
   W(0x687069,0,-.34,0,190,.65,33);W(0x3b4547,0,.03,0,182,.18,19);
   for(let x=-78;x<=78;x+=12)W(0xf2f0dc,x,.14,0,6,.045,.28);
@@ -6607,10 +6607,11 @@ function jejuAirport(root,updates){
  updates.push((t,y,hour)=>{
   const dark=Number.isFinite(hour)&&(hour>=18||hour<6);
   if(dark){
-   for(let side of [-1,1])for(let x=-84;x<=84;x+=6)airportLights.put(x,.32,side*9,[1,.82,.47],1.8,.9);
-   for(let x=-70;x<=70;x+=14)airportLights.put(x,.30,0,[.95,.98,.90],1.3,.75);
-   for(let x=-43;x<=-11;x+=4)airportLights.put(x,2.1,-26.15,[1,.82,.47],2.0,.8);
-   airportLights.put(32,10,-31,[1,.72,.32],2.2,.9)
+   for(let side of [-1,1])for(let x=-84;x<=84;x+=4)airportLights.put(x,.32,side*9,[1,.88,.63],2.5,1);
+   for(let x=-75;x<=75;x+=8)airportLights.put(x,.30,0,[.95,.98,.90],2.1,.9);
+   for(let x=-43;x<=-11;x+=3)airportLights.put(x,2.1,-26.15,[1,.84,.55],2.8,1);
+   airportLights.put(32,10,-31,[1,.72,.32],3.0,1);
+   for(let x=-64;x<=14;x+=8)airportLights.put(x,.32,-17,[.32,.7,1],2.2,.85)
   }
   airportLights.flush(dark?1:0);
   const cycle=((t%150)+150)%150;jet.visible=cycle<68;

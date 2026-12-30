@@ -213,7 +213,10 @@
       affToday = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
     }
     if (localStorage.getItem(AFF_KEY) !== affToday) {
-      const affLinks = [];
+      const affLinks = [
+        "https://toss.shopping/_m/1ylEg6Yi",
+        "https://link.coupang.com/a/jTJSLj93td"
+      ];
       const affCollect = (v) => {
         if (!v) return;
         if (typeof v === "string") {

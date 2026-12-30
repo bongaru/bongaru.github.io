@@ -213,15 +213,19 @@
       affToday = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
     }
     if (localStorage.getItem(AFF_KEY) !== affToday) {
+      const affIsMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") ||
+        (window.matchMedia && matchMedia("(pointer: coarse)").matches && window.innerWidth <= 768);
       const affLinks = [
-        "https://toss.shopping/_m/1ylEg6Yi",
         "https://link.coupang.com/a/jTJSLj93td"
       ];
+      /* 토스는 모바일에서만 후보에 넣는다 (PC에는 토스 없음) */
+      if (affIsMobile) affLinks.push("https://toss.shopping/_m/1ylEg6Yi");
       const affCollect = (v) => {
         if (!v) return;
         if (typeof v === "string") {
           if (/^https:\/\//.test(v) &&
-              /(hotels\.naver\.com|kr\.trip\.com|nolmate\.com|coupang\.com|toss\.im|toss\.me)/.test(v)) {
+              /(hotels\.naver\.com|kr\.trip\.com|nolmate\.com|coupang\.com|toss\.im|toss\.me|toss\.shopping)/.test(v) &&
+              (affIsMobile || !/toss\.(im|me|shopping)/.test(v))) {
             affLinks.push(v);
           }
         } else if (Array.isArray(v)) {

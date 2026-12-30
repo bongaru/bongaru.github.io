@@ -252,3 +252,34 @@ body.wm-active #seaZone,body.showtime #seaZone{display:none!important}
 #seaZone .bar button.photoMode[aria-pressed=true]{background:#d8f6ff;color:#075a85}
 #seaZone .pair.open img{animation:seaReveal .17s ease-out}
 @media(prefers-reduced-motion:reduce){#seaZone .pair.open img{animation:none}}
+
+/* The outer ring shows retrieved line. The inner arc marks safe tension. */
+#seaZone .bar.angler[data-step=fight]{
+ --diameter:clamp(110px,min(33vw,28vh),156px);
+ top:46%;left:50%;transform:translate(-50%,-50%);width:var(--diameter);height:var(--diameter);
+ display:grid;place-items:center;padding:0;border:0;box-shadow:none;backdrop-filter:none;background:none;
+}
+#seaZone .reelDial{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#031d30a8 0 39%,#00192c36 58%,transparent 69%);--glow:#6fe8ef}
+#seaZone .reelDial.winding{--glow:#61ffd4}
+#seaZone .reelDial.danger{--glow:#ff9063}
+#seaZone .reelDial svg{width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;filter:drop-shadow(0 1px 3px #00233c99)}
+#seaZone .reelDial .track{stroke:#062239aa;stroke-width:9}
+#seaZone .reelDial .charge{stroke:var(--glow);stroke-width:6;stroke-dasharray:var(--progress,0) 100;transform-origin:center;transform:rotate(-90deg);filter:drop-shadow(0 0 3px var(--glow))}
+#seaZone .reelDial .safeArc{stroke:#52ffba;stroke-width:3;stroke-dasharray:46.67 100;transform-origin:center;transform:rotate(-174deg)}
+#seaZone .reelDial .needle{transform-origin:center;transform:rotate(var(--angle));fill:white;stroke:#244868;stroke-width:1.5}
+#seaZone .reelDial.danger .needle{stroke:#cb380b;fill:#ffcc7d}
+#seaZone .angler[data-step=fight] .fishingTitle{position:relative;z-index:1;flex-direction:column;align-items:center;font-size:13px;gap:3px;text-shadow:0 1px 4px #012}
+#seaZone .angler[data-step=fight] .fishingTitle span{font-size:12px;color:#dcffff}
+#seaZone .angler[data-step=fight] .fishingHint{position:absolute;top:99%;white-space:nowrap;color:white;background:#06263c9e;border-radius:20px;padding:4px 11px;font-size:11px}
+#seaZone .landed{position:absolute;left:50%;bottom:5%;width:min(325px,92%);display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border:1px solid #dcffff4a;border-radius:20px;background:#052237d9;backdrop-filter:blur(14px);color:white;opacity:0;transform:translate(-50%,12px);transition:opacity .45s,transform .45s;box-shadow:0 8px 32px #00142540}
+#seaZone .landed.shown{opacity:1;transform:translate(-50%,0)}
+#seaZone .landed small{display:block;color:#7fffe1;margin-bottom:3px;font-size:12px}
+#seaZone .landed strong{font-size:18px;margin-right:8px}
+#seaZone .landed span{font-size:13px;font-variant-numeric:tabular-nums}
+#seaZone .landed button{background:#d9fff6;color:#004e50;min-width:57px;padding-inline:11px}
+#seaZone .landed p{position:absolute;bottom:100%;color:white;text-shadow:0 1px 3px #001;font-size:12px}
+#seaZone .portBook{margin:12px 0;background:#e7f3f5;border-radius:16px;padding:10px 13px;color:#075963}
+#seaZone .portBook summary{cursor:pointer;font-weight:700}
+#seaZone .portBook a{display:inline-flex;background:white;align-items:center;padding:7px;font-size:12px;margin:5px 3px 0 0}
+#seaZone .portBook .collected{color:#006b58;background:#bcf6e7}
+@media(max-height:420px){#seaZone .landed{bottom:2%;padding:6px 12px}#seaZone .angler[data-step=fight] .fishingHint{display:none}}

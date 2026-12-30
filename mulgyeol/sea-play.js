@@ -66,7 +66,7 @@ D.addEventListener('click',e=>{
  const b=e.target.closest?.('button');
  if(!e.isTrusted||!b||b.disabled||b.closest('.pyroTools')||b.classList.contains('shutter')||performance.now()-lastTap<75)return;
  lastTap=performance.now();
- if(book.uiSound!==false)foley(b.id==='mgShout'?'paper':'tap');
+ if(book.uiSound!==false&&b.id!=='mgShout')foley('tap');
  haptic(9)
 },true);
 D.addEventListener('visibilitychange',()=>{if(D.hidden){clearTimeout(castTimer);effects?.suspend().catch(()=>{})}});

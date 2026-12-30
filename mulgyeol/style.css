@@ -894,3 +894,6 @@ body:has(#camera .bottleHint) #nolCard{visibility:hidden!important;pointer-event
 #nolCard.nolAd .nolGo{grid-column:1/-1;grid-row:6;justify-self:start;margin-top:8px}
 #nolCard.nolAd .reference{grid-row:7}
 @media(min-width:671px) and (max-height:735px){body #nolCard{width:min(272px,calc(100vw - 20px))!important}}
+
+/* 추천카드 우측 붙이기 재수정: 짧은 화면 규칙(body #nolCard right:62px)이 coast84의 #nolCard right:10px보다 우선순위가 높아 카드를 왼쪽으로 밀고 있었다. 같은 body 선택자로 덮어 모든 높이에서 우측 10px 고정 */
+html body #nolCard{right:10px!important;left:auto!important}

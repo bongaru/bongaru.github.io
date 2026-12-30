@@ -883,3 +883,14 @@ body:has(#camera .bottleHint) #nolCard{visibility:hidden!important;pointer-event
 
 /* 모바일에서는 핀치 줌으로 충분해 +/- 버튼 숨김 (PC 유지) */
 @media(max-width:670px){#camera #plus,#camera #minus{display:none!important}#map #camera .mapZoom #resetCoast{border-top:0}}
+
+/* 추천카드: 화면 우측에 붙이고 버튼은 한 줄로 (짧은 화면 규칙이 카드를 왼쪽으로 밀고 버튼을 감던 것 해제) */
+#nolCard{right:10px!important;left:auto!important}
+#nolCard .nolGo{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;max-width:none!important}
+@media(max-height:735px){body #nolCard{width:min(248px,calc(100vw - 20px))!important}}
+@media(max-height:650px){body #nolCard{max-width:calc(100vw - 20px)!important}}
+@media(min-width:671px){#nolCard .nolGo{font-size:12px;padding:6px 10px}}
+/* 앱 광고 버튼('Play 스토어에서 보기')은 길어 우측 칸에 안 들어가므로 카드 전체 폭 아래 줄에 한 줄로 */
+#nolCard.nolAd .nolGo{grid-column:1/-1;grid-row:6;justify-self:start;margin-top:8px}
+#nolCard.nolAd .reference{grid-row:7}
+@media(min-width:671px) and (max-height:735px){body #nolCard{width:min(272px,calc(100vw - 20px))!important}}

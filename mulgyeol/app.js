@@ -5781,10 +5781,28 @@ for(let sd of [-1,1]){
 // The bridge name is supplied by the interactive map pin.
 gwanganLights(g,e);
 // 다리 위 차량 양방향 주행
-{let cars=[],body=new er(Ol,new Js({roughness:.5}),12),cab=new er(Ol,new Zn({color:0xbfd9ea}),12),m4=new et,q=new Ht,cols=[0xe74c3c,0xf5f7fa,0x3498db,0xf1c40f,0x95a5a6,0x2ecc71];
-for(let k=0;k<12;k++){cars.push({lane:k%2,off:k*13.7,sp:9+(k%4)*2.2});body.setColorAt(k,new ze(cols[k%6]))}
-g.add(body,cab);
-e.push(t=>{cars.forEach((car,k)=>{let dir=car.lane?1:-1,x=((car.off+t*car.sp*dir)%148+148)%148-74,z=car.lane?42.9:45.1;m4.compose(new _t(x,8.38,z),q,new _t(2.3,.55,1.05));body.setMatrixAt(k,m4);m4.compose(new _t(x-dir*.15,8.82,z),q,new _t(1.25,.42,.95));cab.setMatrixAt(k,m4)});body.instanceMatrix.needsUpdate=!0;cab.instanceMatrix.needsUpdate=!0})}
+{let cars=[],cols=[0xe65b4f,0xf4f3ed,0x4889ad,0xe8b746,0x81929b,0x4c9b81,0xded5c8,0x47657d,0xd17b59,0xf1eee7,0x657f91,0xe9bd68];
+for(let k=0;k<12;k++){
+ let lane=k%2,dir=lane?1:-1,car=new ft;g.add(car);car.rotation.y=dir>0?0:st;
+ It(car,()=>{
+  let paint=cols[k],glass=0x36566b;
+  ae(Pn("bridge-car-body",()=>new es(1,1,1,2,.14)),paint,0,.35,0,2.45,.52,1.06);
+  ae(Pn("bridge-car-roof",()=>new es(1,1,1,2,.14)),glass,-.16,.71,0,1.28,.46,.91);
+  W(paint,-.18,.96,0,1.08,.09,.84);
+  W(0xb4d5df,.49,.73,0,.06,.28,.76,0,0,-.24);
+  for(let side of[-1,1]){
+   W(0xb4d5df,-.16,.73,side*.46,1.05,.25,.035);
+   W(paint,-.17,.73,side*.485,.06,.32,.035);
+   for(let axle of[-.76,.76]){
+    ae(Gt,0x202b32,axle,.20,side*.52,.23,.16,.23,st/2);
+    ae(Gt,0xc8d3d6,axle,.20,side*.61,.105,.025,.105,st/2);
+   }
+   W(0xfff1bd,1.23,.38,side*.33,.04,.13,.23);
+   W(0xd44b47,-1.23,.38,side*.33,.04,.13,.23);
+  }
+ });cars.push({car,lane,dir,offset:Math.floor(k/2)*164/6+(lane?0:11)});
+}
+e.push(t=>{for(let c of cars){let p=((c.offset+t*9)%164+164)%164;c.car.position.set(c.dir*(p-82),8.03,c.lane?42.9:45.1)}})}
 gwanganFestival(g,e);}}
 else if(n==="sokcho"){
 W(0xf6ead8,56,3,-22,20,6,9);ha(0xc0392b,56,8.6,-22,.5,11,3.4,4);W(0xffffff,56,6.3,-17.4,20.4,.6,.4);sb("속초 어시장",56,4.6,-17.2,11,"#a93d25");

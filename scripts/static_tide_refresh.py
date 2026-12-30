@@ -19,6 +19,12 @@ COORDS = {
     "mokpo": (34.78, 126.38), "jeju": (33.522, 126.538),
 }
 WEEKDAY = "월화수목금토일"  # date.weekday(): Mon=0
+NAMES = {
+    "incheon": "인천 월미도", "masian": "인천 마시안", "sihwa": "안산 시화방조제",
+    "daebudo": "안산 대부도", "jebudo": "화성 제부도", "anmyeondo": "태안 안면도",
+    "ganghwa": "강화 동막", "busan": "부산 광안리", "haeundae": "부산 해운대",
+    "sokcho": "속초", "yeosu": "여수", "mokpo": "목포", "jeju": "제주",
+}
 
 def hhmm(m):
     m %= 1440
@@ -60,6 +66,33 @@ def rows(region, start):
             f'<td>{cell(0)}</td><td>{cell(1)}</td><td>{hhmm(rise)}<br>{hhmm(set_)}</td></tr>')
     return "".join(out)
 
+def summary(region, start):
+    """One plain-text sentence with today's low/high tide for crawlers."""
+    station = "daebudo" if region == "sihwa" else region
+    data = json.loads((ROOT / "mulgyeol/data" / f"{station}.json").read_text())
+    events = (data.get(start.isoformat()) or [None])[0]
+    if not events:
+        raise SystemExit(f"{region}: no tide events for {start}")
+    def part(kind, label):
+        items = [f"{hhmm(m)}({h}cm)" for m, h, k in events if k == kind]
+        return f"{label} " + (", ".join(items) if items else "없음")
+    return (f"{start.year}년 {start.month}월 {start.day}일 {NAMES[region]} 물때: "
+            f"{part(0, '간조')} · {part(1, '만조')}")
+
+def refresh_sitemap(start):
+    path = ROOT / "sitemap.xml"
+    if not path.exists():
+        return
+    xml = path.read_text()
+    def repl(m):
+        loc = m.group(1)
+        if "/mulgyeol/" in loc or loc.endswith("/mulgyeol") :
+            return f"<url><loc>{loc}</loc><lastmod>{start.isoformat()}</lastmod></url>"
+        return m.group(0)
+    new = re.sub(r"<url><loc>([^<]+)</loc>(?:<lastmod>[^<]*</lastmod>)?</url>", repl, xml)
+    if new != xml:
+        path.write_text(new)
+
 def main():
     start = datetime.now(timezone(timedelta(hours=9))).date()
     if len(sys.argv) > 1:
@@ -81,9 +114,20 @@ def main():
                              lambda m: m.group(1) + body + m.group(2), new, flags=re.S)
             if n != 1:
                 raise SystemExit(f"{path}: weekRows tbody not found")
+            text = summary(region, start)
+            if 'id="tideSummary"' in new:
+                new = re.sub(r'(<p class="tideSummary" id="tideSummary">)[^<]*(</p>)',
+                             rf'\g<1>{text}\g<2>', new)
+            else:
+                new, n = re.subn(r'(<p class="reference">.*?</p>)',
+                                 rf'\g<1><p class="tideSummary" id="tideSummary">{text}</p>',
+                                 new, count=1, flags=re.S)
+                if n != 1:
+                    raise SystemExit(f"{path}: reference paragraph not found")
             if new != html:
                 path.write_text(new)
                 changed.append(str(path.relative_to(ROOT)))
+    refresh_sitemap(start)
     print(f"static tide rows from {start}: {len(changed)} files updated")
     for c in changed:
         print(" ", c)

@@ -919,12 +919,12 @@ body.liveAd:has(#landmarks[open]) main{height:100dvh}
 #map #panel:has(#details[hidden]) #mgRotate{height:23px}
 @media(max-width:440px){body #map #panel:has(#details[hidden]) #mgRotate{height:30px}}
 /* A brief warm color wash draws attention without moving the button. */
-#nolCard:not(.nolNaver) .nolGo{background-image:none;animation:nolColorWash 7s ease-in-out infinite;color:#fff}
-@keyframes nolColorWash{0%,60%,100%{background-color:#126bb0}72%{background-color:#ca5284}84%{background-color:#d17224}}
+
+
 @media(prefers-reduced-motion:reduce){#nolCard .nolGo{animation:none}}
 
-#nolCard.nolNaver .nolGo{background-image:none;animation:naverColorWash 7s ease-in-out infinite}
-@keyframes naverColorWash{0%,60%,100%{background-color:#038b43}72%{background-color:#007f78}84%{background-color:#4768aa}}
+
+
 @media(prefers-reduced-motion:reduce){#nolCard.nolNaver .nolGo{animation:none}}
 
 @media(max-width:670px){html body #nolCard.nolKinder{width:min(280px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important}}
@@ -932,3 +932,8 @@ body.liveAd:has(#landmarks[open]) main{height:100dvh}
 /* Compact the illuminated attraction signs without shrinking map pins. */
 html body :is(#facBtn:not(.mgFacPin),#masianBtn,#sokchoBtn){font-size:13px;letter-spacing:1px;padding:5px 9px 6px;border-radius:8px}
 html body :is(#facBtn:not(.mgFacPin),#masianBtn,#sokchoBtn)::before,html body :is(#facBtn:not(.mgFacPin),#masianBtn,#sokchoBtn)::after{height:10px}
+
+#nolCard .nolGo{position:relative;overflow:hidden;isolation:isolate}
+#nolCard .nolGo::after{content:"";position:absolute;inset:-30% auto -30% -65%;width:38%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent);transform:skewX(-18deg);animation:nolGentleShine 9s ease-in-out infinite}
+@keyframes nolGentleShine{0%,72%{left:-65%}87%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){#nolCard .nolGo::after{animation:none;display:none}}

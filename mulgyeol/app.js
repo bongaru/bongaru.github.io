@@ -6124,7 +6124,7 @@ i.addEventListener('pointerup',ev=>{if(ev.pointerType!=='touch'||!mapTouch||mapT
  if(t-tap.t>300||Math.hypot(ev.clientX-tap.x,ev.clientY-tap.y)>18){lastMapTap=null;return}
  if(lastMapTap&&t-lastMapTap.t<340&&Math.hypot(ev.clientX-lastMapTap.x,ev.clientY-lastMapTap.y)<36){lastMapTap=null;lastTouchZoom=t;mapQuickZoom(ev.clientX,ev.clientY)}else lastMapTap={x:ev.clientX,y:ev.clientY,t}
 });
-function X(z){quickZoomSaved=null;cancelAnimationFrame(quickZoomFrame);window.__lighthousePositions=[];park?.dispose();park=null;v&&(v.traverse(qe=>{qe.userData.disposePerformance?.();if(qe.userData.showResource){qe.geometry.dispose();qe.material.map?.dispose();qe.material.dispose()}qe.isInstancedMesh&&qe.dispose()}),ts.forEach(qe=>{qe.geometry.dispose(),qe.material.map?.dispose(),qe.material.dispose()}),t.remove(v)),ts=[],Fl=[],P=[],Dl=z.seed,h=0,u.hidden=!0;let se=z.id,ve={busan:[-28,0,21,-72,119,151],haeundae:[-14,0,18,61,123,159],sokcho:[-25,0,18,-55,118,153],yeosu:[-10,0,16,58,119,151],mokpo:[-25,0,11,-81,133,139],jeju:[-16,0,12,48,118,157],masian:[0,0,23,27,158,144],sihwa:[1,0,12,24,138,171],daebudo:[0,0,23,27,158,144],jebudo:[0,0,23,27,158,144],anmyeondo:[0,0,23,27,158,144],ganghwa:[0,0,23,27,158,144],incheon:[-6,0,13,64,119,148]}[se];c.fromArray(ve),l.fromArray(ve,3),v=new ft,v.name=se,t.add(v),It(v,()=>{let qe=["busan","sokcho","haeundae"].includes(se);A.beach.value=qe?(se==="busan"?1:se==="haeundae"?2:3):se==="incheon"?0:-1;if(se==="sihwa"){sihwaScene(v,P);coastLandmarks(se);return}se==="mokpo"||se==="yeosu"?C2(z,v,P,d):w2(z,v,P,d),qe?y2(z):se==="incheon"&&x2(z),_2(v,P,qe,se),b2(v,P,se),regionalRim(se),coastLandmarks(se)}),shoreLife(v,P,se,()=>r),weatherLamps(v),p2(v),e.shadowMap.needsUpdate=!0,_();
+function X(z){quickZoomSaved=null;cancelAnimationFrame(quickZoomFrame);window.__lighthousePositions=[];park?.dispose();park=null;v&&(v.traverse(qe=>{qe.userData.disposePerformance?.();if(qe.userData.showResource){qe.geometry.dispose();qe.material.map?.dispose();qe.material.dispose()}qe.isInstancedMesh&&qe.dispose()}),ts.forEach(qe=>{qe.geometry.dispose(),qe.material.map?.dispose(),qe.material.dispose()}),t.remove(v)),ts=[],Fl=[],P=[],Dl=z.seed,h=0,u.hidden=!0;let se=z.id,ve={busan:[-28,0,21,-72,119,151],haeundae:[-14,0,18,61,123,159],sokcho:[-25,0,18,-55,118,153],yeosu:[-10,0,16,58,119,151],mokpo:[-25,0,11,-81,133,139],jeju:[-16,0,12,48,118,157],masian:[0,0,23,27,158,144],sihwa:[1,0,12,24,138,171],daebudo:[0,0,23,27,158,144],jebudo:[0,0,23,27,158,144],anmyeondo:[0,0,23,27,158,144],ganghwa:[0,0,23,27,158,144],incheon:[-6,0,13,64,119,148]}[se];c.fromArray(ve),l.fromArray(ve,3),v=new ft,v.name=se,t.add(v),It(v,()=>{let qe=["busan","sokcho","haeundae"].includes(se);A.beach.value=qe?(se==="busan"?1:se==="haeundae"?2:3):se==="incheon"?0:-1;if(se==="sihwa"){sihwaScene(v,P);coastLandmarks(se);return}se==="mokpo"||se==="yeosu"?C2(z,v,P,d):w2(z,v,P,d),qe?y2(z):se==="incheon"&&x2(z),_2(v,P,qe,se),b2(v,P,se),regionalRim(se),coastLandmarks(se)}),(se==="jeju"&&jejuAirport(v,P)),shoreLife(v,P,se,()=>r),weatherLamps(v),p2(v),e.shadowMap.needsUpdate=!0,_();
  if(se==="incheon"&&window.WolmiPark)park=window.WolmiPark.mount(i,a,v.getObjectByName("wolmi-wheel"),{
    start:()=>{x=null;E.set("gondola",se);Me()},stop:()=>{E.set();Me()},busy:()=>E.active,
    point:(x,y,z)=>new _t(x,y,z).project(a)
@@ -6549,6 +6549,62 @@ function shoreLife(root,frames,id,weather){
  Dl=seed
 }
 
+function jejuAirport(root,updates){
+ const field=new ft;field.name='jeju-airport';root.add(field);field.position.set(0,13,-76);
+ It(field,()=>{
+  W(0x687069,0,-.34,0,190,.65,33);W(0x3b4547,0,.03,0,182,.18,19);
+  for(let x=-78;x<=78;x+=12)W(0xf2f0dc,x,.14,0,6,.045,.28);
+  for(let side of [-1,1]){W(0xe5e8d9,0,.15,side*8.1,177,.05,.20);for(let x=-84;x<=84;x+=8)ae(We,0xf8deb0,x,.26,side*9,.12,.1,.12)}
+  for(let end of [-1,1])for(let k=-3;k<=3;k++)W(0xf1f1e3,end*77,.16,k*1.6,5,.05,.65);
+  // Taxiway, holding markings and apron give the runway a clear airport layout.
+  W(0x636d6b,-25,.04,-18,102,.20,17);W(0x485558,-25,.17,-14,88,.07,6);
+  for(let x=-60;x<16;x+=7)W(0xe5c653,x,.24,-14,4,.05,.18);
+  for(let side of [-1,1])for(let j=0;j<5;j++)W(0xf3e9c7,side*70,.18,-5+j*2.5,7,.045,.5);
+  W(0xa9b7b0,-27,.28,-28,48,.45,20);
+  W(0x728b8d,-27,1.95,-31,38,3.4,9);W(0xd5e3dd,-27,3.85,-31,39,.40,9.6);
+  W(0x406b7d,-27,2.05,-26.42,36,2.4,.11);
+  for(let k=-10;k<=10;k++)W(0xc9ddd8,-27+k*1.65,2.05,-26.34,.10,2.5,.1);
+  for(let x of [-41,-27,-13]){W(0xe6f1ed,x,.75,-25.5,3.3,1.1,2);for(let z=-25;z<=-20;z+=1.7)W(0xf0df9d,x,.52,z,2,.05,.12)}
+  W(0xe9e3d2,32,4,-31,2.8,8,2.8);W(0x365b68,32,8.7,-31,4.8,1.6,4.4);W(0xd4e6e4,32,9.65,-31,5.2,.35,4.8);
+  for(let x of [30.4,32,33.6])W(0xb5e0e2,x,8.72,-28.77,.10,1.35,.08);
+  rod(0xcbd8d0,32,9.8,-31,32,11,-31,.08);ae(We,0xf47f55,32,11,-31,.14,.14,.14)
+
+ });
+ const jet=new ft;jet.name='jeju-airport-aircraft';field.add(jet);
+ // Tapered planform wings and tail surfaces avoid a box-shaped silhouette.
+ function surface(name,outline,color){
+  const vertices=[];for(const [x,z] of outline)vertices.push(x,0,z);
+  const geo=new Pt();geo.setAttribute('position',new Dt(new Float32Array(vertices),3));geo.setIndex([0,1,2,0,2,3]);geo.computeVertexNormals();
+  const mat=new Js({color,side:2,roughness:.7});const mesh=new Et(geo,mat);mesh.name=name;mesh.userData.showResource=true;jet.add(mesh);return mesh
+ }
+ for(let side of [-1,1]){
+  const wing=surface('wing-'+side,[[-1,side*.65],[1.6,side*.72],[-1.4,side*6.3],[-3,side*6.15]],0xe6eeed);wing.position.y=-.08;
+  const tail=surface('tailplane-'+side,[[-5.8,side*.28],[-4.7,side*.34],[-5.35,side*2.55],[-6.35,side*2.48]],0xe7efee);tail.position.y=.45
+ }
+ It(jet,()=>{
+  // Long cylindrical cabin, rounded nose and tapered tail, with cockpit and rows of windows.
+  ae(We,0xf5f7f4,0,.05,0,6.1,.82,.87);ae(We,0xf7f9f6,5.45,.04,0,1.45,.71,.75);
+  ae(We,0xe4eceb,-5.5,.08,0,1.35,.54,.59);
+  for(let side of [-1,1]){
+   W(0x315d71,5.62,.35,side*.48,.90,.24,.07,0,side*.20);
+   for(let j=-5;j<=7;j++)ae(We,0x365e72,j*.67,.28,side*.81,.105,.14,.025);
+   for(let x of [-3.9,3.3]){W(0x8eaaa9,x,.05,side*.86,.045,.70,.025);W(0x8eaaa9,x+.38,.05,side*.86,.045,.70,.025)}
+   ae(We,0xdce7e6,-.6,-.57,side*2.8,1.18,.49,.46);ae(We,0x365c6d,.43,-.57,side*2.8,.13,.32,.33);
+   it(0x98a7a4,-4.8,-.34,side*.35,-4.8,-1.03,side*.57,.055);ae(We,0x29373b,-4.8,-1.03,side*.57,.27,.27,.12)
+  }
+  it(0x98a7a4,4,-.4,0,4,-1.03,0,.055);ae(We,0x29373b,4,-1.03,0,.23,.23,.16);
+  W(0x287f91,-5.35,1.26,0,1.8,2.35,.16,0,0,-.28);W(0xf0a06a,-5.32,1.47,.095,.25,1.33,.04,0,0,-.28);
+  ae(We,0xe9544b,-1.5,.79,0,.10,.10,.10)
+ });
+ updates.push((t,y,hour)=>{
+  const cycle=((t%150)+150)%150;jet.visible=cycle<68;if(!jet.visible)return;
+  const landing=cycle>=34,p=(landing?cycle-34:cycle)/34;
+  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+  const altitude=landing?24*(1-smooth((p-.05)/.63)):24*smooth((p-.34)/.60);
+  jet.position.set(landing?110-220*p:-110+220*p,1.35+altitude,0);jet.rotation.y=landing?Math.PI:0;
+  jet.rotation.z=(landing?-1:1)*.07*Math.sin(Math.PI*Math.min(1,p*1.2));
+ });
+}
 function coastLandmarks(region){
  const ivory=0xfff1cd,blue=0x29516a,glass=0x49aec3,red=0xe4533a,gold=0xffb843,wood=0x995337,leaf=0x498761,rock=0x847871;
  function site(x,z){let dy=0;

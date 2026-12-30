@@ -6567,7 +6567,7 @@ function jejuAirport(root,updates){
   for(let x of [-41,-27,-13]){W(0xe6f1ed,x,.75,-25.5,3.3,1.1,2);for(let z=-25;z<=-20;z+=1.7)W(0xf0df9d,x,.52,z,2,.05,.12)}
   W(0xe9e3d2,32,4,-31,2.8,8,2.8);W(0x365b68,32,8.7,-31,4.8,1.6,4.4);W(0xd4e6e4,32,9.65,-31,5.2,.35,4.8);
   for(let x of [30.4,32,33.6])W(0xb5e0e2,x,8.72,-28.77,.10,1.35,.08);
-  rod(0xcbd8d0,32,9.8,-31,32,11,-31,.08);ae(We,0xf47f55,32,11,-31,.14,.14,.14)
+  it(0xcbd8d0,32,9.8,-31,32,11,-31,.08);ae(We,0xf47f55,32,11,-31,.14,.14,.14)
 
  });
  const jet=new ft;jet.name='jeju-airport-aircraft';field.add(jet);

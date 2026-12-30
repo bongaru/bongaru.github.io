@@ -161,7 +161,7 @@ function stop(){
  scope.cleanup?.();scope.cleanup=null;
  veil.hidden=true;result?.remove();result=null;bend=0;aimX=.5;menu.classList.remove('helmMenu','journal');bar.className='bar';pullSide=0;root.querySelector('.tidal')?.remove();delete bar.dataset.step;mode='';loop=()=>{};clearInterval(poll);clearTimeout(timer);audio?.close();audio=null;
  if(boat)boat.visible=false;
- root.querySelector('.pyroTools')?.remove();root.querySelector('.rodPicker')?.remove();root.querySelector('.wishMessage')?.remove();layer.onpointermove=layer.onlostpointercapture=layer.onpointerdown=layer.onpointerup=layer.onpointercancel=null;layer.style.pointerEvents='none';
+ root.querySelector('.pyroTools')?.remove();root.querySelector('.rodPicker')?.remove();root.querySelector('.castGestureHint')?.remove();root.querySelector('.wishMessage')?.remove();layer.onpointermove=layer.onlostpointercapture=layer.onpointerdown=layer.onpointerup=layer.onpointercancel=null;layer.style.pointerEvents='none';
  D.body.classList.remove('seaPlaying','seaMenu','seaFishing');shot=false;menu.hidden=close.hidden=bar.hidden=toast.hidden=true;
  launch.hidden=false;bar.replaceChildren();if(D.fullscreenElement===root.parentElement&&root.dataset.full){delete root.dataset.full;D.exitFullscreen().catch(()=>{})}
 }
@@ -493,7 +493,8 @@ function album(){
 }
 let crank,pullSide=0,rig,shaft,tip,castAt=0,bend=0,aimX=.5,result,wake,seat={},rodSets=[];
 const rodStyles=[['바다',0x142d3d,0x296475,0xde9955,0xffb853],['노을',0x8c2937,0xe86152,0x472738,0xffd582],['청록',0x075762,0x35bcae,0x255f57,0xc3f5dc],['골드',0x463820,0xb88c37,0x352f2b,0xffdd75],['라벤더',0x4d3979,0x9674c6,0x453c63,0xe8ceff]];
-let rodChoice=0;
+let rodChoice=0,baitChoice='새우';
+const regionalBait={incheon:'지렁이',masian:'지렁이',sihwa:'새우',daebudo:'지렁이',jebudo:'새우',anmyeondo:'지렁이',ganghwa:'지렁이',busan:'떡밥',haeundae:'떡밥',sokcho:'새우',mokpo:'새우',yeosu:'새우',jeju:'떡밥'};
 function buildDetails(group,hull,box,rod){
  rodSets=[];
  rodStyles.forEach(([name,dark,light,grip,trim],styleIndex)=>{
@@ -501,13 +502,13 @@ function buildDetails(group,hull,box,rod){
  rod(0x162a39,0,-.6,0,0,.47,0,.044);
  rod(grip,0,-.4,0,0,.21,0,.046);
  for(let y of [-.35,-.29,.16,.22,.44])rod(trim,0,y,0,0,y+.022,0,.05);
- rod(0x1e3847,0,.32,0,-.09,.32,.1,.019);
- rod(0x133047,-.09,.19,.1,-.09,.39,.1,.085);
- for(let y of [.22,.34])rod(0xf7b355,-.09,y,.1,-.09,y+.035,.1,.092);
- rod(0x94b9b9,-.15,.29,.1,-.24,.29,.1,.016);
+ rod(dark,0,.32,0,-.09,.32,.1,.019);
+ rod(light,-.09,.19,.1,-.09,.39,.1,.085);
+ for(let y of [.22,.34])rod(trim,-.09,y,.1,-.09,y+.035,.1,.092);
+ rod(trim,-.15,.29,.1,-.24,.29,.1,.016);
  });
  crank=group('reel-handle',()=>{
-  rod(0xe4ad52,0,0,0,0,-.12,0,.018);hull(0x18364a,0,-.13,0,.038,.056,.038)
+  rod(trim,0,0,0,0,-.12,0,.018);hull(dark,0,-.13,0,.038,.056,.038)
  });
  crank.position.set(-.24,.29,.1);crank.visible=true;rig.add(crank);
  shaft=[];
@@ -619,7 +620,7 @@ function showCatch(f,origin,age){
  c.restore()
 }
 function landed(f,first,record,origin){
- result=el('section',root,'landed');bar.hidden=toast.hidden=close.hidden=true;
+ result=el('section',root,'landed');bar.hidden=toast.hidden=close.hidden=true;const gesture=root.querySelector('.castGestureHint');if(gesture)gesture.hidden=true;
  const dialog=result,at=now();
  dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','낚시 결과');
  const data=el('div',dialog,'');
@@ -694,7 +695,12 @@ function fish(){
  loadArt();
  start('fish');D.body.classList.add('seaFishing');
  const picker=el('div',root,'rodPicker');picker.setAttribute('role','group');picker.setAttribute('aria-label','낚싯대 디자인 선택');
- rodStyles.forEach(([name],i)=>{const b=button(picker,name,()=>{rodChoice=i;picker.querySelectorAll('button').forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)))},'rodOption rodOption'+i);b.setAttribute('aria-pressed',String(i===rodChoice))});
+ const rodRow=el('div',picker,'rodRow');rodRow.setAttribute('role','group');rodRow.setAttribute('aria-label','낚싯대 색상');
+ rodStyles.forEach(([name],i)=>{const b=button(rodRow,name,()=>{rodChoice=i;rodRow.querySelectorAll('button').forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)))},'rodOption rodOption'+i);b.setAttribute('aria-pressed',String(i===rodChoice))});
+ const baitRow=el('div',picker,'baitRow');baitRow.setAttribute('role','group');baitRow.setAttribute('aria-label','미끼 선택');
+ el('span',baitRow,'baitLabel').textContent='미끼';
+ for(const bait of ['새우','지렁이','떡밥']){const b=button(baitRow,bait,()=>{baitChoice=bait;baitRow.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===b)))},'baitOption');b.setAttribute('aria-pressed',String(bait===baitChoice))}
+ const gestureHint=el('div',root,'castGestureHint');gestureHint.setAttribute('aria-hidden','true');gestureHint.innerHTML='<span class="castGestureArrow">↑</span><span>위로 밀어 던지기</span>';
  const pool=species[region].split(' ');
  const phase=()=>$('#phase')?.textContent.trim()||'';
  bar.classList.add('angler');bar.hidden=false;
@@ -711,8 +717,8 @@ function fish(){
  let cast,activePointer,castGesture,lastClick=0,noise;
  const clock=()=>performance.now()/1000;
  function ready(msg){
-  cast=null;activePointer=null;castGesture=null;bend=0;pullSide=0;aimX=.5;picker.hidden=false;bar.dataset.step='ready';
-  display(msg?'아, 놓쳤어요!':regions[region]+' 한정 · '+pool[0],msg?msg+' · 아래에서 위로 밀어 다시 던져요':'화면 아래에서 바다 쪽으로 밀어 던지세요 · 15초~2분',msg?'':pool.filter(n=>book.fish.some(f=>f.name===n&&f.place===regions[region])).length+' / 3종');
+  cast=null;activePointer=null;castGesture=null;bend=0;pullSide=0;aimX=.5;picker.hidden=false;gestureHint.hidden=false;bar.dataset.step='ready';
+  display(msg?'아, 놓쳤어요!':regions[region]+' 한정 · '+pool[0],msg?msg+' · 아래에서 위로 밀어 다시 던져요':'화면 아래에서 바다 쪽으로 밀어 던지세요',msg?'':pool.filter(n=>book.fish.some(f=>f.name===n&&f.place===regions[region])).length+' / 3종');
   bar.classList.toggle('fishingFailed',!!msg);toast.hidden=true
  }
  ready();
@@ -754,13 +760,15 @@ function fish(){
   const cm=Math.round(min+rand()**1.45*(max-min)),kg=+(cm**3*factor/1e6).toFixed(2);
   const power=clamp((cm-12)/74+(name==='황금참돔'?.49:['농어','삼치','돌돔','감성돔'].includes(name)?.14:0),0,1);
   const legendaryCatch=name===legendary[region];
-  const wait=15+rand()*105;
+  const favorite=regionalBait[region]||'새우';
+  const order=['새우','지렁이','떡밥'],offset=(order.indexOf(baitChoice)-order.indexOf(favorite)+3)%3;
+  const wait=15+105*Math.pow(rand(),offset===0?1.45:offset===1?1:.72);
   const nibbles=Array.from({length:2+Math.floor(rand()*3)},(_,i)=>wait*(.12+(i+rand()*.7)*.16));
   nibbles.push(wait-3-rand()*2);
   const start=clock(),length=12+11*(1-y)+power*8+(legendaryCatch?9:0);
   cast={x,y,start,bite:start+wait,nibbles,window:legendaryCatch?.85:2.55-power*.91,name,cm,kg,power,legendaryCatch,
    length,left:length,current:preferred?1:-1,tension:43,held:false,phase:rand()*pi*2};
-  aimX=x;castAt=now();toast.hidden=true;picker.hidden=true;bar.classList.remove('fishingFailed');bar.dataset.step='wait';warmDrop();foley('cast');haptic(13);
+  aimX=x;castAt=now();toast.hidden=true;picker.hidden=true;gestureHint.hidden=true;bar.classList.remove('fishingFailed');bar.dataset.step='wait';warmDrop();foley('cast');haptic(13);
   const thrown=cast;clearTimeout(castTimer);
   castTimer=setTimeout(()=>{if(cast===thrown&&!D.hidden){foley('drop');haptic(18)}},560);
   display('입질 기다리는 중','찌가 깊이 잠길 때 한 번 누르세요','0:00')

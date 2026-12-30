@@ -202,6 +202,7 @@
   /* 제휴 페이지: 1~5번째 메뉴 클릭 중 랜덤한 한 번, 하루(KST) 1회만, 기존 카드 데이터의
      사용자 수익링크 중 랜덤으로 새 탭을 연다. 원래 화면은 그대로 둔다.
      본인 제외·테스트 접근은 이 파일 맨 위에서 이미 return 되므로 제외된다. */
+  if (navigator.userAgent.includes('MulgyeolAndroid/')) return;
   try {
     const AFF_KEY = "mgAffiliateOnceDay";
     let affToday = "";

@@ -215,19 +215,26 @@
     if (localStorage.getItem(AFF_KEY) !== affToday) {
       const affIsMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") ||
         (window.matchMedia && matchMedia("(pointer: coarse)").matches && window.innerWidth <= 768);
-      const affLinks = [
-        "https://link.coupang.com/a/jTJSLj93td"
-      ];
+      /* 업체별 동등 비율: 업체를 먼저 균등하게 고르고 그 안에서 링크를 뽑는다.
+         모바일 네이버·트립·놀·쿠팡·토스 각 20%, PC는 토스 제외 각 25%. */
+      const affGroups = {
+        naver: [], trip: [], nol: [],
+        coupang: ["https://link.coupang.com/a/jTJSLj93td"],
+        toss: []
+      };
       /* 토스는 모바일에서만 후보에 넣는다 (PC에는 토스 없음) */
-      if (affIsMobile) affLinks.push("https://toss.shopping/_m/1ylEg6Yi");
+      if (affIsMobile) affGroups.toss.push("https://toss.shopping/_m/1ylEg6Yi");
+      const affGroupOf = (v) =>
+        /hotels\.naver\.com/.test(v) ? "naver" :
+        /kr\.trip\.com/.test(v) ? "trip" :
+        /nolmate\.com/.test(v) ? "nol" :
+        /coupang\.com/.test(v) ? "coupang" :
+        /toss\.(im|me|shopping)/.test(v) ? "toss" : null;
       const affCollect = (v) => {
         if (!v) return;
         if (typeof v === "string") {
-          if (/^https:\/\//.test(v) &&
-              /(hotels\.naver\.com|kr\.trip\.com|nolmate\.com|coupang\.com|toss\.im|toss\.me|toss\.shopping)/.test(v) &&
-              (affIsMobile || !/toss\.(im|me|shopping)/.test(v))) {
-            affLinks.push(v);
-          }
+          const g = /^https:\/\//.test(v) ? affGroupOf(v) : null;
+          if (g && (affIsMobile || g !== "toss")) affGroups[g].push(v);
         } else if (Array.isArray(v)) {
           v.forEach(affCollect);
         } else if (typeof v === "object") {
@@ -249,10 +256,12 @@
         if (!menu) return;
         if (menu.closest("#nolCard, .tcCard, #facCard, .mgPinGo")) return;
         if (menu.id === "nolClose" || menu.id === "nolShuffle") return;
-        if (!affLinks.length) return;
+        const affReady = Object.values(affGroups).filter((g) => g.length);
+        if (!affReady.length) return;
         affDone = true;
         try { localStorage.setItem(AFF_KEY, affToday); } catch (_) {}
-        const url = affLinks[Math.floor(Math.random() * affLinks.length)];
+        const affGroup = affReady[Math.floor(Math.random() * affReady.length)];
+        const url = affGroup[Math.floor(Math.random() * affGroup.length)];
         window.open(url, "_blank", "noopener");
       }, true);
     }

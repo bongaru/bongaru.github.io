@@ -412,3 +412,8 @@ body.mgAndroid .mgMailCount[hidden]{display:none}
 
 #seaZone .bottleAvailability .bottlePlay{margin-top:0;background:#078fa2;color:#fff}
 #seaZone .bottleAvailability .bottlePlay:hover{background:#087a8c}
+
+/* Android popovers stay above the tide card and bottom navigation. */
+body.mgAndroid #map #camera .mapOptions{position:absolute;top:auto;right:0;bottom:0;transform:none;max-height:min(42dvh,264px)}
+body.mgAndroid:has(#shoutDlg:not([hidden])) .mgAppBottom{visibility:hidden;pointer-events:none}
+body.mgAndroid #shoutDlg .shoutCard{margin-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 72px);max-height:calc(100dvh - 100px);overflow:auto}

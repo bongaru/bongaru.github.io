@@ -1774,13 +1774,23 @@ function rest(){
 }
 function paintRestWeather(t){
  if(mode!=='rest'||!restWeather)return;
- if(restWeather.rain){
-  c.save();c.strokeStyle='rgba(219,242,255,.58)';c.lineWidth=1.2;c.beginPath();
-  for(let i=0;i<145;i++){
-   const x=((i*137.5+(t*23)%w)%w),y=((i*83.7+t*(330+(i%5)*28))%(h+65))-40;
-   c.moveTo(x,y);c.lineTo(x-5,y+16+(i%4)*3)
+ if(restWeather.rain&&w>0&&h>0){
+  c.save();c.lineCap='round';
+  // Two quiet depths keep the rain visible without filling the view with long streaks.
+  const count=Math.max(32,Math.min(90,Math.round(w*h/5200)));
+  for(let layer=0;layer<2;layer++){
+   c.strokeStyle=layer?'rgba(219,241,250,.29)':'rgba(210,232,242,.16)';c.lineWidth=layer?.8:.55;c.beginPath();
+   const n=layer?Math.round(count*.35):count;
+   for(let i=0;i<n;i++){
+    const seed=i+layer*131, speed=(layer?235:160)+(seed%7)*8;
+    const x=((seed*137.51+t*(layer?9:5))%(w+24))-12;
+    const y=((seed*83.73+t*speed)%(h+24))-12;
+    const length=(layer?7:5)+(seed%4);
+    c.moveTo(x,y);c.lineTo(x-1.2,y+length);
+   }
+   c.stroke()
   }
-  c.stroke();c.restore()
+  c.restore()
  }
  if(restWeather.lightning){
   const age=t-restWeather.flash;

@@ -4161,7 +4161,7 @@ s.visible=!1,s.renderOrder=-1,i.add(s);let a="",o;function c(f){t.aspect=f,t.fov
    if(density>.08){dawnMist.far=136+320/density;i.fog=dawnMist}
    else if(i.fog===dawnMist)i.fog=null
   }
-  if(!l.visible&&!u.visible)return;let g=l.visible,m=Math.min(g?2050:1680,Math.floor((g?1280:1040)+Math.sqrt(Math.max(0,e.precip||0))*306)),p=e.dir*Math.PI/180,S=Math.min(8,e.wind*.19),_=-Math.sin(p)*S,y=Math.cos(p)*S,T=(E,R)=>E-R*Math.floor(E/R),A=g?o:c;for(let E=0;E<m;E++){let R=E*4,b=a[R+3]+.64,v=T(a[R]*182+_*h*b,182)-91+(g?0:Math.sin(h*b+123*E)*1.17),P=T(a[R+1]*150+y*h*b,150)-64,U=T(a[R+2]*56-(g?31:3.1)*h*b,56)+(P<0?0:x);if(g){let O=E*6;r[O]=v,r[O+1]=U,r[O+2]=P,r[O+3]=v-_*.032,r[O+4]=U+1.06*b,r[O+5]=P-y*.032}else s[E*3]=v,s[E*3+1]=U,s[E*3+2]=P}A.attributes.position.needsUpdate=!0,A.setDrawRange(0,m*(g?2:1))}return{set:f,animate:d}}var d2=new Rl().parse(gh),st=Math.PI,Yt=2*st,_t=L,Dl=213;function J(){return Dl=Math.imul(1664525,Dl)+1013904223>>>0,Dl/4294967296}var xt=i=>i[Math.floor(J()*i.length)],ie=16775657,ht=3426650,ql=2503744,mi=12023110,yt=15545639,Ct=16758831,Bi=1668547,jt=3629176,Ol=new Jn,xi=new Ys(1,1),sn=new Bs(1),Gt=new ci(1,1,1,12),We=new nr(1,12,8),Jf=new Js({roughness:.89}),h2={};function Pn(i,e){return h2[i]??=e()}var Oi,da,ts,Fl,Kf={value:0};Jf.onBeforeCompile=i=>{i.uniforms.night=Kf,i.fragmentShader=`uniform float night;
+  if(!l.visible&&!u.visible)return;let g=l.visible,m=Math.min(g?2050:1680,Math.floor((g?1280:1040)+Math.sqrt(Math.max(0,e.precip||0))*306)),p=e.dir*Math.PI/180,S=Math.min(8,e.wind*.19),_=-Math.sin(p)*S,y=Math.cos(p)*S,T=(E,R)=>E-R*Math.floor(E/R),A=g?o:c;if(g&&window.__mgRainLow)m=Math.min(m,700);for(let E=0;E<m;E++){let R=E*4,b=a[R+3]+.64,v=T(a[R]*182+_*h*b,182)-91+(g?0:Math.sin(h*b+123*E)*1.17),P=T(a[R+1]*150+y*h*b,150)-64,U=T(a[R+2]*56-(g?31:3.1)*h*b,56)+(P<0?0:x);if(g){let O=E*6;r[O]=v,r[O+1]=U,r[O+2]=P,r[O+3]=v-_*.032,r[O+4]=U+1.06*b,r[O+5]=P-y*.032}else s[E*3]=v,s[E*3+1]=U,s[E*3+2]=P}A.attributes.position.needsUpdate=!0,A.setDrawRange(0,m*(g?2:1))}return{set:f,animate:d}}var d2=new Rl().parse(gh),st=Math.PI,Yt=2*st,_t=L,Dl=213;function J(){return Dl=Math.imul(1664525,Dl)+1013904223>>>0,Dl/4294967296}var xt=i=>i[Math.floor(J()*i.length)],ie=16775657,ht=3426650,ql=2503744,mi=12023110,yt=15545639,Ct=16758831,Bi=1668547,jt=3629176,Ol=new Jn,xi=new Ys(1,1),sn=new Bs(1),Gt=new ci(1,1,1,12),We=new nr(1,12,8),Jf=new Js({roughness:.89}),h2={};function Pn(i,e){return h2[i]??=e()}var Oi,da,ts,Fl,Kf={value:0};Jf.onBeforeCompile=i=>{i.uniforms.night=Kf,i.fragmentShader=`uniform float night;
 `+i.fragmentShader.replace("#include <emissivemap_fragment>",`
   #include <emissivemap_fragment>
   vec3 c=diffuseColor.rgb;
@@ -6191,10 +6191,11 @@ function rainBudget(now,wet){
   lastRainShadow=now;
  }
  const nativeRatio=Math.min(1.65,devicePixelRatio);
- const ratio=wet?Math.min(nativeRatio,Math.max(.75,Math.sqrt(1440000/(i.clientWidth*Math.max(1,i.clientHeight))))):nativeRatio;
+ const ratio=wet?Math.min(nativeRatio,window.__mgRainLow?1.1:1.65,Math.max(.75,Math.sqrt(1440000/(i.clientWidth*Math.max(1,i.clientHeight))))):nativeRatio;
  if(Math.abs(e.getPixelRatio()-ratio)>.04&&i.clientWidth===e.__mgW&&i.clientHeight===e.__mgH)e.setDrawingBufferSize(i.clientWidth,i.clientHeight,ratio);
 }
 function K(z){requestAnimationFrame(K);let se=Math.min(.12,(z-Ae)/1e3);if(se<.016||!v||document.hidden||!i.clientWidth||park?.playing)return;Ae=z;let ye=h+=se;
+ window.__mgRainLow=!!r.rain&&v.name==="jeju";
  rainBudget(z,!!r.rain);
  const wx=surfaceWeather.value;
  wx.x=un.clamp(wx.x+se*(r.rain ? .53 : -.22),0,1);
@@ -6862,9 +6863,12 @@ function rainShelter(parent,frames,people){
   mesh.instanceMatrix.setUsage(pi);
   return {mesh,base:mesh.instanceMatrix.array.slice(),stride:mesh.count/people.length}
  });
- frames.push(()=>{
+ let lastUmbrellaUpdate=-1;
+ frames.push(time=>{
   batch.visible=!!window.__wxRain;
-  if(!batch.visible)return;
+  if(!batch.visible){lastUmbrellaUpdate=-1;return}
+  if(window.__mgRainLow&&lastUmbrellaUpdate>=0&&time-lastUmbrellaUpdate<.08)return;
+  lastUmbrellaUpdate=time;
   for(const {mesh,base,stride} of meshes){
    for(let j=0;j<people.length;j++){
     const p=people[j];

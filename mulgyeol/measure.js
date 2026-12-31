@@ -185,6 +185,7 @@
     if (pin) { send("pin_open", [pin.getAttribute("aria-label") || pin.textContent.trim().slice(0, 30)]); return; }
     const go = t.closest(".mgPinGo a");
     if (go) { send("pin_directions_click", [go.textContent.trim()]); return; }
+    if (t.closest(".bottlePlay")) { send("bottle_app_open", ["mulgyeol_web"]); return; }
     if (t.closest("#mgShare")) { send("share_open", []); return; }
   }, true);
 

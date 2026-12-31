@@ -1680,6 +1680,8 @@ function positionSeaBottle(rendered,Vector,t){
 }
 function letters(){
  feature('유리병 편지',9,'파도에 실어 보내는 안부');
+ menu.querySelector('.line .back')?.remove();
+ menu.querySelector('.cover small')?.remove();
  const cover=menu.querySelector('.cover');if(cover){const icon=cover.querySelector('svg');if(icon)icon.outerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(28 24 24)" stroke="#55718a" stroke-width="2.5" stroke-linejoin="round"><path d="M19 8h10v6l4 4v18c0 3-2 5-5 5h-8c-3 0-5-2-5-5V18l4-4z" fill="#effaf8"/><path d="M19 7h10v5H19z" fill="#e4c59a"/><path d="M19 22h10v12H19z" fill="#fffaf0"/><path d="M19 27h10" stroke="#70bca5"/></g><path d="M7 41q5-3 10 0t10 0t11 0" fill="none" stroke="#8cb7d1" stroke-width="2.5" stroke-linecap="round"/></svg>';}
  const intro=el('div',menu,'bottleIntro');
  intro.innerHTML='<strong>이 바다에 마음을 띄워보세요</strong><p>편지를 보내고, 답장을 받으며 이야기를 나눌 수 있어요.</p>';
@@ -1688,10 +1690,10 @@ function letters(){
   button(menu,'유리병 보관함 열기',()=>location.assign('/mulgyeol/mailbox'),'bottleOpen');
  }else{
   const availability=el('div',menu,'bottleAvailability');
-  const hint=el('p',availability,'bottleStatus');hint.textContent='유리병 편지는 안드로이드 앱에서 이용할 수 있어요.';
-   const store='https://play.google.com/store/apps/details?id=com.mulgyeolmap.android';
+   const referrer=new URLSearchParams({utm_source:'mulgyeol_web',utm_medium:'bottle_popup',utm_campaign:'bottle_letter'});
+   const store='https://play.google.com/store/apps/details?id=com.mulgyeolmap.android&referrer='+encodeURIComponent(referrer.toString());
    const open=button(availability,'',()=>location.assign(/Android/i.test(navigator.userAgent)?'intent://mailbox#Intent;scheme=mulgyeol;package=com.mulgyeolmap.android;S.browser_fallback_url='+encodeURIComponent(store)+';end':store),'bottlePlay');
-   open.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.2 2.6c-.5.3-.8.9-.8 1.6v15.6c0 .7.3 1.3.8 1.6L13.6 12z"/><path fill="#00f076" d="M4.2 2.6 13.6 12l3.6-3.4L6.4 1.9c-.8-.5-1.6-.2-2.2.7z"/><path fill="#ffce00" d="M17.2 8.6 13.6 12l3.6 3.4 3.1-1.8c1-.6 1-2.2 0-2.8z"/><path fill="#ff3a44" d="M4.2 21.4c.6.9 1.4 1.2 2.2.7l10.8-6.7L13.6 12z"/></svg><b>앱에서 하기</b>';
+   open.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.2 2.6c-.5.3-.8.9-.8 1.6v15.6c0 .7.3 1.3.8 1.6L13.6 12z"/><path fill="#00f076" d="M4.2 2.6 13.6 12l3.6-3.4L6.4 1.9c-.8-.5-1.6-.2-2.2.7z"/><path fill="#ffce00" d="M17.2 8.6 13.6 12l3.6 3.4 3.1-1.8c1-.6 1-2.2 0-2.8z"/><path fill="#ff3a44" d="M4.2 21.4c.6.9 1.4 1.2 2.2.7l10.8-6.7L13.6 12z"/></svg><b>안드로이드 앱에서 이용하기</b>';
  }
  for(const msg of book.letters){
   const card=el('section',menu,'');text('이 기기에 저장한 링크 편지',card);text(msg.body,card);

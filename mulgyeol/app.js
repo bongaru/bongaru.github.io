@@ -3870,7 +3870,13 @@ wPos=(modelMatrix*vec4(position,1.)).xyz;`),h.fragmentShader=`
     float fine=noise(u*vec2(1.8,10.)+vec2(.21*t,-.48*t)+waves);
     float swell=noise(.063*p);
     float v=waves*.54+fine*.46;
-    float shore=1.-smoothstep(.0,36.,p.y+swell*10.+soft*3.);
+    // Fade Gwangalli surf at the headlands, before the bay curve repeats offshore.
+    float bay=1.;
+    if(beach==1.) {
+      float along=abs(p.x)+3.*(swell-.5);
+      bay=1.-smoothstep(62.,83.,along);
+    }
+    float shore=bay*(1.-smoothstep(.0,36.,p.y+swell*10.+soft*3.));
     vec3 sea=mix(vec3(.009,.268,.48),vec3(.014,.647,.58),clamp(shore*.94+swell*.36,0.,1.));
     sea*=.72+.27*soft+.28*v+.12*swell;
     if(lightCycle.w>1.5){
@@ -3906,9 +3912,9 @@ wPos=(modelMatrix*vec4(position,1.)).xyz;`),h.fragmentShader=`
       float d=p.y+1.35*(wPos.y-.03)-w;
       froth=1.-smoothstep(.05,1.38,abs(d-.34-.79*soft+.35*sin(t+p.x*.55)));
       froth+=.38*(1.-smoothstep(.03,.61,abs(d-2.61-soft*1.48+sin(t+p.x*.39))));
-      sea=mix(vec3(.14,.77,.69),sea,smoothstep(0.,8.,d));
+      sea=mix(sea,vec3(.14,.77,.69),bay*(1.-smoothstep(0.,8.,d)));
     }
-    sea+=vec3(.63,.87,.94)*(smoothstep(.768,.96,v)*.78+froth*(.27+.39*fine));
+    sea+=vec3(.63,.87,.94)*(smoothstep(.768,.96,v)*.78+bay*froth*(.27+.39*fine));
     float day=lightCycle.x,glow=lightCycle.y,morning=lightCycle.z;
     float view=lightCycle.w;
     vec3 twilight=mix(vec3(.34,.092,.146),vec3(.26,.16,.29),morning);
@@ -7723,7 +7729,7 @@ const SAMPLE=["물 빠진다!","조개 캐러 왔어요","노을 예쁘다","해
 function bad(t){const n=t.normalize("NFKC").toLowerCase();const s=n.replace(/[\s\p{P}\p{S}]/gu,"");const NEG=["구려", "쓰레기", "최악", "별로", "엉망", "허접", "후져", "노잼", "재미없", "쓸모없", "형편없", "사기", "망", "짜증", "비난", "욕", "싫", "별로야", "안좋", "못하", "엉터리", "조잡", "촌스"],SVC=["물결지도", "이사이트", "사이트", "이앱", "서비스", "여기", "이거", "이것"];return BAD.some(w=>s.includes(w))||CHO.some(w=>t.toLowerCase().replace(/[\s\p{P}\p{S}]/gu,"").includes(w))||(SVC.some(w=>s.includes(w))&&NEG.some(w=>s.includes(w)))||/(https?:|hxxps?:|www\.|[a-z0-9-]+\.(com|kr|net|io|co|shop|site|xyz|me|tv|gg|ly|app|dev|org|info|biz|online|store)\b)/.test(n)||/\d{3,}/.test(s)||/(.)\1{4,}/.test(s)||/[@#<>:\/\\`]/.test(t)}
 const cam=document.querySelector("#camera");if(!cam)return;
 const btn=document.createElement("button");btn.id="mgShoutEntry";btn.type="button";btn.setAttribute("aria-label","한마디 남기기");btn.title="한마디 남기기";
-btn.innerHTML='<span aria-hidden="true" style="font-size:23px;line-height:1">📣</span>';
+btn.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#294f7c" d="M30 17C16 17 7 25 7 36c0 6 3 11 8 14l-2 8c-.4 2 1 3 3 2l9-5c2 .5 4 .7 6 .7 14 0 23-8 23-19S44 17 30 17Z"/><path d="M21 32h20M21 41h15" fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/><path d="M46 9l1-5M54 13l4-4M57 20l4-2" fill="none" stroke="#58b6ad" stroke-width="5" stroke-linecap="round"/></svg>';
 btn.hidden=false;btn.className="icon glass shoutShortcut";cam.append(btn);
 if(location.hash==='#shout')setTimeout(()=>btn.click(),400);
 const bubble=document.createElement("div");bubble.id="shoutBubble";bubble.hidden=true;document.body.append(bubble);
@@ -7766,7 +7772,7 @@ setTimeout(()=>{
  startMessages();
 },DEMO?0:2500);
 const dlg=document.createElement("div");dlg.id="shoutDlg";dlg.hidden=true;
-dlg.innerHTML='<div class="shoutCard" role="dialog" aria-modal="true" aria-labelledby="shoutTitle"><div class="shoutHead"><h3 id="shoutTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l8 4V6l-8 4H4Zm4 4 2 5h3l-2-4M19 9c1.3 1.7 1.3 4.3 0 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>한마디 남기기</h3><button id="shoutClose" type="button" aria-label="닫기">×</button></div><p id="shoutDesc"></p><div class="shoutRow" id="shoutRow"><input id="shoutInput" maxlength="12" aria-label="한마디 내용" placeholder=""><span id="shoutCount">0/12</span></div><div id="shoutDone" hidden><div class="shoutDoneBubble" id="shoutDoneText"></div></div><p id="shoutErr" role="status"></p><p id="shoutDoneNote" hidden>오늘은 이미 등록했어요. 내일 다시 와주세요.</p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">한마디 보내기</button></div></div>';
+dlg.innerHTML='<div class="shoutCard" role="dialog" aria-modal="true" aria-labelledby="shoutTitle"><div class="shoutHead"><h3 id="shoutTitle"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#55718a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20v8c0 2 2 3 4 3h6l15 6V11l-15 6h-6c-2 0-4 1-4 3Z"/><path d="m17 31 3 8h5l-2-6"/></g><path d="m38 14 3-3m-2 10h4m-5 8 3 3" fill="none" stroke="#70bca5" stroke-width="3" stroke-linecap="round"/></svg>한마디 남기기</h3><button id="shoutClose" type="button" aria-label="닫기">×</button></div><p id="shoutDesc"></p><div class="shoutRow" id="shoutRow"><input id="shoutInput" maxlength="12" aria-label="한마디 내용" placeholder=""><span id="shoutCount">0/12</span></div><div id="shoutDone" hidden><div class="shoutDoneBubble" id="shoutDoneText"></div></div><p id="shoutErr" role="status"></p><p id="shoutDoneNote" hidden>오늘은 이미 등록했어요. 내일 다시 와주세요.</p><div class="shoutBtns"><button id="shoutCancel">취소</button><button id="shoutOk">한마디 보내기</button></div></div>';
 document.body.append(dlg);
 const input=dlg.querySelector("#shoutInput"),err=dlg.querySelector("#shoutErr"),cnt=dlg.querySelector("#shoutCount");
 const row=dlg.querySelector("#shoutRow"),doneBox=dlg.querySelector("#shoutDone"),doneText=dlg.querySelector("#shoutDoneText"),doneNote=dlg.querySelector("#shoutDoneNote"),desc=dlg.querySelector("#shoutDesc"),cancelBtn=dlg.querySelector("#shoutCancel"),okBtn=dlg.querySelector("#shoutOk");

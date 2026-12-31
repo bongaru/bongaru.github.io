@@ -958,3 +958,7 @@ html body :is(#facBtn:not(.mgFacPin),#masianBtn,#sokchoBtn)::before,html body :i
 #map #camera .launch{order:3}
 #map #camera .mapMore{order:4}
 #map #camera .mapZoom{order:5}
+
+/* Message and bottle icons: generous artwork within the existing touch targets. */
+#map #camera :is(#mgShoutEntry,#mgShout) svg{width:calc(var(--key) * .82);height:calc(var(--key) * .82);filter:none}
+#map #camera #mgShout{background:#fff}

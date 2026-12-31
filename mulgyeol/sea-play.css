@@ -369,3 +369,25 @@ body.seaFishing :is(#shoutBubble,#speech,.mgShoutBubble,.mgSpeechBubble){visibil
 #seaZone #driftingMail .driftBubble:after{content:"";position:absolute;top:100%;left:50%;border:4px solid transparent;border-top-color:#fffef4e8;transform:translateX(-50%)}
 @keyframes driftRock{0%,100%{transform:translateY(1px) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){#seaZone #driftingMail svg{animation:none}}
+
+#seaZone .landed[hidden]{display:none}
+#seaZone .landedActions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+#seaZone .landed .netButton{background:#147e78;color:#fff;white-space:nowrap}
+#seaZone .landed{width:min(420px,94%);gap:8px}
+#seaZone .rodPicker .baitOption{font-size:20px;line-height:1.15;min-width:42px;padding:3px 9px}
+#seaZone .fishnet{position:absolute;z-index:30;inset: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));margin:auto;width:min(440px,calc(100% - 24px));max-height:680px;box-sizing:border-box;display:flex;flex-direction:column;padding:22px;border:1px solid #ffffff55;border-radius:24px;background:linear-gradient(160deg,#e8faf6,#ccebe8);color:#123f48;box-shadow:0 18px 60px #001d30a8}
+#seaZone .fishnetHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#seaZone .fishnetHeading small{color:#43837f;font-weight:700}#seaZone .fishnetHeading h2{margin:2px 0;font-size:25px}
+#seaZone .fishnetBack{border:0;border-radius:14px;padding:10px 14px;background:#fff;color:#236d69;font-weight:700}
+#seaZone .fishnetSummary{margin:8px 0 14px;color:#4d7778;font-size:13px}
+#seaZone .fishnetSort{display:flex;gap:8px;margin-bottom:12px}#seaZone .fishnetSort button{border:0;border-radius:99px;padding:8px 16px;background:#fff9;color:#397772;font-weight:700}#seaZone .fishnetSort button[aria-pressed=true]{background:#167c73;color:white}
+#seaZone .fishnetList{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;display:flex;flex-direction:column;gap:8px}
+#seaZone .fishnetItem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#fff;box-shadow:0 3px 10px #327d7612}
+#seaZone .fishnetItem .specimen{width:56px;height:48px;flex:0 0 56px;object-fit:contain}#seaZone .fishnetInfo{flex:1;min-width:0}#seaZone .fishnetInfo strong,#seaZone .fishnetInfo small,#seaZone .fishnetSize strong,#seaZone .fishnetSize small{display:block}#seaZone .fishnetInfo small,#seaZone .fishnetSize small{margin-top:3px;color:#668887;font-size:11px}#seaZone .fishnetSize{text-align:right;white-space:nowrap;color:#15796f}#seaZone .fishnetEmpty{text-align:center;padding:40px 10px;color:#648984}
+@media(max-width:360px){#seaZone .landed{padding:10px;gap:4px}#seaZone .landed button{font-size:11px;padding-inline:7px}#seaZone .landed strong{font-size:15px}}
+
+/* 관람차 그림의 실제 윤곽을 버튼 중앙에 맞춥니다. */
+#seaZone .wheelDeck .wheelHub .miniature{transform:translateX(-3%)}
+
+#seaZone .fishingSound{position:absolute;z-index:12;top:14px;right:62px;width:40px;height:40px;padding:9px;display:grid;place-items:center;border:1px solid #ffffff99;border-radius:50%;background:#ffffffed;color:#14506b;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+#seaZone .fishingSound svg{display:block;width:22px;height:22px}

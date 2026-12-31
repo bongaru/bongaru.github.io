@@ -9,20 +9,33 @@ function mount(canvas,cam,wheel,map){
  const dialog=document.createElement('dialog');
  dialog.id='wm-park';
  document.body.append(dialog);
- let state='',down=null,controls,returnFocus;
+ let state='',down=null,controls,returnFocus,closing=false,finishCloseTimer=0,fadeTimer=0;
  const controller=new AbortController(),on=(node,type,fn)=>node.addEventListener(type,fn,{signal:controller.signal});
- function close(){
-  if(dialog.open)dialog.close();
-  if(!state)return;
-  controls?.dispose();
-  if(state==='ride')map.stop();
-  state='';controls=null;
-  document.body.classList.remove('wm-active');
-  dialog.replaceChildren();
-  returnFocus?.focus({preventScroll:true});
+ function close(immediate=false){
+  if(!state||closing)return;
+  const wasRide=state==='ride';
+  if(!wasRide||immediate){
+   if(dialog.open)dialog.close();
+   controls?.dispose();state='';controls=null;
+   document.body.classList.remove('wm-active');
+   if(wasRide)map.stop();
+   dialog.replaceChildren();returnFocus?.focus({preventScroll:true});return
+  }
+  // Cover the camera and layout switch, then reveal the correctly sized map.
+  closing=true;dialog.classList.add('wm-leaving');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  finishCloseTimer=setTimeout(()=>{
+   controls?.dispose();controls=null;state='';
+   document.body.classList.remove('wm-active');map.stop();
+   if(dialog.open)dialog.close();
+   dialog.replaceChildren();dialog.classList.remove('wm-leaving');
+   const cover=document.createElement('div');cover.className='wm-return-cover';document.body.append(cover);
+   requestAnimationFrame(()=>requestAnimationFrame(()=>cover.classList.add('wm-return-visible')));
+   fadeTimer=setTimeout(()=>{cover.remove();closing=false;returnFocus?.focus({preventScroll:true})},reduce?30:260);
+  },reduce?0:180)
  }
  function open(type){
-  if(state||window.__coastWatch)return;
+  if(state||closing||window.__coastWatch)return;
   returnFocus=document.activeElement;
   state=type;
   document.body.classList.add('wm-active');
@@ -30,7 +43,7 @@ function mount(canvas,cam,wheel,map){
   dialog.className='wm-'+type;
   dialog.setAttribute('aria-label',type==='ride'?'월미도 관람차 창가':'월미짱랜드 인형뽑기');
   controls=type==='ride'?ride(dialog,wheel):claw(dialog);
-  dialog.querySelector('.wm-exit').onclick=close;
+  dialog.querySelector('.wm-exit').onclick=()=>close();
   const info=dialog.querySelector('.wm-info');
   if(info)info.onclick=()=>{
    const item=document.querySelector('.mgPinItem[data-id="wolmi-jjangland"]');
@@ -88,7 +101,7 @@ function mount(canvas,cam,wheel,map){
   else if(y+radius+h<canvas.clientHeight-104)card.style.top=(y+radius+1.12*h+12)+'px';
  }
  instance={open,avoid,frame:t=>controls?.frame?.(t),get playing(){return state==='claw'},
-  dispose(){close();controller.abort();canvas.style.cursor='';canvas.title='';dialog.remove();instance=null}};
+  dispose(){clearTimeout(finishCloseTimer);clearTimeout(fadeTimer);document.querySelector('.wm-return-cover')?.remove();closing=false;close(true);controller.abort();canvas.style.cursor='';canvas.title='';dialog.remove();instance=null}};
  const entry=new URLSearchParams(location.search).get('park');
  if(['ride','claw'].includes(entry)&&!location.search.match(/drone|fireworks/)){
   const target=instance;setTimeout(()=>{if(instance===target)open(entry)},600)

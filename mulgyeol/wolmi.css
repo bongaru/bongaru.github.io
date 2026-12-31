@@ -71,3 +71,10 @@ body.wm-active #map main{height:100dvh!important;bottom:0!important}
 
 #wm-park .wm-title .wm-info{margin-left:auto;margin-right:6px;background:none;color:#73532a;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:0 5px}
 @media(max-height:515px) and (orientation:landscape){#wm-park .wm-title .wm-info{font-size:11px;margin-right:0}#wm-park .wm-title h2{font-size:17px}}
+
+/* Hide the projection and layout change behind a short, gentle transition. */
+#wm-park.wm-leaving::after{content:"";position:fixed;inset:0;background:#092b3a;opacity:0;pointer-events:all;animation:wmLeaveFade .18s ease-in forwards}
+@keyframes wmLeaveFade{to{opacity:1}}
+.wm-return-cover{position:fixed;inset:0;z-index:2147483647;background:#092b3a;opacity:1;pointer-events:none;transition:opacity .22s ease-out}
+.wm-return-cover.wm-return-visible{opacity:0}
+@media(prefers-reduced-motion:reduce){#wm-park.wm-leaving::after{animation:none;opacity:1}.wm-return-cover{transition:none}}

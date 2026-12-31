@@ -1308,7 +1308,8 @@ function feed(){
  layer.onpointerdown=e=>{let [x,y]=point(e);if(food.length<6){foley('gull');food.push({x,y,t:now(),type:chosen})}};
  loop=()=>{food=food.filter(f=>now()-f.t<3.6);for(let f of food){const u=(now()-f.t)/1.8;
  if(u<1)shrimp(f.x,f.y,u,f.type);else add('stamps','갈매기 친구');
- const approach=clamp(1-u,0,1);gull(f.x+approach*w*.54,f.y-180*approach**2,now())}}
+ const approach=clamp(1-u,0,1),leave=clamp(u-1,0,1),ease=leave*leave*(3-2*leave);
+ gull(f.x+approach*w*.54-ease*w*.62,f.y-180*approach**2-190*ease**2,now(),-1,1,-.18*ease)}}
 }
 function gull(x,y,t,dir=-1,size=1,bank=0,catchFish=false){
  const beat=t*13,effort=.5+.5*cos(t*2.17),power=Math.min(1,effort*1.45);

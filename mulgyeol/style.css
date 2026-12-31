@@ -966,3 +966,6 @@ html body :is(#facBtn:not(.mgFacPin),#masianBtn,#sokchoBtn)::before,html body :i
 /* 말풍선 꼬리와 장식까지 포함한 그림의 시각적 중심을 맞춤 */
 #map #camera #mgShoutEntry{display:grid;place-items:center;padding:0}
 #map #camera #mgShoutEntry svg{display:block;transform:translate(-1px,-2px)}
+
+/* Keep the recommendation above map labels while leaving dialogs and alerts on top. */
+#nolCard{z-index:59}

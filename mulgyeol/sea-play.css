@@ -417,3 +417,18 @@ body.mgAndroid .mgMailCount[hidden]{display:none}
 body.mgAndroid #map #camera .mapOptions{position:absolute;top:auto;right:0;bottom:0;transform:none;max-height:min(42dvh,264px)}
 body.mgAndroid:has(#shoutDlg:not([hidden])) .mgAppBottom{visibility:hidden;pointer-events:none}
 body.mgAndroid #shoutDlg .shoutCard{margin-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 72px);max-height:calc(100dvh - 100px);overflow:auto}
+
+/* A soft net texture frames the catch list without covering its contents. */
+#seaZone .fishnet{overflow:hidden;background:linear-gradient(160deg,#effbf8 0%,#d2eeec 52%,#bbdfe0 100%);border:1px solid #ffffffb8;box-shadow:0 20px 60px #001e32a0,inset 0 1px #fff}
+#seaZone .fishnet:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background:repeating-linear-gradient(45deg,transparent 0 22px,#4c9a96 23px,transparent 24px 46px),repeating-linear-gradient(-45deg,transparent 0 22px,#4c9a96 23px,transparent 24px 46px)}
+#seaZone .fishnet>*{position:relative}#seaZone .fishnetHeading{padding-bottom:4px}#seaZone .fishnetHeading small{letter-spacing:.08em;color:#408783}#seaZone .fishnetHeading h2{font-size:27px;color:#133f4b}
+#seaZone .fishnetList{padding:4px;gap:9px}#seaZone .fishnetItem{border:1px solid #ffffffc9;background:#fffffff2;border-radius:15px;box-shadow:0 3px 12px #276d7414}
+#seaZone .fishnetBack{flex-shrink:0;width:100%;min-height:48px;margin-top:14px;border-radius:14px;color:#fff;background:#126e74;font-size:15px;font-weight:750}
+#seaZone .landed.trophy{border-color:#ffe3a0;background:linear-gradient(135deg,#123e4deF,#316568ef);box-shadow:0 0 0 2px #ffd77859,0 0 35px #ffe08478,0 10px 30px #001d3090}
+#seaZone .landed.trophy small{color:#ffe693;font-weight:800;letter-spacing:.02em}
+#seaZone .trophyBanner{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px;border:1px solid #ffebb0;border-radius:999px;background:linear-gradient(135deg,#9a5918,#d79026);color:#fff9dd;font-size:17px;font-weight:850;box-shadow:0 4px 22px #ffcc5980;text-align:center}
+#seaZone .trophyGlow{position:absolute;inset:-25px;pointer-events:none;overflow:visible}
+#seaZone .trophyGlow i{position:absolute;color:#fff1ac;font-size:18px;font-style:normal;text-shadow:0 0 12px #ffe071;animation:trophySpark 1.3s ease-in-out infinite alternate}
+#seaZone .trophyGlow i:nth-child(1){left:4%;top:5%}#seaZone .trophyGlow i:nth-child(2){left:26%;top:-3%;animation-delay:.2s}#seaZone .trophyGlow i:nth-child(3){right:28%;top:0;animation-delay:.4s}#seaZone .trophyGlow i:nth-child(4){right:4%;top:12%;animation-delay:.6s}#seaZone .trophyGlow i:nth-child(5){right:12%;bottom:0;animation-delay:.3s}
+@keyframes trophySpark{from{opacity:.35;transform:scale(.72)}to{opacity:1;transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){#seaZone .trophyGlow i{animation:none}}

@@ -509,7 +509,7 @@ function album(){
  }
  ;['어종','보물','사진','순위'].forEach((title,i)=>button(tabs,title,()=>show(i)));show(0)
 }
-let crank,pullSide=0,rig,shaft,tip,castAt=0,bend=0,aimX=.5,result,wake,seat={},rodSets=[];
+let crank,pullSide=0,rig,shaft,tip,fishingCamera,castAt=0,bend=0,aimX=.5,result,wake,seat={},rodSets=[];
 const rodStyles=[['바다',0x142d3d,0x296475,0xde9955,0xffb853],['노을',0x8c2937,0xe86152,0x472738,0xffd582],['청록',0x075762,0x35bcae,0x255f57,0xc3f5dc],['골드',0x463820,0xb88c37,0x352f2b,0xffdd75],['라벤더',0x4d3979,0x9674c6,0x453c63,0xe8ceff]];
 let rodChoice=0,baitChoice='새우';
 const regionalBait={incheon:'지렁이',masian:'지렁이',sihwa:'새우',daebudo:'지렁이',jebudo:'새우',anmyeondo:'지렁이',ganghwa:'지렁이',busan:'떡밥',haeundae:'떡밥',sokcho:'새우',mokpo:'새우',yeosu:'새우',jeju:'떡밥'};
@@ -577,7 +577,7 @@ function equipment(camera,t){
  rodSets.forEach((set,i)=>set.rig.visible=mode==='fish'&&i===rodChoice);
  if(mode!=='fish')return;
  ({rig,shaft,crank}=rodSets[rodChoice]);
- mountOnCamera(rig);
+ fishingCamera=camera;mountOnCamera(rig);
  const a=clamp((t-castAt)/.65,0,1),s=clamp(camera.aspect,.42,1.6);
  rig.translateX(.54*s);rig.translateY(-.84+.05*sin(2*t));rig.translateZ(-1.34);
  rig.rotateZ(.08*s+(1-aimX)*.27*s);rig.rotateX(result?-.25+.06*sin(t*2):-.88+.43*sin(pi*a)+.16*bend);
@@ -642,7 +642,8 @@ function landed(f,first,record,origin){
  const dialog=result,at=now();
  dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','낚시 결과');
  const data=el('div',dialog,'');
- el('small',data,'').textContent=f.place+'  ·  '+(f.name==='초대형 참다랑어'?'✦ 전설의 초대형 어종':first?'도감 첫 등록':record?'개인 최고 기록':'낚시 성공');
+ if(f.trophy){dialog.classList.add('trophy');const celebration=el('div',dialog,'trophyGlow');celebration.setAttribute('aria-hidden','true');celebration.innerHTML='<i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i>';const banner=el('div',dialog,'trophyBanner');banner.textContent='✦ 대물이다! 축하해요! ✦';banner.setAttribute('role','status');}
+ el('small',data,'').textContent=f.trophy?f.place+'  ·  특별한 대물':f.place+'  ·  '+(f.name==='초대형 참다랑어'?'✦ 전설의 초대형 어종':first?'도감 첫 등록':record?'개인 최고 기록':'낚시 성공');
  el('strong',data,'').textContent=f.name;
  el('span',data,'').textContent=f.cm+' cm   ·   '+f.kg+' kg';
  const actions=el('div',dialog,'landedActions');
@@ -671,10 +672,10 @@ function openFishnet(catchDialog){
  catchDialog.hidden=true;
  const heading=el('div',panel,'fishnetHeading');
  const title=el('div',heading,'');el('small',title,'').textContent='나의 바다 기록';el('h2',title,'').textContent='내 어망';
- const back=button(heading,'돌아가기',()=>{panel.remove();catchDialog.hidden=false;catchDialog.querySelector('.netButton')?.focus()},'fishnetBack');
+ const back=button(panel,'닫기',()=>{panel.remove();catchDialog.hidden=false;catchDialog.querySelector('.netButton')?.focus()},'fishnetBack');
  const summary=el('p',panel,'fishnetSummary');summary.textContent='지금까지 잡은 물고기 '+book.fish.length+'마리';
  const controls=el('div',panel,'fishnetSort');controls.setAttribute('role','group');controls.setAttribute('aria-label','어망 정렬');
- const list=el('div',panel,'fishnetList');let sort='date';
+ const list=el('div',panel,'fishnetList');panel.append(back);let sort='date';
  function render(){
   controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort===sort)));
   list.replaceChildren();
@@ -721,7 +722,17 @@ function floatAt(x,y,t,hit,dip){
  c.beginPath();c.ellipse(x,y+2,7.3,3.2,0,0,2*pi);c.fillStyle='#f5f6dc';c.fill();
  line(x-5,y-7,x+5,y-7,'#ffdf93',1);dot(x-2.5,y-7,1.6,'#fff8d6');
  if(night){c.save();c.shadowColor='#9dff70';c.shadowBlur=16;dot(x,y-26,4,'#c7ff89');c.shadowBlur=6;dot(x,y-26,2,'#f3ffe0');c.restore()}
- else dot(x,y-26,2.2,'#ffeaa2');c.restore()
+ else dot(x,y-26,2.2,'#ffeaa2');c.restore();
+ // The float is on a canvas above the 3D scene. Clear its pixels where the
+ // projected rod passes so the real rod remains in front of the float and line.
+ if(fishingCamera&&rig&&shaft?.length){
+  const project=(part,y)=>{const p=tip.clone().set(0,y,0).applyMatrix4(part.matrixWorld).project(fishingCamera);return [w*(1+p.x)/2,h*(1-p.y)/2]};
+  let prev=project(rig,-.6);c.save();c.globalCompositeOperation='destination-out';c.strokeStyle='#000';c.lineCap='round';
+  for(let i=0;i<shaft.length;i++){
+   const next=project(shaft[i],.43);c.lineWidth=Math.max(3.5,Math.min(w,h)*(.022-i*.0021));c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(next[0],next[1]);c.stroke();prev=next
+  }
+  c.restore()
+ }
 }
 let w,h,coords,gate,bottleWorld=null,bottleVector=null;
 function point(e){const r=layer.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
@@ -865,11 +876,12 @@ function fish(){
  layer.onpointerup=release;
  layer.onpointercancel=layer.onlostpointercapture=e=>{if(castGesture?.id===e.pointerId)castGesture=null;if(activePointer===e.pointerId){activePointer=null;if(cast)cast.held=false}};
  function land(f){
-  const record={month:month(),caughtAt:new Date().toISOString(),name:f.name,cm:f.cm,kg:f.kg,place:regions[region]};
+  const range=sizes[f.name],trophy=!!range&&f.cm>=Math.ceil(range[0]+(range[1]-range[0])*.85);
+  const record={month:month(),caughtAt:new Date().toISOString(),name:f.name,cm:f.cm,kg:f.kg,place:regions[region],trophy};
   const same=book.fish.filter(item=>item.name===f.name);
   book.fish.unshift(record);save();add('stamps','낚시 성공');
   cast=null;activePointer=null;castGesture=null;bend=0;pullSide=0;
-  haptic([22,40,30]);foley('drop');landed(record,!same.length,same.every(item=>item.cm<f.cm),{x:aimX,y:.73});
+  haptic(trophy?[45,55,45,55,90]:[22,40,30]);foley('drop');landed(record,!same.length,same.every(item=>item.cm<f.cm),{x:aimX,y:.73});
   const landedDialog=result;
   if(api&&!f.legendaryCatch)remote('/scores',{from:region,name:f.name,cm:f.cm}).catch(()=>{
    if(result===landedDialog)el('p',result,'').textContent='전국 순위 연결 실패 · 개인 기록에 저장했어요'

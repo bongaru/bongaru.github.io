@@ -391,3 +391,21 @@ body.seaFishing :is(#shoutBubble,#speech,.mgShoutBubble,.mgSpeechBubble){visibil
 
 #seaZone .fishingSound{position:absolute;z-index:12;top:14px;right:62px;width:40px;height:40px;padding:9px;display:grid;place-items:center;border:1px solid #ffffff99;border-radius:50%;background:#ffffffed;color:#14506b;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
 #seaZone .fishingSound svg{display:block;width:22px;height:22px}
+
+/* App-only navigation and circular experience seals. */
+#seaZone .missionMark{width:min(100%,88px);min-height:0;aspect-ratio:1;border-radius:50%;padding:6px}
+/* Android-only bottom dock; reserve a separate row for the tide panel. */
+.mgAppBottom{display:none}
+body.mgAndroid .mgAppBottom{position:absolute;z-index:70;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100% - 24px));height:60px;display:flex;align-items:stretch;padding:4px 8px;border:1px solid #ffffff80;border-radius:22px;background:linear-gradient(145deg,rgba(9,55,70,.62),rgba(20,76,88,.48));box-shadow:inset 0 1px 0 #ffffff4f,0 6px 20px #103d4b42;backdrop-filter:blur(7px) saturate(1.25);-webkit-backdrop-filter:blur(7px) saturate(1.25)}
+body.mgAndroid .mgAppBottom button{flex:1;min-width:48px;display:grid;place-items:center;border:0;border-radius:15px;background:transparent;color:#f5ffff;padding:0}
+body.mgAndroid .mgAppBottom button svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #103b4a80)}
+body.mgAndroid .mgAppBottom button:focus-visible{outline:2px solid white;outline-offset:-4px}
+body.mgAndroid .mgAppBottom button:active{background:#ffffff26}
+body.mgAndroid #map #panel{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 70px)!important}
+body.mgAndroid #map #camera>:is(#mgShout,.launch,.mapMore,.mapZoom,#mgShoutEntry){visibility:hidden;pointer-events:none}
+body.mgAndroid #camera.expanded .mapOptions{visibility:visible;pointer-events:auto}
+body.mgAndroid:is(.seaPlaying,.seaMenu,.showtime) .mgAppBottom,body.mgAndroid:has(#menus[inert]) .mgAppBottom,body.mgAndroid:has(dialog[open]) .mgAppBottom{display:none}
+
+body.mgAndroid .mgAppBottom button{position:relative}
+body.mgAndroid .mgMailCount{position:absolute;top:1px;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;border:1.5px solid #fff;border-radius:10px;background:#ef4d58;color:white;font:700 10px/1 system-ui,sans-serif;box-shadow:0 1px 4px #123b4a55}
+body.mgAndroid .mgMailCount[hidden]{display:none}

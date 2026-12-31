@@ -145,6 +145,22 @@ function mount(){
  mail.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(27 32 32)"><path d="M26 12h12v7c0 2 1 3 3 5l4 5v19c0 4-3 7-7 7H26c-4 0-7-3-7-7V29l4-5c2-2 3-3 3-5Z" fill="#b2e8df" stroke="#329e9a" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 12h16v5H24z" fill="#66c4b7" stroke="#329e9a" stroke-width="2"/><path d="M27 7h10v6H27z" fill="#d5a46d" stroke="#9e754d" stroke-width="1.6"/><path d="M23 28c1-3 2-4 4-5M23 33v11" fill="none" stroke="#f5ffff" stroke-width="3" stroke-linecap="round"/><path d="M29 27h8v18h-8z" fill="#fff4d8" stroke="#d6bc89" stroke-width="1.2"/><path d="M30 31h6M30 35h6" fill="none" stroke="#c4a875" stroke-width="1" stroke-linecap="round"/><path d="M25 49c4 2 10 2 14 0" fill="none" stroke="#69c5b9" stroke-width="2" stroke-linecap="round"/></g></svg>';
  launch=button($('#camera'),'',home,'icon glass launch');
  arrangeRail(mail);
+ if(navigator.userAgent.includes('MulgyeolAndroid/')){
+  D.body.classList.add('mgAndroid');
+  const nav=el('nav',host,'mgAppBottom');nav.setAttribute('aria-label','앱 빠른 메뉴');
+  const icons={
+   play:'<path d="M5 21c2-1.5 4-1.5 6 0s4 1.5 6 0 3-1.5 4-1"/><path d="M13 4v13M13 5l6 9h-6M11 8l-4 6h4M6 17h14l-2 2H8z"/>',
+   bottle:'<path d="M11 3h6v4c0 1.9 3.5 3.4 3.5 6.3V19a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3v-5.7C7.5 10.4 11 8.9 11 7z"/><path d="M10 3h8M11 12h6v6h-6zM11.2 12.4l2.8 2.1 2.8-2.1M9.8 10.1l-.5 1.4"/>',
+   shout:'<path d="M6 5.5h16a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-9l-5 3v-3H6a2.5 2.5 0 0 1-2.5-2.5V8A2.5 2.5 0 0 1 6 5.5z"/><path d="M8.5 10.5h11M8.5 14h7.5"/>',
+   tools:'<path d="M4 8h20M4 19h20"/><circle cx="10" cy="8" r="2.3"/><circle cx="18" cy="19" r="2.3"/>'
+  };
+  for(const [label,icon,action] of [
+   ['바다에서 놀기','play',()=>launch.click()],['유리병 편지','bottle',()=>mail.click()],
+   ['한마디 남기기','shout',()=>{const target=D.querySelector('#mgShoutEntry');if(target)target.click();else location.assign('/mulgyeol/public-shout?'+region)}],
+   ['지도 도구','tools',()=>D.querySelector('.mapMore')?.click()]
+  ]){const b=button(nav,'',action);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+icons[icon]+'</svg>';if(icon==='bottle'){const badge=el('span',b,'mgMailCount');badge.hidden=true;const update=n=>{n=Math.max(0,Number(n)||0);badge.hidden=!n;badge.textContent=n>99?'99+':String(n);b.setAttribute('aria-label',label+(n?' · 읽지 않은 답장 '+n+'개':''))};window.__setBottleUnread=update;update(window.__bottleUnread||0)}}
+
+ }
  launch.title='바다에서 놀기';launch.setAttribute('aria-label',launch.title);launch.insertAdjacentHTML('afterbegin',helm('Launch'));
  veil=el('div',root,'veil');veil.hidden=true;veil.onclick=stop;
  menu=el('section',root,'panel');menu.setAttribute('role','dialog');bar=el('div',root,'bar');toast=el('div',root,'toast');
@@ -300,11 +316,12 @@ function passport(){
  const sunrise=Object.values(regions).filter(v=>book.stamps.includes(v+' 일출'));
  text('전국 일출  '+sunrise.length+' / 13 · '+(sunrise.join(' · ')||'해 뜨는 시각에 방문해 보세요'));
  el('h3',menu,'').textContent='체험 스탬프';
+ text('광안리 불꽃쇼는 매일 오후 9시, 해운대 드론쇼는 매일 오후 8시에 시작해요. 명소 보기에서 다시 보기도 할 수 있어요.');
  const stamps=el('div',menu,'grid');
  for(const name of ['월미도 관람차','광안리 불꽃쇼','해운대 드론쇼','제부도 바닷길','시화 조개 채집','제주 돌고래','전국 일출','영종도 도착','갈매기 친구','풍선 명사수','낚시 성공','해변 탐험가','소원을 담은 별']){
  const ok=book.stamps.includes(name),stamp=el('div',stamps,'stamp'+(ok?' done':''));
  stamp.setAttribute('aria-label',name+' · '+(ok?'완료':'미완료'));
- const mark=el('span',stamp,'missionMark');el('small',mark,'').textContent=ok?'물결지도 · MISSION':'아직 도착 전';el('strong',mark,'').textContent=name;el('small',mark,'').textContent=ok?'★ 완료 ★':'도전해 보세요'
+ const mark=el('span',stamp,'missionMark');el('small',mark,'').textContent=ok?'물결지도 · MISSION':'체험 전';el('strong',mark,'').textContent=name;el('small',mark,'').textContent=ok?'★ 완료 ★':'도전해 보세요'
  }
 }
 // Keep development previews isolated from the public community database.

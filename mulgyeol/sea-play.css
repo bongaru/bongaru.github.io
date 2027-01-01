@@ -207,7 +207,11 @@ body.wm-active #seaZone,body.showtime #seaZone{display:none!important}
 #camera .launch{color:#0769c9;padding:0;display:grid;place-items:center;border-radius:50%}
 #camera .launch svg{width:24px;height:24px;flex:none}
 #camera .launch[hidden]{display:none}
-#nolCard.nolAd{width:min(304px,calc(100vw - 26px));box-sizing:border-box;grid-template-columns:min(24vw,86px) minmax(0,1fr)}
+#nolCard.nolAd{box-sizing:border-box;grid-template-columns:min(20vw,72px) minmax(0,1fr);column-gap:9px}
+#nolCard.nolAd #nolImg{width:100%;height:auto;aspect-ratio:1;max-width:72px}
+#nolCard.nolAd #nolPrice{white-space:normal;overflow-wrap:anywhere;word-break:keep-all;line-height:1.4}
+html body #nolCard.nolAd .nolGo{max-width:100%!important;white-space:normal!important;text-align:center}
+@media(max-width:670px){html body #nolCard.nolAd{width:min(248px,calc(100vw - 24px))!important}}
 #nolCard.nolAd>*{min-width:0}
 #nolCard.nolAd .nolGo{box-sizing:border-box;max-width:100%;padding:7px 9px;justify-content:center;white-space:normal;text-align:center}
 #seaZone .bar.angler~.toast{top:calc(128px + env(safe-area-inset-top,0px))}
@@ -356,12 +360,12 @@ body.seaFishing :is(#shoutBubble,#speech,.mgShoutBubble,.mgSpeechBubble){visibil
 @keyframes castHintArrow{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#seaZone .castGestureHint{animation:none;opacity:.8}#seaZone .castGestureArrow{animation:none}}
 
-#seaZone #driftingMail{position:absolute;z-index:2;display:grid;place-items:center;width:52px;height:36px;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;transform:translate(-50%,-52%);pointer-events:auto;filter:drop-shadow(0 2px 3px #002a3266)}
+#seaZone #driftingMail{opacity:0;transition:opacity 1.45s ease-in-out;position:absolute;z-index:2;display:grid;place-items:center;width:52px;height:36px;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;transform:translate(-50%,-52%);pointer-events:auto;filter:drop-shadow(0 2px 3px #002a3266)}
 #seaZone #driftingMail svg{width:52px;height:33px;animation:driftRock 4s ease-in-out infinite}
 #seaZone #driftingMail .driftBubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffef4e8;color:#29555d;border-radius:12px;padding:4px 8px;font-size:11px;line-height:1.2;box-shadow:0 2px 7px #062b362a}
 #seaZone #driftingMail .driftBubble:after{content:"";position:absolute;top:100%;left:50%;border:4px solid transparent;border-top-color:#fffef4e8;transform:translateX(-50%)}
 @keyframes driftRock{0%,100%{transform:translateY(1px) rotate(-3deg)}50%{transform:translateY(-2px) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){#seaZone #driftingMail svg{animation:none}}
+@media(prefers-reduced-motion:reduce){#seaZone #driftingMail{transition-duration:.15s}#seaZone #driftingMail svg{animation:none}}
 
 #seaZone .landed[hidden]{display:none}
 #seaZone .landedActions{display:flex;gap:6px;align-items:center;flex-shrink:0}
@@ -473,3 +477,35 @@ body.mgAndroid .mgAppBottom button svg{stroke:#092a41;stroke-width:1.55;width:28
 body.mgAndroid .mgAppBottom .dockLabel{font:650 12px/16px system-ui;white-space:nowrap;letter-spacing:-.04em}
 #seaZone .catchCount{display:flex;align-items:center;justify-content:center;gap:7px;color:#164b61;font:700 12px/1.4 system-ui;margin:1px 0 6px}
 #seaZone .inkStamp{display:inline-block;border:3px double #b04230;border-radius:5px;transform:rotate(-7deg);color:#ad3726;background:#fffbf3;padding:1px 4px;font:900 11px/1.1 system-ui;letter-spacing:1px}
+
+#seaZone .fishTravel{position:absolute;pointer-events:auto;z-index:12;top:14px;left:48%;transform:translateX(-50%);width:clamp(106px,35vw,165px);height:40px;padding:0 10px;background:#082b40dd;color:white;border:1px solid #c4faff99;border-radius:22px;font:700 14px system-ui;text-overflow:ellipsis}
+#seaZone .fishTravel option{background:#fff;color:#133547}
+#seaZone .landed{position:absolute;inset:0;transform:none;width:100%;height:100%;padding:0;display:flex;flex-flow:column nowrap;justify-content:flex-end;gap:6px;box-sizing:border-box;border:0;box-shadow:none;border-radius:0;background:linear-gradient(#03192fbb,transparent 32%,transparent 70%,#001a30dc);backdrop-filter:none;pointer-events:none}
+#seaZone .landed.shown{transform:none;flex-wrap:nowrap}
+#seaZone .landed.trophy{background:linear-gradient(#3b2509cc,transparent 34%,transparent 67%,#061c30ed);box-shadow:none}
+#seaZone .landed .catchHeadline{position:absolute;top:max(7%,52px);text-align:center;width:100%;text-shadow:0 2px 5px #022339,0 0 16px #001933cc;transition:transform .55s ease-out;transform:translateY(-10px)}
+#seaZone .landed.shown .catchHeadline{transform:none}
+#seaZone .landed .catchHeadline small{font:750 clamp(13px,2vh,17px) system-ui;color:#a3ffea}
+#seaZone .landed .catchHeadline strong{display:block;margin:4px 0 8px;font:clamp(32px,min(10vw,5.7vh),54px)/1.1 SeaJua,sans-serif;letter-spacing:-.03em}
+#seaZone .landed.trophy .catchHeadline :is(small,strong){color:#ffe69e}
+#seaZone .catchMeasures{display:inline-flex;background:#032336cf;border-radius:18px;border:1px solid #ffffff55;padding:8px 0;align-items:center}
+#seaZone .catchMeasures>div{display:flex;align-items:baseline;gap:4px;padding:0 clamp(10px,4vw,25px)}
+#seaZone .catchMeasures>div+div{border-left:1px solid #9cccca77}
+#seaZone .landed .catchMeasures span{font:650 12px system-ui;color:#bef5ee}
+#seaZone .catchMeasures b{font:850 clamp(23px,3.7vh,34px)/1 system-ui;font-variant-numeric:tabular-nums}
+#seaZone .catchMeasures em{font:650 15px system-ui;color:#c3eeff}
+#seaZone .landed .catchMission{text-align:center;text-shadow:0 1px 4px #001b32;font-size:14px}
+#seaZone .landed .landedActions{pointer-events:auto;width:min(420px,94%);flex:0 0 auto;margin-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+#seaZone .landed .landedActions button{min-height:45px;font-size:14px}
+#seaZone .landed p{bottom:92px}
+#seaZone .landed .trophyBanner{display:none}
+@media(max-height:550px) and (orientation:landscape){
+ #seaZone .landed .catchHeadline{left:2%;width:32%;top:25%}
+ #seaZone .landed .catchHeadline strong{font-size:26px}
+ #seaZone .catchMeasures{display:inline-grid;gap:8px}
+ #seaZone .catchMeasures>div+div{border:0}
+ #seaZone .landed .landedActions{margin-bottom:6px}
+}
+@media(max-height:630px){#seaZone .landed .catchHeadline{top:42px}#seaZone .catchMeasures span{display:none}}
+
+body:has(#menus[inert],#menuToggle[aria-expanded="false"]) #seaZone #driftingMail{display:none!important}

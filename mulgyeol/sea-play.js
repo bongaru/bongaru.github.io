@@ -180,13 +180,14 @@ function mount(){
   const nav=el('nav',host,'mgAppBottom');nav.setAttribute('aria-label','앱 빠른 메뉴');
   const icons={
    play:'<path fill="#45dcc8" d="M8 6h12q4 0 5 8l1 6q0 6-6 1l-3-3h-6l-3 3q-6 5-6-1l1-6q1-8 5-8Z"/><path d="M7 12h6m-3-3v6m8-2h.1m3-3h.1"/>',
-   bottle:'<g transform="rotate(24 14 14)"><path fill="#78d7ff" d="M11 3h6v5q5 2 5 6v9q0 2-3 2H9q-3 0-3-2v-9q0-4 5-6Z"/><path d="M10 3h8"/><path fill="white" d="M8 13h12v8H8Zm0 0 6 5 6-5"/></g>',
-   shout:'<path fill="#ffcb66" d="M8 4h12q6 0 6 6v5q0 6-6 6h-7l-7 4 1-4q-5-1-5-6v-5q0-6 6-6Z"/><path stroke-width="3" d="M9 13h.1m5 0h.1m5 0h.1"/>',
+   bottle:'<defs><clipPath id="talkCut"><circle cx="14" cy="14" r="14"/></clipPath></defs><image href="/mulgyeol/talk_logo.png" width="28" height="28" clip-path="url(#talkCut)"/>',
+   shout:'<path fill="#68e3cf" d="M8 4h12q6 0 6 6v5q0 6-6 6h-7l-7 4 1-4q-5-1-5-6v-5q0-6 6-6Z"/><path stroke-width="3" d="M9 13h.1m5 0h.1m5 0h.1"/>',
    tools:'<path fill="#c2b6ff" d="m3 6 7-3 8 3 7-3v18l-7 3-8-3-7 3Zm7-3v18m8-15v18"/><circle fill="white" cx="16" cy="11" r="6"/><path stroke-width="3" d="m20 16 5 6"/>'
   };
   for(const [label,icon,action] of [
-   ['바다에서 놀기','play',()=>launch.click()],['윤슬톡','bottle',()=>mail.click()],
+   ['바다에서 놀기','play',()=>launch.click()],
    ['한마디 남기기','shout',()=>{const target=D.querySelector('#mgShoutEntry');if(target)target.click();else location.assign('/mulgyeol/public-shout?'+region)}],
+   ['윤슬톡','bottle',()=>mail.click()],
    ['지도 도구','tools',()=>D.querySelector('.mapMore')?.click()]
   ]){const b=button(nav,'',action);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+icons[icon]+'</svg>';el('span',b,'dockLabel').textContent=({play:'바다 놀이',bottle:'윤슬톡',shout:'한마디',tools:'지도 도구'})[icon];if(icon==='bottle'){const badge=el('span',b,'mgMailCount');badge.hidden=true;const update=n=>{n=Math.max(0,Number(n)||0);badge.hidden=!n;badge.textContent=n>99?'99+':String(n);b.setAttribute('aria-label',label+(n?' · 읽지 않은 답장 '+n+'개':''))};window.__setBottleUnread=update;update(window.__bottleUnread||0)}}
 
@@ -207,7 +208,7 @@ function stop(){
  D.querySelector('#seaSnapshot')?.remove();D.body.classList.remove('seaPhoto');mix?.close();mix=null;
  freeSkin();
  restWeather=null;clearTimeout(castTimer);
- fishingSoundCleanup?.();fishingSoundCleanup=null;fishingWaves?.pause();fishingWaves=null;root.querySelector('.fishingSound')?.remove();root.querySelector('.fishingClock')?.remove();
+ fishingSoundCleanup?.();fishingSoundCleanup=null;fishingWaves?.pause();fishingWaves=null;root.querySelector('.fishingSound')?.remove();root.querySelector('.fishingClock')?.remove();root.querySelector('.fishTravel')?.remove();
  scope.cleanup?.();scope.cleanup=null;
  veil.hidden=true;root.querySelector('.fishnet')?.remove();result?.remove();result=null;bend=0;aimX=.5;menu.classList.remove('helmMenu','journal');bar.className='bar';root.querySelector('.tidal')?.remove();delete bar.dataset.step;mode='';loop=()=>{};clearInterval(poll);clearTimeout(timer);audio?.close();audio=null;
  if(boat)boat.visible=false;
@@ -686,11 +687,14 @@ function equipment(camera,t){
  ({rig,shaft,crank}=rodSets[rodChoice]);
  fishingCamera=camera;mountOnCamera(rig);
  const a=clamp((t-castAt)/.65,0,1),s=clamp(camera.aspect,.42,1.6);
- rig.translateX(.54*s);rig.translateY(-.84);rig.translateZ(-1.34);
- rig.rotateZ(.08*s+(1-aimX)*.27*s);rig.rotateX(result?-.25:-.88+.43*sin(pi*a));
+ const motion=fish.motion, lift=motion?Math.min(1.08,motion.lift+(motion.kick||0)):0,side=motion?.side||0;
+ rig.translateX((.54-side*.07)*s);rig.translateY(-.84+.22*lift);rig.translateZ(-1.34+.12*lift);
+ rig.rotateZ((.08+(1-aimX)*.27-side*.18)*s);
+ rig.rotateX(result?-.25:-.88+.43*sin(pi*a)+lift*.51);
  shaft.forEach((part,i)=>{
-  const flex=.28+i*.21;
-  part.rotation.x=-(.023+.15*bend)*flex;
+  const flex=.19+i*.245;
+  part.rotation.x=-(.023+.205*bend)*flex;
+  part.rotation.z=-side*.028*flex*s;
  });
  rig.updateMatrixWorld(true);tip.set(-.045,.43,.01).applyMatrix4(shaft[6].matrixWorld).project(camera)
 }
@@ -820,12 +824,16 @@ function landed(f,first,record,origin){
  result=el('section',root,'landed');bar.hidden=toast.hidden=close.hidden=true;const gesture=root.querySelector('.castGestureHint');if(gesture)gesture.hidden=true;
  const dialog=result,at=now();
  dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','낚시 결과');
- const data=el('div',dialog,'');
+ const data=el('div',dialog,'catchHeadline');data.setAttribute('aria-live','polite');
+ root.querySelector('.fishTravel')?.setAttribute('hidden','');
  if(f.trophy){dialog.classList.add('trophy');const celebration=el('div',dialog,'trophyGlow');celebration.setAttribute('aria-hidden','true');celebration.innerHTML='<i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i>';const banner=el('div',dialog,'trophyBanner');banner.textContent='✦ 대물이다! 축하해요! ✦';banner.setAttribute('role','status');}
  el('small',data,'').textContent=f.trophy?f.place+'  ·  특별한 대물':f.place+'  ·  '+(f.name==='초대형 참다랑어'?'✦ 전설의 초대형 어종':first?'도감 첫 등록':record?'개인 최고 기록':'낚시 성공');
  el('strong',data,'').textContent=f.name;
- el('span',data,'').textContent=f.cm+' cm   ·   '+f.kg+' kg';
- const progress=el('div',data,'catchMission');
+ const measures=el('div',data,'catchMeasures');
+ for(const [caption,value,unit] of [['길이',f.cm,'cm'],['무게',f.kg,'kg']]){
+  const stat=el('div',measures,'');el('span',stat,'').textContent=caption;el('b',stat,'').textContent=value;el('em',stat,'').textContent=unit
+ }
+ const progress=el('div',dialog,'catchMission');
  progress.textContent=mission.caught===3?'오늘 3마리 달성 · 오로라 낚싯대 사용 가능':'오늘 '+mission.caught+'마리  ·  '+book.visitStreak+'일 연속 출석';
  const actions=el('div',dialog,'landedActions');
  const share=button(actions,'기록 공유',()=>shareCatch(f),'catchShare');share.disabled=true;
@@ -1060,6 +1068,7 @@ function hangingBait(drag){
  c.drawImage(baitRig(baitChoice),-40,-5,48,60);c.restore()
 }
 function fish(){
+ fish.motion=null;
  warmDrop();
  loadArt();
  nextBreach=now()+6+rand()*8;breach=null;
@@ -1086,6 +1095,18 @@ function fish(){
  const phase=()=>$('#phase')?.textContent.trim()||'';
  const mapTime=$('#clock'),timeLabel=el('time',root,'fishingClock');
  timeLabel.setAttribute('aria-label','지도 시각 (한국 시간)');
+ const travel=el('select',root,'fishTravel');travel.setAttribute('aria-label','낚시 지역 이동');
+ for(const [key,place] of Object.entries(regions)){
+  if(!species[key])continue;
+  const item=el('option',travel,'');item.value=key;item.textContent=key===region?place+' · 이동':place+' · '+species[key].split(' ').slice(0,3).join(' / ');
+  item.selected=key===region
+ }
+ travel.onchange=()=>{
+  const dest=travel.value;travel.value=region;
+  if(dest===region||!Object.hasOwn(species,dest))return;
+  if(cast&&!confirm('현재 낚시를 마치고 '+regions[dest]+'에서 낚시할까요?'))return;
+  save();location.assign('/mulgyeol/'+dest+'/#fishing')
+ };
  let lastClock='';
  function showClock(){
   const value=mapTime?.value?.slice(0,5)||new Date(Date.now()+32400000).toISOString().slice(11,16);
@@ -1106,7 +1127,7 @@ function fish(){
  let cast,activePointer,castGesture,lastClick=0;
  const clock=()=>performance.now()/1000;
  function ready(msg){
-  mix?.fight(false);cast=null;activePointer=null;castGesture=null;bend=0;aimX=.5;picker.hidden=false;gestureHint.hidden=false;bar.dataset.step='ready';
+  mix?.fight(false);cast=null;activePointer=null;castGesture=null;fish.motion=null;bend=0;aimX=.5;picker.hidden=false;gestureHint.hidden=false;bar.dataset.step='ready';
   if(msg){
    const snapped=msg.includes('끊어'),late=msg.includes('챔질');
    foley(snapped?'snap':late?'escape':'slack');
@@ -1141,7 +1162,7 @@ function fish(){
   const f=cast;
   f.hooked=t;f.last=t;f.change=t+1.55;f.sprinting=false;
   f.load=clamp((f.cm-15)/105,0,1)*.7+.3*clamp(Math.sqrt(f.kg/12),0,1);
-  f.startBend=bend;
+  f.startBend=bend;fish.motion={lift:0,side:0,speed:0,slow:matchMedia('(prefers-reduced-motion: reduce)').matches};
   f.force=0;f.held=true;f.heading=rand()<.5?-1:1;f.sway=0;
   mix?.fight(true);bar.dataset.step='fight';toast.hidden=true;
   haptic([34,22,Math.round(34+f.power*36)]);foley('hook')
@@ -1178,7 +1199,7 @@ function fish(){
   const record={month:month(),caughtAt:new Date().toISOString(),name:f.name,cm:f.cm,kg:f.kg,place:regions[region],trophy};
   const same=book.fish.filter(item=>item.name===f.name);
   book.fish.unshift(record);save();add('stamps','낚시 성공');
-  mix?.fight(false);cast=null;activePointer=null;castGesture=null;bend=0;
+  mix?.fight(false);cast=null;activePointer=null;castGesture=null;fish.motion=null;bend=0;
   haptic(trophy?[45,55,45,55,90]:[22,40,30]);foley('drop');landed(record,!same.length,same.every(item=>item.cm<f.cm),{x:aimX,y:.73});
   const landedDialog=result;
   if(api&&!f.legendaryCatch)remote('/scores',{from:region,name:f.name,cm:f.cm}).catch(()=>{
@@ -1206,9 +1227,20 @@ function fish(){
   const run=f.force*(.45+stamina*.77+f.power*.18);
   f.left=Math.min(f.length*1.2,f.left+dt*(run-reel));
   if(f.left<=0)return land(f);
-  // Keep the grip fixed. Settle the tip once, without tracking every fish movement.
-  const settle=1-(1-clamp((t-f.hooked)/.25,0,1))**3;
-  bend=f.startBend+(.25+.12*f.load-f.startBend)*settle;
+  // A quick hook set at the grip followed by a damped response along the blank.
+  const m=fish.motion, age=t-f.hooked, taut=f.tension*.01,load=.58*f.load+.42*f.power;
+  const kick=(1-Math.exp(-age*24))*Math.exp(-age*3.7);
+  const beat=m.slow?0:sin(age*(6+load*3)+f.phase)*(.024+.064*f.force);
+  const hold=(f.held?.67:.31)+.17*load-.13*f.force+beat;
+  m.lift=clamp(m.lift+(hold-m.lift)*(1-Math.exp(-dt*9)),0,1);
+  m.side+=(f.sway+.17*beat-m.side)*(1-Math.exp(-dt*6));
+  const target=clamp(.07+load*.31+taut*.36+f.force*(.12+.17*load)+.1*m.lift+beat+.19*kick,.05,1.08);
+  // Substep long frames so the tip cannot explode on a slow handset.
+  for(let left=Math.min(dt,.12);left>0;left-=1/90){
+   const step=Math.min(left,1/90);
+   m.speed+=((target-bend)*235-m.speed*20)*step;bend+=m.speed*step
+  }
+  m.kick=kick*(m.slow?.22:.83);
   const danger=!safe;
   if(danger&&!f.danger)haptic([28,30,18]);
   f.danger=danger;
@@ -1465,7 +1497,10 @@ function build(v,Group,make,shape,sphere,box,rod,kit){
    const x=-1.3-i*.65,y=2.1+i*1.05,len=26-i*3,width=6.9-i*.48;
    hull(0xf6f8f7,x,y,0,len*.52,.72,width*.5);
    for(let side of [-1,1]){
-    box(0x63899c,x,y+.04,side*width*.49,len*.88,.42,.06);
+    box(0x38576d,x,y+.04,side*width*.49,len*.88,.42,.06);
+    const n=20-i*2;
+    for(let k=0;k<n;k++)kit.litBox((k+3*i)%5===0?2:0,0x7496a5,x+(k-(n-1)*.5)*1.05,y+.04,side*(width*.5+.04),.76,.33,.055);
+    kit.litBox(3,0xffe5a1,x,y+.62,side*width*.48,len*.84,.072,.075);
     for(let k=-10;k<=10-i*2;k++)box(0xf8f9f4,x+k*1.05,y+.05,side*width*.5,.07,.54,.07);
     rod(0xe7efed,x-len*.43,y+.68,side*width*.46,x+len*.43,y+.68,side*width*.46,.035)
    }
@@ -1473,6 +1508,8 @@ function build(v,Group,make,shape,sphere,box,rod,kit){
   hull(0xf8faf7,-3.4,6.35,0,7.5,.68,2.4);
   box(0xd65d4a,-6.2,7.05,0,3.1,1.5,2.65);hull(0x213c5b,-6.2,7.87,0,1.8,.3,1.55);
   rod(0xeaf3f3,4.5,5.5,0,4.5,8.5,0,.07);
+  kit.litBox(3,0xffedcd,4.5,8.56,0,.28,.28,.28);
+  kit.litBox(5,0xf45b48,-6.2,8.24,0,.28,.26,.28);
   for(let side of [-1,1])for(let z=-1;z<=1;z++)hull(0xef914d,-8+z*3,3.65,side*3.36,.95,.28,.38)
  });
  lighthouseGlow=new Group();lighthouseGlow.name='lighthouse-sea-glow';v.add(lighthouseGlow);
@@ -2034,22 +2071,38 @@ function hideBottle(id){
 window.addEventListener('storage',e=>{
  if(e.key?.startsWith(hidePrefix)&&e.newValue)hideBottle(e.key.slice(hidePrefix.length))
 });
+const mailMapHidden=()=>$('#menus')?.inert||$('#menuToggle')?.getAttribute('aria-expanded')==='false';
+let lastMailLane=-1;
 window.showSeaBottle=()=>{
- if(!root||mode||!menu.hidden||D.hidden||$('#driftingMail')||!navigator.userAgent.includes('MulgyeolAndroid/'))return;
+ if(!root||mode||!menu.hidden||D.hidden||mailMapHidden()||$('#driftingMail')||!navigator.userAgent.includes('MulgyeolAndroid/'))return;
  const b=button(root,'',()=>{b.remove();bottleWorld=null;location.assign('/mulgyeol/mailbox?found')});
  b.style.visibility='hidden';b.id='driftingMail';b.setAttribute('aria-label','바다에 떠 있는 편지 열기');
- bottleWorld={x:-16+rand()*32,z:43+rand()*14,phase:rand()*pi*2,region};
+ const lane=(lastMailLane+1+Math.floor(rand()*(lastMailLane<0?5:4)))%5;
+ lastMailLane=lane;
+ const q=bottleWorld={x:(lane-2)*7+rand()*3-1.5,z:40+rand()*18,phase:rand()*pi*2,region,
+  direction:lane<2?1:lane>2?-1:rand()<.5?1:-1,start:now(),still:matchMedia('(prefers-reduced-motion: reduce)').matches};
+ b.style.opacity='0';b.style.pointerEvents='none';
  b.innerHTML='<span class="driftBubble">바다에 편지가 떠 있어요</span><svg viewBox="0 0 76 48" aria-hidden="true"><defs><linearGradient id="driftGlass" x2="0" y2="1"><stop stop-color="#d8ffef" stop-opacity=".82"/><stop offset="1" stop-color="#36a996" stop-opacity=".75"/></linearGradient></defs><ellipse cx="39" cy="39" rx="34" ry="5" fill="#73d6ce" fill-opacity=".2"/><path d="M5 39q11-5 24 0t25 0t15 0" fill="none" stroke="#d9fff6" stroke-opacity=".58" stroke-width="1"/><g transform="rotate(-9 39 27)"><path d="M14 22h8l4-5h31q6 0 6 6v9q0 6-6 6H26l-4-5h-8z" fill="url(#driftGlass)" stroke="#d0fff3" stroke-width="1.3"/><path d="M7 23h8v9H7z" fill="#b58758" stroke="#815d3e"/><path d="M29 23h20v10H29z" fill="#fff4d3" opacity=".9"/><path d="M30 23l9 6 9-6" fill="none" stroke="#ba9071" stroke-width=".8"/><path d="M27 19h26" stroke="white" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/></g><path d="M12 41q12 3 23 0m12 1q9 2 17-1" fill="none" stroke="#e8fffd" stroke-opacity=".42" stroke-width="1"/></svg>';
- const check=setInterval(()=>{if(!b.isConnected||mode||!menu.hidden||region!==bottleWorld?.region){b.remove();bottleWorld=null;clearInterval(check)}},400);
- setTimeout(()=>{b.remove();bottleWorld=null},23000)
+ const dispose=()=>{clearInterval(check);b.remove();if(bottleWorld===q)bottleWorld=null};
+ const check=setInterval(()=>{
+  if(!b.isConnected||mailMapHidden()||region!==q.region||bottleWorld!==q)return dispose();
+  if(mode||!menu.hidden||now()-q.start>=21.4){
+   clearInterval(check);q.leaving=true;b.style.opacity='0';b.style.pointerEvents='none';
+   setTimeout(dispose,q.still?180:1550)
+  }
+ },150);
 };
 function positionSeaBottle(rendered,Vector,t){
  const b=$('#driftingMail');if(!b||!bottleWorld)return;
  bottleVector??=new Vector();const q=bottleWorld;
- bottleVector.set(q.x+.8*sin(t*.22+q.phase),sea+.25+.12*sin(t*1.4+q.phase),q.z+.5*cos(t*.18+q.phase)).project(rendered);
+ if(q.leaving)return;
+ const elapsed=q.still?0:Math.max(0,t-q.start);
+ const glide=q.still?0:q.direction*(elapsed*.31+.48*sin(elapsed*.52))+1.05*sin(elapsed*.29+q.phase);
+ const swell=q.still?0:.14*sin(elapsed*1.36+q.phase);
+ bottleVector.set(q.x+glide,sea+.25+swell,q.z+1.4*cos(elapsed*.19+q.phase)).project(rendered);
  const inView=bottleVector.z>=-1&&bottleVector.z<=1&&Math.abs(bottleVector.x)<.94&&Math.abs(bottleVector.y)<.92;
- const hide=()=>{b.style.visibility='hidden';b.style.pointerEvents='none'};
- if(!inView||mode||!menu.hidden||!toast.hidden||D.hidden||D.querySelector('dialog[open], #mgCalDlg:not([hidden]), #details:not([hidden]), .mapOptions:not([hidden]), #notice:not([hidden]), #speech:not([hidden]), #shoutDlg:not([hidden]), #facCard:not([hidden]), #masianCard:not([hidden]), #sokchoCard:not([hidden]), #mgCardDlg:not([hidden]), #mgPinList:not([hidden]), #mgPinCard:not([hidden]), #mgVrCard:not([hidden]), #mgMuseumCard:not([hidden])'))return hide();
+ const hide=()=>{b.style.opacity='0';b.style.pointerEvents='none'};
+ if(!inView||mode||mailMapHidden()||!menu.hidden||!toast.hidden||D.hidden||D.querySelector('dialog[open], #mgCalDlg:not([hidden]), #details:not([hidden]), .mapOptions:not([hidden]), #notice:not([hidden]), #speech:not([hidden]), #shoutDlg:not([hidden]), #facCard:not([hidden]), #masianCard:not([hidden]), #sokchoCard:not([hidden]), #mgCardDlg:not([hidden]), #mgPinList:not([hidden]), #mgPinCard:not([hidden]), #mgVrCard:not([hidden]), #mgMuseumCard:not([hidden])'))return hide();
  if(Array.from(D.querySelectorAll('[aria-modal="true"]')).some(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'))return hide();
  const frame=root.getBoundingClientRect(),panel=$('#panel')?.getBoundingClientRect();
  const label=b.querySelector('.driftBubble'),half=Math.max(label.offsetWidth,b.offsetWidth)/2+10;
@@ -2059,7 +2112,7 @@ function positionSeaBottle(rendered,Vector,t){
  const x=Math.max(half,Math.min(frame.width-half,(bottleVector.x+1)*frame.width/2));
  const y=Math.min(bottom,(1-bottleVector.y)*frame.height/2);
  if(y<top)return hide();
- b.style.left=x+'px';b.style.top=y+'px';b.style.visibility='visible';b.style.pointerEvents='auto';
+ b.style.left=x+'px';b.style.top=y+'px';b.style.visibility='visible';b.style.opacity='1';b.style.pointerEvents='auto';
 }
 function letters(){
  feature('윤슬톡',9,'바다에 편지를 띄우고 닉네임으로 대화해요');
@@ -2225,7 +2278,11 @@ function frame(v,base,U,r,B,Camera,Vector,Group,make,shape,sphere,box,rod,locati
  if(scene!==v){
  if(!root)mount();else stop();
  scene=v;gate=undefined;previousRain=false;rainbow=0;region=v.name;cam=new Camera(56,1,.25,1700);
- model=build(v,Group,make,shape,sphere,box,rod,kit);add('stamps',regions[region]);receive()
+ model=build(v,Group,make,shape,sphere,box,rod,kit);add('stamps',regions[region]);receive();
+ if(location.hash==='#fishing'&&species[region]){
+  history.replaceState(history.state,'',location.pathname+location.search);
+  requestAnimationFrame(()=>{if(!mode)fish()})
+ }
  }
  const t=now(),dt=clamp(t-lastTime,0,.12);lastTime=t;sea=U;weather=r;hour=B;
  if(lighthouseGlow){lighthouseGlow.position.y=sea+.12;lighthouseGlow.visible=(hour>=18||hour<6)&&mode!== 'dig';for(const light of lighthouseGlow.children)light.material.uniforms.clock.value=t}
@@ -2254,5 +2311,5 @@ function placeSpeech(el){
  });
  el.classList.toggle('speechObscured',blocked)
 }
-window.seaPlay={get coversScene(){return mode==='dig'&&!root.querySelector('.pairs')&&w<=1800&&h<=1600},cruise,frame,paint,placeSpeech,close:()=>{if(!result)stop()},get fireworks(){return mode==='fire'},get perspective(){return ['fire','watch','photo','scope','boat','rail','ferry','swing','disco','rest','dig','fish','feed'].includes(mode)}}
+window.seaPlay={get coversScene(){return mode==='dig'&&!root.querySelector('.pairs')&&w<=1800&&h<=1600},cruise,frame,paint,placeSpeech,close:()=>{if(!result)stop()},get fishing(){return mode==='fish'},get fireworks(){return mode==='fire'},get perspective(){return ['fire','watch','photo','scope','boat','rail','ferry','swing','disco','rest','dig','fish','feed'].includes(mode)}}
 })();

@@ -927,7 +927,7 @@ body.liveAd:has(#landmarks[open]) main{height:100dvh}
 
 @media(prefers-reduced-motion:reduce){#nolCard.nolNaver .nolGo{animation:none}}
 
-@media(max-width:670px){html body #nolCard.nolKinder{width:min(280px,calc(100vw - 20px))!important;max-width:calc(100vw - 20px)!important}}
+
 
 /* Compact the illuminated attraction signs without shrinking map pins. */
 html body :is(#facBtn:not(.mgFacPin),#masianBtn,#sokchoBtn){font-size:13px;letter-spacing:1px;padding:5px 9px 6px;border-radius:8px}

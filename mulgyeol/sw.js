@@ -3,9 +3,8 @@ const CACHE = 'mulgyeol-v1';
 const PRECACHE = [
   '/mulgyeol/',
   '/mulgyeol/manifest.webmanifest',
-  '/mulgyeol/icon-192.png',
-  '/mulgyeol/icon-512.png',
-  '/mulgyeol/badge-96.png',
+  '/icon-192.png',
+  '/mulgyeol/favicon.svg',
 ];
 
 self.addEventListener('install', (e) => {
@@ -84,8 +83,7 @@ self.addEventListener('push', (e) => {
   const title = data.title || '물결지도 물때 알림';
   const options = {
     body: data.body || '',
-    icon: '/mulgyeol/icon-192.png',
-    badge: '/mulgyeol/badge-96.png',
+    icon: '/icon-192.png',
     tag: data.tag || 'mulgyeol-tide',
     renotify: true,
     timestamp: data.timestamp || Date.now(),

@@ -6185,17 +6185,20 @@ Me(),window.addEventListener("resize",Me),typeof ResizeObserver<"u"&&new ResizeO
  i.setAttribute('aria-label','해안 3D 지도. 위로 드래그해 하늘을 보고 아래로 드래그해 지도로 돌아오세요. 좌우로 회전하고 휠이나 두 손가락으로 확대할 수 있습니다.');
 function rainBudget(now,wet){
  // Share one shadow update across the water and main passes.
+ const fishing=document.body.classList.contains('seaFishing');
+ wet=wet||fishing;
  e.shadowMap.autoUpdate=!wet;
  if(wet && now-lastRainShadow>=50){
   e.shadowMap.needsUpdate=true;
   lastRainShadow=now;
  }
  const nativeRatio=Math.min(1.65,devicePixelRatio);
- const ratio=wet?Math.min(nativeRatio,window.__mgRainLow?1.1:1.65,Math.max(.75,Math.sqrt(1440000/(i.clientWidth*Math.max(1,i.clientHeight))))):nativeRatio;
+ const ratio=wet?Math.min(nativeRatio,fishing?1.15:window.__mgRainLow?1.1:1.65,Math.max(.75,Math.sqrt((fishing?960000:1440000)/(i.clientWidth*Math.max(1,i.clientHeight))))):nativeRatio;
  if(Math.abs(e.getPixelRatio()-ratio)>.04&&i.clientWidth===e.__mgW&&i.clientHeight===e.__mgH)e.setDrawingBufferSize(i.clientWidth,i.clientHeight,ratio);
 }
 function K(z){requestAnimationFrame(K);let se=Math.min(.12,(z-Ae)/1e3);if(se<.016||!v||document.hidden||!i.clientWidth||park?.playing)return;Ae=z;let ye=h+=se;
  window.__mgRainLow=!!r.rain&&v.name==="jeju";
+ if(window.seaPlay?.coversScene){window.seaPlay.paint(i);return}
  rainBudget(z,!!r.rain);
  const wx=surfaceWeather.value;
  wx.x=un.clamp(wx.x+se*(r.rain ? .53 : -.22),0,1);
@@ -7789,7 +7792,7 @@ if(j.text){doneText.textContent=j.text;if(j.region&&REGION_NAMES[j.region])desc.
 doneText.textContent="오늘 등록한 한마디가 있어요"}catch(e){doneText.textContent="오늘 등록한 한마디가 있어요"}}
 function refreshShoutDlg(){let done=false,text="",reg="";try{done=!DEMO&&localStorage.getItem("mgShoutDay")===shoutToday();text=localStorage.getItem("mgShoutText")||"";reg=localStorage.getItem("mgShoutRegion")||""}catch(e){}
 row.hidden=done;okBtn.hidden=done;doneBox.hidden=!done;doneNote.hidden=!done;err.textContent="";
-cancelBtn.textContent=done?"닫기":"취소";
+cancelBtn.hidden=done;cancelBtn.style.display=done?"none":"";cancelBtn.textContent="취소";
 if(done){doneText.textContent=text||"불러오는 중…";desc.textContent=(reg&&REGION_NAMES[reg]?REGION_NAMES[reg]+"에 ":"")+"오늘 등록한 한마디예요. 일주일간 말풍선으로 랜덤하게 떠요.";if(!text)fetchMine()}
 else{desc.textContent=REGION_NAMES[REGION]+"에 짧은 이야기를 남겨보세요. 하루 한 번, 일주일간 말풍선으로 보여요."}
 return done}
@@ -8231,10 +8234,10 @@ fetch("/mulgyeol/pins.json?v=coast22-badge").then(r=>r.ok?r.json():null).then(da
    c.remove();
    var off=document.createElement("button");off.id="mgCruiseOff";off.textContent="⛴️ 항해 중 · 내리기";
    document.body.appendChild(off);
-   var done=function(){off.remove();window.__mgCruiseStart=null;window.__mgResetView&&window.__mgResetView()};
+   var done=function(){window.seaPlay?.cruise(false);off.remove();window.__mgCruiseStart=null;window.__mgResetView&&window.__mgResetView()};
    off.onclick=done;
-   window.__mgCruiseDone=function(){off.textContent="⚓ 선착장 도착 · 내리기";setTimeout(function(){if(off.isConnected)done()},1200)};
-   window.__mgCruiseLookYaw=window.__mgCruiseLookPitch=0;window.__mgCruiseStart=Date.now();
+   window.__mgCruiseDone=function(){window.seaPlay?.cruise(false);off.textContent="⚓ 선착장 도착 · 내리기";setTimeout(function(){if(off.isConnected)done()},1200)};
+   window.__mgCruiseLookYaw=window.__mgCruiseLookPitch=0;window.__mgCruiseStart=Date.now();window.seaPlay?.cruise(true);
    if(window.__mgFollow)window.__mgFollow("wolmi-cruise");
   };
   c.querySelector(".x").onclick=function(){c.remove()};

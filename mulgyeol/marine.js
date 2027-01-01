@@ -167,6 +167,7 @@ function animal(K,scene,i){
   const z=54+sin(turn)*(fish?1.6:3)+(fish?(n%3-1)*1.3:n*3);
   root.position.set(x-(fish?(n%2)*1.7+.4*n:n*3.8)+.6*sin(turn+.6),y,z);
   body.position.y=depth-(1-edge)*scale*2.6;
+  root.userData.airborne=leap&&body.position.y>0;
   const drive=sin(tau*p),pitch=Math.atan2(high*4*(1-2*a),span*(demo?48:80)*cycle/duration)*clamp((arc+deep)/deep);
   body.rotation.set((whale?.81:fish?.26:.31)*sin(p*5+i)*clamp(depth/high)+.12*sin(turn),-.32*cos(turn),pitch+.067*drive,'YXZ');
   bend(elapsed*(fish?14:whale?2.7:5.8)+.57*drive+i,(fish?.68:whale?.44:.56)*(1-.56*clamp(depth/high)));

@@ -102,7 +102,6 @@ body.wm-active #seaZone,body.showtime #seaZone{display:none!important}
 #seaZone .tile .specimen{width:94%;height:89px;object-fit:contain;margin:2px auto 6px;filter:drop-shadow(0 4px 3px #102e4b15)}
 
 #seaZone .tile:not(.missing) small{color:#007d75}
-#seaZone .tile:not(.missing):after{content:"✓";position:absolute;right:9px;top:9px;border-radius:50%;background:#def7ef;color:#007763;font-size:12px;font-weight:bold;width:19px}
 #seaZone .go{width:100%;margin:14px 0 0;display:flex;justify-content:center;align-items:center;gap:8px;min-height:45px}
 #seaZone .catalog:has(.seal){grid-template-columns:repeat(3,minmax(0,1fr))}
 #seaZone .seal{text-align:center;display:grid;justify-items:center;gap:4px;color:var(--muted);font-size:13px;position:relative}
@@ -469,3 +468,16 @@ body.mgAndroid #shoutDlg .shoutCard{margin-bottom:calc(max(10px,env(safe-area-in
 #seaZone .landed .landedActions button{font-size:13px;flex:auto;min-height:38px;white-space:nowrap}
 #seaZone .fishnetSize .catchShare{display:block;margin:5px 0 0 auto;background:#deedff;color:#2149b1;font-size:12px;padding:6px 9px;min-height:32px}
 @media(max-height:460px){#seaZone .castGestureHint{display:none}#seaZone .dailyCatch{font-size:10px;padding:0}#seaZone .landed .catchMission{display:none}}
+body.seaPhoto :is(#shoutBubble,#mgShoutEntry,#speech,#driftingMail){display:none!important}
+#seaSnapshot{inset:0;margin:auto;max-height:94dvh;box-sizing:border-box;width:min(92vw,640px);padding:10px;border:0;border-radius:22px;background:#f8fcff;box-shadow:0 16px 60px #001b3977}
+#seaSnapshot::backdrop{background:#02172cc2}
+#seaSnapshot img{display:block;width:100%;height:auto;max-height:calc(90dvh - 88px);object-fit:contain;border-radius:14px}
+#seaSnapshot div{display:flex;gap:9px;margin-top:10px}
+#seaSnapshot button{flex:1;border:0;background:#e0edf4;color:#123858;font:bold 15px system-ui;border-radius:14px;min-height:46px}
+#seaSnapshot button:last-child{background:#006d87;color:white}
+body.mgAndroid .mgAppBottom{background:#092a41f5;border-color:#b7e6ff66;border-radius:20px;padding:3px 5px}
+body.mgAndroid .mgAppBottom button{grid-template-rows:29px 16px;align-content:center;gap:2px}
+body.mgAndroid .mgAppBottom button svg{stroke:#092a41;stroke-width:1.55;width:28px;height:28px}
+body.mgAndroid .mgAppBottom .dockLabel{font:650 12px/16px system-ui;white-space:nowrap;letter-spacing:-.04em}
+#seaZone .catchCount{display:flex;align-items:center;justify-content:center;gap:7px;color:#164b61;font:700 12px/1.4 system-ui;margin:1px 0 6px}
+#seaZone .inkStamp{display:inline-block;border:3px double #b04230;border-radius:5px;transform:rotate(-7deg);color:#ad3726;background:#fffbf3;padding:1px 4px;font:900 11px/1.1 system-ui;letter-spacing:1px}

@@ -456,3 +456,16 @@ body.mgAndroid #shoutDlg .shoutCard{margin-bottom:calc(max(10px,env(safe-area-in
 @media(max-height:450px){#seaZone .bar.angler:not([data-step=fight]){padding:6px 12px;gap:1px}}
 
 #seaZone .bar.angler:not([data-step=fight]){left:min(50%,calc(50% - 44px + max(0px, (100% - 480px)/2)));width:min(346px,calc(100% - 126px))}
+
+#seaZone .rodRow{max-width:100%;overflow-x:auto;justify-content:flex-start;overscroll-behavior:contain;scrollbar-width:none}
+#seaZone .rodPicker .rodOption{padding-inline:6px;flex:none}
+#seaZone .rodPicker .rodOption5:before{background:#b2cdff}
+#seaZone .rodPicker .rodOption6:before{background:linear-gradient(135deg,#04dec4,#f668ea)}
+#seaZone .dailyCatch,#seaZone .catchMission{font-size:12px;font-weight:700;color:#a8ffe7;text-align:center;padding:3px;white-space:nowrap}
+#seaZone .catchMission{text-align:left;white-space:normal}
+#seaZone .castGestureHint{bottom:calc(env(safe-area-inset-bottom,0px) + 137px)}
+#seaZone .landed.shown{flex-wrap:wrap}
+#seaZone .landed .landedActions{flex:1;justify-content:flex-end;gap:5px}
+#seaZone .landed .landedActions button{font-size:13px;flex:auto;min-height:38px;white-space:nowrap}
+#seaZone .fishnetSize .catchShare{display:block;margin:5px 0 0 auto;background:#deedff;color:#2149b1;font-size:12px;padding:6px 9px;min-height:32px}
+@media(max-height:460px){#seaZone .castGestureHint{display:none}#seaZone .dailyCatch{font-size:10px;padding:0}#seaZone .landed .catchMission{display:none}}

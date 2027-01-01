@@ -536,9 +536,20 @@ function album(){
  ;['어종','보물','사진','순위'].forEach((title,i)=>button(tabs,title,()=>show(i)));show(0)
 }
 let crank,pullSide=0,rig,shaft,tip,fishingCamera,castAt=0,bend=0,aimX=.5,result,wake,seat={},rodSets=[];
-const rodStyles=[['바다',0x142d3d,0x296475,0xde9955,0xffb853],['노을',0x8c2937,0xe86152,0x472738,0xffd582],['청록',0x075762,0x35bcae,0x255f57,0xc3f5dc],['골드',0x463820,0xb88c37,0x352f2b,0xffdd75],['라벤더',0x4d3979,0x9674c6,0x453c63,0xe8ceff]];
+const rodStyles=[['바다',0x142d3d,0x296475,0xde9955,0xffb853],['노을',0x8c2937,0xe86152,0x472738,0xffd582],['청록',0x075762,0x35bcae,0x255f57,0xc3f5dc],['골드',0x463820,0xb88c37,0x352f2b,0xffdd75],['라벤더',0x4d3979,0x9674c6,0x453c63,0xe8ceff],['진주',0x46608a,0xd6f5ff,0x353259,0xffcfba],['오로라',0x392b80,0x28ecc7,0x11223d,0xff76c9]];
 let nextBreach=0,breach=null;
-let rodChoice=0,baitChoice='새우';
+const fishingDay=t=>new Date(t+32400000).toISOString().slice(0,10);
+function dailyFishing(){
+ const day=fishingDay(Date.now());
+ if(book.lastVisit!==day){
+  book.visitStreak=book.lastVisit===fishingDay(Date.now()-86400000)?(book.visitStreak||1)+1:1;
+  book.lastVisit=day;book.pearl=true;save()
+ }
+ const caught=book.fish.filter(f=>f.caughtAt&&Number.isFinite(Date.parse(f.caughtAt))&&fishingDay(Date.parse(f.caughtAt))===day).length;
+ if(caught>=3&&!book.aurora){book.aurora=true;save()}
+ return {caught,day}
+}
+let rodChoice=Number.isInteger(book.rod)&&book.rod>=0&&book.rod<rodStyles.length&&(book.rod<5||book.rod===5&&book.pearl||book.rod===6&&book.aurora)?book.rod:0,baitChoice='새우';
 const regionalBait={incheon:'지렁이',masian:'지렁이',sihwa:'새우',daebudo:'지렁이',jebudo:'새우',anmyeondo:'지렁이',ganghwa:'지렁이',busan:'떡밥',haeundae:'떡밥',sokcho:'새우',mokpo:'새우',yeosu:'새우',jeju:'떡밥'};
 // One tapered carbon blank and polished guide per articulated section.
 function rodBlank(K,parent,r,end,color,trim,i){
@@ -750,7 +761,40 @@ function showCatch(f,origin,age){
  }
  c.restore()
 }
+function catchCard(f){
+ const canvas=D.createElement('canvas');canvas.width=960;canvas.height=1080;
+ const g=canvas.getContext('2d'),sea=g.createLinearGradient(0,0,220,1080);
+ sea.addColorStop(0,'#0f328b');sea.addColorStop(.57,'#166ef1');sea.addColorStop(1,'#092349');
+ g.fillStyle=sea;g.fillRect(0,0,960,1080);
+ for(let i=0;i<5;i++){
+  g.beginPath();g.moveTo(0,510+i*40);g.bezierCurveTo(310,330+i*40,650,760+i*42,960,460+i*36);
+  g.lineTo(960,1080);g.lineTo(0,1080);g.fillStyle='#66ebfc24';g.fill()
+ }
+ g.textAlign='center';
+ function label(str,y,size,color='white'){g.fillStyle=color;g.font='bold '+size+'px Pretendard,sans-serif';g.fillText(str,480,y,852)}
+ label('물결지도    /    바다낚시 게임',96,34,'#bcefff');
+ label(f.trophy?'✦  대물 기록  ✦':'오늘의 어획 기록',195,48,'#ffedb6');
+ const img=plate(f.name),scale=Math.min(770/img.width,350/img.height);
+ g.shadowColor='#0424518c';g.shadowBlur=27;
+ g.drawImage(img,(960-img.width*scale)/2,410-img.height*scale/2,img.width*scale,img.height*scale);g.shadowBlur=0;
+ label(f.name,706,61);label(f.cm+' cm   ·   '+f.kg+' kg',803,67);
+ label(f.place+'    /    '+(f.caughtAt?fishingDay(Date.parse(f.caughtAt)):f.month||''),900,35,'#c7f8ff');
+ label('mulgyeolmap.com',1010,30,'#a9d9ff');return canvas
+}
+function shareCatch(f){
+ const canvas=catchCard(f),url=canvas.toDataURL('image/jpeg',.9);
+ if(/CatchCard\/1/.test(navigator.userAgent)){
+  window.mgCatchImage=url;location.assign('/mulgyeol/share-catch');return
+ }
+ const download=()=>{const a=D.createElement('a');a.href=url;a.download='물결지도-'+f.name+'.jpg';a.click()};
+ if(!navigator.canShare||!navigator.share||!window.File){download();return}
+ const bytes=Uint8Array.from(atob(url.split(',')[1]),ch=>ch.charCodeAt(0));
+ const file=new File([bytes],'mulgyeol.jpg',{type:'image/jpeg'});
+ if(!navigator.canShare({files:[file]})){download();return}
+ navigator.share({title:'물결지도 바다낚시',files:[file]}).catch(e=>{if(e.name!=='AbortError')download()})
+}
 function landed(f,first,record,origin){
+ const mission=dailyFishing();
  result=el('section',root,'landed');bar.hidden=toast.hidden=close.hidden=true;const gesture=root.querySelector('.castGestureHint');if(gesture)gesture.hidden=true;
  const dialog=result,at=now();
  dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','낚시 결과');
@@ -759,7 +803,10 @@ function landed(f,first,record,origin){
  el('small',data,'').textContent=f.trophy?f.place+'  ·  특별한 대물':f.place+'  ·  '+(f.name==='초대형 참다랑어'?'✦ 전설의 초대형 어종':first?'도감 첫 등록':record?'개인 최고 기록':'낚시 성공');
  el('strong',data,'').textContent=f.name;
  el('span',data,'').textContent=f.cm+' cm   ·   '+f.kg+' kg';
+ const progress=el('div',data,'catchMission');
+ progress.textContent=mission.caught===3?'오늘 3마리 달성 · 오로라 낚싯대 사용 가능':'오늘 '+mission.caught+'마리  ·  '+book.visitStreak+'일 연속 출석';
  const actions=el('div',dialog,'landedActions');
+ const share=button(actions,'기록 공유',()=>shareCatch(f),'catchShare');share.disabled=true;
  const net=button(actions,'내 어망 확인',()=>openFishnet(dialog),'netButton');net.disabled=true;
  const dismiss=button(actions,'닫기',null,'primary');
  dismiss.disabled=true;
@@ -776,7 +823,7 @@ function landed(f,first,record,origin){
   bend=.29+.10*sin(age*6)*Math.exp(-age*.6)+.09*f.cm/108;
   aimX=.5;showCatch(f,origin,age);
   if(age>.95&&dismiss.disabled){
-   dialog.classList.add('shown');dismiss.disabled=false;net.disabled=false;dismiss.focus({preventScroll:true});foley('prize')
+   dialog.classList.add('shown');dismiss.disabled=false;net.disabled=false;share.disabled=false;dismiss.focus({preventScroll:true});foley('prize')
   }
  };
  loop()
@@ -802,7 +849,7 @@ function openFishnet(catchDialog){
    const date=f.caughtAt?new Date(f.caughtAt):null;
    const when=date&&!Number.isNaN(date.getTime())?new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(date):f.month?f.month.replace('-', '년 ')+'월 · 날짜 미기록':'날짜 미기록';
    el('small',info,'').textContent=[f.place,when].filter(Boolean).join(' · ');
-   const size=el('div',row,'fishnetSize');el('strong',size,'').textContent=f.cm+' cm';el('small',size,'').textContent=f.kg+' kg';
+   const size=el('div',row,'fishnetSize');el('strong',size,'').textContent=f.cm+' cm';el('small',size,'').textContent=f.kg+' kg';button(size,'기록 공유',()=>shareCatch(f),'catchShare');
   }
  }
  for(const [value,label] of [['date','최신순'],['size','크기순']]){const b=button(controls,label,()=>{sort=value;render()});b.dataset.sort=value}
@@ -941,8 +988,12 @@ function fish(){
  nextBreach=now()+6+rand()*8;breach=null;
  start('fish');D.body.classList.add('seaFishing');fishingAmbience();
  const picker=el('div',root,'rodPicker');picker.setAttribute('role','group');picker.setAttribute('aria-label','낚싯대 디자인 선택');
+ const mission=dailyFishing();
+ const daily=el('div',picker,'dailyCatch');
+ daily.textContent=book.visitStreak+'일 출석 · '+(mission.caught>=3?'오늘 3마리 달성!':('오늘 '+mission.caught+'/3마리'))+(book.aurora?' · 오로라 보유':mission.caught?' · 보상 오로라':' · 진주 지급 / 목표 오로라');
  const rodRow=el('div',picker,'rodRow');rodRow.setAttribute('role','group');rodRow.setAttribute('aria-label','낚싯대 색상');
- rodStyles.forEach(([name],i)=>{const b=button(rodRow,name,()=>{rodChoice=i;rodRow.querySelectorAll('button').forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)))},'rodOption rodOption'+i);b.setAttribute('aria-pressed',String(i===rodChoice))});
+ rodStyles.forEach(([name],i)=>{if(i===6&&!book.aurora)return;const b=button(rodRow,name,()=>{rodChoice=i;book.rod=i;save();rodRow.querySelectorAll('button').forEach((item,j)=>item.setAttribute('aria-pressed',String(j===i)))},'rodOption rodOption'+i);b.setAttribute('aria-pressed',String(i===rodChoice))});
+ if(rodChoice>4)rodRow.scrollLeft=rodRow.scrollWidth;
  const baitRow=el('div',picker,'baitRow');baitRow.setAttribute('role','group');baitRow.setAttribute('aria-label','미끼 선택');
  el('span',baitRow,'baitLabel').textContent='미끼';
  for(const bait of ['새우','지렁이','떡밥']){

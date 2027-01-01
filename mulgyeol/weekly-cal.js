@@ -181,6 +181,117 @@
 
   /* ---------- UI ---------- */
   var els = {};
+  function coastPlanner(bar){
+    const make=(parent,tag,label='',cls='')=>{
+      const e=document.createElement(tag);e.className=cls;e.textContent=label;
+      if(tag==='button')e.type='button';
+      parent.appendChild(e);return e;
+    };
+    const style=make(document.head,'style');
+    style.textContent=`
+    #places .compareStart,.mgCalBar .compareStart{width:100%;padding:12px;border-radius:15px;border:0;background:#eaf1ff;color:#1946bb;font:700 15px Pretendard,sans-serif;margin:6px 0}
+    #coastPlanner{box-sizing:border-box;inset:0;margin:auto;padding:0 15px 18px;width:min(94vw,450px);height:fit-content;max-height:86dvh;overflow:auto;overscroll-behavior:contain;border:0;border-radius:24px;color:#142440;background:#f3f6fc;font:15px/1.5 Pretendard,sans-serif;box-shadow:0 18px 90px #0825514d}
+    #coastPlanner::backdrop{background:#071a3f77}
+    #coastPlanner .cpLine{display:flex;align-items:center;gap:7px}
+    #coastPlanner .cpTop{position:sticky;top:0;background:inherit;padding:14px 0 8px;z-index:1}
+    #coastPlanner :is(button,select){font:700 14px Pretendard,sans-serif;color:#214cbe;background:#e8efff;border:0;border-radius:13px;min-height:42px;padding:8px 12px}
+    #coastPlanner select{min-width:0;flex:1;background:white;color:#203454}
+    #coastPlanner b{flex:1;font-size:17px}#coastPlanner .cpTop b{font-size:20px}
+    #coastPlanner .cpCard{background:white;margin:10px 0;padding:14px;border-radius:18px}
+    #coastPlanner .cpStar{font-size:23px;width:42px;padding:0;background:transparent}#coastPlanner .cpStar[aria-pressed=true]{color:#be7500}
+    #coastPlanner .cpPills{display:flex;gap:6px;overflow-x:auto;padding-top:9px}#coastPlanner .cpPills button{flex:none;background:#2350c8;color:white}
+    #coastPlanner .cpRow{display:flex;gap:18px;align-items:center;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0}
+    #coastPlanner .cpRow span{color:#115f87;font-size:13px}#coastPlanner .cpRow+.cpRow span{color:#3154cd}
+    #coastPlanner small{display:block;color:#51637b;margin:5px 0;font-size:13px}
+    #coastPlanner a{display:block;text-decoration:none;color:#204abd;font-weight:700;padding:9px 0}
+    #coastPlanner .cpOffer{border-top:1px solid #dbe4f5;font-size:14px}
+    #coastPlanner summary{cursor:pointer;font-weight:700;padding:9px 0}
+    `;
+    const dialog=make(document.body,'dialog');dialog.id='coastPlanner';dialog.setAttribute('aria-label','해안 비교');
+    let stars=[],current,other,date,activity,renderId=0;
+    try{stars=[...new Set(JSON.parse(localStorage.mgFavCoasts))].filter(k=>Object.hasOwn(REGIONS,k))}catch{}
+    const top=make(dialog,'div','','cpLine cpTop');make(top,'b','내 바다 · 물때 비교');
+    const close=make(top,'button','닫기');close.onclick=()=>dialog.close();
+    const controls=make(dialog,'div','','cpLine'),when=make(controls,'select'),mode=make(controls,'select');
+    when.setAttribute('aria-label','비교 날짜');mode.setAttribute('aria-label','활동');
+    for(const name of ['물때 전체','해변 산책','바다 사진'])mode.add(new Option(name,name));
+    when.onchange=()=>{date=when.value;draw()};mode.onchange=()=>{activity=mode.value;draw()};
+    const saved=make(dialog,'div','','cpPills'),cards=make(dialog,'div');
+    make(dialog,'small','한국 시간 기준 예측값입니다. 현장 통제와 기상특보를 확인하세요. 시화방조제는 대부도 기준입니다.');
+    const load=path=>fetch('/mulgyeol/'+path+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+    let forecast,trips;
+    function draw(){
+      const turn=++renderId;
+      saved.replaceChildren();cards.replaceChildren();
+      for(const id of stars){
+        const b=make(saved,'button','★ '+REGIONS[id]);b.onclick=()=>{if(id!==current){other=id;draw()}else location.assign('/mulgyeol/'+id+'/')};
+      }
+      [current,other].forEach((id,i)=>{
+        const card=make(cards,'section','','cpCard'),line=make(card,'div','','cpLine');
+        const star=make(line,'button',stars.includes(id)?'★':'☆','cpStar');
+        star.setAttribute('aria-label',REGIONS[id]+' 즐겨찾기');star.setAttribute('aria-pressed',stars.includes(id));
+        star.onclick=()=>{
+          stars=stars.includes(id)?stars.filter(k=>k!==id):[id,...stars];
+          try{localStorage.mgFavCoasts=JSON.stringify(stars)}catch{}
+          draw();cards.querySelectorAll('.cpStar')[i].focus({preventScroll:true});
+        };
+        if(!i)make(line,'b',REGIONS[id]);
+        else{
+          const pick=make(line,'select');pick.setAttribute('aria-label','비교할 해안');
+          for(const k in REGIONS)if(k!==current)pick.add(new Option(REGIONS[k],k));
+          pick.value=id;pick.onchange=()=>{other=pick.value;draw();cards.querySelector('select').focus({preventScroll:true})};
+        }
+        const map=make(line,'a','지도 ›');map.href='/mulgyeol/'+id+'/';
+        const times=make(card,'div','예보를 불러오는 중…'),weather=make(card,'small');
+        loadData(id).then(data=>{
+          if(turn!==renderId)return;
+          const events=data[date]?.[0]||[];times.replaceChildren();
+          for(const high of [0,1]){
+            const row=make(times,'div','','cpRow');make(row,'span',high?'만조':'간조');
+            make(row,'strong',events.filter(e=>e[2]===high).map(e=>fmtTime(e[0])).join('   ·   ')||'—');
+          }
+          if(!events.length)make(times,'small','해당 날짜의 물때 자료가 없어요.');
+          else if(activity==='해변 산책'){
+            const t=events.find(e=>!e[2]&&e[0]>=540&&e[0]<1020);
+            make(times,'small',t?'낮 간조 '+fmtTime(t)+' 전후에 넓은 모래사장을 볼 수 있어요.':'오전 9시~오후 5시 사이에 간조가 없어요.');
+          }
+        }).catch(()=>{times.textContent='물때를 불러오지 못했어요.'});
+        forecast.then(data=>{
+          if(turn!==renderId)return;
+          const rows=(data?.regions?.[id]||[]).filter(r=>r.time.startsWith(date)&&Number.isFinite(r.temperature_2m));
+          const daytime=rows.filter(r=>+r.time.slice(11,13)>=9&&+r.time.slice(11,13)<=16);
+          const point=daytime.find(r=>r.time.endsWith('12:00'))||daytime[0]||rows[0];
+          weather.textContent=point?point.time.slice(11)+' 예보  ·  '+Math.round(point.temperature_2m)+'°C  ·  바람 '+Math.round(point.wind_speed_10m)+' km/h':'이 날짜의 날씨 예보는 준비 중이에요.';
+          if(activity==='바다 사진'){
+            const best=daytime.filter(r=>r.precipitation===0&&Number.isFinite(r.cloud_cover)).sort((a,b)=>a.cloud_cover-b.cloud_cover)[0];
+            make(weather,'strong',best?'  ·  맑은 풍경 촬영 후보 '+best.time.slice(11)+' (구름 '+Math.round(best.cloud_cover)+'%)':'  ·  맑은 낮 시간 추천이 없어요.');
+          }
+        });
+        const offers=make(card,'details');make(offers,'summary','주변 체험 · 숙소 보기  ㅣ  제휴');
+        offers.ontoggle=async()=>{
+          if(!offers.open||offers.childElementCount>1)return;
+          const target=make(offers,'div','불러오는 중…');const data=(await (trips ||= load('trip')))?.[id];target.replaceChildren();
+          if(!data){trips=null;target.textContent='지금은 추천을 불러올 수 없어요.';return}
+          make(target,'small','예약 시 물결지도에 수수료가 지급될 수 있어요. 가격과 일정은 제휴처에서 확인하세요.');
+          for(const kind of ['leisure','hotels'])for(const item of (data[kind]||[]).slice(0,2)){
+            if(!item.url?.startsWith('https://kr.trip.com/'))continue;
+            const link=make(target,'a',(kind==='leisure'?'체험  ·  ':'숙소  ·  ')+item.name+' ↗','cpOffer');link.href=item.url;link.target='_blank';link.rel='sponsored noopener noreferrer';
+            link.onclick=()=>window.__mgMeasure?.('planner_partner',[id,kind]);
+          }
+        };
+      });
+    }
+    function open(){
+      current=currentRegionId();other=stars.find(id=>id!==current)||(current==='incheon'?'masian':'incheon');
+      date=new Date(Date.now()+32400000).toISOString().slice(0,10);activity=mode.value;
+      when.replaceChildren();
+      for(let i=0;i<7;i++){const d=addDays(date,i);when.add(new Option((i===0?'오늘 ':i===1?'내일 ':'')+d.slice(5).replace('-','/')+' ('+DOW[new Date(d).getUTCDay()]+')',d))}
+      forecast=load('weather');draw();dialog.showModal();dialog.scrollTop=0;
+    }
+    const start=make(bar,'button','☆  즐겨찾기 · 해안별 물때 비교','compareStart');start.onclick=open;
+    const places=document.querySelector('#places');
+    if(places){const b=start.cloneNode(true);b.onclick=open;places.querySelector('.line')?.after(b)}
+  }
   function buildUI() {
     var style = document.createElement('style');
     style.textContent = [
@@ -247,6 +358,7 @@
     els.save = sheet.querySelector('#mgCalSave');
     els.share = sheet.querySelector('#mgCalShare');
 
+    coastPlanner(bar);
     bar.querySelector('#mgCalOpen').addEventListener('click', openSheet);
     sheet.querySelectorAll('[data-close]').forEach(function (el) {
       el.addEventListener('click', closeSheet);

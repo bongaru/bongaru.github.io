@@ -372,14 +372,14 @@ body.seaFishing :is(#shoutBubble,#speech,.mgShoutBubble,.mgSpeechBubble){visibil
 #seaZone .landed .netButton{background:#147e78;color:#fff;white-space:nowrap}
 #seaZone .landed{width:min(420px,94%);gap:8px}
 #seaZone .rodPicker .baitOption{font-size:20px;line-height:1.15;min-width:42px;padding:3px 9px}
-#seaZone .fishnet{position:absolute;z-index:30;inset: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));margin:auto;width:min(440px,calc(100% - 24px));max-height:680px;box-sizing:border-box;display:flex;flex-direction:column;padding:22px;border:1px solid #ffffff55;border-radius:24px;background:linear-gradient(160deg,#e8faf6,#ccebe8);color:#123f48;box-shadow:0 18px 60px #001d30a8}
+#seaZone .fishnet{pointer-events:auto;position:absolute;z-index:30;inset: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));margin:auto;width:min(440px,calc(100% - 24px));max-height:680px;box-sizing:border-box;display:flex;flex-direction:column;padding:22px;border:1px solid #ffffff55;border-radius:24px;background:linear-gradient(160deg,#e8faf6,#ccebe8);color:#123f48;box-shadow:0 18px 60px #001d30a8}
 #seaZone .fishnetHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #seaZone .fishnetHeading small{color:#43837f;font-weight:700}#seaZone .fishnetHeading h2{margin:2px 0;font-size:25px}
 #seaZone .fishnetBack{border:0;border-radius:14px;padding:10px 14px;background:#fff;color:#236d69;font-weight:700}
 #seaZone .fishnetSummary{margin:8px 0 14px;color:#4d7778;font-size:13px}
 #seaZone .fishnetSort{display:flex;gap:8px;margin-bottom:12px}#seaZone .fishnetSort button{border:0;border-radius:99px;padding:8px 16px;background:#fff9;color:#397772;font-weight:700}#seaZone .fishnetSort button[aria-pressed=true]{background:#167c73;color:white}
-#seaZone .fishnetList{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;display:flex;flex-direction:column;gap:8px}
-#seaZone .fishnetItem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#fff;box-shadow:0 3px 10px #327d7612}
+#seaZone .fishnetList{touch-action:pan-y;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;display:flex;flex-direction:column;gap:8px}
+#seaZone .fishnetItem{flex:none;display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:#fff;box-shadow:0 3px 10px #327d7612}
 #seaZone .fishnetItem .specimen{width:56px;height:48px;flex:0 0 56px;object-fit:contain}#seaZone .fishnetInfo{flex:1;min-width:0}#seaZone .fishnetInfo strong,#seaZone .fishnetInfo small,#seaZone .fishnetSize strong,#seaZone .fishnetSize small{display:block}#seaZone .fishnetInfo small,#seaZone .fishnetSize small{margin-top:3px;color:#668887;font-size:11px}#seaZone .fishnetSize{text-align:right;white-space:nowrap;color:#15796f}#seaZone .fishnetEmpty{text-align:center;padding:40px 10px;color:#648984}
 @media(max-width:360px){#seaZone .landed{padding:10px;gap:4px}#seaZone .landed button{font-size:11px;padding-inline:7px}#seaZone .landed strong{font-size:15px}}
 
@@ -478,7 +478,8 @@ body.mgAndroid .mgAppBottom .dockLabel{font:650 12px/16px system-ui;white-space:
 #seaZone .catchCount{display:flex;align-items:center;justify-content:center;gap:7px;color:#164b61;font:700 12px/1.4 system-ui;margin:1px 0 6px}
 #seaZone .inkStamp{display:inline-block;border:3px double #b04230;border-radius:5px;transform:rotate(-7deg);color:#ad3726;background:#fffbf3;padding:1px 4px;font:900 11px/1.1 system-ui;letter-spacing:1px}
 
-#seaZone .fishTravel{position:absolute;pointer-events:auto;z-index:12;top:14px;left:48%;transform:translateX(-50%);width:clamp(106px,35vw,165px);height:40px;padding:0 10px;background:#082b40dd;color:white;border:1px solid #c4faff99;border-radius:22px;font:700 14px system-ui;text-overflow:ellipsis}
+#seaZone .fishTravel{position:absolute;pointer-events:auto;z-index:12;top:14px;left:calc(50% - 5px);transform:translateX(-50%);width:clamp(96px,calc(100vw - 222px),142px);height:40px;appearance:none;text-align:center;text-align-last:center;padding:0 26px 0 10px;
+ background:#082b40dd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/16px;color:white;border:1px solid #c4faff99;border-radius:22px;font:700 14px system-ui;text-overflow:ellipsis}
 #seaZone .fishTravel option{background:#fff;color:#133547}
 #seaZone .landed{position:absolute;inset:0;transform:none;width:100%;height:100%;padding:0;display:flex;flex-flow:column nowrap;justify-content:flex-end;gap:6px;box-sizing:border-box;border:0;box-shadow:none;border-radius:0;background:linear-gradient(#03192fbb,transparent 32%,transparent 70%,#001a30dc);backdrop-filter:none;pointer-events:none}
 #seaZone .landed.shown{transform:none;flex-wrap:nowrap}
@@ -509,3 +510,47 @@ body.mgAndroid .mgAppBottom .dockLabel{font:650 12px/16px system-ui;white-space:
 @media(max-height:630px){#seaZone .landed .catchHeadline{top:42px}#seaZone .catchMeasures span{display:none}}
 
 body:has(#menus[inert],#menuToggle[aria-expanded="false"]) #seaZone #driftingMail{display:none!important}
+
+
+/* Fishing controls share the same space as the map's floating shortcuts. */
+body.seaFishing :is(.mgFacPin,.coast-show,#sokchoBtn,#masianBtn){display:none!important}
+#seaZone:has(.landed) :is(.fishingClock,.fishingSound,.rodPicker){display:none}
+#seaZone .fishnetList{overflow-x:hidden;scroll-padding-block:4px}
+#seaZone .fishnetInfo small{color:#496e6c;overflow-wrap:anywhere}
+#seaZone .fishnetSize small{color:#496e6c}
+#seaZone .fishnetSize .catchShare{min-height:36px;padding-inline:10px}
+#seaZone .rodPicker{width:min(448px,calc(100% - 20px))}
+#seaZone .rodPicker .rodRow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+#seaZone .rodPicker .rodOption{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;padding:2px 0;min-height:38px}
+#seaZone .rodPicker .rodOption::before{margin:0;flex:none}
+#seaZone .rodPicker .baitOption{min-height:38px;min-width:48px}
+#seaZone .castGestureHint{bottom:calc(env(safe-area-inset-bottom,0px) + 144px)}
+@media(max-width:410px){
+ #seaZone .rodPicker .rodOption{flex-direction:column;gap:3px;line-height:1.2}
+ #seaZone .rodPicker .rodOption::before{width:14px;height:4px;border-radius:6px}
+}
+@media(max-width:350px){
+ #seaZone .fishTravel{left:calc(50% - 8px);width:110px;font-size:13px;padding:0 22px 0 8px;background-position:right 7px center}
+ #seaZone .fishingClock{left:10px;font-size:15px;gap:4px}
+ #seaZone .fishnet{padding:15px}
+ #seaZone .fishnetItem{padding:8px;gap:7px}
+ #seaZone .fishnetItem .specimen{flex-basis:44px;width:44px}
+ #seaZone .dailyCatch{font-size:11px;white-space:normal}
+}
+@media(max-height:500px){
+ #seaZone .fishnet{width:min(580px,calc(100% - 24px));padding:12px 16px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:8px}
+ #seaZone .fishnetHeading{padding:0}
+ #seaZone .fishnetHeading h2{font-size:20px}
+ #seaZone .fishnetHeading small,#seaZone .fishnetSummary{display:none}
+ #seaZone .fishnetSort{margin:0;gap:4px}
+ #seaZone .fishnetSort button{padding:6px 12px}
+ #seaZone .fishnetList,#seaZone .fishnetBack{grid-column:1/-1}
+ #seaZone .fishnetBack{margin:0;min-height:42px}
+ #seaZone .fishnetItem{padding:7px 12px}
+ #seaZone .fishnetSize{display:grid;grid-template-columns:auto auto;column-gap:12px}
+ #seaZone .fishnetSize .catchShare{grid-column:2;grid-row:1/3;margin:0;align-self:center}
+}
+
+body:is(.seaPlaying,.seaMenu,.seaFishing,.wm-active,.showtime,.mgCruising,.coastRide,.skyOrbit) #mgDanger,
+body.mgDangerOn:is(.seaPlaying,.seaMenu,.seaFishing,.wm-active,.showtime,.mgCruising,.coastRide,.skyOrbit)::after,
+body.seaFishing :is(#mgPinsBtn,#mgPinLayer,#mgPinList,#mgPinCard,.mgPin,.mgFacPin,#facBtn,#spots,#spotList,#mgMuseumBtn,#mgMuseumCard,#mgVrCard){display:none!important}

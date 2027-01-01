@@ -4211,7 +4211,7 @@ s.visible=!1,s.renderOrder=-1,i.add(s);let a="",o;function c(f){t.aspect=f,t.fov
    if(density>.08){dawnMist.far=136+320/density;i.fog=dawnMist}
    else if(i.fog===dawnMist)i.fog=null
   }
-  if(!l.visible&&!u.visible)return;let g=l.visible,m=Math.min(g?2050:1680,Math.floor((g?1280:1040)+Math.sqrt(Math.max(0,e.precip||0))*306)),p=e.dir*Math.PI/180,S=Math.min(8,e.wind*.19),_=-Math.sin(p)*S,y=Math.cos(p)*S,T=(E,R)=>E-R*Math.floor(E/R),A=g?o:c;if(g&&window.__mgRainLow)m=Math.min(m,460);for(let E=0;E<m;E++){let R=E*4,b=a[R+3]+.64,v=T(a[R]*182+_*h*b,182)-91+(g?0:Math.sin(h*b+123*E)*1.17),P=T(a[R+1]*150+y*h*b,150)-64,U=T(a[R+2]*56-(g?31:3.1)*h*b,56)+(P<0?0:x);if(g){let O=E*6;r[O]=v,r[O+1]=U,r[O+2]=P,r[O+3]=v-_*.032,r[O+4]=U+1.06*b,r[O+5]=P-y*.032}else s[E*3]=v,s[E*3+1]=U,s[E*3+2]=P}A.attributes.position.needsUpdate=!0,A.setDrawRange(0,m*(g?2:1))}return{set:f,animate:d}}var d2=new Rl().parse(gh),st=Math.PI,Yt=2*st,_t=L,Dl=213;function J(){return Dl=Math.imul(1664525,Dl)+1013904223>>>0,Dl/4294967296}var xt=i=>i[Math.floor(J()*i.length)],ie=16775657,ht=3426650,ql=2503744,mi=12023110,yt=15545639,Ct=16758831,Bi=1668547,jt=3629176,Ol=new Jn,xi=new Ys(1,1),sn=new Bs(1),Gt=new ci(1,1,1,12),We=new nr(1,12,8),Jf=new Js({roughness:.89}),h2={};function Pn(i,e){return h2[i]??=e()}var Oi,da,ts,Fl,Kf={value:0};Jf.onBeforeCompile=i=>{i.uniforms.night=Kf,i.fragmentShader=`uniform float night;
+  if(!l.visible&&!u.visible)return;let g=l.visible,m=Math.min(g?2050:1680,Math.floor((g?1280:1040)+Math.sqrt(Math.max(0,e.precip||0))*306)),p=e.dir*Math.PI/180,S=Math.min(8,e.wind*.19),_=-Math.sin(p)*S,y=Math.cos(p)*S,T=(E,R)=>E-R*Math.floor(E/R),A=g?o:c;if(g&&window.__mgRainLow)m=Math.min(m,460);for(let E=0;E<m;E++){let R=E*4,b=a[R+3]+.64,v=T(a[R]*182+_*h*b,182)-91+(g?0:Math.sin(h*b+123*E)*1.17),P=T(a[R+1]*150+y*h*b,150)-64,U=T(a[R+2]*56-(g?31:3.1)*h*b,56)+(P<0?0:x);if(g){let O=E*6;r[O]=v,r[O+1]=U,r[O+2]=P,r[O+3]=v-_*.032,r[O+4]=U+1.06*b,r[O+5]=P-y*.032}else s[E*3]=v,s[E*3+1]=U,s[E*3+2]=P}A.attributes.position.needsUpdate=!0,A.setDrawRange(0,m*(g?2:1))}return{set:f,animate:d}}var d2=new Rl().parse(gh),st=Math.PI,Yt=2*st,_t=L,Dl=213;function J(){return Dl=Math.imul(1664525,Dl)+1013904223>>>0,Dl/4294967296}var xt=i=>i[Math.floor(J()*i.length)],ie=16775657,ht=3426650,ql=2503744,mi=12023110,yt=15545639,Ct=16758831,Bi=1668547,jt=3629176,Ol=new Jn,xi=new Ys(1,1),sn=new Bs(1),Gt=new ci(1,1,1,12),We=new nr(1,12,8),Jf=new Js({roughness:.89}),h2={};function Pn(i,e){return h2[i]??=e()}var Oi,da,ts,Fl,airportNight=0,Kf={value:0};Jf.onBeforeCompile=i=>{i.uniforms.night=Kf,i.fragmentShader=`uniform float night;
 `+i.fragmentShader.replace("#include <emissivemap_fragment>",`
   #include <emissivemap_fragment>
   vec3 c=diffuseColor.rgb;
@@ -6233,7 +6233,7 @@ function X(z){quickZoomSaved=null;cancelAnimationFrame(quickZoomFrame);window.__
    start:()=>{x=null;E.set("gondola",se);Me()},stop:()=>{E.set();clearTimeout(e.__mgResizeTimer);mgApplySize()},busy:()=>E.active,
    point:(x,y,z)=>new _t(x,y,z).project(a)
  });
-}let k={rise:360,set:1080},ne=0,viewNight=false;function G(z,se,ye,ve=k){ve!==k&&(k=ve,B=-1),O=-0.3-6.9*(1-z),ye&&(U=O),he(se)}function he(z){const night=!!(window.__coastWatch||window.seaPlay?.fireworks);if(Math.abs(B-z)<.001&&night===viewNight)return;B=z;viewNight=night;let se=night?1320:z*60,ye=se-k.rise,ve=k.set-se,qe=Math.min(ye,ve),ot=ye<ve,I=r.cloud||0,te=un.smoothstep(qe,-36,48),Q=(1-un.smoothstep(Math.abs(qe),3,qe<0?40:79))*(1-.69*I),$=un.clamp(ye/(k.set-k.rise),0,1)*st;ne=.008+.00315*qe,A.cycle.value.set(te,Q,ot?1:0,0),Kf.value=1-un.smoothstep(qe,-22,14);let j=ot?-1:1;T.position.set(-84*Math.cos($),38+49*Math.sin($),44+j*6),y.intensity=1.06+.56*te,T.intensity=(1.05+1.12*te+.42*Q)*(1-.36*I),y.color.set(7637975).lerp(new ze(16775665),te).lerp(new ze(ot?16762065:16755601),Q*.52),T.color.set(9087733).lerp(new ze(16773589),te).lerp(new ze(ot?16757879:16745531),Q),b.style.backgroundColor="rgba(2,23,68,"+.06*(1-te)+")"}function mgApplySize(){let z=Math.max(1,i.clientWidth),se=Math.max(1,i.clientHeight),pr=Math.min(1.65,devicePixelRatio||1);if(z===e.__mgW&&se===e.__mgH&&pr===e.__mgPR)return;e.__mgW=z,e.__mgH=se,e.__mgPR=pr;let ye=z/se;E.resize(ye),e.getPixelRatio()!==pr&&e.setPixelRatio(pr),e.setSize(z,se,!1);let ve=Math.max(56,Math.min(178,Math.max(114,ye*76),ye*91));a.left=-ve/2,a.right=ve/2,a.top=ve/ye/2,a.bottom=-a.top,ye<.78&&(a.top+=4,a.bottom+=4),a.updateProjectionMatrix()}
+}let k={rise:360,set:1080},ne=0,viewNight=false;function G(z,se,ye,ve=k){ve!==k&&(k=ve,B=-1),O=-0.3-6.9*(1-z),ye&&(U=O),he(se)}function he(z){const night=!!(window.__coastWatch||window.seaPlay?.fireworks);if(Math.abs(B-z)<.001&&night===viewNight)return;B=z;viewNight=night;let se=night?1320:z*60,ye=se-k.rise,ve=k.set-se,qe=Math.min(ye,ve),ot=ye<ve,I=r.cloud||0,te=un.smoothstep(qe,-36,48),Q=(1-un.smoothstep(Math.abs(qe),3,qe<0?40:79))*(1-.69*I),$=un.clamp(ye/(k.set-k.rise),0,1)*st;ne=.008+.00315*qe,A.cycle.value.set(te,Q,ot?1:0,0),Kf.value=1-un.smoothstep(qe,-22,14);airportNight=1-un.smoothstep(qe,0,24);let j=ot?-1:1;T.position.set(-84*Math.cos($),38+49*Math.sin($),44+j*6),y.intensity=1.06+.56*te,T.intensity=(1.05+1.12*te+.42*Q)*(1-.36*I),y.color.set(7637975).lerp(new ze(16775665),te).lerp(new ze(ot?16762065:16755601),Q*.52),T.color.set(9087733).lerp(new ze(16773589),te).lerp(new ze(ot?16757879:16745531),Q),b.style.backgroundColor="rgba(2,23,68,"+.06*(1-te)+")"}function mgApplySize(){let z=Math.max(1,i.clientWidth),se=Math.max(1,i.clientHeight),pr=Math.min(1.65,devicePixelRatio||1);if(z===e.__mgW&&se===e.__mgH&&pr===e.__mgPR)return;e.__mgW=z,e.__mgH=se,e.__mgPR=pr;let ye=z/se;E.resize(ye),e.getPixelRatio()!==pr&&e.setPixelRatio(pr),e.setSize(z,se,!1);let ve=Math.max(56,Math.min(178,Math.max(114,ye*76),ye*91));a.left=-ve/2,a.right=ve/2,a.top=ve/ye/2,a.bottom=-a.top,ye<.78&&(a.top+=4,a.bottom+=4),a.updateProjectionMatrix()}
 function Me(){if(!e.__mgW){mgApplySize();return}clearTimeout(e.__mgResizeTimer),e.__mgResizeTimer=setTimeout(mgApplySize,180)}
 Me(),window.addEventListener("resize",Me),typeof ResizeObserver<"u"&&new ResizeObserver(Me).observe(i);let Ae=0,Be=-1,at=new _t(45,90,82),tt=new _t(-45,0,-42);let lastRainShadow=-Infinity;
  let skyActive=false;
@@ -6378,7 +6378,7 @@ function sandArc(id){
 const shoreClearance={
  anmyeondo:[[-52,4,5,4],[44,-35,13,4]],
  masian:[[-46,7,7.5,3.5],[44,-35,13,4]],
- jeju:[[-11,-35,13,4],[46,-1,6,4],[50,-26,15,6]],
+ jeju:[[-40,-26,8.4,7.6],[-11,-35,13,4],[46,-1,6,4],[50,-26,15,6]],
  ganghwa:[[23,-2,5,4],[-56,-2,10,7]],
  daebudo:[[42,-3,7.5,4.5],[72,-27,2,2]],
  jebudo:[[-29,-1,5.5,3]],
@@ -6700,15 +6700,16 @@ function jejuAirport(root,updates){
   for(let side of [-1,1])for(let j=0;j<5;j++)W(0xf3e9c7,side*70,.18,-5+j*2.5,7,.045,.5);
   W(0xa9b7b0,-27,.28,-28,48,.45,20);
   W(0x728b8d,-27,1.95,-31,38,3.4,9);W(0xd5e3dd,-27,3.85,-31,39,.40,9.6);
-  W(0x406b7d,-27,2.05,-26.42,36,2.4,.11);
+  litBox(1,0x406b7d,-27,2.05,-26.42,36,2.4,.11);
+  litBox(2,0xe4f4ff,-27,3.7,-26.16,38,.09,.12);
   for(let k=-10;k<=10;k++)W(0xc9ddd8,-27+k*1.65,2.05,-26.34,.10,2.5,.1);
   for(let x of [-41,-27,-13]){W(0xe6f1ed,x,.75,-25.5,3.3,1.1,2);for(let z=-25;z<=-20;z+=1.7)W(0xf0df9d,x,.52,z,2,.05,.12)}
-  W(0xe9e3d2,32,4,-31,2.8,8,2.8);W(0x365b68,32,8.7,-31,4.8,1.6,4.4);W(0xd4e6e4,32,9.65,-31,5.2,.35,4.8);
+  W(0xe9e3d2,32,4,-31,2.8,8,2.8);litBox(2,0x365b68,32,8.7,-31,4.8,1.6,4.4);W(0xd4e6e4,32,9.65,-31,5.2,.35,4.8);
   for(let x of [30.4,32,33.6])W(0xb5e0e2,x,8.72,-28.77,.10,1.35,.08);
   it(0xcbd8d0,32,9.8,-31,32,11,-31,.08);ae(We,0xf47f55,32,11,-31,.14,.14,.14)
 
  });
- const airportLights=skyLights(field,128,'jeju-runway-lights');
+ const airportLights=skyLights(field,160,'jeju-runway-lights');
  const aircraftLightsRoot=new ft;aircraftLightsRoot.name='jeju-aircraft-lights';
  const aircraftLights=skyLights(aircraftLightsRoot,8,'jeju-aircraft-lights-points');
  const jet=new ft;jet.name='jeju-airport-aircraft';field.add(jet);jet.add(aircraftLightsRoot);
@@ -6742,8 +6743,9 @@ function jejuAirport(root,updates){
   W(0x287f91,-5.35,1.26,0,1.8,2.35,.16,0,0,-.28);W(0xf0a06a,-5.32,1.47,.095,.25,1.33,.04,0,0,-.28);
   ae(We,0xe9544b,-1.5,.79,0,.10,.10,.10)
  });
- updates.push((t,y,hour)=>{
-  const dark=Number.isFinite(hour)&&(hour>=18||hour<6);
+ updates.push(t=>{
+  // Use the same local sunrise and sunset as the sky. Fade only on the daylight side.
+  const dark=airportNight>.001;
   if(dark){
    for(let side of [-1,1])for(let x=-84;x<=84;x+=4)airportLights.put(x,.32,side*9,[1,.88,.63],2.5,1);
    for(let x=-75;x<=75;x+=8)airportLights.put(x,.30,0,[.95,.98,.90],2.1,.9);
@@ -6751,13 +6753,13 @@ function jejuAirport(root,updates){
    airportLights.put(32,10,-31,[1,.72,.32],3.0,1);
    for(let x=-64;x<=14;x+=8)airportLights.put(x,.32,-17,[.32,.7,1],2.2,.85)
   }
-  airportLights.flush(dark?1:0);
+  airportLights.flush(airportNight);
   const cycle=((t%150)+150)%150;jet.visible=cycle<68;
   if(dark&&jet.visible){
    aircraftLights.put(-1,0,-6.1,[1,.19,.14],2.3,1);aircraftLights.put(-1,0,6.1,[.2,1,.58],2.3,1);
    aircraftLights.put(5.5,-.4,0,[1,.95,.72],3.0,1);aircraftLights.put(-5.4,2.3,0,[1,.95,.9],2,.35+.65*Math.max(0,Math.sin(t*3)))
   }
-  aircraftLights.flush(dark&&jet.visible?1:0);
+  aircraftLights.flush(jet.visible?airportNight:0);
   if(!jet.visible)return;
   const landing=cycle>=34,p=(landing?cycle-34:cycle)/34;
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};

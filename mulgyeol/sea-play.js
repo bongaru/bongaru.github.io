@@ -727,14 +727,12 @@ function showCatch(f,origin,age){
  const swing=.15*sin(4.2*age)*Math.exp(-age*.42)+.045*sin(age*2.2);
  const twitch=sin(15*age)*(.16*Math.exp(-age*.7)+.038*Math.pow(Math.max(0,sin(age*2.4)),4));
  const tx=w*(1+tip.x)/2,ty=h*(1-tip.y)/2;
- const targetX=clamp(tx+swing*room*.38,w*.12,w*.88);
- const targetY=clamp(ty+h*.23,h*.18,h*.68);
+ const targetX=w*.5+swing*length*.42;
+ const targetY=h*.47-length*(crab?.38*aspect:squid?.34:.44);
  const x=origin.x*w*(1-ease)+targetX*ease;
  const y=origin.y*h*(1-ease)+targetY*ease-sin(rise*pi)*h*.045+sin(age*2.8)*2;
  c.save();c.lineWidth=1.4;c.strokeStyle='#f2ffffe6';c.shadowColor='#001e38';c.shadowBlur=3;
  c.beginPath();c.moveTo(tx,ty);c.lineTo(x,y);c.stroke();
- c.strokeStyle='#dce5eb';c.lineWidth=2;c.beginPath();c.arc(x+2,y+2,5,-.7,pi*1.45);c.stroke();
- dot(x,y-4,2.4,'#ffb553');
  const size=length;
  if(crab||squid||!liftFish(fish,x,y,length,age,swing,pivot)){
   c.save();c.translate(x,y);c.rotate((crab?0:squid?-2.28:1.46)+swing+twitch);

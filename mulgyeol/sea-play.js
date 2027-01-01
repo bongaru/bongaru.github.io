@@ -133,11 +133,12 @@ function arrangeRail(mail){
  }
  regroup();new MutationObserver(regroup).observe(rail,{childList:true});
  function expand(open){
+  D.querySelector('.mgAppBottom .mapToggle')?.setAttribute('aria-expanded',String(open));
   tools.hidden=!open;rail.classList.toggle('expanded',open);more.setAttribute('aria-expanded',String(open));
   if(open)hideHint()
  }
  expand(false);
- D.addEventListener('pointerdown',e=>{if(!tools.hidden&&!rail.contains(e.target))expand(false)},true);
+ D.addEventListener('pointerdown',e=>{if(!tools.hidden&&!rail.contains(e.target)&&!e.target.closest?.(".mgAppBottom .mapToggle"))expand(false)},true);
  D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tools.hidden){expand(false);more.focus()}});
  rail.addEventListener('click',e=>{if(!more.contains(e.target))expand(false)});
  let hint;
@@ -189,7 +190,7 @@ function mount(){
    ['한마디 남기기','shout',()=>{const target=D.querySelector('#mgShoutEntry');if(target)target.click();else location.assign('/mulgyeol/public-shout?'+region)}],
    ['윤슬톡','bottle',()=>mail.click()],
    ['지도 도구','tools',()=>D.querySelector('.mapMore')?.click()]
-  ]){const b=button(nav,'',action);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+icons[icon]+'</svg>';el('span',b,'dockLabel').textContent=({play:'바다 놀이',bottle:'윤슬톡',shout:'한마디',tools:'지도 도구'})[icon];if(icon==='bottle'){const badge=el('span',b,'mgMailCount');badge.hidden=true;const update=n=>{n=Math.max(0,Number(n)||0);badge.hidden=!n;badge.textContent=n>99?'99+':String(n);b.setAttribute('aria-label',label+(n?' · 읽지 않은 답장 '+n+'개':''))};window.__setBottleUnread=update;update(window.__bottleUnread||0)}}
+  ]){const b=button(nav,'',action);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+icons[icon]+'</svg>';el('span',b,'dockLabel').textContent=({play:'바다 놀이',bottle:'윤슬톡',shout:'한마디',tools:'지도 도구'})[icon];if(icon==='tools'){b.classList.add('mapToggle');b.setAttribute('aria-expanded','false')}if(icon==='bottle'){const badge=el('span',b,'mgMailCount');badge.hidden=true;const update=n=>{n=Math.max(0,Number(n)||0);badge.hidden=!n;badge.textContent=n>99?'99+':String(n);b.setAttribute('aria-label',label+(n?' · 읽지 않은 답장 '+n+'개':''))};window.__setBottleUnread=update;update(window.__bottleUnread||0)}}
 
  }
  launch.title='바다에서 놀기';launch.setAttribute('aria-label',launch.title);launch.insertAdjacentHTML('afterbegin',helm('Launch'));

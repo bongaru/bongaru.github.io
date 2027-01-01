@@ -1,4 +1,4 @@
-/* 물결지도 배경화면 모드 (?wallpaper=1)
+/* 윤슬톡 배경화면 모드 (?wallpaper=1)
    안드로이드 라이브 배경화면 앱(WebView)이 이 주소로 열면,
    추천카드·메뉴·말풍선·팝업·전광판·핀·광고를 모두 숨기고
    3D 바다 장면과 상단 물때 한 줄만 남긴다.
@@ -109,7 +109,7 @@
     const locationEl = document.querySelector("#location");
     const guideEl = document.querySelector("#tideGuide");
     const heightEl = document.querySelector("#height");
-    const region = locationEl ? locationEl.textContent.trim() : "물결지도";
+    const region = locationEl ? locationEl.textContent.trim() : "윤슬톡";
     const height = heightEl ? heightEl.textContent.trim() : "";
     regionEl.textContent =
       region + (height && height !== "–" ? " · 수위 " + height + "cm" : "");

@@ -171,7 +171,7 @@ function mount(){
  root=el('div',host,'');root.id='seaZone';
  layer=el('canvas',root,'');c=layer.getContext('2d');
  const mail=button($('#camera'),'',()=>navigator.userAgent.includes('MulgyeolAndroid/')?location.assign('/mulgyeol/mailbox'):letters(),'icon glass');
- mail.id='mgShout';mail.title='유리병 보관함';mail.setAttribute('aria-label',mail.title);
+ mail.id='mgShout';mail.title='윤슬톡';mail.setAttribute('aria-label',mail.title);
  mail.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(27 32 32)"><path d="M26 12h12v7c0 2 1 3 3 5l4 5v19c0 4-3 7-7 7H26c-4 0-7-3-7-7V29l4-5c2-2 3-3 3-5Z" fill="#b2e8df" stroke="#329e9a" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 12h16v5H24z" fill="#66c4b7" stroke="#329e9a" stroke-width="2"/><path d="M27 7h10v6H27z" fill="#d5a46d" stroke="#9e754d" stroke-width="1.6"/><path d="M23 28c1-3 2-4 4-5M23 33v11" fill="none" stroke="#f5ffff" stroke-width="3" stroke-linecap="round"/><path d="M29 27h8v18h-8z" fill="#fff4d8" stroke="#d6bc89" stroke-width="1.2"/><path d="M30 31h6M30 35h6" fill="none" stroke="#c4a875" stroke-width="1" stroke-linecap="round"/><path d="M25 49c4 2 10 2 14 0" fill="none" stroke="#69c5b9" stroke-width="2" stroke-linecap="round"/></g></svg>';
  launch=button($('#camera'),'',home,'icon glass launch');
  arrangeRail(mail);
@@ -185,10 +185,10 @@ function mount(){
    tools:'<path fill="#c2b6ff" d="m3 6 7-3 8 3 7-3v18l-7 3-8-3-7 3Zm7-3v18m8-15v18"/><circle fill="white" cx="16" cy="11" r="6"/><path stroke-width="3" d="m20 16 5 6"/>'
   };
   for(const [label,icon,action] of [
-   ['바다에서 놀기','play',()=>launch.click()],['유리병 편지','bottle',()=>mail.click()],
+   ['바다에서 놀기','play',()=>launch.click()],['윤슬톡','bottle',()=>mail.click()],
    ['한마디 남기기','shout',()=>{const target=D.querySelector('#mgShoutEntry');if(target)target.click();else location.assign('/mulgyeol/public-shout?'+region)}],
    ['지도 도구','tools',()=>D.querySelector('.mapMore')?.click()]
-  ]){const b=button(nav,'',action);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+icons[icon]+'</svg>';el('span',b,'dockLabel').textContent=({play:'바다 놀이',bottle:'유리병 편지',shout:'한마디',tools:'지도 도구'})[icon];if(icon==='bottle'){const badge=el('span',b,'mgMailCount');badge.hidden=true;const update=n=>{n=Math.max(0,Number(n)||0);badge.hidden=!n;badge.textContent=n>99?'99+':String(n);b.setAttribute('aria-label',label+(n?' · 읽지 않은 답장 '+n+'개':''))};window.__setBottleUnread=update;update(window.__bottleUnread||0)}}
+  ]){const b=button(nav,'',action);b.type='button';b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+icons[icon]+'</svg>';el('span',b,'dockLabel').textContent=({play:'바다 놀이',bottle:'윤슬톡',shout:'한마디',tools:'지도 도구'})[icon];if(icon==='bottle'){const badge=el('span',b,'mgMailCount');badge.hidden=true;const update=n=>{n=Math.max(0,Number(n)||0);badge.hidden=!n;badge.textContent=n>99?'99+':String(n);b.setAttribute('aria-label',label+(n?' · 읽지 않은 답장 '+n+'개':''))};window.__setBottleUnread=update;update(window.__bottleUnread||0)}}
 
  }
  launch.title='바다에서 놀기';launch.setAttribute('aria-label',launch.title);launch.insertAdjacentHTML('afterbegin',helm('Launch'));
@@ -344,7 +344,7 @@ function passport(){
  const grid=el('div',menu,'catalog');
  Object.entries(regions).forEach(([k,v],i)=>{
  const visited=book.stamps.includes(v),a=el('a',grid,'seal'+(visited?' ink':''));
- a.href='/mulgyeol/'+k+'/';a.innerHTML=miniature([16,1,0,4,15,1,5,6,3,8,19,15,2][i])+'<span>'+v+'</span>'+(visited?'<span class="passportSeal" aria-hidden="true"><i>물결지도</i><b>방문 완료</b><i>★ 해안 여행 ★</i></span>':'');a.title=visited?'방문 완료':'아직 방문하지 않은 해안';a.setAttribute('aria-label',v+' · '+a.title)
+ a.href='/mulgyeol/'+k+'/';a.innerHTML=miniature([16,1,0,4,15,1,5,6,3,8,19,15,2][i])+'<span>'+v+'</span>'+(visited?'<span class="passportSeal" aria-hidden="true"><i>윤슬톡</i><b>방문 완료</b><i>★ 해안 여행 ★</i></span>':'');a.title=visited?'방문 완료':'아직 방문하지 않은 해안';a.setAttribute('aria-label',v+' · '+a.title)
  });
  const sunrise=Object.values(regions).filter(v=>book.stamps.includes(v+' 일출'));
  text('전국 일출  '+sunrise.length+' / 13 · '+(sunrise.join(' · ')||'해 뜨는 시각에 방문해 보세요'));
@@ -354,7 +354,7 @@ function passport(){
  for(const name of ['월미도 관람차','광안리 불꽃쇼','해운대 드론쇼','제부도 바닷길','시화 조개 채집','제주 돌고래','전국 일출','영종도 도착','갈매기 친구','풍선 명사수','낚시 성공','해변 탐험가','소원을 담은 별']){
  const ok=book.stamps.includes(name),stamp=el('div',stamps,'stamp'+(ok?' done':''));
  stamp.setAttribute('aria-label',name+' · '+(ok?'완료':'미완료'));
- const mark=el('span',stamp,'missionMark');el('small',mark,'').textContent=ok?'물결지도 · MISSION':'체험 전';el('strong',mark,'').textContent=name;el('small',mark,'').textContent=ok?'★ 완료 ★':'도전해 보세요'
+ const mark=el('span',stamp,'missionMark');el('small',mark,'').textContent=ok?'윤슬톡 · MISSION':'체험 전';el('strong',mark,'').textContent=name;el('small',mark,'').textContent=ok?'★ 완료 ★':'도전해 보세요'
  }
 }
 // Keep development previews isolated from the public community database.
@@ -433,7 +433,7 @@ function rankRow(parent,position,name,place,cm,kg){
 }
 function notebook(title,caption,amount,total){
  page(title);menu.classList.add('journal');
- const head=el('div',menu,'cover');head.innerHTML=miniature(title==='여행 여권'?7:8)+'<div><b>'+caption+'</b><small>물결지도　·　'+regions[region]+'</small></div><strong>'+amount+' / '+total+'</strong>';
+ const head=el('div',menu,'cover');head.innerHTML=miniature(title==='여행 여권'?7:8)+'<div><b>'+caption+'</b><small>윤슬톡　·　'+regions[region]+'</small></div><strong>'+amount+' / '+total+'</strong>';
  const progress=el('progress',menu,'');progress.max=total;progress.value=amount
 }
 function lockMark(parent){
@@ -794,7 +794,7 @@ function catchCard(f){
  }
  g.textAlign='center';
  function label(str,y,size,color='white'){g.fillStyle=color;g.font='bold '+size+'px Pretendard,sans-serif';g.fillText(str,480,y,852)}
- label('물결지도    /    바다낚시 게임',96,34,'#bcefff');
+ label('윤슬톡    /    바다낚시 게임',96,34,'#bcefff');
  label(f.trophy?'✦  대물 기록  ✦':'오늘의 어획 기록',195,48,'#ffedb6');
  const img=plate(f.name),scale=Math.min(770/img.width,350/img.height);
  g.shadowColor='#0424518c';g.shadowBlur=27;
@@ -808,12 +808,12 @@ function shareCatch(f){
  if(/CatchCard\/1/.test(navigator.userAgent)){
   window.mgCatchImage=url;location.assign('/mulgyeol/share-catch');return
  }
- const download=()=>{const a=D.createElement('a');a.href=url;a.download='물결지도-'+f.name+'.jpg';a.click()};
+ const download=()=>{const a=D.createElement('a');a.href=url;a.download='윤슬톡-'+f.name+'.jpg';a.click()};
  if(!navigator.canShare||!navigator.share||!window.File){download();return}
  const bytes=Uint8Array.from(atob(url.split(',')[1]),ch=>ch.charCodeAt(0));
  const file=new File([bytes],'mulgyeol.jpg',{type:'image/jpeg'});
  if(!navigator.canShare({files:[file]})){download();return}
- navigator.share({title:'물결지도 바다낚시',files:[file]}).catch(e=>{if(e.name!=='AbortError')download()})
+ navigator.share({title:'윤슬톡 바다낚시',files:[file]}).catch(e=>{if(e.name!=='AbortError')download()})
 }
 function landed(f,first,record,origin){
  const mission=dailyFishing();
@@ -1547,7 +1547,7 @@ function capture(){
  const row=el('div',popup,'');
  button(row,'다시 찍기',()=>popup.close());
  button(row,'저장하기',()=>{
-  const a=D.createElement('a');a.download='물결지도-'+regions[region]+'-'+Date.now()+'.jpg';a.href=url;a.click()
+  const a=D.createElement('a');a.download='윤슬톡-'+regions[region]+'-'+Date.now()+'.jpg';a.href=url;a.click()
  });
  popup.onclose=()=>popup.remove();popup.showModal();
  const ratio=out.height/out.width;const small=D.createElement('canvas');small.width=320;small.height=320*ratio;small.getContext('2d').drawImage(out,0,0,320,small.height);
@@ -1764,7 +1764,7 @@ function balloons(){
 }
 function feature(title,id,subtitle){
  page(title);menu.classList.add('journal');
- const header=el('div',menu,'cover');header.innerHTML=miniature(id)+'<div><b>'+subtitle+'</b><small>물결지도　·　'+regions[region]+'</small></div>';
+ const header=el('div',menu,'cover');header.innerHTML=miniature(id)+'<div><b>'+subtitle+'</b><small>윤슬톡　·　'+regions[region]+'</small></div>';
  header.style.marginBottom='12px';header.style.borderRadius='14px'
 }
 function wish(){
@@ -2012,7 +2012,7 @@ function fire(wishMode){
  c.restore()
  }
 }
-const MG_BAD=["하지마", "하지말", "그만해", "없애", "폐지", "항의", "민원", "신고", "대통령", "국회", "선거", "투표", "정당", "좌파", "우파", "빨갱이", "수구", "탄핵", "시위", "집회", "여론", "조작", "가짜뉴스", "논란", "사건사고", "씨발", "시발", "씨팔", "시팔", "병신", "븅신", "개새끼", "개새", "새끼", "좆", "지랄", "염병", "엿먹", "꺼져", "닥쳐", "미친놈", "미친년", "또라이", "돌아이", "찌질", "한심", "역겨", "바보", "멍청", "죽어", "혐오", "fuck", "shit", "bitch", "쓰레기", "최악", "엉망", "형편없", "쓸모없", "허접", "구려", "구리다", "후져", "후지다", "노잼", "재미없", "돈아깝", "사기꾼", "불매", "보이콧", "망해라", "망했", "닫아라", "짜증나", "열받", "화나네", "광고", "홍보", "할인", "쿠폰", "특가", "세일", "판매", "구매하세요", "주문하세요", "가입하세요", "무료체험", "수익", "돈벌", "부업", "재테크", "투자", "리딩방", "오픈채팅", "카톡", "카카오톡", "텔레그램", "인스타", "구독", "팔로우", "클릭", "링크", "홈페이지", "연락주세요", "문의주세요", "디엠", "대출", "코인", "주식리딩", "주민번호", "계좌", "전화번호", "http", "www", "닷컴", "쩜컴"],MG_CHO=["ㅅㅂ", "ㅆㅂ", "ㄲㅈ", "ㅂㅅ", "ㄱㅅㄲ", "ㅅㄲ", "ㅈㄹ", "ㅁㅊ", "ㄷㅊ", "ㅈㄴ", "ㅇㅅㄲ", "ㅅㅂㄹ"],MG_NEG=["구려", "쓰레기", "최악", "별로", "엉망", "허접", "후져", "노잼", "재미없", "쓸모없", "형편없", "사기", "망", "짜증", "비난", "욕", "싫", "별로야", "안좋", "못하", "엉터리", "조잡", "촌스"],MG_SVC=["물결지도", "이사이트", "사이트", "이앱", "서비스", "여기", "이거", "이것"];
+const MG_BAD=["하지마", "하지말", "그만해", "없애", "폐지", "항의", "민원", "신고", "대통령", "국회", "선거", "투표", "정당", "좌파", "우파", "빨갱이", "수구", "탄핵", "시위", "집회", "여론", "조작", "가짜뉴스", "논란", "사건사고", "씨발", "시발", "씨팔", "시팔", "병신", "븅신", "개새끼", "개새", "새끼", "좆", "지랄", "염병", "엿먹", "꺼져", "닥쳐", "미친놈", "미친년", "또라이", "돌아이", "찌질", "한심", "역겨", "바보", "멍청", "죽어", "혐오", "fuck", "shit", "bitch", "쓰레기", "최악", "엉망", "형편없", "쓸모없", "허접", "구려", "구리다", "후져", "후지다", "노잼", "재미없", "돈아깝", "사기꾼", "불매", "보이콧", "망해라", "망했", "닫아라", "짜증나", "열받", "화나네", "광고", "홍보", "할인", "쿠폰", "특가", "세일", "판매", "구매하세요", "주문하세요", "가입하세요", "무료체험", "수익", "돈벌", "부업", "재테크", "투자", "리딩방", "오픈채팅", "카톡", "카카오톡", "텔레그램", "인스타", "구독", "팔로우", "클릭", "링크", "홈페이지", "연락주세요", "문의주세요", "디엠", "대출", "코인", "주식리딩", "주민번호", "계좌", "전화번호", "http", "www", "닷컴", "쩜컴"],MG_CHO=["ㅅㅂ", "ㅆㅂ", "ㄲㅈ", "ㅂㅅ", "ㄱㅅㄲ", "ㅅㄲ", "ㅈㄹ", "ㅁㅊ", "ㄷㅊ", "ㅈㄴ", "ㅇㅅㄲ", "ㅅㅂㄹ"],MG_NEG=["구려", "쓰레기", "최악", "별로", "엉망", "허접", "후져", "노잼", "재미없", "쓸모없", "형편없", "사기", "망", "짜증", "비난", "욕", "싫", "별로야", "안좋", "못하", "엉터리", "조잡", "촌스"],MG_SVC=["윤슬톡","물결지도", "이사이트", "사이트", "이앱", "서비스", "여기", "이거", "이것"];
 const safe=t=>{if(typeof t!=='string'||!t.trim()||t.length>90)return false;const n=t.normalize('NFKC').toLowerCase(),s=n.replace(/[\s\p{P}\p{S}]/gu,'');return !(MG_BAD.some(w=>s.includes(w))||MG_CHO.some(w=>t.toLowerCase().replace(/[\s\p{P}\p{S}]/gu,"").includes(w))||(MG_SVC.some(w=>s.includes(w))&&MG_NEG.some(w=>s.includes(w)))||/(https?:|hxxps?:|www\.|[a-z0-9-]+\.(com|kr|net|io|co|shop|site|xyz|me|tv|gg|ly|app|dev|org|info|biz|online|store)\b)/.test(n)||/@|[0-9]/.test(n))};
 function route(from,to,created){
  const [a,b]=coords[from],[x,y]=coords[to],rad=pi/180;
@@ -2062,7 +2062,7 @@ function positionSeaBottle(rendered,Vector,t){
  b.style.left=x+'px';b.style.top=y+'px';b.style.visibility='visible';b.style.pointerEvents='auto';
 }
 function letters(){
- feature('유리병 편지',9,'파도에 실어 보내는 안부');
+ feature('윤슬톡',9,'바다에 편지를 띄우고 닉네임으로 대화해요');
  menu.querySelector('.line .back')?.remove();
  menu.querySelector('.cover small')?.remove();
  const cover=menu.querySelector('.cover');if(cover){const icon=cover.querySelector('svg');if(icon)icon.outerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(28 24 24)" stroke="#55718a" stroke-width="2.5" stroke-linejoin="round"><path d="M19 8h10v6l4 4v18c0 3-2 5-5 5h-8c-3 0-5-2-5-5V18l4-4z" fill="#effaf8"/><path d="M19 7h10v5H19z" fill="#e4c59a"/><path d="M19 22h10v12H19z" fill="#fffaf0"/><path d="M19 27h10" stroke="#70bca5"/></g><path d="M7 41q5-3 10 0t10 0t11 0" fill="none" stroke="#8cb7d1" stroke-width="2.5" stroke-linecap="round"/></svg>';}
@@ -2070,7 +2070,7 @@ function letters(){
  intro.innerHTML='<strong>이 바다에 마음을 띄워보세요</strong><p>편지를 보내고, 답장을 받으며 이야기를 나눌 수 있어요.</p>';
  if(navigator.userAgent.includes('MulgyeolAndroid/')){
   if(!book.letters.length){stop();location.assign('/mulgyeol/mailbox');return}
-  button(menu,'유리병 보관함 열기',()=>location.assign('/mulgyeol/mailbox'),'bottleOpen');
+  button(menu,'윤슬톡 열기',()=>location.assign('/mulgyeol/mailbox'),'bottleOpen');
  }else{
   const availability=el('div',menu,'bottleAvailability');
    const referrer=new URLSearchParams({utm_source:'mulgyeol_web',utm_medium:'bottle_popup',utm_campaign:'bottle_letter'});

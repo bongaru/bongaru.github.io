@@ -1,4 +1,4 @@
-/* 물결지도 주간 물때 달력 이미지 저장·공유 (미리보기)
+/* 윤슬톡 주간 물때 달력 이미지 저장·공유 (미리보기)
    기존 지역별 물때 JSON(/mulgyeol/data/{id}.json)의 오늘부터 7일치를
    Canvas 세로형 이미지(1080x1680)로 그려 저장/공유한다. */
 (function () {
@@ -84,7 +84,7 @@
 
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#bfe3ff'; ctx.font = F(700, 34);
-    ctx.fillText('🌊 물결지도 · 주간 물때 달력', 56, 78);
+    ctx.fillText('🌊 윤슬톡 · 주간 물때 달력', 56, 78);
     ctx.fillStyle = '#ffffff'; ctx.font = F(800, 72);
     ctx.fillText(REGIONS[regionId], 56, 162);
     var first = days[0].iso, last = days[days.length - 1].iso;
@@ -276,7 +276,7 @@
           if(!offers.open||offers.childElementCount>1)return;
           const target=make(offers,'div','불러오는 중…');const data=(await (trips ||= load('trip')))?.[id];target.replaceChildren();
           if(!data){trips=null;target.textContent='지금은 추천을 불러올 수 없어요.';return}
-          make(target,'small','예약 시 물결지도에 수수료가 지급될 수 있어요. 가격과 일정은 제휴처에서 확인하세요.');
+          make(target,'small','예약 시 윤슬톡에 수수료가 지급될 수 있어요. 가격과 일정은 제휴처에서 확인하세요.');
           for(const kind of ['leisure','hotels'])for(const item of (data[kind]||[]).slice(0,2)){
             if(!item.url?.startsWith('https://kr.trip.com/'))continue;
             const link=make(target,'a',(kind==='leisure'?'체험  ·  ':'숙소  ·  ')+item.name+' ↗','cpOffer');link.href=item.url;link.target='_blank';link.rel='sponsored noopener noreferrer';

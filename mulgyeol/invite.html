@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e8f4fa">
+<title>윤슬톡 친구 초대 · 보내기권 30회씩</title>
+<meta property="og:title" content="윤슬톡에서 우리 둘 다 보내기권 30회">
+<meta property="og:description" content="앱에서 친구 초대에 참여하고 바다에 안부를 띄워 보세요.">
+<link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8f4fa;color:#122e42;font:16px/1.55 system-ui,sans-serif;word-break:keep-all;text-align:center}
+main{max-width:440px;margin:auto;padding:clamp(28px,7vh,78px) 22px 36px}
+header{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;gap:9px}
+h1{margin:22px 0 10px;font-size:clamp(27px,7.8vw,36px);letter-spacing:-1.5px;line-height:1.25}
+strong{color:#125f9e}p{margin:8px 0;color:#415b6c;font-size:15px}
+section{background:#ffdf86;border-radius:23px;margin:26px 0 16px;padding:20px 18px;position:relative;overflow:hidden}
+section:before,section:after{content:"";position:absolute;top:55%;width:24px;height:24px;border-radius:50%;background:#e8f4fa}section:before{left:-12px}section:after{right:-12px}
+output{font-size:36px;font-weight:800;letter-spacing:.13em;font-variant-numeric:tabular-nums;display:block}
+button,a{font:inherit;cursor:pointer;color:#122e42}button{background:#fff4d5;border:0;padding:9px 20px;border-radius:30px;font-size:14px;font-weight:650;margin-top:10px}
+.open{display:block;padding:15px 8px;background:#103b56;color:white;font-weight:700;text-decoration:none;border-radius:16px;margin-bottom:12px}
+[hidden]{display:none!important}footer{border-top:1px solid #c6dce6;margin-top:26px;padding-top:16px;font-size:13px;color:#405e70}footer a{display:inline-block;margin:12px 8px}
+</style>
+</head>
+<body><main>
+<header><img src="favicon.svg" width="42" height="42" alt="">윤슬톡</header>
+<h1>친구도 나도<br><strong>보내기권 30회씩</strong></h1>
+<p id="intro">로그인하고 초대 코드를 등록하면<br>두 사람의 보내기권이 함께 늘어나요.</p>
+<section hidden id="ticket"><b>친구 초대 코드</b><output id="digits"></output><button id="copy" type="button">코드 복사</button></section>
+<a id="open" class="open" hidden>윤슬톡 앱에서 참여하기</a>
+<a href="https://play.google.com/store/apps/details?id=com.mulgyeolmap.android" id="store">Google Play에서 설치하기</a>
+<footer>만 19세 이상 회원만 참여할 수 있어요. 친구 코드 등록은 계정당 한 번이며, 본인 코드와 서로 맞바꾼 코드는 사용할 수 없어요.<br><br>코드가 자동 입력되지 않으면 윤슬톡의 ‘친구 초대’에서 직접 입력하세요. 초대 코드는 로그인용 비밀번호가 아닙니다.<br>
+<a href="privacy.html">개인정보 처리방침</a><a href="safety.html">이용 규칙</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),code=new URLSearchParams(location.search).get('code');
+if(/^[0-9]{6}$/.test(code||'')){
+ el('digits').textContent=code;
+ el('ticket').hidden=false;
+ el('store').href+='&referrer='+encodeURIComponent('friend='+code);
+ el('open').href='intent://invite?code='+code+'#Intent;scheme=mulgyeol;package=com.mulgyeolmap.android;S.browser_fallback_url='+encodeURIComponent(el('store').href)+';end';
+ el('open').hidden=false;
+ el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(code);el('copy').textContent='복사했어요'}
+  catch{el('copy').textContent='위 숫자 6자리를 길게 눌러 복사하세요'}
+ };
+}else{
+ el('intro').textContent='초대 코드가 올바르지 않아요. 친구가 보낸 링크를 다시 열어 주세요.';
+}
+</script></body></html>

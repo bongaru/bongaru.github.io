@@ -1,4 +1,4 @@
-/* 물결지도 페이지 접근수: 같은 브라우저는 하루(KST)에 1회만 카운팅
+/* 윤슬톡 페이지 접근수: 같은 브라우저는 하루(KST)에 1회만 카운팅
    - 전체 접근수는 그날 첫 방문 때만 1회 센다(새로고침·재방문은 다시 세지 않음).
    - 지역별 접속은 event/region_visit/<지역>/<기기> 이벤트로 따로 남긴다.
      같은 브라우저가 같은 지역에 하루 여러 번 와도 지역당 1회만 세고,
@@ -114,7 +114,7 @@
   const KEY = "mgCountedDayV2";
   const OLD_KEY = "mgCountedDay";
   const REGION_NAMES = {
-    home: "메인 홈", main: "물결지도 메인",
+    home: "메인 홈", main: "윤슬톡 메인",
     incheon: "인천 월미도", masian: "인천 마시안", sihwa: "안산 시화방조제", daebudo: "안산 대부도",
     jebudo: "화성 제부도", anmyeondo: "태안 안면도", ganghwa: "강화 동막",
     busan: "부산 광안리", haeundae: "부산 해운대", sokcho: "속초",

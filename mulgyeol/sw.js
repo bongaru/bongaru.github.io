@@ -1,9 +1,9 @@
-/* 물결지도 서비스 워커: 오프라인 캐시 + 만조·간조 푸시 알림 수신 */
-const CACHE = 'mulgyeol-v1';
+/* 윤슬톡 서비스 워커: 오프라인 캐시 + 만조·간조 푸시 알림 수신 */
+const CACHE = 'mulgyeol-v3';
 const PRECACHE = [
   '/mulgyeol/',
   '/mulgyeol/manifest.webmanifest',
-  '/icon-192.png',
+  '/mulgyeol/icon-192.png',
   '/mulgyeol/favicon.svg',
 ];
 
@@ -18,7 +18,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('mulgyeol-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -29,7 +29,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // 외부(광고·통계 등)는 그대로 통과
 
-  // 페이지 이동: 네트워크 우선, 오프라인이면 캐시된 물결지도 메인
+  // 페이지 이동: 네트워크 우선, 오프라인이면 캐시된 윤슬톡 메인
+  if (['/mulgyeol/invite.html','/mulgyeol/shout-admin.html'].includes(url.pathname)) return;
   if (request.mode === 'navigate') {
     e.respondWith(
       fetch(request)
@@ -78,12 +79,12 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('push', (e) => {
   let data = {};
   try { data = e.data ? e.data.json() : {}; } catch (_) {
-    data = { title: '물결지도', body: e.data ? e.data.text() : '' };
+    data = { title: '윤슬톡', body: e.data ? e.data.text() : '' };
   }
-  const title = data.title || '물결지도 물때 알림';
+  const title = data.title || '윤슬톡 물때 알림';
   const options = {
     body: data.body || '',
-    icon: '/icon-192.png',
+    icon: '/mulgyeol/icon-192.png',
     tag: data.tag || 'mulgyeol-tide',
     renotify: true,
     timestamp: data.timestamp || Date.now(),

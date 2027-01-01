@@ -138,7 +138,22 @@ function animal(K,scene,i){
  }
  const scale=whale?2.45:fish?.33+.14*(i%3)/2:gold?1.5:1.27;
  body.scale.setScalar(scale);
+ // Short, ballistic jumps while waiting for a bite. Local x points toward the head.
+ if(fish)root.breach=(age,x,y,z,dir,height)=>{
+  const duration=Math.sqrt(8*height/9.81),u=age/duration;
+  root.visible=age>=0&&age<duration+.52;
+  if(!root.visible)return;
+  const p=Math.min(1,u),speed=4.8;
+  root.position.set(x+dir*speed*duration*p,y,z+.68*p);
+  body.visible=u<=1;
+  body.position.y=4*height*u*(1-u)-.12;
+  body.rotation.set(.36*sin(p*PI),dir>0?-.12:PI+.12,Math.atan2(4*height*(1-2*p),duration*speed),'YXZ');
+  bend(age*21+i,.55-.26*sin(PI*p));
+  const entering=u>=1;
+  splash((entering?age-duration:age)/.52,entering?.83:.48,entering?0:-dir*speed*age)
+ };
  root.swim=(t,u,x,y,demo)=>{
+  body.visible=true;
   const n=fish?i-4:i===3?1:0,duration=demo?10:whale?32:fish?18:gold?30:40;
   const elapsed=u*duration,cycle=duration/(whale?(demo?1:3):fish?(demo?4:7):(demo?3:8));
   const clock=elapsed/cycle-n*(fish?.081:.18),beat=Math.floor(clock),p=clock-beat;

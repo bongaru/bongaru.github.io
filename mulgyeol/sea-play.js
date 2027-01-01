@@ -1577,10 +1577,12 @@ function build(v,Group,make,shape,sphere,box,rod,kit){
  return animals
 }
 let scenic=false,focusX=0,focusKind=-1,bx,bz,yaw,speed,strength,zoom,preview=0,previewAnimal=false,photoFocusTime=0;
+// The Sihwa tidal mesh ends at z=90. Keep the whole pod offshore, even at low tide.
+function wildlifeZ(){return region==='sihwa'?104:54}
 function wildlife(t){
  const linerPeriod=region==='jeju'?300:1800,linerDuration=90;
  liner.visible=t%linerPeriod<linerDuration;
- if(liner.visible){let p=t%linerPeriod/linerDuration;liner.position.set(-120+240*p,sea,mode==='fish'?153:region==='jeju'?88:108);liner.scale.setScalar(Math.min(1,p*9,(1-p)*9))}
+ if(liner.visible){let p=t%linerPeriod/linerDuration;liner.position.set(-120+240*p,sea,mode==='fish'?153:region==='sihwa'?141:region==='jeju'?88:108);liner.scale.setScalar(Math.min(1,p*9,(1-p)*9))}
  const golden=(t+217)%43200<30,whale=(t+401)%3600<32,dolphin=(t+184)%900<40,fish=(t+67)%240<18;
  let kind=golden?0:whale?1:dolphin?2:fish?4:-1,period=[43200,3600,900,0,240][kind];
  const observing=mode==='watch'||mode==='photo'&&!scenic;
@@ -1606,7 +1608,7 @@ function wildlife(t){
  model.forEach((g,i)=>{
   g.visible=mode!=='fish'&&kind>=0&&(kind===i||kind===2&&i===3||kind===4&&i>=5);
   if(g.visible){
-   const before=g.userData.airborne;g.swim(t,u,focusX,sea,demo);
+   const before=g.userData.airborne;g.swim(t,u,focusX,sea,demo);g.position.z+=wildlifeZ()-54;
    if(mode==='photo'&&before!==undefined&&before!==g.userData.airborne&&t-lastSplash>.32&&!D.querySelector('#seaSnapshot')){
     foley('splash');lastSplash=t
    }
@@ -1705,7 +1707,7 @@ function camera(base,t,dt){
  case 'dig':case 'feed':return look(0,sea+10,31,0,sea+1,65,64);
  case 'fire':return look(0,sea+6,44,0,sea+28,144,57);
  case 'photo':if(scenic)return base;
- case 'watch':{const x=focusX-(focusKind===4||focusKind===2?1.7:0),d=focusKind===1?22:focusKind===4?10:16;return look(x-2,sea+d*.42,54-d,x,sea+(focusKind===1?1.8:.55),54,62,0,d*.42)}
+ case 'watch':{const x=focusX-(focusKind===4||focusKind===2?1.7:0),d=focusKind===1?22:focusKind===4?10:16;return look(x-2,sea+d*.42,wildlifeZ()-d,x,sea+(focusKind===1?1.8:.55),wildlifeZ(),62,0,d*.42)}
  case 'scope':{
  const options={
  busan:[[24,31,37,-10,7,-5,50],[0,26,39,0,7,-12,57],[-25,26,35,12,7,-5,50]],

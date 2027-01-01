@@ -222,6 +222,9 @@
     let forecast,trips;
     function draw(){
       const turn=++renderId;
+      const clock=new Date(Date.now()+32400000);
+      const today=date===clock.toISOString().slice(0,10);
+      const minute=today?clock.getUTCHours()*60+clock.getUTCMinutes():0;
       saved.replaceChildren();cards.replaceChildren();
       for(const id of stars){
         const b=make(saved,'button','★ '+REGIONS[id]);b.onclick=()=>{if(id!==current){other=id;draw()}else location.assign('/mulgyeol/'+id+'/')};
@@ -252,18 +255,19 @@
           }
           if(!events.length)make(times,'small','해당 날짜의 물때 자료가 없어요.');
           else if(activity==='해변 산책'){
-            const t=events.find(e=>!e[2]&&e[0]>=540&&e[0]<1020);
-            make(times,'small',t?'낮 간조 '+fmtTime(t)+' 전후에 넓은 모래사장을 볼 수 있어요.':'오전 9시~오후 5시 사이에 간조가 없어요.');
+            const t=events.find(e=>!e[2]&&e[0]>=Math.max(540,minute)&&e[0]<1020);
+            make(times,'small',t?'낮 간조 '+fmtTime(t)+' 전후에 넓은 모래사장을 볼 수 있어요.':'남은 낮 시간(09~17시)에 간조가 없어요.');
           }
         }).catch(()=>{times.textContent='물때를 불러오지 못했어요.'});
         forecast.then(data=>{
           if(turn!==renderId)return;
           const rows=(data?.regions?.[id]||[]).filter(r=>r.time.startsWith(date)&&Number.isFinite(r.temperature_2m));
-          const daytime=rows.filter(r=>+r.time.slice(11,13)>=9&&+r.time.slice(11,13)<=16);
-          const point=daytime.find(r=>r.time.endsWith('12:00'))||daytime[0]||rows[0];
+          const upcoming=rows.filter(r=>+r.time.slice(11,13)>=Math.floor(minute/60));
+          const daytime=upcoming.filter(r=>+r.time.slice(11,13)>=9&&+r.time.slice(11,13)<=16);
+          const point=today?upcoming[0]:daytime.find(r=>r.time.endsWith('12:00'))||daytime[0]||upcoming[0];
           weather.textContent=point?point.time.slice(11)+' 예보  ·  '+Math.round(point.temperature_2m)+'°C  ·  바람 '+Math.round(point.wind_speed_10m)+' km/h':'이 날짜의 날씨 예보는 준비 중이에요.';
           if(activity==='바다 사진'){
-            const best=daytime.filter(r=>r.precipitation===0&&Number.isFinite(r.cloud_cover)).sort((a,b)=>a.cloud_cover-b.cloud_cover)[0];
+            const best=daytime.filter(r=>Number(r.time.slice(11,13))*60>=minute&&r.precipitation===0&&Number.isFinite(r.cloud_cover)).sort((a,b)=>a.cloud_cover-b.cloud_cover)[0];
             make(weather,'strong',best?'  ·  맑은 풍경 촬영 후보 '+best.time.slice(11)+' (구름 '+Math.round(best.cloud_cover)+'%)':'  ·  맑은 낮 시간 추천이 없어요.');
           }
         });

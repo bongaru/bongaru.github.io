@@ -218,10 +218,9 @@
       const affIsMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "") ||
         (window.matchMedia && matchMedia("(pointer: coarse)").matches && window.innerWidth <= 768);
       /* 업체별 동등 비율: 업체를 먼저 균등하게 고르고 그 안에서 링크를 뽑는다.
-         모바일 네이버·트립·놀·쿠팡·토스 각 20%, PC는 토스 제외 각 25%. */
+         모바일은 네이버·트립·놀·토스, PC는 네이버·트립·놀을 후보로 사용한다. */
       const affGroups = {
         naver: [], trip: [], nol: [],
-        coupang: ["https://link.coupang.com/a/jTJSLj93td"],
         toss: []
       };
       /* 토스는 모바일에서만 후보에 넣는다 (PC에는 토스 없음) */
@@ -230,7 +229,6 @@
         /hotels\.naver\.com/.test(v) ? "naver" :
         /kr\.trip\.com/.test(v) ? "trip" :
         /nolmate\.com/.test(v) ? "nol" :
-        /coupang\.com/.test(v) ? "coupang" :
         /toss\.(im|me|shopping)/.test(v) ? "toss" : null;
       const affCollect = (v) => {
         if (!v) return;
@@ -244,7 +242,7 @@
         }
       };
       /* 링크 목록이 다 모이기 전에는 발동하지 않는다. 먼저 누른 방문자에게
-         쿠팡·토스만 후보가 되는 쏠림을 막아 업체별 동등 비율을 지킨다.
+         일부 업체만 후보가 되는 쏠림을 막아 업체별 동등 비율을 지킨다.
          4초 안에 안 모이면 그때까지 모인 업체만으로 발동한다. */
       let affArmed = false;
       const affLoads = ["naver.json", "trip.json", "nol.json"].map((f) =>

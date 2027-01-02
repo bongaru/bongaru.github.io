@@ -198,7 +198,7 @@ function mount(){
  menu=el('section',root,'panel');menu.setAttribute('role','dialog');bar=el('div',root,'bar');toast=el('div',root,'toast');
  close=button(root,'',()=>stop(),'exit');close.innerHTML=cross;close.setAttribute('aria-label','체험 종료');close.title='체험 종료';
  for(let n of [menu,bar,toast,close])n.hidden=true;
- D.addEventListener('keydown',e=>{if(D.querySelector('#seaSnapshot'))return;
+ D.addEventListener('keydown',e=>{if(D.querySelector('#seaSnapshot,.catchCoasts'))return;
  if(e.key==='Escape'&&result){e.preventDefault();root.querySelector('.fishnetBack')?.click();return}
  if(e.key==='Escape'&&(mode||!menu.hidden)){
   if(!menu.hidden&&menu.querySelector('.detail'))menu.querySelector('.back').click();else stop()
@@ -209,7 +209,7 @@ function stop(){
  D.querySelector('#seaSnapshot')?.remove();D.body.classList.remove('seaPhoto');mix?.close();mix=null;
  freeSkin();
  restWeather=null;clearTimeout(castTimer);
- fishingSoundCleanup?.();fishingSoundCleanup=null;fishingWaves?.pause();fishingWaves=null;root.querySelector('.fishingSound')?.remove();root.querySelector('.fishingClock')?.remove();root.querySelector('.fishTravel')?.remove();
+ fishingSoundCleanup?.();fishingSoundCleanup=null;fishingWaves?.pause();fishingWaves=null;root.querySelector('.fishingSound')?.remove();root.querySelector('.fishingClock')?.remove();D.querySelector('.catchCoasts')?.remove();root.querySelector('.fishTravel')?.remove();
  scope.cleanup?.();scope.cleanup=null;
  veil.hidden=true;root.querySelector('.fishnet')?.remove();result?.remove();result=null;bend=0;aimX=.5;menu.classList.remove('helmMenu','journal');bar.className='bar';root.querySelector('.tidal')?.remove();delete bar.dataset.step;mode='';loop=()=>{};clearInterval(poll);clearTimeout(timer);audio?.close();audio=null;
  if(boat)boat.visible=false;
@@ -861,6 +861,7 @@ function landed(f,first,record,origin){
  const dialog=result,at=now();
  dialog.setAttribute('role','dialog');dialog.setAttribute('aria-label','낚시 결과');
  const data=el('div',dialog,'catchHeadline');data.setAttribute('aria-live','polite');
+ D.querySelector('.catchCoasts')?.remove();
  root.querySelector('.fishTravel')?.setAttribute('hidden','');
  if(f.trophy){dialog.classList.add('trophy');const celebration=el('div',dialog,'trophyGlow');celebration.setAttribute('aria-hidden','true');celebration.innerHTML='<i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i>';const banner=el('div',dialog,'trophyBanner');banner.textContent='✦ 대물이다! 축하해요! ✦';banner.setAttribute('role','status');}
  el('small',data,'').textContent=f.trophy?f.place+'  ·  특별한 대물':f.place+'  ·  '+(f.name==='초대형 참다랑어'?'✦ 전설의 초대형 어종':first?'도감 첫 등록':record?'개인 최고 기록':'낚시 성공');
@@ -1132,18 +1133,46 @@ function fish(){
  const phase=()=>$('#phase')?.textContent.trim()||'';
  const mapTime=$('#clock'),timeLabel=el('time',root,'fishingClock');
  timeLabel.setAttribute('aria-label','지도 시각 (한국 시간)');
- const travel=el('select',root,'fishTravel');travel.setAttribute('aria-label','낚시 지역 이동');
- for(const [key,place] of Object.entries(regions)){
-  if(!species[key])continue;
-  const item=el('option',travel,'');item.value=key;item.textContent=key===region?place:place+' · '+species[key].split(' ').slice(0,3).join(' / ');
-  item.selected=key===region
+ const travel=button(root,regions[region],openSpots,'fishTravel');
+ travel.setAttribute('aria-label','낚시 지역 이동');
+ travel.setAttribute('aria-haspopup','dialog');
+ function openSpots(){
+  if(mode!=='fish'||result||D.querySelector('.catchCoasts'))return;
+  const panel=el('dialog',D.body,'catchCoasts');
+  panel.setAttribute('aria-labelledby','catchCoastsTitle');
+  const dismiss=()=>{panel.close();panel.remove();if(travel.isConnected)travel.focus({preventScroll:true})};
+  panel.oncancel=e=>{e.preventDefault();dismiss()};
+  panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss()}};
+  panel.onclick=e=>{if(e.target===panel)dismiss()};
+  const card=el('div',panel,'coastCard'),top=el('div',card,'coastTop');
+  const title=el('strong',top,'');title.id='catchCoastsTitle';title.textContent='낚시터 선택';
+  button(top,'×',dismiss,'coastX').setAttribute('aria-label','닫기');
+  const list=el('div',card,'coastList'),foot=el('div',card,'coastFoot');
+  const hint=el('span',foot,'');
+  let selected=region;
+  const move=button(foot,'이동할 낚시터를 선택하세요',()=>{
+   if(mode!=='fish'||result||selected===region||!Object.hasOwn(species,selected))return;
+   move.disabled=true;save();location.assign('/mulgyeol/'+selected+'/#fishing')
+  },'coastGo');
+  move.disabled=true;
+  hint.textContent=cast?'이동하면 현재 낚시가 종료돼요.':'지역별 대표 어종을 확인해 보세요.';
+  for(const key of [region,...Object.keys(regions).filter(k=>k!==region&&species[k])]){
+   const row=button(list,'',()=>{
+    selected=key;
+    for(const other of list.children)other.setAttribute('aria-pressed',String(other===row));
+    move.disabled=key===region;
+    move.textContent=move.disabled?'이동할 낚시터를 선택하세요':regions[key]+'에서 낚시하기';
+    hint.textContent=cast?'이동하면 현재 낚시가 종료돼요.':'지역별 대표 어종을 확인해 보세요.';
+   },'coastChoice');
+   row.setAttribute('aria-pressed',String(key===region));
+   const copy=el('span',row,'');
+   el('b',copy,'').textContent=regions[key];
+   if(key===region)el('em',copy,'').textContent='현재 위치';
+   el('small',copy,'').textContent=species[key].split(' ').slice(0,3).join('  ·  ');
+   el('i',row,'').setAttribute('aria-hidden','true');
+  }
+  panel.showModal();
  }
- travel.onchange=()=>{
-  const dest=travel.value;travel.value=region;
-  if(dest===region||!Object.hasOwn(species,dest))return;
-  if(cast&&!confirm('현재 낚시를 마치고 '+regions[dest]+'에서 낚시할까요?'))return;
-  save();location.assign('/mulgyeol/'+dest+'/#fishing')
- };
  let lastClock='';
  function showClock(){
   const value=mapTime?.value?.slice(0,5)||new Date(Date.now()+32400000).toISOString().slice(11,16);
@@ -1581,7 +1610,7 @@ let scenic=false,focusX=0,focusKind=-1,bx,bz,yaw,speed,strength,zoom,preview=0,p
 function wildlifeZ(){return region==='sihwa'?104:54}
 function wildlife(t){
  const linerPeriod=region==='jeju'?300:1800,linerDuration=90;
- liner.visible=t%linerPeriod<linerDuration;
+ liner.visible=mode!=='fish'&&t%linerPeriod<linerDuration;
  if(liner.visible){let p=t%linerPeriod/linerDuration;liner.position.set(-120+240*p,sea,mode==='fish'?153:region==='sihwa'?141:region==='jeju'?88:108);liner.scale.setScalar(Math.min(1,p*9,(1-p)*9))}
  const golden=(t+217)%43200<30,whale=(t+401)%3600<32,dolphin=(t+184)%900<40,fish=(t+67)%240<18;
  let kind=golden?0:whale?1:dolphin?2:fish?4:-1,period=[43200,3600,900,0,240][kind];

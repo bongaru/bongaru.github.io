@@ -480,7 +480,7 @@ body.mgAndroid .mgAppBottom .dockLabel{font:650 12px/16px system-ui;white-space:
 
 #seaZone .fishTravel{position:absolute;pointer-events:auto;z-index:12;top:14px;left:calc(50% - 5px);transform:translateX(-50%);width:clamp(96px,calc(100vw - 222px),142px);height:40px;appearance:none;text-align:center;text-align-last:center;padding:0 26px 0 10px;
  background:#082b40dd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/16px;color:white;border:1px solid #c4faff99;border-radius:22px;font:700 14px system-ui;text-overflow:ellipsis}
-#seaZone .fishTravel option{background:#fff;color:#133547}
+
 #seaZone .landed{position:absolute;inset:0;transform:none;width:100%;height:100%;padding:0;display:flex;flex-flow:column nowrap;justify-content:flex-end;gap:6px;box-sizing:border-box;border:0;box-shadow:none;border-radius:0;background:linear-gradient(#03192fbb,transparent 32%,transparent 70%,#001a30dc);backdrop-filter:none;pointer-events:none}
 #seaZone .landed.shown{transform:none;flex-wrap:nowrap}
 #seaZone .landed.trophy{background:linear-gradient(#3b2509cc,transparent 34%,transparent 67%,#061c30ed);box-shadow:none}
@@ -554,3 +554,22 @@ body.seaFishing :is(.mgFacPin,.coast-show,#sokchoBtn,#masianBtn){display:none!im
 body:is(.seaPlaying,.seaMenu,.seaFishing,.wm-active,.showtime,.mgCruising,.coastRide,.skyOrbit) #mgDanger,
 body.mgDangerOn:is(.seaPlaying,.seaMenu,.seaFishing,.wm-active,.showtime,.mgCruising,.coastRide,.skyOrbit)::after,
 body.seaFishing :is(#mgPinsBtn,#mgPinLayer,#mgPinList,#mgPinCard,.mgPin,.mgFacPin,#facBtn,#spots,#spotList,#mgMuseumBtn,#mgMuseumCard,#mgVrCard){display:none!important}
+
+dialog.catchCoasts{box-sizing:border-box;width:min(408px,calc(100vw - 28px));max-width:none;max-height:none;border:0;padding:0;background:none;margin:auto;overflow:visible;color:#163850;font:15px/1.4 system-ui,sans-serif;letter-spacing:-.45px;pointer-events:auto}
+.catchCoasts::backdrop{background:rgba(2,20,37,.58)}
+.catchCoasts .coastCard{display:flex;flex-direction:column;background:#f3f8fc;border-radius:25px;max-height:min(680px,84vh,calc(100dvh - 44px));box-shadow:0 18px 60px #031d3980;overflow:hidden}
+.catchCoasts .coastTop,.catchCoasts .coastChoice{display:flex;align-items:center;justify-content:space-between}
+.catchCoasts .coastTop{padding:13px 14px 12px 22px;font-size:21px;color:white;background:linear-gradient(112deg,#123958,#087a88)}
+.catchCoasts button{font:inherit;cursor:pointer;border:0;box-shadow:none;letter-spacing:inherit;color:inherit;touch-action:manipulation}
+.catchCoasts .coastX{width:40px;height:40px;border-radius:50%;background:#ffffff21;font-size:25px;line-height:1}
+.catchCoasts .coastList{padding:12px 14px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0;scrollbar-width:thin}
+.catchCoasts .coastChoice{width:100%;padding:11px 15px;text-align:left;margin:0 0 8px;background:white;border:1px solid #dae7ee;border-radius:16px}
+.catchCoasts .coastChoice[aria-pressed=true]{background:#e3f8f6;border-color:#129b98;color:#066764}
+.catchCoasts b{font-size:16px}.catchCoasts em{margin-left:8px;background:#d3ebe9;color:#106968;font:600 11px system-ui;padding:3px 7px;border-radius:8px}
+.catchCoasts small{display:block;color:#536e81;margin-top:4px;font-size:13px}
+.catchCoasts i{width:18px;height:18px;border:2px solid #ccdae4;border-radius:50%;box-sizing:border-box}
+.catchCoasts [aria-pressed=true] i{border:5px solid #098b89;background:#fff}
+.catchCoasts .coastFoot{padding:10px 16px 15px;background:white;text-align:center;border-top:1px solid #d9e6ed;color:#506d80;font-size:13px}
+.catchCoasts .coastGo{width:100%;min-height:48px;margin-top:8px;color:#fff;background:#096ccc;font-size:16px;font-weight:700;border-radius:14px}
+.catchCoasts .coastGo:disabled{background:#e8eef4;color:#526c7e;cursor:default}
+@media(max-height:460px){.catchCoasts .coastCard{max-height:94dvh}.catchCoasts .coastTop{padding:4px 12px}.catchCoasts .coastFoot{padding:4px 12px}.catchCoasts .coastGo{margin-top:2px;min-height:40px}}

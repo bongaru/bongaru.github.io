@@ -181,7 +181,7 @@ function mount(){
   const nav=el('nav',host,'mgAppBottom');nav.setAttribute('aria-label','앱 빠른 메뉴');
   const icons={
    play:'<path fill="#45dcc8" d="M8 6h12q4 0 5 8l1 6q0 6-6 1l-3-3h-6l-3 3q-6 5-6-1l1-6q1-8 5-8Z"/><path d="M7 12h6m-3-3v6m8-2h.1m3-3h.1"/>',
-   bottle:'<defs><clipPath id="talkCut"><circle cx="14" cy="14" r="14"/></clipPath></defs><image href="/mulgyeol/talk_logo.png" width="28" height="28" clip-path="url(#talkCut)"/>',
+   bottle:'<defs><clipPath id="talkCut"><circle cx="14" cy="14" r="14"/></clipPath></defs><image href="/mulgyeol/talk_logo.png?v=talk25" width="28" height="28" clip-path="url(#talkCut)"/>',
    shout:'<path fill="#68e3cf" d="M8 4h12q6 0 6 6v5q0 6-6 6h-7l-7 4 1-4q-5-1-5-6v-5q0-6 6-6Z"/><path stroke-width="3" d="M9 13h.1m5 0h.1m5 0h.1"/>',
    tools:'<path fill="#c2b6ff" d="m3 6 7-3 8 3 7-3v18l-7 3-8-3-7 3Zm7-3v18m8-15v18"/><circle fill="white" cx="16" cy="11" r="6"/><path stroke-width="3" d="m20 16 5 6"/>'
   };

@@ -41,7 +41,7 @@ body[data-coast="sihwa"] #nolCard{position:fixed;top:102px;left:16px;right:auto;
 @media(max-height:490px){#siBar{margin:0;padding:0 0 3px}#siInfo small,#siInfo svg{display:none}#siBar button,#siBar #siInfo{min-height:32px;padding:4px 10px}}
 </style>
 </head>
-<body data-coast="sihwa"><div id="mgLoading" role="status" aria-label="윤슬톡 불러오는 중"><div class="mgLoadInner"><svg viewBox="0 0 40 40" width="64" height="64" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#087af1"/><circle cx="26.8" cy="11.6" r="3.6" fill="#ffdc74"/><path d="M6.8 19.4q6.6-6.3 13.2-.8t13.2-.8M6.8 26.6q6.6-6.3 13.2-.8t13.2-.8" stroke="white" fill="none" stroke-width="3.6" stroke-linecap="round"/></svg><strong>윤슬톡</strong><div class="mgWaves"><span></span><span></span><span></span><span></span><span></span></div><small>물때 불러오는 중…</small></div></div><script>setTimeout(()=>{let o=document.querySelector("#mgLoading");if(o&&!o.classList.contains("done")){o.classList.add("done");setTimeout(()=>o.remove(),700)}},6000)</script><div id="map">
+<body data-coast="sihwa"><div id="mgLoading" role="status" aria-label="윤슬톡 불러오는 중"><div class="mgLoadInner"><img src="/mulgyeol/talk_logo.png?v=talk24" width="72" height="72" style="border-radius:21%" fetchpriority="high" alt=""><strong>윤슬톡</strong><div class="mgWaves"><span></span><span></span><span></span><span></span><span></span></div><small>물때 불러오는 중…</small></div></div><script>setTimeout(()=>{let o=document.querySelector("#mgLoading");if(o&&!o.classList.contains("done")){o.classList.add("done");setTimeout(()=>o.remove(),700)}},6000)</script><div id="map">
 <main>
 <canvas id="view" aria-label="선택한 해안의 3D 모형. 드래그로 회전하고 휠로 확대할 수 있습니다."></canvas>
 <div id="tint"></div>
